@@ -8,7 +8,8 @@
 
 import React, { useMemo } from 'react';
 import { Element, Horizontal, Vertical, View, Text } from 'app-studio';
-import { Link } from '../../Link/Link';
+import { Linking } from 'react-native';
+import type { LinkProps } from '../../Link/Link/Link.props';
 import { Loader } from '../../Loader/Loader';
 import { ButtonProps } from './Button.props';
 import {
@@ -17,8 +18,8 @@ import {
   IconSizes,
   getButtonVariants,
 } from './Button.style';
-import { useDesignSystem, deepMerge } from 'src/design-system';
-import { Variant } from './Button.type';
+import { useDesignSystem, deepMerge } from 'src/design-system/theme';
+import { Shape, Size, Variant } from './Button.type';
 
 // --- Helper: Button Content ---
 const ButtonContent: React.FC<{
@@ -27,7 +28,7 @@ const ButtonContent: React.FC<{
   isLoading?: boolean;
   iconPosition?: string;
   loaderPosition?: string;
-  size?: string;
+  size?: Size;
   resolvedTextColor: string;
   isIconRounded?: boolean;
   views?: any;
@@ -110,8 +111,37 @@ const ButtonContent: React.FC<{
 );
 
 // --- Main Component ---
+function NativeLink({
+  to,
+  href,
+  isExternal,
+  onPress,
+  children,
+  ...props
+}: LinkProps) {
+  const url = href ?? (isExternal ? to : undefined);
+  return (
+    <Horizontal
+      accessibilityRole="link"
+      onPress={
+        url
+          ? () => {
+              void Linking.openURL(url).catch(() => {});
+            }
+          : onPress
+      }
+      {...props}
+    >
+      {children}
+    </Horizontal>
+  );
+}
+
 const ButtonView = React.memo(
-  React.forwardRef<any, ButtonProps>(
+  React.forwardRef<
+    any,
+    ButtonProps & { linkComponent?: React.ComponentType<LinkProps> }
+  >(
     (
       {
         variant = 'filled',
@@ -133,6 +163,7 @@ const ButtonView = React.memo(
         children,
         to,
         isExternal,
+        linkComponent: Link = NativeLink,
         shadow,
         onClick,
         views = {},
@@ -173,7 +204,7 @@ const ButtonView = React.memo(
         return basePalette;
       }, [mainColorKey, textColorKey, reversed, theme, buttonConfig?.variants]);
 
-      const variantBase = palette[variant];
+      const variantBase = palette[variant as Variant] ?? palette.filled;
       const base = explicitTextColor
         ? { ...variantBase, color: explicitTextColor }
         : variantBase;
@@ -194,8 +225,8 @@ const ButtonView = React.memo(
         </ButtonContent>
       );
 
-      const sizeStyles = ButtonSizes[size];
-      const iconPad = isIconRounded ? IconSizes[size] : {};
+      const sizeStyles = ButtonSizes[size as Size];
+      const iconPad = isIconRounded ? IconSizes[size as Size] : {};
 
       const linkOrContent = to ? (
         <Link
@@ -219,7 +250,7 @@ const ButtonView = React.memo(
           alignItems="center"
           justifyContent="center"
           alignSelf={isFilled ? 'stretch' : isAuto ? 'flex-start' : undefined}
-          borderRadius={ButtonShapes[shape]}
+          borderRadius={ButtonShapes[shape as Shape]}
           opacity={isDisabled ? 0.6 : 1}
           onPress={!isDisabled && !isLoading ? (onClick as any) : undefined}
           {...base}

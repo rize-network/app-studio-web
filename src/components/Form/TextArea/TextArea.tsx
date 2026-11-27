@@ -2,7 +2,7 @@ import React from 'react';
 import { TextAreaProps } from './TextArea/TextArea.props';
 import { useTextAreaState } from './TextArea/TextArea.state';
 import TextAreaView from './TextArea/TextArea.view';
-import { useMergedDesignSystemComponentProps } from 'src/design-system';
+import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
 // Defines the TextAreaComponent as a functional component that accepts TextAreaProps for type safety and structure.
 const TextAreaComponent: React.FC<TextAreaProps> = (props) => {
   const mergedProps = useMergedDesignSystemComponentProps('textarea', props);

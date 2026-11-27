@@ -55,6 +55,9 @@ export interface OverlayProps extends Omit<ViewProps, 'position' | 'isOpen'> {
   blur?: number;
   // Determines if the overlay is visible.
   isOpen: boolean;
+  /** Accessible name for the dialog on web. */
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
   // If true, prevents the overlay from closing the modal on click.
   isClosePrevented?: boolean;
   // Specifies the positioning strategy for the overlay.

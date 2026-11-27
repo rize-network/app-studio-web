@@ -1,0 +1,26 @@
+@import 'tailwindcss' source(none);
+@source "./tailwind.tsx";
+@source "./settings-tailwind.tsx";
+@source "./shadcn";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --color-primary: #2457bd;
+  --color-primary-foreground: white;
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-input: var(--border);
+  --color-ring: #6694ff;
+  --color-destructive: var(--error);
+}
+.light {
+  --surface: #fff;
+  --ink: #171717;
+  --border: #767676;
+  --error: #9e1828;
+}
+.dark {
+  --surface: #262626;
+  --ink: #fafafa;
+  --border: #a3a3a3;
+  --error: #ffb2ba;
+}

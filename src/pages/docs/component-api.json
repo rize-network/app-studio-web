@@ -5330,12 +5330,28 @@
             "line": 57
           },
           {
+            "name": "aria-label",
+            "type": "string",
+            "required": false,
+            "description": "Accessible name for the dialog on web.",
+            "source": "src/components/Modal/Modal/Modal.props.ts",
+            "line": 59
+          },
+          {
+            "name": "aria-labelledby",
+            "type": "string",
+            "required": false,
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "source": "src/components/Modal/Modal/Modal.props.ts",
+            "line": 60
+          },
+          {
             "name": "isClosePrevented",
             "type": "boolean",
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 59
+            "line": 62
           },
           {
             "name": "position",
@@ -5343,7 +5359,7 @@
             "required": false,
             "description": "Position of the element or notification.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 61
+            "line": 64
           },
           {
             "name": "isFullScreen",
@@ -5351,7 +5367,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 63
+            "line": 66
           },
           {
             "name": "onClose",
@@ -5359,7 +5375,7 @@
             "required": true,
             "description": "Called when the user requests dismissal.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 65
+            "line": 68
           }
         ],
         "inherited": []
@@ -5373,7 +5389,7 @@
             "required": false,
             "description": "Style overrides for the named internal parts.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 105
+            "line": 108
           },
           {
             "name": "children",
@@ -5381,7 +5397,7 @@
             "required": true,
             "description": "Content rendered inside the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 110
+            "line": 113
           },
           {
             "name": "shape",
@@ -5389,7 +5405,7 @@
             "required": false,
             "description": "Shape preset for the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 112
+            "line": 115
           },
           {
             "name": "isFullScreen",
@@ -5397,7 +5413,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 114
+            "line": 117
           },
           {
             "name": "isOpen",
@@ -5405,7 +5421,7 @@
             "required": false,
             "description": "Controls whether the component is open.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 116
+            "line": 119
           },
           {
             "name": "onClose",
@@ -5413,7 +5429,7 @@
             "required": false,
             "description": "Called when the user requests dismissal.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 118
+            "line": 121
           },
           {
             "name": "isClosePrevented",
@@ -5421,7 +5437,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 120
+            "line": 123
           },
           {
             "name": "blur",
@@ -5429,7 +5445,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 122
+            "line": 125
           },
           {
             "name": "variant",
@@ -5437,7 +5453,7 @@
             "required": false,
             "description": "Visual treatment of the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 124
+            "line": 127
           },
           {
             "name": "buttonColor",
@@ -5445,7 +5461,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 126
+            "line": 129
           },
           {
             "name": "buttonPosition",
@@ -5453,7 +5469,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 128
+            "line": 131
           },
           {
             "name": "position",
@@ -5461,7 +5477,7 @@
             "required": false,
             "description": "Position of the element or notification.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 130
+            "line": 133
           },
           {
             "name": "shadow",
@@ -5469,7 +5485,7 @@
             "required": false,
             "description": "Shadow or elevation styling.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 132
+            "line": 135
           }
         ],
         "inherited": []
@@ -5483,7 +5499,7 @@
             "required": false,
             "description": "Style overrides for the named internal parts.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 70
+            "line": 73
           },
           {
             "name": "buttonColor",
@@ -5491,7 +5507,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 77
+            "line": 80
           },
           {
             "name": "iconSize",
@@ -5499,7 +5515,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 79
+            "line": 82
           },
           {
             "name": "children",
@@ -5507,7 +5523,7 @@
             "required": false,
             "description": "Content rendered inside the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 81
+            "line": 84
           },
           {
             "name": "buttonPosition",
@@ -5515,7 +5531,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 83
+            "line": 86
           },
           {
             "name": "buttonSize",
@@ -5523,7 +5539,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 86
+            "line": 89
           },
           {
             "name": "variant",
@@ -5531,7 +5547,7 @@
             "required": false,
             "description": "Visual treatment of the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 88
+            "line": 91
           },
           {
             "name": "onClose",
@@ -5539,7 +5555,7 @@
             "required": false,
             "description": "Called when the user requests dismissal.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 90
+            "line": 93
           }
         ],
         "inherited": []
@@ -5553,7 +5569,7 @@
             "required": false,
             "description": "Content rendered inside the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 136
+            "line": 139
           },
           {
             "name": "views",
@@ -5561,7 +5577,7 @@
             "required": false,
             "description": "Style overrides for the named internal parts.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 138
+            "line": 141
           },
           {
             "name": "buttonColor",
@@ -5569,7 +5585,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 143
+            "line": 146
           },
           {
             "name": "variant",
@@ -5577,7 +5593,7 @@
             "required": false,
             "description": "Visual treatment of the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 145
+            "line": 148
           }
         ],
         "inherited": []
@@ -5591,7 +5607,7 @@
             "required": false,
             "description": "Content rendered inside the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 149
+            "line": 152
           },
           {
             "name": "views",
@@ -5599,7 +5615,7 @@
             "required": false,
             "description": "Style overrides for the named internal parts.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 151
+            "line": 154
           }
         ],
         "inherited": []
@@ -5613,7 +5629,7 @@
             "required": true,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 95
+            "line": 98
           },
           {
             "name": "onShow",
@@ -5621,7 +5637,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 97
+            "line": 100
           },
           {
             "name": "onHide",
@@ -5629,7 +5645,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 99
+            "line": 102
           }
         ],
         "inherited": []
@@ -30980,8 +30996,8 @@
             "required": false,
             "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.\n\n**Syntax**: `<color>`\n\n**Initial value**: `canvastext`\n\n| Chrome | Firefox | Safari |  Edge  |  IE   |\n| :----: | :-----: | :----: | :----: | :---: |\n| **1**  |  **1**  | **1**  | **12** | **3** |",
             "defaultValue": "'currentColor'",
-            "source": "src/components/Icon/Icon.tsx",
-            "line": 43
+            "source": "src/components/Icon/Icon.frame.tsx",
+            "line": 13
           },
           {
             "name": "filled",
@@ -30989,8 +31005,8 @@
             "required": false,
             "description": "",
             "defaultValue": "false",
-            "source": "src/components/Icon/Icon.tsx",
-            "line": 44
+            "source": "src/components/Icon/Icon.frame.tsx",
+            "line": 14
           },
           {
             "name": "orientation",
@@ -31003,8 +31019,8 @@
               "\"up\"",
               "\"down\""
             ],
-            "source": "src/components/Icon/Icon.tsx",
-            "line": 45
+            "source": "src/components/Icon/Icon.frame.tsx",
+            "line": 15
           },
           {
             "name": "name",
@@ -32926,8 +32942,8 @@
               "\"zoom-out\""
             ],
             "defaultValue": "'circle'",
-            "source": "src/components/Icon/Icon.tsx",
-            "line": 46
+            "source": "src/components/Icon/Icon.frame.tsx",
+            "line": 16
           },
           {
             "name": "strokeWidth",
@@ -32935,24 +32951,24 @@
             "required": false,
             "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since April 2017.\n\n**Syntax**: `<length-percentage> | <number>`\n\n**Initial value**: `1px`\n\n| Chrome | Firefox | Safari |  Edge   | IE  |\n| :----: | :-----: | :----: | :-----: | :-: |\n| **1**  | **1.5** | **4**  | **≤15** | No  |",
             "defaultValue": "1",
-            "source": "src/components/Icon/Icon.tsx",
-            "line": 47
+            "source": "src/components/Icon/Icon.frame.tsx",
+            "line": 17
           },
           {
             "name": "size",
             "type": "string | number",
             "required": false,
             "description": "Size preset for the component.",
-            "source": "src/components/Icon/Icon.tsx",
-            "line": 48
+            "source": "src/components/Icon/Icon.frame.tsx",
+            "line": 18
           },
           {
             "name": "fallback",
             "type": "string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<string | number | bigint | boolean | React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | null | undefined> | null",
             "required": false,
             "description": "",
-            "source": "src/components/Icon/Icon.tsx",
-            "line": 49
+            "source": "src/components/Icon/Icon.frame.tsx",
+            "line": 19
           }
         ],
         "inherited": [

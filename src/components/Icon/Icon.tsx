@@ -1,7 +1,18 @@
-import { useTheme, ViewProps, View } from 'app-studio';
+import { useTheme } from 'app-studio';
 import React, { lazy, Suspense, useMemo } from 'react';
 import type { LucideProps } from 'lucide-react';
 import type dynamicIconImportsType from 'lucide-react/dynamicIconImports';
+import { IconWrapper } from './Icon.frame';
+import type { IconName, IconProps } from './Icon.frame';
+
+export type { IconName, IconProps } from './Icon.frame';
+
+function loadDynamicIcons(): Promise<{
+  default: typeof dynamicIconImportsType;
+}> {
+  // @ts-ignore Lucide publishes the runtime .mjs entry with a .d.ts file.
+  return import('lucide-react/dynamicIconImports.mjs');
+}
 
 // Cache for lazy-loaded icon components to avoid recreating them on every render
 const iconCache = new Map<
@@ -17,73 +28,15 @@ const getLazyIcon = (
   if (!iconCache.has(iconName)) {
     iconCache.set(
       iconName,
-      lazy(() =>
-        import('lucide-react/dynamicIconImports').then((m) => {
-          const importFn = m.default[iconName as keyof typeof m.default];
-          if (importFn) {
-            return importFn();
-          }
-          // Fallback if icon doesn't exist
-          return { default: () => <>{fallback || children}</> } as any;
-        })
-      )
+      lazy<React.ComponentType<LucideProps>>(async () => {
+        const { default: icons } = await loadDynamicIcons();
+        const load = icons[iconName as keyof typeof icons];
+        return load ? load() : { default: () => <>{fallback || children}</> };
+      })
     );
   }
   return iconCache.get(iconName)!;
 };
-
-// Type for valid Lucide icon names with autocomplete support
-export type IconName = keyof typeof dynamicIconImportsType;
-
-// Base icon interface with added transform and orientation.
-// `name` and `size` are explicitly Omit'd from ViewProps because Icon narrows
-// them: `name` → `IconName` (icon-id union), `size` → number | string.
-export interface IconProps
-  extends Omit<ViewProps, 'orientation' | 'name' | 'size'> {
-  color?: string;
-  filled?: boolean;
-  orientation?: 'left' | 'right' | 'up' | 'down';
-  name?: IconName;
-  strokeWidth?: number | string;
-  size?: number | string;
-  fallback?: React.ReactNode;
-}
-
-// Default wrapper component for consistent sizing and styling
-const IconWrapper: React.FC<IconProps> = React.memo(
-  ({
-    widthHeight,
-    color = 'currentColor',
-    transform,
-    orientation = 'up',
-    children,
-    ...rest
-  }) => (
-    <View
-      widthHeight={widthHeight}
-      color={color}
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-      transform={
-        transform
-          ? transform
-          : orientation === 'left'
-          ? 'rotate(-90deg)'
-          : orientation === 'right'
-          ? 'rotate(90deg)'
-          : orientation === 'up'
-          ? 'rotate(0deg)'
-          : orientation === 'down'
-          ? 'rotate(180deg)'
-          : 'none'
-      }
-      {...rest}
-    >
-      {children}
-    </View>
-  )
-);
 
 export const Icon: React.FC<IconProps> = React.memo(
   ({

@@ -2,7 +2,7 @@ import React from 'react';
 import { SwitchProps } from './Switch/Switch.props';
 import { useSwitchState } from './Switch/Switch.state';
 import SwitchView from './Switch/Switch.view';
-import { useMergedDesignSystemComponentProps } from 'src/design-system';
+import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
 // Defines the SwitchComponent as a functional component that takes SwitchProps as props.
 const SwitchComponent: React.FC<SwitchProps> = (props) => {
   const mergedProps = useMergedDesignSystemComponentProps('switch', props);

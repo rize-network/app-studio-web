@@ -13,7 +13,12 @@ install:
   stage: install
   image: node:latest
   script:
-    - npm install --cache .npm
+    - |
+      if [ -d ../app-studio ]; then
+        npm install --cache .npm
+      else
+        npm install --no-save app-studio@0.9.5 --cache .npm
+      fi
 
 renovate:
   stage: renovate
@@ -28,6 +33,12 @@ build:
   image: node:latest
   script:
     - npm run build
+    - npm run build:native
+    - npm run build:registry
+    - npm run test:registry
+    - npm run test:ai-docs
+    - npm run check:package
+    - npm run bench:package
 
 test:
   stage: test

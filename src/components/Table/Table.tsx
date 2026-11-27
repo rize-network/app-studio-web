@@ -12,7 +12,7 @@ import {
 } from './Table/Table.view';
 import { TableProvider } from './Table/Table.context';
 import { TableLayoutProps } from './Table/Table.props';
-import { useMergedDesignSystemComponentProps } from 'src/design-system';
+import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
 
 export const Table = ({ children, views, onClick }: TableLayoutProps) => {
   const mergedProps = useMergedDesignSystemComponentProps('table', {

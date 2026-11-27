@@ -2,7 +2,7 @@ import React from 'react';
 import { AvatarProps } from './Avatar/Avatar.props';
 import { useAvatarState } from './Avatar/Avatar.state';
 import { AvatarView } from './Avatar/Avatar.view';
-import { useMergedDesignSystemComponentProps } from 'src/design-system';
+import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
 
 // Defines the AvatarComponent functional component with destructured props from AvatarProps type.
 const AvatarComponent = (props: AvatarProps) => {

@@ -1,6 +1,13 @@
-import React, { useCallback, useMemo } from 'react';
-import { View, Horizontal, ViewProps, Vertical, Center } from 'app-studio';
-import { CloseIcon } from '../../Icon/Icon';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import {
+  Element,
+  View,
+  Horizontal,
+  ViewProps,
+  Vertical,
+  Center,
+} from 'app-studio';
+import { CloseIcon } from '../../Icon/FixedIcons';
 import { hideModal } from './Modal.store';
 import {
   BodyProps,
@@ -47,10 +54,56 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
     views,
     ...props
   }) => {
-    // Handles clicks on the modal overlay. If closing is not prevented, it triggers the onClose callback to hide the modal. This ensures the modal closes only when intended.
+    const dialog = useRef<HTMLDivElement>(null);
     const handleClick = useCallback(() => {
       if (!isClosePrevented) onClose();
     }, [isClosePrevented, onClose]);
+
+    function focusable(node: HTMLElement) {
+      return Array.from(
+        node.querySelectorAll<HTMLElement>(
+          'a[href], button, input, select, textarea, [tabindex], [contenteditable=true]'
+        )
+      ).filter(
+        (element) =>
+          element.tabIndex >= 0 &&
+          !element.matches(':disabled, input[type=hidden]') &&
+          !element.closest('[hidden], [inert], [aria-hidden=true]') &&
+          element.ownerDocument.defaultView?.getComputedStyle(element)
+            .visibility !== 'hidden'
+      );
+    }
+
+    useEffect(() => {
+      const node = dialog.current;
+      if (!isOpen || !node) return;
+      const trigger = node.ownerDocument.activeElement as HTMLElement | null;
+      (focusable(node)[0] ?? node).focus();
+      return () => {
+        if (trigger?.isConnected) trigger.focus();
+      };
+    }, [isOpen]);
+
+    function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+      if (event.defaultPrevented) return;
+      if (event.key === 'Escape' && !isClosePrevented) {
+        event.preventDefault();
+        event.stopPropagation();
+        handleClick();
+      }
+      if (event.key !== 'Tab') return;
+      const node = event.currentTarget;
+      const elements = focusable(node);
+      const active = node.ownerDocument.activeElement;
+      const atEdge =
+        active === node ||
+        active === (event.shiftKey ? elements[0] : elements.at(-1));
+      if (!elements.length || atEdge) {
+        event.preventDefault();
+        (elements.at(event.shiftKey ? -1 : 0) ?? node).focus();
+      }
+    }
+
     return (
       <Center
         position="fixed"
@@ -65,7 +118,15 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
         transition="opacity 0.2s ease, visibility 0.2s ease"
         {...views?.container}
       >
-        <View
+        <Element
+          as="div"
+          ref={dialog}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal={isOpen || undefined}
+          aria-hidden={!isOpen || undefined}
+          aria-label="Dialog"
+          onKeyDown={handleKeyDown}
           position="absolute"
           top={0}
           left={0}
@@ -76,26 +137,18 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
           backgroundColor="color-dark-50-360"
           backdropFilter={blur ? `blur(${blur}px)` : undefined}
           transition="background-color 0.2s ease, backdrop-filter 0.2s ease"
-          onClick={handleClick}
           {...OverlayAlignments[position]}
           {...props}
           {...views?.view}
         >
           {children}
-        </View>
+        </Element>
       </Center>
     );
   }
 );
 const webShadow = {
   boxShadow: '0px 4px 16px rgba(0, 0, 0, 0.15)',
-};
-const nativeShadow = {
-  elevation: 5,
-  shadowColor: 'rgba(0, 0, 0, 0.15)',
-  shadowOffset: { width: 0, height: 4 },
-  shadowOpacity: 1,
-  shadowRadius: 16,
 };
 export const ModalContainer: React.FC<ContainerProps> = React.memo(
   ({
@@ -110,8 +163,7 @@ export const ModalContainer: React.FC<ContainerProps> = React.memo(
     position: _position,
     ...props
   }) => {
-    const defaultShadow =
-      typeof document !== undefined ? webShadow : nativeShadow;
+    const defaultShadow = webShadow;
     const handleClick = useCallback((event: any) => {
       if (event && event.stopPropagation) event.stopPropagation();
     }, []);

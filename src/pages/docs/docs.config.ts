@@ -99,6 +99,12 @@ export const guidePages = [
       'Use the Markdown documentation, API references, and source examples with your coding assistant.',
   },
   {
+    slug: 'registry-guide',
+    title: 'Component registries',
+    section: 'Guides',
+    description: 'Install, customize, and publish App Studio components.',
+  },
+  {
     slug: 'troubleshooting',
     title: 'Troubleshooting',
     section: 'Guides',

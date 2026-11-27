@@ -242,7 +242,7 @@ export const getButtonVariants = (
         textUnderlineOffset: '2px',
         textDecorationThickness: '1px',
         textDecorationColor: cssVar(effectiveBorder),
-      },
+      } as ViewProps['style'],
       _hover: { opacity: 0.8 },
       _active: { opacity: 0.9 },
       _focusVisible: { outline: 'none', boxShadow: focusRing },

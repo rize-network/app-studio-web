@@ -1,7 +1,7 @@
 import React from 'react';
 import { LoaderProps } from './Loader/Loader.props';
 import LoaderView from './Loader/Loader.view';
-import { useMergedDesignSystemComponentProps } from 'src/design-system';
+import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
 // Defines a LoaderComponent as a functional component with props defined by LoaderProps and returns the LoaderView component, passing along any received props.
 const LoaderComponent: React.FC<LoaderProps> = (props) => {
   const mergedProps = useMergedDesignSystemComponentProps('loader', props);

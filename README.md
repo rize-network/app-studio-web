@@ -38,13 +38,20 @@ automatically.
 - **[API Integration](./docs/api-integration.md)** — backend integration
 - **[Development Guide](./docs/component-development/guide.md)** — contributing
 
+## Installable components
+
+Use targeted imports such as `@app-studio/components/button`, or copy a component
+into your project with the App Studio registry CLI. Both routes support the pilot
+components on React and React Native. See the [registry guide](./docs/guides/registry-guide.mdx)
+for platforms, themes, independent registries and the experimental Vite plugin.
+
 ## Installation
 
 ### Web
 
 ```bash
 npm install @app-studio/components app-studio
-# peers for the web build
+# peers for the legacy aggregate web entry
 npm install react react-dom react-router-dom formik zustand lucide-react
 ```
 

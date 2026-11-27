@@ -25,8 +25,13 @@ const ALLOWED_PACKAGES = new Set([
 ]);
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), '..');
+const slimEntries = [
+  'dist/native/components/pilot/sign-in.js',
+  'dist/native/components/pilot/settings-panel.js',
+];
 const entries = process.argv.slice(2);
-if (entries.length === 0) entries.push('dist/native/components/index.native.js');
+if (entries.length === 0)
+  entries.push('dist/native/components/index.native.js', ...slimEntries);
 
 // `from '…'`, a side-effect `import '…'` at line start, `import('…')`, `require('…')`.
 const SPECIFIER =
@@ -81,20 +86,27 @@ for (const entry of entries) {
           parent.set(target, file);
           queue.push(target);
         }
-      } else if (!ALLOWED_PACKAGES.has(packageName(specifier))) {
+      } else if (
+        !ALLOWED_PACKAGES.has(packageName(specifier)) ||
+        (slimEntries.includes(entry) &&
+          packageName(specifier) === 'lucide-react-native')
+      ) {
         if (!violations.has(specifier)) violations.set(specifier, file);
       }
     }
   }
   if (violations.size === 0) {
-    console.log(`✓ ${entry}: ${parent.size} modules, only ${[...ALLOWED_PACKAGES].join(', ')}`);
+    console.log(
+      `✓ ${entry}: ${parent.size} modules, no unexpected dependencies`
+    );
     continue;
   }
   failures += violations.size;
   console.error(`✗ ${entry}: ${violations.size} forbidden import(s)`);
   for (const [specifier, file] of violations) {
     const chain = [];
-    for (let at = file; at; at = parent.get(at)) chain.unshift(relative(root, at));
+    for (let at = file; at; at = parent.get(at))
+      chain.unshift(relative(root, at));
     console.error(`  ${specifier}\n    via ${chain.join('\n      → ')}`);
   }
 }

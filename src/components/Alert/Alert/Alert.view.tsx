@@ -9,7 +9,7 @@ import { View, useTheme } from 'app-studio';
 import { Text } from 'app-studio';
 import { Vertical } from 'app-studio';
 import { Horizontal } from 'app-studio';
-import { WarningIcon, InfoIcon, ErrorIcon, SuccessIcon } from '../../Icon/Icon';
+import { WarningIcon, InfoIcon, ErrorIcon, SuccessIcon } from '../../Icon/FixedIcons';
 import { AlertProps } from './Alert.props';
 import { getThemes } from './Alert.style';
 import { Variant } from './Alert.type';

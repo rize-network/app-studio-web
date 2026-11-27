@@ -10,7 +10,7 @@
 import React from 'react';
 import { Typography } from 'app-studio';
 import { Center, View } from 'app-studio';
-import { TickIcon, MinusIcon } from '../../../Icon/Icon';
+import { TickIcon, MinusIcon } from '../../../Icon/FixedIcons';
 
 import { CheckboxViewProps } from './Checkbox.props';
 import { IconSizes, Sizes, VariantStyles, StateStyles } from './Checkbox.style';

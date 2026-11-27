@@ -1,7 +1,7 @@
 import React from 'react';
 import { AlertView } from './Alert/Alert.view';
 import { AlertProps } from './Alert/Alert.props';
-import { useMergedDesignSystemComponentProps } from 'src/design-system';
+import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
 // Definition of the AlertComponent functional component with props.
 const AlertComponent = (props: AlertProps) => {
   const mergedProps = useMergedDesignSystemComponentProps('alert', props);

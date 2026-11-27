@@ -9,6 +9,7 @@ import AppStudioPage from 'src/pages/appStudio.page';
 
 // Lazy-load heavy page components to reduce initial bundle size
 const DocsPage = lazy(() => import('src/pages/docs/docs.page'));
+const RegistryDirectory = lazy(() => import('src/pages/docs/RegistryDirectory'));
 const ComponentCatalog = lazy(() => import('src/pages/docs/ComponentCatalog'));
 const GalleryComparePage = lazy(() => import('src/pages/galleryCompare.page'));
 const GalleryLivePage = lazy(() => import('src/pages/galleryLive.page'));
@@ -31,6 +32,7 @@ export const ComponentRouter = [
       { path: '/gallery-compare', element: <GalleryComparePage /> },
       { path: '/design-system', element: <DesignSystemPage /> },
       { path: '/docs/components', element: <ComponentCatalog /> },
+      { path: '/docs/registry', element: <RegistryDirectory /> },
       { path: '/docs/:componentName?', element: <DocsPage /> },
       { path: '/docs', element: <DocsPage /> },
       { path: '/theme-test', element: <ThemeTestPage /> },

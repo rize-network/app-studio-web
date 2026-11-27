@@ -15,7 +15,8 @@ export { publicPaths, SITE_URL, getPageMetadata, markdownPath } from './seo';
 export async function renderPage(location = '/') {
   if (
     location === '/docs' ||
-    (location.startsWith('/docs/') && location !== '/docs/components')
+    (location.startsWith('/docs/') &&
+      !['/docs/components', '/docs/registry'].includes(location))
   )
     await prepareDocumentation(location.split('/')[2]);
   const registry = createStyleRegistry();

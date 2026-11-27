@@ -6,7 +6,7 @@
 
 import React, { useMemo } from 'react';
 import { Element, Horizontal, Vertical, View } from 'app-studio';
-import { Link } from '../../Link/Link';
+import type { LinkProps } from '../../Link/Link/Link.props';
 import { Loader } from '../../Loader/Loader';
 import { ButtonProps } from './Button.props';
 import { LoaderProps } from '../../Loader/Loader/Loader.props';
@@ -17,7 +17,7 @@ import {
   getButtonVariants,
   cssVar,
 } from './Button.style';
-import { useDesignSystem, deepMerge } from 'src/design-system';
+import { useDesignSystem, deepMerge } from 'src/design-system/theme';
 import { Variant } from './Button.type';
 
 // --- Helper: Button Content ---
@@ -30,7 +30,7 @@ const ButtonContent: React.FC<{
   isLoading?: boolean;
   iconPosition?: string;
   loaderPosition?: string;
-  size?: string;
+  size?: ButtonProps['size'];
   resolvedTextColor: string;
   isIconRounded?: boolean;
   loaderProps?: LoaderProps;
@@ -233,9 +233,24 @@ const BorderWrapper: React.FC<{
   </Element>
 );
 
+const ButtonAnchor = ({ to, isExternal, children, ...props }: LinkProps) => (
+  <Element
+    as="a"
+    href={to}
+    {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    {...props}
+  >
+    {children}
+  </Element>
+);
+
+type ButtonViewProps = ButtonProps & {
+  linkComponent?: React.ComponentType<LinkProps>;
+};
+
 // --- Variant: Standard Button ---
 const StandardButton: React.FC<
-  ButtonProps & {
+  ButtonViewProps & {
     baseStyles: any;
     sizeStyles: any;
     iconPad: any;
@@ -253,6 +268,7 @@ const StandardButton: React.FC<
   variant,
   animation,
   to,
+  linkComponent: Link = ButtonAnchor,
   isDisabled,
   isLoading,
   isAuto,
@@ -574,7 +590,7 @@ const StandardButton: React.FC<
 
 // --- Main Component ---
 const ButtonView = React.memo(
-  React.forwardRef<HTMLElement, ButtonProps>(
+  React.forwardRef<HTMLElement, ButtonViewProps>(
     (
       {
         /* behaviour */
@@ -604,6 +620,7 @@ const ButtonView = React.memo(
         children,
         /* nav */
         to,
+        linkComponent,
         isExternal,
         /* misc */
         shadow,
@@ -666,7 +683,7 @@ const ButtonView = React.memo(
       // Fall back to the `filled` palette for any unrecognised variant so an
       // unknown value never renders an unstyled (no-background) button — which
       // would drop white label text onto a light surface and fail contrast.
-      const variantBase = palette[variant] ?? palette.filled;
+      const variantBase = palette[variant as Variant] ?? palette.filled;
       // An explicit content color overrides the variant's auto-calculated one
       // (outline/ghost/link derive it from the main tone otherwise).
       const base = explicitTextColor
@@ -707,6 +724,7 @@ const ButtonView = React.memo(
           variant={variant}
           animation={animation}
           to={to}
+          linkComponent={linkComponent}
           isDisabled={isDisabled}
           isLoading={isLoading}
           isAuto={isAuto}

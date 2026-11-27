@@ -10,7 +10,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { Horizontal, Text, Vertical, View } from 'app-studio';
-import { TickIcon } from '../../Icon/Icon';
+import { TickIcon } from '../../Icon/FixedIcons';
 import { ActionSheetViewProps } from './ActionSheet.props';
 import { ActionSheetItem } from './ActionSheet.type';
 import {

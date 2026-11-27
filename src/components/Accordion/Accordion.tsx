@@ -11,7 +11,7 @@ import {
   AccordionContent,
   AccordionView,
 } from './Accordion/Accordion.view';
-import { useMergedDesignSystemComponentProps } from 'src/design-system';
+import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
 // Defines the main `Accordion` component, which orchestrates state management using `useAccordionState` and provides context to its sub-components (`Item`, `Trigger`, `Content`) to render a complete and functional accordion UI.
 const AccordionComponent: React.FC<AccordionProps> = (componentProps) => {
   const mergedProps = useMergedDesignSystemComponentProps(

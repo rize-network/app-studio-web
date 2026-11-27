@@ -1,0 +1,74 @@
+{
+  "button": {
+    "title": "Button",
+    "entry": "components/pilot/button",
+    "category": "Actions",
+    "type": "registry:ui"
+  },
+  "card": {
+    "title": "Card",
+    "entry": "components/pilot/card",
+    "category": "Layout",
+    "type": "registry:ui"
+  },
+  "text-field": {
+    "title": "TextField",
+    "entry": "components/pilot/text-field",
+    "category": "Forms",
+    "type": "registry:ui"
+  },
+  "checkbox": {
+    "title": "Checkbox",
+    "entry": "components/pilot/checkbox",
+    "category": "Forms",
+    "type": "registry:ui"
+  },
+  "switch": {
+    "title": "Switch",
+    "entry": "components/pilot/switch",
+    "category": "Forms",
+    "type": "registry:ui"
+  },
+  "select": {
+    "title": "Select",
+    "entry": "components/pilot/select",
+    "category": "Forms",
+    "type": "registry:ui"
+  },
+  "tabs": {
+    "title": "Tabs",
+    "entry": "components/pilot/tabs",
+    "category": "Navigation",
+    "type": "registry:ui"
+  },
+  "modal": {
+    "title": "Modal",
+    "entry": "components/pilot/modal",
+    "category": "Overlays",
+    "type": "registry:ui"
+  },
+  "alert": {
+    "title": "Alert",
+    "entry": "components/pilot/alert",
+    "category": "Feedback",
+    "type": "registry:ui"
+  },
+  "avatar": {
+    "title": "Avatar",
+    "entry": "components/pilot/avatar",
+    "category": "Data display",
+    "type": "registry:ui"
+  },
+  "sign-in": {
+    "title": "SignIn",
+    "entry": "components/pilot/sign-in",
+    "category": "Forms",
+    "type": "registry:block"
+  },
+  "settings-panel": {
+    "title": "SettingsPanel",
+    "entry": "components/pilot/settings-panel",
+    "category": "Forms",
+    "type": "registry:block"
+  }
+}

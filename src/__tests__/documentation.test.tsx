@@ -17,6 +17,7 @@ import { loadDocs } from 'src/docsLoader';
 import DocumentationLayout from 'src/pages/docs/DocumentationLayout';
 import DocsPage from 'src/pages/docs/docs.page';
 import ComponentCatalog from 'src/pages/docs/ComponentCatalog';
+import RegistryDirectory from 'src/pages/docs/RegistryDirectory';
 import ButtonPage from 'src/pages/button.page';
 import {
   componentReference,
@@ -69,6 +70,7 @@ function show(path: string) {
             <Routes>
               <Route element={<DocumentationLayout />}>
                 <Route path="/docs/components" element={<ComponentCatalog />} />
+                <Route path="/docs/registry" element={<RegistryDirectory />} />
                 <Route path="/docs/:componentName?" element={<DocsPage />} />
                 <Route path="/button" element={<ButtonPage />} />
               </Route>
@@ -104,6 +106,7 @@ test('all guides exist, compile, and retain the landing page setup links', async
       const target = match[1].split('/')[2]?.replace(/\.md$/, '');
       expect(
         target === 'components' ||
+          target === 'registry' ||
           !target ||
           findGuide(target) ||
           componentReference(target),
@@ -679,3 +682,24 @@ test('adjacent JSX elements render a working preview and keep the original sourc
     code
   );
 }, 20000);
+
+test('registry search matches usage and links to the platform install command', () => {
+  vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Offline'));
+  show('/docs/registry');
+  fireEvent.change(screen.getByRole('textbox', { name: 'Search registry' }), {
+    target: { value: 'navigation' },
+  });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Platform' }), {
+    target: { value: 'ios' },
+  });
+  expect(
+    screen.getByText('npx @app-studio/cli add tabs --platform ios')
+  ).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Source manifest' })).toHaveAttribute(
+    'href',
+    '/registry/tabs.json'
+  );
+  expect(
+    screen.queryByRole('heading', { name: 'Button' })
+  ).not.toBeInTheDocument();
+});

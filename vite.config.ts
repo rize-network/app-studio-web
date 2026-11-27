@@ -51,6 +51,7 @@ export default defineConfig({
   },
   publicDir: 'public',
   test: {
+    include: ['src/**/*.{test,spec}.{ts,tsx,js,jsx}'],
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',

@@ -1,0 +1,11 @@
+{
+  "name": "@app-studio/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": { "app-studio": "./cli.mjs" },
+  "files": ["*.mjs", "template"],
+  "engines": { "node": ">=20" },
+  "dependencies": { "semver": "^6.3.1" },
+  "license": "MIT",
+  "publishConfig": { "access": "public" }
+}

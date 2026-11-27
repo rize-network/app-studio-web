@@ -23,7 +23,7 @@ import { FieldContent } from '../../../Input/FieldContent/FieldContent';
 import { FieldIcons } from '../../../Input/FieldIcons/FieldIcons';
 import { FieldLabel } from '../../../Input/FieldLabel/FieldLabel';
 import { FieldWrapper } from '../../../Input/FieldWrapper/FieldWrapper';
-import { ChevronIcon, CloseIcon } from '../../../Icon/Icon';
+import { ChevronIcon, CloseIcon } from '../../../Icon/FixedIcons';
 import {
   MultiSelectProps,
   SelectBoxProps,
@@ -222,7 +222,7 @@ const SelectView: React.FC<SelectViewProps> = ({
       >
         <FieldWrapper>
           {showLabel && (
-            <FieldLabel color={'theme-primary'} error={error} {...views?.label}>
+            <FieldLabel error={error} views={{ label: views?.label }}>
               {label}
             </FieldLabel>
           )}

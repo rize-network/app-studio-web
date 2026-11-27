@@ -2,7 +2,7 @@ import React from 'react';
 import { TextFieldProps } from './TextField/TextField.props';
 import { useTextFieldState } from './TextField/TextField.state';
 import TextFieldView from './TextField/TextField.view';
-import { useMergedDesignSystemComponentProps } from 'src/design-system';
+import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
 const TextFieldComponent: React.FC<TextFieldProps> = (
   props: TextFieldProps
 ) => {

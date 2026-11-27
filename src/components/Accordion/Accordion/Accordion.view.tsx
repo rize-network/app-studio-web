@@ -16,7 +16,7 @@ import {
   AccordionItemProps,
 } from './Accordion.props';
 import { AccordionShapes, AccordionVariants } from './Accordion.style';
-import { deepMerge, useDesignSystemComponentProps } from 'src/design-system';
+import { deepMerge, useDesignSystemComponentProps } from 'src/design-system/theme';
 // Initializes the Accordion context with default values, providing a centralized store for managing accordion state and functionality across all related components.
 const AccordionContext = createContext<AccordionContextType>({
   expandedItems: [],

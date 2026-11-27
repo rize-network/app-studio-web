@@ -14,7 +14,7 @@ import {
   TabsContentProps,
 } from './Tabs.props';
 import { TabsContextType, TabsVariant } from './Tabs.type';
-import { deepMerge, useDesignSystemComponentProps } from 'src/design-system';
+import { deepMerge, useDesignSystemComponentProps } from 'src/design-system/theme';
 
 const getTabsVariantStyles = (
   variant: TabsVariant,

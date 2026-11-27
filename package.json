@@ -1,13 +1,14 @@
 {
   "name": "@app-studio/components",
-  "version": "0.11.13",
+  "version": "0.12.0",
   "main": "dist/web.cjs.js",
-  "module": "dist/web.esm.js",
+  "module": "dist/web.esm.mjs",
   "react-native": "dist/native/components/index.native.js",
-  "typings": "dist/index.d.ts",
+  "typings": "dist/types/components/index.d.ts",
   "files": [
     "dist",
-    "docs"
+    "docs",
+    "compiler"
   ],
   "publishConfig": {
     "access": "public"
@@ -20,20 +21,24 @@
         "default": "./dist/native/components/index.native.js"
       },
       "browser": {
-        "types": "./dist/index.d.ts",
-        "import": "./dist/web.esm.js",
-        "require": "./dist/web.cjs.js",
-        "default": "./dist/web.esm.js"
+        "import": {
+          "types": "./dist/web.esm.d.mts",
+          "default": "./dist/web.esm.mjs"
+        },
+        "require": {
+          "types": "./dist/types/components/index.d.ts",
+          "default": "./dist/web.cjs.js"
+        }
       },
       "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/web.esm.js"
+        "types": "./dist/web.esm.d.mts",
+        "default": "./dist/web.esm.mjs"
       },
       "require": {
-        "types": "./dist/index.d.ts",
+        "types": "./dist/types/components/index.d.ts",
         "default": "./dist/web.cjs.js"
       },
-      "default": "./dist/web.esm.js"
+      "default": "./dist/web.esm.mjs"
     },
     "./native/AudioInput": {
       "types": "./dist/native/components/AudioInput/AudioInput.d.ts",
@@ -82,6 +87,280 @@
     "./native/Uploader": {
       "types": "./dist/native/components/Uploader/Uploader.d.ts",
       "default": "./dist/native/components/Uploader/Uploader.js"
+    },
+    "./button": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/button.d.ts",
+        "default": "./dist/native/components/pilot/button.js"
+      },
+      "import": {
+        "types": "./dist/button.esm.d.mts",
+        "default": "./dist/button.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/button.d.ts",
+        "default": "./dist/button.cjs.js"
+      },
+      "default": "./dist/button.esm.mjs"
+    },
+    "./card": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/card.d.ts",
+        "default": "./dist/native/components/pilot/card.js"
+      },
+      "import": {
+        "types": "./dist/card.esm.d.mts",
+        "default": "./dist/card.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/card.d.ts",
+        "default": "./dist/card.cjs.js"
+      },
+      "default": "./dist/card.esm.mjs"
+    },
+    "./text-field": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/text-field.d.ts",
+        "default": "./dist/native/components/pilot/text-field.js"
+      },
+      "import": {
+        "types": "./dist/text-field.esm.d.mts",
+        "default": "./dist/text-field.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/text-field.d.ts",
+        "default": "./dist/text-field.cjs.js"
+      },
+      "default": "./dist/text-field.esm.mjs"
+    },
+    "./checkbox": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/checkbox.d.ts",
+        "default": "./dist/native/components/pilot/checkbox.js"
+      },
+      "import": {
+        "types": "./dist/checkbox.esm.d.mts",
+        "default": "./dist/checkbox.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/checkbox.d.ts",
+        "default": "./dist/checkbox.cjs.js"
+      },
+      "default": "./dist/checkbox.esm.mjs"
+    },
+    "./switch": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/switch.d.ts",
+        "default": "./dist/native/components/pilot/switch.js"
+      },
+      "import": {
+        "types": "./dist/switch.esm.d.mts",
+        "default": "./dist/switch.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/switch.d.ts",
+        "default": "./dist/switch.cjs.js"
+      },
+      "default": "./dist/switch.esm.mjs"
+    },
+    "./select": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/select.d.ts",
+        "default": "./dist/native/components/pilot/select.js"
+      },
+      "import": {
+        "types": "./dist/select.esm.d.mts",
+        "default": "./dist/select.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/select.d.ts",
+        "default": "./dist/select.cjs.js"
+      },
+      "default": "./dist/select.esm.mjs"
+    },
+    "./tabs": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/tabs.d.ts",
+        "default": "./dist/native/components/pilot/tabs.js"
+      },
+      "import": {
+        "types": "./dist/tabs.esm.d.mts",
+        "default": "./dist/tabs.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/tabs.d.ts",
+        "default": "./dist/tabs.cjs.js"
+      },
+      "default": "./dist/tabs.esm.mjs"
+    },
+    "./modal": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/modal.d.ts",
+        "default": "./dist/native/components/pilot/modal.js"
+      },
+      "import": {
+        "types": "./dist/modal.esm.d.mts",
+        "default": "./dist/modal.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/modal.d.ts",
+        "default": "./dist/modal.cjs.js"
+      },
+      "default": "./dist/modal.esm.mjs"
+    },
+    "./alert": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/alert.d.ts",
+        "default": "./dist/native/components/pilot/alert.js"
+      },
+      "import": {
+        "types": "./dist/alert.esm.d.mts",
+        "default": "./dist/alert.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/alert.d.ts",
+        "default": "./dist/alert.cjs.js"
+      },
+      "default": "./dist/alert.esm.mjs"
+    },
+    "./avatar": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/avatar.d.ts",
+        "default": "./dist/native/components/pilot/avatar.js"
+      },
+      "import": {
+        "types": "./dist/avatar.esm.d.mts",
+        "default": "./dist/avatar.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/avatar.d.ts",
+        "default": "./dist/avatar.cjs.js"
+      },
+      "default": "./dist/avatar.esm.mjs"
+    },
+    "./sign-in": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/sign-in.d.ts",
+        "default": "./dist/native/components/pilot/sign-in.js"
+      },
+      "import": {
+        "types": "./dist/sign-in.esm.d.mts",
+        "default": "./dist/sign-in.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/sign-in.d.ts",
+        "default": "./dist/sign-in.cjs.js"
+      },
+      "default": "./dist/sign-in.esm.mjs"
+    },
+    "./settings-panel": {
+      "react-native": {
+        "types": "./dist/native/components/pilot/settings-panel.d.ts",
+        "default": "./dist/native/components/pilot/settings-panel.js"
+      },
+      "import": {
+        "types": "./dist/settings-panel.esm.d.mts",
+        "default": "./dist/settings-panel.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/settings-panel.d.ts",
+        "default": "./dist/settings-panel.cjs.js"
+      },
+      "default": "./dist/settings-panel.esm.mjs"
+    },
+    "./theme": {
+      "react-native": {
+        "types": "./dist/native/design-system/theme.d.ts",
+        "default": "./dist/native/design-system/theme.js"
+      },
+      "import": {
+        "types": "./dist/theme.esm.d.mts",
+        "default": "./dist/theme.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/design-system/theme.d.ts",
+        "default": "./dist/theme.cjs.js"
+      },
+      "default": "./dist/theme.esm.mjs"
+    },
+    "./presets": {
+      "react-native": {
+        "types": "./dist/native/design-system/configs/index.d.ts",
+        "default": "./dist/native/design-system/configs/index.js"
+      },
+      "import": {
+        "types": "./dist/presets.esm.d.mts",
+        "default": "./dist/presets.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/design-system/configs/index.d.ts",
+        "default": "./dist/presets.cjs.js"
+      },
+      "default": "./dist/presets.esm.mjs"
+    },
+    "./formik": {
+      "react-native": {
+        "types": "./dist/native/components/Formik/index.d.ts",
+        "default": "./dist/native/components/Formik/index.js"
+      },
+      "import": {
+        "types": "./dist/formik.esm.d.mts",
+        "default": "./dist/formik.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/Formik/index.d.ts",
+        "default": "./dist/formik.cjs.js"
+      },
+      "default": "./dist/formik.esm.mjs"
+    },
+    "./router": {
+      "react-native": {
+        "types": "./dist/native/components/Router/index.d.ts",
+        "default": "./dist/native/components/Router/index.js"
+      },
+      "import": {
+        "types": "./dist/router.esm.d.mts",
+        "default": "./dist/router.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/Router/index.d.ts",
+        "default": "./dist/router.cjs.js"
+      },
+      "default": "./dist/router.esm.mjs"
+    },
+    "./link": {
+      "react-native": {
+        "types": "./dist/native/components/Link/Link.d.ts",
+        "default": "./dist/native/components/Link/Link.js"
+      },
+      "import": {
+        "types": "./dist/link.esm.d.mts",
+        "default": "./dist/link.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/Link/Link.d.ts",
+        "default": "./dist/link.cjs.js"
+      },
+      "default": "./dist/link.esm.mjs"
+    },
+    "./design-system-preview": {
+      "react-native": {
+        "types": "./dist/native/pages/designSystem.page.d.ts",
+        "default": "./dist/native/pages/designSystem.page.js"
+      },
+      "import": {
+        "types": "./dist/design-system-preview.esm.d.mts",
+        "default": "./dist/design-system-preview.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/pages/designSystem.page.d.ts",
+        "default": "./dist/design-system-preview.cjs.js"
+      },
+      "default": "./dist/design-system-preview.esm.mjs"
+    },
+    "./vite": {
+      "types": "./compiler/vite.d.mts",
+      "import": "./compiler/vite.mjs"
     }
   },
   "engines": {
@@ -90,13 +369,13 @@
   "scripts": {
     "docs:api": "node scripts/generate-component-api.mjs",
     "docs:api:check": "node scripts/generate-component-api.mjs --check",
-    "prestart": "npm run docs:api",
+    "prestart": "npm run docs:api && node scripts/build-registry.mjs public/registry",
     "start": "vite --port 3300",
-    "prebuild:web": "npm run docs:api",
+    "prebuild:web": "npm run docs:api && node scripts/build-registry.mjs public/registry",
     "build:web": "vite build && vite build --config vite.ssr.config.ts && node scripts/prerender.mjs",
     "prerender": "vite build --config vite.ssr.config.ts && node scripts/prerender.mjs",
     "prelighthouse": "npm run build:web",
-    "build": "vite build --config vite.lib.config.ts",
+    "build": "vite build --config vite.lib.config.ts && vite build --config vite.lib.config.ts --mode umd && node scripts/package-types.mjs",
     "test": "vitest",
     "test:unwatch": "vitest run",
     "test:ai-docs": "node --test scripts/ai-docs.test.mjs",
@@ -142,8 +421,14 @@
     "prepare:app-studio": "npm --prefix ../app-studio run build && mkdir -p node_modules/app-studio/dist && { [ ../app-studio/dist -ef node_modules/app-studio/dist ] || cp -R ../app-studio/dist/. node_modules/app-studio/dist/; }",
     "build:native": "rm -rf dist/native && tsc -p tsconfig.native.build.json && tsc-alias -p tsconfig.native.build.json",
     "build:native:types": "npm run build:native",
-    "build:package": "npm run typecheck && npm run build && npm run typecheck:native && npm run build:native && npm run check:native-entry",
-    "check:native-entry": "node scripts/check-native-entry.mjs"
+    "build:package": "npm run typecheck && npm run build && npm run typecheck:native && npm run build:native && npm run check:native-entry && npm run build:registry && npm run bench:package",
+    "check:native-entry": "node scripts/check-native-entry.mjs",
+    "build:registry": "node scripts/build-registry.mjs",
+    "test:registry": "node --test scripts/registry.test.mjs scripts/compiler.test.mjs",
+    "check:package": "node scripts/check-package.mjs",
+    "bench:package": "node scripts/benchmark-package.mjs --check",
+    "bench:styles": "node scripts/benchmark-styles.mjs",
+    "prepare:pilot-release": "node scripts/prepare-pilot-release.mjs"
   },
   "eslintConfig": {
     "extends": [
@@ -297,6 +582,15 @@
     },
     "react-router-dom": {
       "optional": true
+    },
+    "formik": {
+      "optional": true
+    },
+    "zustand": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
     }
   },
   "size-limit": [
@@ -305,7 +599,7 @@
       "limit": "100 KB"
     },
     {
-      "path": "dist/web.esm.js",
+      "path": "dist/web.esm.mjs",
       "limit": "100 KB"
     },
     {

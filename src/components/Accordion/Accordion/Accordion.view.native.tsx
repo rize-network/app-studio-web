@@ -18,7 +18,7 @@ import {
   AccordionItemProps,
 } from './Accordion.props';
 import { AccordionShapes, AccordionVariants } from './Accordion.style';
-import { deepMerge, useDesignSystemComponentProps } from 'src/design-system';
+import { deepMerge, useDesignSystemComponentProps } from 'src/design-system/theme';
 
 const AccordionContext = createContext<AccordionContextType>({
   expandedItems: [],

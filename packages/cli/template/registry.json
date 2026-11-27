@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "example",
+  "homepage": "https://example.com",
+  "items": [
+    {
+      "name": "status",
+      "title": "Status",
+      "description": "A theme-aware online status label.",
+      "type": "registry:ui",
+      "author": "Your name",
+      "categories": ["Data display"],
+      "files": [
+        { "path": "Status.tsx", "type": "registry:ui" },
+        { "path": "LICENSE.txt", "type": "registry:ui" }
+      ],
+      "meta": {
+        "appStudio": {
+          "entry": "Status.tsx",
+          "version": "1.0.0",
+          "engine": ">=0.9.5",
+          "license": "MIT",
+          "platforms": ["web", "ios", "android"]
+        }
+      }
+    }
+  ]
+}

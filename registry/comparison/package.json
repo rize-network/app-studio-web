@@ -1,0 +1,25 @@
+{
+  "name": "app-studio-sign-in-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@tamagui/config": "3.3.3",
+    "@vitejs/plugin-react": "4.7.0",
+    "app-studio": "0.9.5",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "0.562.0",
+    "radix-ui": "1.8.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.7.1",
+    "tailwindcss": "4.3.5",
+    "tamagui": "3.3.3",
+    "vite": "5.4.21",
+    "typescript": "5.9.3"
+  }
+}

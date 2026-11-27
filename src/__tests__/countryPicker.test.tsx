@@ -7,7 +7,13 @@ import {
   DropDownItem,
 } from 'src/components/Form/CountryPicker/CountryPicker/CountryPicker.view';
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 
@@ -95,7 +101,13 @@ describe('CountryPicker component', () => {
     const inputElement = screen.getByRole('combobox');
     expect(inputElement).toHaveAttribute('readonly');
   });
-  test('CountryPicker to match snapshot', () => {
+  test('CountryPicker to match snapshot', async () => {
+    // Wait for the lazy Lucide chunk before taking the structural snapshot.
+    const { container, unmount } = render(<CountryPicker />);
+    await waitFor(() =>
+      expect(container.querySelector('.lucide-chevron-up')).toBeInTheDocument()
+    );
+    unmount();
     const tree = renderer
       .create(
         <CountryPicker

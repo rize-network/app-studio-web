@@ -7,10 +7,14 @@ exports[`Modal to match snapshot 1`] = `
   ref={[Function]}
 >
   <div
-    className="pn-absolute tp-0px lt-0px zix-1000 wh-100vw ht-100vh dy-flex bcr-color-mixin-srgb-var--color-dark-50-36-transparent bfr-blur10px tn-background-color-0p2s-ease-backdrop-filter-0p2s-ease jct-flex-start ais-center cror-pointer"
+    aria-label="Dialog"
+    aria-modal={true}
+    className="pn-absolute tp-0px lt-0px zix-1000 wh-100vw ht-100vh dy-flex bcr-color-mixin-srgb-var--color-dark-50-36-transparent bfr-blur10px tn-background-color-0p2s-ease-backdrop-filter-0p2s-ease jct-flex-start ais-center"
     isFullScreen={true}
-    onClick={[Function]}
+    onKeyDown={[Function]}
     ref={[Function]}
+    role="dialog"
+    tabIndex={-1}
   >
     <div
       className="cror-default bcr-var--color-white wh-600px ht-fit-content tn-opacity-0p2s-ease-transform-0p2s-ease-box-shadow-0p2s-ease oy-1 tm-translateY0 bsw-none brs-8px mobile--wh-90 mobile--mwhh-100 mobile--mn-16px dy-flex fdn-column"
@@ -31,7 +35,29 @@ exports[`Modal to match snapshot 1`] = `
           <div
             className="wh-28px ht-28px wht-28 cr-var--theme-primary dy-flex ais-center jct-center tm-rotate0deg"
             ref={[Function]}
-          />
+          >
+            <svg
+              aria-hidden="true"
+              className="lucide lucide-x"
+              fill="none"
+              height={28}
+              ref={null}
+              stroke="var(--theme-primary)"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              viewBox="0 0 24 24"
+              width={28}
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M18 6 6 18"
+              />
+              <path
+                d="m6 6 12 12"
+              />
+            </svg>
+          </div>
         </div>
         Modal Container
       </div>
@@ -46,7 +72,7 @@ exports[`Modal to match snapshot 1`] = `
         ref={[Function]}
       >
         <button
-          className="plt-20px prt-20px ptp-9px pbm-9px mht-40px phl-20 pvl-9 fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-8px tn-background-color-0p2s-ease-border-color-0p2s-ease-opacity-0p2s-ease cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-none--focus-visible bsw-0-0-0-2px-var--var--color-white-0-0-0-4px-var--var--theme-primary--focus-visible"
+          className="plt-20px prt-20px ptp-9px pbm-9px mht-40px phl-20 pvl-9 fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-8px tn-background-color-0p2s-ease-border-color-0p2s-ease-opacity-0p2s-ease cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-none--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
           disabled={false}
           ref={[Function]}
           type="button"

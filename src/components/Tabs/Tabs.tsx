@@ -9,7 +9,7 @@ import {
   TabsContent,
 } from './Tabs/Tabs.view';
 import { Tab } from './Tabs/Tabs.type'; // Import Tab type
-import { useMergedDesignSystemComponentProps } from 'src/design-system';
+import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
 
 /**
  * Tabs component allows users to navigate between different sections of content.

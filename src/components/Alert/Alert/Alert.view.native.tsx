@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
+import { AccessibilityInfo, Platform } from 'react-native';
 import { View, Text, Vertical, Horizontal, useTheme } from 'app-studio';
 import { AlertProps } from './Alert.props';
 import { getThemes } from './Alert.style';
@@ -21,8 +22,17 @@ export const AlertView = React.memo(
       [currentThemeMode]
     );
 
+    const urgent = variant === 'error' || variant === 'warning';
+    useEffect(() => {
+      if (urgent && title && Platform.OS === 'ios') {
+        AccessibilityInfo.announceForAccessibility(title);
+      }
+    }, [title, urgent]);
+
     return (
       <Horizontal
+        accessibilityRole={urgent ? 'alert' : undefined}
+        accessibilityLiveRegion={urgent ? 'assertive' : 'polite'}
         gap={12}
         padding={12}
         flexWrap="nowrap"

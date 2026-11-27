@@ -10,7 +10,7 @@ import { Typography } from 'app-studio';
 
 import { Center, Input } from 'app-studio';
 import { Label } from '../../../Form/Label/Label';
-import { TickIcon, MinusIcon } from '../../../Icon/Icon';
+import { TickIcon, MinusIcon } from '../../../Icon/FixedIcons';
 
 import { CheckboxViewProps } from './Checkbox.props';
 import { IconSizes, Sizes, VariantStyles, StateStyles } from './Checkbox.style';

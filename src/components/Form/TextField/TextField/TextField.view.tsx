@@ -12,7 +12,7 @@ import { FieldContent } from '../../../Input/FieldContent/FieldContent';
 import { FieldIcons } from '../../../Input/FieldIcons/FieldIcons';
 import { FieldLabel } from '../../../Input/FieldLabel/FieldLabel';
 import { FieldWrapper } from '../../../Input/FieldWrapper/FieldWrapper';
-import { CloseIcon } from '../../../Icon/Icon';
+import { CloseIcon } from '../../../Icon/FixedIcons';
 import { TextFieldViewProps } from './TextField.props';
 
 const TextFieldView: React.FC<TextFieldViewProps> = ({

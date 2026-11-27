@@ -2,7 +2,11 @@ import type { ReactNode } from 'react';
 
 export type DesignSystemAppearance = 'light' | 'dark';
 
+/** Augment this interface from the package's theme entry to register your components. */
+export interface DesignSystemComponentRegistry {}
+
 export type DesignSystemComponentName =
+  | Extract<keyof DesignSystemComponentRegistry, string>
   | 'accordion'
   | 'alert'
   | 'avatar'
@@ -154,13 +158,19 @@ export interface BrandPersonality {
   voice: string;
 }
 
+export type DesignSystemComponentConfigFor<
+  Name extends DesignSystemComponentName
+> = Name extends keyof DesignSystemComponentRegistry
+  ? DesignSystemComponentRegistry[Name]
+  : DesignSystemComponentConfig;
+
 export interface DesignSystemConfig {
   metadata: DesignSystemMetadata;
   theme: DesignSystemTheme;
   tokens: DesignSystemTokens;
-  components: Partial<
-    Record<DesignSystemComponentName, DesignSystemComponentConfig>
-  >;
+  components: {
+    [Name in DesignSystemComponentName]?: DesignSystemComponentConfigFor<Name>;
+  };
   personality?: BrandPersonality;
 }
 

@@ -32,6 +32,7 @@ export const publicPaths = [
   ...Object.keys(marketingPages),
   ...guidePages.map((guide) => guidePath(guide.slug)),
   '/docs/components',
+  '/docs/registry',
   ...referenceNames.map((name) => `/docs/${name}`),
 ];
 export const markdownPath = (path: string) =>
@@ -61,6 +62,13 @@ export function getPageMetadata(pathname: string): PageMetadata {
     return {
       path: marketingPath,
       ...marketingPages[marketingPath as keyof typeof marketingPages],
+    };
+  if (path === '/docs/registry')
+    return {
+      path,
+      title: 'Component registry — App Studio',
+      description:
+        'Find App Studio components and community registries for React and React Native.',
     };
   if (path === '/docs/components')
     return {

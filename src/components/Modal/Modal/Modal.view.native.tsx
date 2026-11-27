@@ -10,7 +10,7 @@
 import React, { useCallback } from 'react';
 import { Modal as RNModal } from 'react-native';
 import { View, Horizontal, ViewProps, Vertical, Center } from 'app-studio';
-import { CloseIcon } from '../../Icon/Icon';
+import { CloseIcon } from '../../Icon/FixedIcons';
 import { hideModal } from './Modal.store';
 import {
   BodyProps,
@@ -68,6 +68,8 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
           {...views?.container}
         >
           <View
+            accessibilityViewIsModal={isOpen}
+            onAccessibilityEscape={handlePress}
             flex={1}
             width="100%"
             justifyContent="center"

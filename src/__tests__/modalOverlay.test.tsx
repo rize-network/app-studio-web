@@ -2,7 +2,8 @@ import React from 'react';
 import renderer from './actRenderer.test-utils';
 import { Modal } from 'src/components/Modal/Modal';
 
-import { cleanup, render } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { cleanup, render, screen } from '@testing-library/react';
 
 afterEach(() => {
   cleanup();
@@ -52,4 +53,34 @@ test('Modal Overlay to match snapshot', () => {
     )
     .toJSON();
   expect(tree).toMatchSnapshot();
+});
+
+test('focus enters the dialog, cycles within it and returns to the opener', async () => {
+  const user = userEvent.setup();
+  function Example() {
+    const [open, setOpen] = React.useState(false);
+    return (
+      <>
+        <button onClick={() => setOpen(true)}>Open</button>
+        <Modal.Overlay
+          isOpen={open}
+          onClose={() => setOpen(false)}
+          aria-label="Settings"
+        >
+          <Modal.Container>
+            <button>First</button>
+            <button>Last</button>
+          </Modal.Container>
+        </Modal.Overlay>
+      </>
+    );
+  }
+  render(<Example />);
+  await user.click(screen.getByRole('button', { name: 'Open' }));
+  expect(screen.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+  expect(screen.getByRole('button', { name: 'First' })).toHaveFocus();
+  await user.tab({ shift: true });
+  expect(screen.getByRole('button', { name: 'Last' })).toHaveFocus();
+  await user.keyboard('{Escape}');
+  expect(screen.getByRole('button', { name: 'Open' })).toHaveFocus();
 });

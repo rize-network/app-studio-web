@@ -16,7 +16,7 @@ import { FieldContent } from '../../../Input/FieldContent/FieldContent';
 import { FieldIcons } from '../../../Input/FieldIcons/FieldIcons';
 import { FieldLabel } from '../../../Input/FieldLabel/FieldLabel';
 import { FieldWrapper } from '../../../Input/FieldWrapper/FieldWrapper';
-import { CloseIcon } from '../../../Icon/Icon';
+import { CloseIcon } from '../../../Icon/FixedIcons';
 import { TextFieldViewProps } from './TextField.props';
 
 const TextFieldView: React.FC<TextFieldViewProps> = ({
@@ -56,10 +56,8 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
   themeMode: elementMode,
   ...props
 }) => {
-  const { getColor, themeMode } = useTheme();
-  const IconColor = getColor(isDisabled ? 'color-gray-400' : 'color-gray-500', {
-    themeMode: elementMode ? elementMode : themeMode,
-  });
+  const { getColor } = useTheme();
+  const IconColor = getColor(isDisabled ? 'color-gray-400' : 'color-gray-500');
   const showLabel = !!label;
   const isTextArea = isMultiline ?? multiline ?? false;
 
@@ -149,7 +147,7 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
         {left}
         <FieldWrapper>
           {showLabel && (
-            <FieldLabel color={'theme-primary'} error={error} {...views?.label}>
+            <FieldLabel error={error} views={{ label: views?.label }}>
               {label}
             </FieldLabel>
           )}
@@ -159,9 +157,8 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
             editable={!isReadOnly && !isDisabled}
             autoFocus={isAutoFocus}
             placeholder={placeholder || hint}
-            placeholderTextColor={getColor('color-gray-400', {
-              themeMode: elementMode ? elementMode : themeMode,
-            })}
+            placeholderTextColor={getColor('color-gray-400')}
+            keyboardType={typeProp === 'email' ? 'email-address' : undefined}
             secureTextEntry={secureTextEntry}
             accessibilityLabel={label}
             accessibilityHint={
