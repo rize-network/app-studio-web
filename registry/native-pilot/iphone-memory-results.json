@@ -1,0 +1,80 @@
+{
+  "device": "iPhone 14 Pro (iOS 27.2.1)",
+  "workload": "Sign-in at rest, Settings in Light, choose Dark, return to Light, Settings at rest",
+  "unit": "bytes",
+  "versions": {
+    "app-studio": "0.10.0 candidate",
+    "components": "0.12.1 candidate",
+    "tamagui": "3.3.3"
+  },
+  "bundleSha256": {
+    "app-studio": "279134c7413ea18c2b0fdd98c8cda025d46d6d7b61eb20802290ea92c06d1c06",
+    "tamagui": "5d7324a80a06b70144714414a7f41bed916d733da032486a4e1245a270f3daf0"
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "fixture": "app-studio",
+      "signIn": {
+        "physFootprint": 101533488,
+        "memResidentSize": 157319168
+      },
+      "settingsBeforeTheme": {
+        "physFootprint": 103188272,
+        "memResidentSize": 159858688
+      },
+      "settingsAfterTheme": {
+        "physFootprint": 108627760,
+        "memResidentSize": 165904384
+      }
+    },
+    {
+      "pair": 1,
+      "fixture": "tamagui",
+      "signIn": {
+        "physFootprint": 30508800,
+        "memResidentSize": 85917696
+      },
+      "settingsBeforeTheme": {
+        "physFootprint": 30394112,
+        "memResidentSize": 86474752
+      },
+      "settingsAfterTheme": {
+        "physFootprint": 33654528,
+        "memResidentSize": 90259456
+      }
+    },
+    {
+      "pair": 2,
+      "fixture": "tamagui",
+      "signIn": {
+        "physFootprint": 30475960,
+        "memResidentSize": 86228992
+      },
+      "settingsBeforeTheme": {
+        "physFootprint": 30639800,
+        "memResidentSize": 86736896
+      },
+      "settingsAfterTheme": {
+        "physFootprint": 34064056,
+        "memResidentSize": 90570752
+      }
+    },
+    {
+      "pair": 2,
+      "fixture": "app-studio",
+      "signIn": {
+        "physFootprint": 101336880,
+        "memResidentSize": 157057024
+      },
+      "settingsBeforeTheme": {
+        "physFootprint": 102827824,
+        "memResidentSize": 159514624
+      },
+      "settingsAfterTheme": {
+        "physFootprint": 108070704,
+        "memResidentSize": 165380096
+      }
+    }
+  ]
+}

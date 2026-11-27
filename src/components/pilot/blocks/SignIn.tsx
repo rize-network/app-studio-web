@@ -40,7 +40,9 @@ export function SignIn({ onSubmit }: SignInProps) {
   return (
     <Card>
       <Card.Header>
-        <Text fontWeight="bold">Sign in</Text>
+        <Text fontWeight="bold" color="theme-text">
+          Sign in
+        </Text>
       </Card.Header>
       <Card.Content>
         <Form

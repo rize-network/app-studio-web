@@ -29,6 +29,7 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
   onChangeText,
   shadow = {},
   views = { container: {}, field: {}, label: {}, helperText: {}, text: {} },
+  themeContainer,
   size = 'md',
   shape = 'default',
   variant = 'default',
@@ -200,6 +201,7 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
         error={error}
         shape={shape}
         views={views}
+        themeContainer={themeContainer}
         shadow={shadow}
         variant={variant}
         value={value}

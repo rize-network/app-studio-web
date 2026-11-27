@@ -18,7 +18,11 @@ import {
   IconSizes,
   getButtonVariants,
 } from './Button.style';
-import { useDesignSystem, deepMerge } from 'src/design-system/theme';
+import {
+  useDesignSystem,
+  deepMerge,
+  mergeDesignSystemViews,
+} from 'src/design-system/theme';
 import { Shape, Size, Variant } from './Button.type';
 
 // --- Helper: Button Content ---
@@ -110,6 +114,8 @@ const ButtonContent: React.FC<{
   }
 );
 
+const noopPress = () => {};
+
 // --- Main Component ---
 function NativeLink({
   to,
@@ -140,7 +146,10 @@ function NativeLink({
 const ButtonView = React.memo(
   React.forwardRef<
     any,
-    ButtonProps & { linkComponent?: React.ComponentType<LinkProps> }
+    ButtonProps & {
+      linkComponent?: React.ComponentType<LinkProps>;
+      themeViews?: ButtonProps['views'];
+    }
   >(
     (
       {
@@ -158,6 +167,7 @@ const ButtonView = React.memo(
         isFilled,
         isDisabled,
         isLoading,
+        disabled,
         isIconRounded,
         icon,
         children,
@@ -166,7 +176,10 @@ const ButtonView = React.memo(
         linkComponent: Link = NativeLink,
         shadow,
         onClick,
-        views = {},
+        ariaLabel,
+        accessibilityState,
+        views: instanceViews = {},
+        themeViews,
         config: buttonConfig,
         ...props
       },
@@ -208,7 +221,18 @@ const ButtonView = React.memo(
       const base = explicitTextColor
         ? { ...variantBase, color: explicitTextColor }
         : variantBase;
-      const finalContentColor = (base?.color as string) ?? textColorKey;
+      const views = themeViews
+        ? mergeDesignSystemViews<NonNullable<ButtonProps['views']>>(
+            themeViews,
+            { container: base },
+            instanceViews
+          )
+        : instanceViews;
+      const slotColor =
+        themeViews && (views.container?.style?.color ?? views.container?.color);
+      const finalContentColor = (slotColor ||
+        base.color ||
+        textColorKey) as string;
 
       const content = (
         <ButtonContent
@@ -241,6 +265,11 @@ const ButtonView = React.memo(
         content
       );
 
+      const pressDisabled = Boolean(
+        isDisabled || isLoading || disabled || accessibilityState?.disabled
+      );
+      const activate = pressDisabled ? undefined : onClick;
+
       return (
         <Element
           ref={ref}
@@ -252,7 +281,19 @@ const ButtonView = React.memo(
           alignSelf={isFilled ? 'stretch' : isAuto ? 'flex-start' : undefined}
           borderRadius={ButtonShapes[shape as Shape]}
           opacity={isDisabled ? 0.6 : 1}
-          onPress={!isDisabled && !isLoading ? (onClick as any) : undefined}
+          onPress={activate ?? (to ? undefined : noopPress)}
+          disabled={to ? disabled : pressDisabled}
+          accessibilityRole={to ? undefined : 'button'}
+          accessibilityLabel={to ? undefined : ariaLabel}
+          accessibilityState={
+            to
+              ? accessibilityState
+              : {
+                  ...accessibilityState,
+                  disabled: pressDisabled,
+                  busy: Boolean(isLoading) || accessibilityState?.busy,
+                }
+          }
           {...base}
           {...views?.container}
           {...props}

@@ -40,6 +40,21 @@ There is a full smoke-test app at `../app-studio-rn-demo/App.tsx` that
 exercises Button, TextField, Switch, Loader, Modal, Title, Alert, Tabs,
 Tooltip, Gradient, ProgressBar, Pagination and three Animation presets.
 
+### Install the Expo pilot with fewer dependencies
+
+For the two pilot blocks, import `@app-studio/components/sign-in`,
+`@app-studio/components/settings-panel` and `@app-studio/components/theme`
+or copy their source from the registry. In an Expo app, install the
+component package and the engine for npm imports, or the engine for
+copied source. Use `npx expo install react-native-safe-area-context
+react-native-svg` for the safe-area layout and built-in icons. Add Zustand
+if you also use the pilot Modal.
+
+Add Reanimated and its matching Worklets package when you use native
+features that depend on them. The pilot builds on iOS and Android in both
+distribution modes without those packages. The fields, switches, tabs
+and system modal still use React Native's built-in interaction behavior.
+
 ---
 
 ## How the dual build works
@@ -74,7 +89,7 @@ exports only components whose native code needs nothing beyond `react`,
 `react-native`, `app-studio`, `react-native-svg`, `lucide-react-native`,
 `react-native-safe-area-context`, `react-native-reanimated`,
 `react-native-worklets` and `react-native-linear-gradient`. Importing it never
-pulls `zustand`, `formik`, `date-fns`, `react-dom` or `react-router-dom`, so it
+pulls `zustand`, `formik`, `react-dom` or `react-router-dom`, so it
 runs in a host that ships no extra native or JS module.
 
 The components that need more stay on the web root and are explicit subpaths
@@ -84,10 +99,9 @@ on native — install their dependency, then import them by name:
 |---|---|
 | `@app-studio/components/native/AudioInput` | `zustand` |
 | `@app-studio/components/native/ChatInput` | `zustand` |
-| `@app-studio/components/native/DatePicker` | `date-fns` |
 | `@app-studio/components/native/DesignSystem` | `react-helmet-async`, the whole kit |
 | `@app-studio/components/native/Drawer` | `zustand` |
-| `@app-studio/components/native/Formik` | `formik`, `zustand`, `date-fns` |
+| `@app-studio/components/native/Formik` | `formik`, `zustand` |
 | `@app-studio/components/native/Message` | `zustand` |
 | `@app-studio/components/native/Modal` | `zustand` |
 | `@app-studio/components/native/Router` | `zustand` |

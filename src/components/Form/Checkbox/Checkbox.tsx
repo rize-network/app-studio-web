@@ -3,13 +3,22 @@ import React from 'react';
 import { CheckboxProps } from './Checkbox/Checkbox.props';
 import { useCheckboxState } from './Checkbox/Checkbox.state';
 import CheckboxView from './Checkbox/Checkbox.view';
-import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
+import { useDesignSystemComponentLayers } from 'src/design-system/theme';
 
 const CheckboxComponent: React.FC<CheckboxProps> = (props) => {
-  const mergedProps = useMergedDesignSystemComponentProps('checkbox', props);
+  const { props: mergedProps, themeViews } = useDesignSystemComponentLayers(
+    'checkbox',
+    props
+  );
   const checkboxStates = useCheckboxState(mergedProps);
 
-  return <CheckboxView {...checkboxStates} {...mergedProps} />;
+  return (
+    <CheckboxView
+      {...checkboxStates}
+      {...mergedProps}
+      themeViews={themeViews}
+    />
+  );
 };
 
 /**

@@ -13,8 +13,30 @@ import {
   TabsTriggerProps,
   TabsContentProps,
 } from './Tabs.props';
-import { TabsContextType, TabsVariant } from './Tabs.type';
-import { deepMerge, useDesignSystemComponentProps } from 'src/design-system/theme';
+import { TabsContextType, TabsStyles, TabsVariant } from './Tabs.type';
+import { getTabId } from './Tabs.state';
+import {
+  deepMerge,
+  useDesignSystemComponentProps,
+  mergeDesignSystemViews,
+} from 'src/design-system/theme';
+import { resolveTabStyles } from './Tabs.styles';
+
+const iconDirections = {
+  left: 'row',
+  right: 'row-reverse',
+  top: 'column',
+  bottom: 'column-reverse',
+} as const;
+
+function getTabColor(view?: ViewProps) {
+  const inline = view?.style;
+  return (
+    (inline && typeof inline === 'object' && 'color' in inline
+      ? inline.color
+      : undefined) ?? view?.color
+  );
+}
 
 const getTabsVariantStyles = (
   variant: TabsVariant,
@@ -103,17 +125,28 @@ const getTabsVariantStyles = (
 };
 
 export const TabsView: React.FC<TabsViewProps> = ({
+  'aria-label': label,
+  'aria-labelledby': labelledBy,
   tabs = [],
   activeTab,
   handleTabClick,
-  views = {},
+  views: instanceViews = {},
+  themeViews,
   renderTab,
   renderContent,
   variant = 'underline',
   iconPosition = 'left',
+  keepMounted = false,
 }) => {
   const { themeMode } = useTheme();
   const variantStyles = getTabsVariantStyles(variant, themeMode);
+  const views = themeViews
+    ? mergeDesignSystemViews<TabsStyles>(
+        themeViews,
+        { headerTabs: variantStyles.header, content: variantStyles.content },
+        instanceViews
+      )
+    : instanceViews;
   if (!activeTab) return null;
   return (
     <Vertical width="100%" height={'100%'} {...views.container}>
@@ -121,41 +154,81 @@ export const TabsView: React.FC<TabsViewProps> = ({
         alignItems="center"
         {...variantStyles.header}
         {...views.headerTabs}
+        accessibilityRole="tablist"
+        accessibilityLabel={label ?? views.headerTabs?.accessibilityLabel}
+        aria-labelledby={labelledBy ?? views.headerTabs?.['aria-labelledby']}
       >
-        {tabs.map((tab) => {
-          const isActive =
-            (tab.value !== undefined ? tab.value : tab.title) ===
-            (activeTab.value !== undefined ? activeTab.value : activeTab.title);
+        {tabs.map((tab, index) => {
+          const isActive = tab === activeTab;
           const onPress = () => handleTabClick(tab);
           if (renderTab) {
             return renderTab(tab, isActive, onPress);
           }
+          const style =
+            themeViews &&
+            resolveTabStyles(
+              variantStyles,
+              isActive,
+              instanceViews,
+              themeViews
+            );
           return (
             <View
-              key={tab.title}
+              key={getTabId(tab) ?? index}
               onPress={onPress}
-              onClick={onPress}
               alignItems="center"
               justifyContent="center"
-              {...variantStyles.tab}
-              {...views.tab}
-              {...(isActive ? variantStyles.activeTab : {})}
-              {...(isActive ? views.activeTab : {})}
+              flexDirection={iconDirections[iconPosition]}
+              gap={iconPosition === 'top' || iconPosition === 'bottom' ? 4 : 8}
+              {...(style
+                ? style.tab
+                : {
+                    ...variantStyles.tab,
+                    ...views.tab,
+                    ...(isActive ? variantStyles.activeTab : {}),
+                    ...(isActive ? views.activeTab : {}),
+                  })}
+              accessible
+              accessibilityRole="tab"
+              accessibilityState={{ selected: isActive }}
             >
+              {tab.icon}
               <Text
-                {...variantStyles.text}
-                {...views.title}
-                {...(isActive ? variantStyles.activeText : {})}
-                {...(isActive ? views.activeText : {})}
+                color={
+                  style
+                    ? getTabColor(style.tab)
+                    : isActive
+                    ? variantStyles.activeTab.color
+                    : variantStyles.tab.color
+                }
+                {...(style
+                  ? style.title
+                  : {
+                      ...variantStyles.text,
+                      ...views.title,
+                      ...(isActive ? variantStyles.activeText : {}),
+                      ...(isActive ? views.activeText : {}),
+                    })}
               >
-                {tab.title}
+                {tab.title ?? tab.label}
               </Text>
             </View>
           );
         })}
       </Horizontal>
       <View height="100%" {...variantStyles.content} {...views.content}>
-        {renderContent ? renderContent(activeTab) : activeTab.content}
+        {renderContent
+          ? renderContent(activeTab)
+          : keepMounted
+          ? tabs.map((tab, index) => (
+              <View
+                key={getTabId(tab) ?? index}
+                display={tab === activeTab ? undefined : 'none'}
+              >
+                {tab.content}
+              </View>
+            ))
+          : activeTab.content}
       </View>
     </Vertical>
   );
@@ -172,20 +245,33 @@ export const useTabsContext = () => {
 };
 
 export const TabsList: React.FC<TabsListProps> = React.memo(
-  ({ children, views }) => {
+  ({ children, views, 'aria-label': label, 'aria-labelledby': labelledBy }) => {
     const { themeMode } = useTheme();
-    const { variant = 'underline' } = useTabsContext();
+    const {
+      variant = 'underline',
+      views: rootViews,
+      themeViews,
+    } = useTabsContext();
     const variantStyles = getTabsVariantStyles(variant, themeMode);
     const designSystemTabs = useDesignSystemComponentProps('tabs');
-    const mergedViews = deepMerge(
-      { container: designSystemTabs.views?.headerTabs },
-      views
-    );
+    const mergedViews = themeViews
+      ? mergeDesignSystemViews(
+          { container: themeViews.headerTabs },
+          { container: variantStyles.header },
+          { container: rootViews?.headerTabs },
+          views
+        )
+      : deepMerge({ container: designSystemTabs.views?.headerTabs }, views);
     return (
       <Horizontal
         alignItems="center"
         {...variantStyles.header}
         {...mergedViews?.container}
+        accessibilityRole="tablist"
+        accessibilityLabel={label ?? mergedViews?.container?.accessibilityLabel}
+        aria-labelledby={
+          labelledBy ?? mergedViews?.container?.['aria-labelledby']
+        }
       >
         {children}
       </Horizontal>
@@ -200,6 +286,8 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
       activeValue,
       setActiveValue,
       variant = 'underline',
+      views: rootViews,
+      themeViews,
     } = useTabsContext();
     const isActive = activeValue === value;
     const variantStyles = getTabsVariantStyles(variant, themeMode);
@@ -211,6 +299,17 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
       },
       views
     );
+    const standardStyles =
+      themeViews &&
+      resolveTabStyles(
+        variantStyles,
+        isActive,
+        mergeDesignSystemViews(rootViews, {
+          tab: views?.trigger,
+          activeTab: views?.activeState,
+        }),
+        themeViews
+      );
     const handlePress = useCallback(() => {
       if (!disabled) setActiveValue(value);
     }, [disabled, value, setActiveValue]);
@@ -219,16 +318,27 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
         opacity={disabled ? 0.6 : 1}
         alignItems="center"
         justifyContent="center"
-        {...variantStyles.tab}
-        {...(isActive ? variantStyles.activeTab : {})}
-        onPress={handlePress}
-        onClick={handlePress}
-        {...mergedViews?.trigger}
-        {...(isActive ? mergedViews?.activeState : {})}
+        onPress={disabled ? undefined : handlePress}
+        {...(standardStyles
+          ? standardStyles.tab
+          : {
+              ...variantStyles.tab,
+              ...(isActive ? variantStyles.activeTab : {}),
+              ...mergedViews?.trigger,
+              ...(isActive ? mergedViews?.activeState : {}),
+            })}
+        accessible
+        accessibilityRole="tab"
+        accessibilityState={{ selected: isActive, disabled }}
       >
         <View
-          {...variantStyles.text}
-          {...(isActive ? variantStyles.activeText : {})}
+          color={standardStyles ? getTabColor(standardStyles.tab) : undefined}
+          {...(standardStyles
+            ? standardStyles.title
+            : {
+                ...variantStyles.text,
+                ...(isActive ? variantStyles.activeText : {}),
+              })}
         >
           {children}
         </View>
@@ -239,10 +349,20 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
 
 export const TabsContent: React.FC<TabsContentProps> = React.memo(
   ({ value, children, views }) => {
-    const { activeValue } = useTabsContext();
+    const { activeValue, views: rootViews, themeViews } = useTabsContext();
     if (activeValue !== value) return null;
     return (
-      <View width="100%" padding={24} {...views?.content}>
+      <View
+        width="100%"
+        padding={24}
+        {...(themeViews
+          ? mergeDesignSystemViews(
+              { content: themeViews.content },
+              { content: rootViews?.content },
+              views
+            ).content
+          : views?.content)}
+      >
         {children}
       </View>
     );

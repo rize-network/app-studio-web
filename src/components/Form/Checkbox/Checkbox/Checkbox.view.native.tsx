@@ -9,7 +9,7 @@
 
 import React from 'react';
 import { Typography } from 'app-studio';
-import { Center, View } from 'app-studio';
+import { Center } from 'app-studio';
 import { TickIcon, MinusIcon } from '../../../Icon/FixedIcons';
 
 import { CheckboxViewProps } from './Checkbox.props';
@@ -17,6 +17,8 @@ import { IconSizes, Sizes, VariantStyles, StateStyles } from './Checkbox.style';
 import { Text } from 'app-studio';
 import { Horizontal } from 'app-studio';
 import { Vertical } from 'app-studio';
+import { getCheckboxSelection } from './Checkbox.state';
+import { mergeDesignSystemViews } from 'src/design-system/theme';
 
 const CheckboxView: React.FC<CheckboxViewProps> = ({
   id,
@@ -38,30 +40,40 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
   defaultIsSelected = false,
   setIsSelected = () => {},
   setIsHovered = () => {},
-  views = { checkbox: {}, label: {} },
+  views: instanceViews = {},
+  themeViews,
   infoText,
   helperText,
   ...props
 }) => {
-  const handleChange = () => {
-    if (!isReadOnly && !isDisabled) {
-      if (setIsSelected) setIsSelected(!isSelected);
-      if (onChange) onChange(!isChecked);
-      if (onValueChange) onValueChange(!isChecked);
-    }
-  };
+  const { checked, toggle } = getCheckboxSelection({
+    isChecked,
+    isSelected,
+    isReadOnly,
+    isDisabled,
+    onChange,
+    onValueChange,
+    setIsSelected,
+  });
 
   const variant = isIndeterminate
     ? 'indeterminate'
-    : isChecked || isSelected
+    : checked
     ? 'selected'
     : 'unselected';
 
   const stateStyle = error
     ? StateStyles.error[variant]
     : isDisabled
-    ? (StateStyles.disabled as any)[variant]
+    ? StateStyles.disabled[variant]
     : {};
+  const views = themeViews
+    ? mergeDesignSystemViews<NonNullable<CheckboxViewProps['views']>>(
+        themeViews,
+        { checkbox: { ...VariantStyles[variant], ...stateStyle } },
+        instanceViews
+      )
+    : instanceViews;
 
   const containerStyle = {
     gap: 8,
@@ -80,48 +92,58 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
   };
 
   return (
-    <View
-      onPress={handleChange}
-      fontSize={Typography.fontSizes[size]}
-      {...containerStyle}
-      {...props}
-    >
-      <Vertical gap={8}>
-        <Horizontal gap={12} alignItems="center">
-          {labelPosition === 'left' && label && (
-            <Text size={size} fontWeight="500" {...views?.label}>
-              {label}
-            </Text>
-          )}
-          <Center {...checkboxStyle}>
-            {isIndeterminate ? (
-              <MinusIcon widthHeight={IconSizes[size]} color="color-white" />
-            ) : (
-              (isChecked || isSelected) &&
-              (icon ?? (
-                <TickIcon widthHeight={IconSizes[size]} color="color-white" />
-              ))
-            )}
-          </Center>
-          {labelPosition === 'right' && label && (
-            <Text size={size} fontWeight="500" {...views?.label}>
-              {label}
-            </Text>
-          )}
-        </Horizontal>
-        {infoText && (
-          <Text
-            marginLeft={labelPosition === 'left' ? 0 : 36}
-            color="color-gray-500"
-            size="sm"
-            fontWeight="400"
-            lineHeight={20}
-            {...views?.infoText}
-          >
-            {infoText}
+    <Vertical {...containerStyle}>
+      <Horizontal
+        gap={12}
+        fontSize={Typography.fontSizes[size]}
+        alignItems="center"
+        {...props}
+        nativeID={id ?? props.nativeID}
+        onPress={isDisabled || isReadOnly ? undefined : toggle}
+        accessible
+        accessibilityRole="checkbox"
+        accessibilityLabel={
+          props.accessibilityLabel ?? props['aria-label'] ?? label
+        }
+        accessibilityState={{
+          ...props.accessibilityState,
+          checked: isIndeterminate ? 'mixed' : checked,
+          disabled: isDisabled || isReadOnly,
+        }}
+      >
+        {labelPosition === 'left' && label && (
+          <Text size={size} fontWeight="500" {...views?.label}>
+            {label}
           </Text>
         )}
-      </Vertical>
+        <Center {...checkboxStyle}>
+          {isIndeterminate ? (
+            <MinusIcon widthHeight={IconSizes[size]} color="color-white" />
+          ) : (
+            checked &&
+            (icon ?? (
+              <TickIcon widthHeight={IconSizes[size]} color="color-white" />
+            ))
+          )}
+        </Center>
+        {labelPosition === 'right' && label && (
+          <Text size={size} fontWeight="500" {...views?.label}>
+            {label}
+          </Text>
+        )}
+      </Horizontal>
+      {infoText && (
+        <Text
+          marginLeft={labelPosition === 'left' ? 0 : 36}
+          color="color-gray-500"
+          size="sm"
+          fontWeight="400"
+          lineHeight={20}
+          {...views?.infoText}
+        >
+          {infoText}
+        </Text>
+      )}
       {error && (
         <Text
           size="xs"
@@ -133,7 +155,7 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
           {error}
         </Text>
       )}
-    </View>
+    </Vertical>
   );
 };
 

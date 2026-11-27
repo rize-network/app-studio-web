@@ -9,7 +9,7 @@ const AvatarComponent = (props: AvatarProps) => {
   const mergedProps = useMergedDesignSystemComponentProps('avatar', props);
   const { src, size, views, fallback, onClick, children } = mergedProps;
   // Uses custom hook useAvatarState to manage the avatar image loading error state.
-  const { imageError, setImageError } = useAvatarState();
+  const { imageError, onImageError } = useAvatarState(src);
   // Begins the JSX return block for rendering the AvatarView component.
   return (
     <AvatarView
@@ -18,7 +18,7 @@ const AvatarComponent = (props: AvatarProps) => {
       views={views}
       fallback={fallback}
       imageError={imageError}
-      setImageError={setImageError}
+      onImageError={onImageError}
       onClick={onClick}
     >
       {children}

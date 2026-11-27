@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './shadcn/card';
 import {
   Select,
@@ -11,23 +11,30 @@ import { Switch } from './shadcn/switch';
 import './tailwind.css';
 
 export function Screen({
+  mode,
   appearance,
   onAppearanceChange,
   notifications,
   onNotificationsChange,
 }) {
+  const [pickerOpen, setPickerOpen] = useState(false);
   return (
-    <Card>
+    <Card inert={pickerOpen}>
       <CardHeader>
         <CardTitle>Settings</CardTitle>
       </CardHeader>
       <CardContent className="grid gap-3">
         <label id="appearance-label">Appearance</label>
-        <Select value={appearance} onValueChange={onAppearanceChange}>
+        <Select
+          open={pickerOpen}
+          onOpenChange={setPickerOpen}
+          value={appearance}
+          onValueChange={onAppearanceChange}
+        >
           <SelectTrigger aria-labelledby="appearance-label">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className={mode} aria-label="Appearance">
             <SelectItem value="system">System</SelectItem>
             <SelectItem value="light">Light</SelectItem>
             <SelectItem value="dark">Dark</SelectItem>

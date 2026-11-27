@@ -1,0 +1,86 @@
+{
+  "versions": {
+    "appStudio": "0.10.0 candidate",
+    "components": "0.12.1 candidate",
+    "expo": "56.0.0",
+    "reactNative": "0.85.3",
+    "reanimated": "4.3.1 when installed",
+    "worklets": "0.8.3 when installed"
+  },
+  "builds": {
+    "with-animation": {
+      "android": {
+        "hermesBytes": 2937813,
+        "sha256": "0d72f8d18ac737c584780f7355569c1aad1327acd0c2b243a66f51daf7dfe4e2"
+      },
+      "ios": {
+        "hermesBytes": 2932107,
+        "sha256": "c2124ac1716cd40c5652a87f227091a3cc522b918ffe75e5153502ff758590a2"
+      }
+    },
+    "minimal": {
+      "android": {
+        "hermesBytes": 1960665,
+        "sha256": "4ff9dbf36fe2a1954dadffde798abdbf472d445f5ceae8c33b26330b218a491a"
+      },
+      "ios": {
+        "hermesBytes": 1955381,
+        "sha256": "6176932e273b969c0958eba7549f71f569a6fa30cd1ce7db4bfd454d22edfe23"
+      }
+    }
+  },
+  "device": {
+    "model": "sdk_gphone64_arm64",
+    "sdk": "36",
+    "abi": "arm64-v8a",
+    "emulator": true
+  },
+  "apks": {
+    "with-animation": "f73f5e6e9cf92ff8478ce365d492390ad55ccdd1697b18ec1c92e67cbd5e2c17",
+    "minimal": "78e0f2a2bbf19e0793d9811e0b86a5f3ff2a778c4cbd69ef30c92e243cb9b5cd"
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "variant": "with-animation",
+      "signInPssKiB": 164539,
+      "settingsLightPssKiB": 149604,
+      "afterThemePssKiB": 154378
+    },
+    {
+      "pair": 1,
+      "variant": "minimal",
+      "signInPssKiB": 82768,
+      "settingsLightPssKiB": 68551,
+      "afterThemePssKiB": 72186
+    },
+    {
+      "pair": 2,
+      "variant": "minimal",
+      "signInPssKiB": 82902,
+      "settingsLightPssKiB": 69087,
+      "afterThemePssKiB": 72577
+    },
+    {
+      "pair": 2,
+      "variant": "with-animation",
+      "signInPssKiB": 164393,
+      "settingsLightPssKiB": 148909,
+      "afterThemePssKiB": 153561
+    }
+  ],
+  "median": {
+    "with-animation": {
+      "signInPssKiB": 164466,
+      "settingsLightPssKiB": 149256.5,
+      "afterThemePssKiB": 153969.5
+    },
+    "minimal": {
+      "signInPssKiB": 82835,
+      "settingsLightPssKiB": 68819,
+      "afterThemePssKiB": 72381.5
+    }
+  },
+  "minimalJourneyPassed": true,
+  "notes": "Both APKs use the same signed Release shell. Only the Hermes bundle differs."
+}

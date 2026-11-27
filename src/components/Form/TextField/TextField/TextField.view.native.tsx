@@ -33,6 +33,7 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
   onChangeText,
   shadow = {},
   views = { container: {}, field: {}, label: {}, helperText: {}, text: {} },
+  themeContainer,
   size = 'md',
   shape = 'default',
   variant = 'default',
@@ -129,6 +130,7 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
         error={error}
         shape={shape}
         views={views}
+        themeContainer={themeContainer}
         shadow={shadow}
         variant={variant}
         value={value}
@@ -147,7 +149,15 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
         {left}
         <FieldWrapper>
           {showLabel && (
-            <FieldLabel error={error} views={{ label: views?.label }}>
+            <FieldLabel
+              error={error}
+              views={{
+                label: {
+                  color: error ? 'theme-error' : 'theme-text',
+                  ...views?.label,
+                },
+              }}
+            >
               {label}
             </FieldLabel>
           )}
@@ -174,7 +184,7 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
             {...restProps}
           />
         </FieldWrapper>
-        {isClearable && value && !isReadOnly && !isDisabled && (
+        {isClearable && Boolean(value) && !isReadOnly && !isDisabled && (
           <FieldIcons>
             <View onPress={handleClear}>
               <CloseIcon size={20} color={IconColor} borderRadius={9999} />

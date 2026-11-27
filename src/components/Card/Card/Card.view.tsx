@@ -14,6 +14,7 @@ import {
   getDefaultCardStyles,
 } from './Card.style';
 import { CardContext, useCardContext } from './Card.context';
+import { mergeDesignSystemViews } from 'src/design-system/theme';
 // Defines the `CardHeader` functional component, responsible for rendering the header section of the Card.
 export const CardHeader: React.FC<CardHeaderProps> = ({
   children,
@@ -32,10 +33,12 @@ export const CardHeader: React.FC<CardHeaderProps> = ({
   const mergedProps = {
     ...defaultStyles,
     ...contextStyles?.header,
+    ...views,
     ...props,
     style: {
       ...defaultStyles?.style,
       ...contextStyles?.header?.style,
+      ...views?.style,
       ...style,
     },
   };
@@ -58,10 +61,12 @@ export const CardContent: React.FC<CardContentProps> = ({
   const mergedProps = {
     ...defaultStyles,
     ...contextStyles?.content,
+    ...views,
     ...props,
     style: {
       ...defaultStyles?.style,
       ...contextStyles?.content?.style,
+      ...views?.style,
       ...style,
     },
   };
@@ -84,10 +89,12 @@ export const CardFooter: React.FC<CardFooterProps> = ({
   const mergedProps = {
     ...defaultStyles,
     ...contextStyles?.footer,
+    ...views,
     ...props,
     style: {
       ...defaultStyles?.style,
       ...contextStyles?.footer?.style,
+      ...views?.style,
       ...style,
     },
   };
@@ -97,7 +104,9 @@ export const CardFooter: React.FC<CardFooterProps> = ({
     </Vertical>
   );
 };
-export const CardView: React.FC<CardProps> = ({
+export const CardView: React.FC<
+  CardProps & { themeViews?: CardProps['views'] }
+> = ({
   variant = 'default',
   size = 'md',
   shape = 'rounded',
@@ -106,6 +115,7 @@ export const CardView: React.FC<CardProps> = ({
   footer,
   isFullWidth = false,
   views,
+  themeViews,
   style,
   themeMode: elementMode,
   config,
@@ -113,34 +123,38 @@ export const CardView: React.FC<CardProps> = ({
 }) => {
   const theme = useTheme();
   const defaultStyles = getDefaultCardStyles(theme);
+  const variantStyles = getCardVariants(elementMode || theme.themeMode)[
+    variant
+  ];
   const sizePadding = CardSizes[size]?.padding || '16px';
-  const contextValue = useMemo(
-    () => ({
-      styles: {
-        container: {
-          ...defaultStyles.container,
-          borderRadius: CardShapes[shape],
-          ...views?.container,
-        },
-        header: {
-          ...defaultStyles.header,
-          padding: sizePadding,
-          ...views?.header,
-        },
-        content: {
-          ...defaultStyles.content,
-          padding: sizePadding,
-          ...views?.content,
-        },
-        footer: {
-          ...defaultStyles.footer,
-          padding: sizePadding,
-          ...views?.footer,
-        },
+  const contextValue = useMemo(() => {
+    const base = {
+      container: {
+        ...defaultStyles.container,
+        borderRadius: CardShapes[shape],
       },
-    }),
-    [defaultStyles, views, sizePadding, shape]
-  );
+      header: { ...defaultStyles.header, padding: sizePadding },
+      content: { ...defaultStyles.content, padding: sizePadding },
+      footer: { ...defaultStyles.footer, padding: sizePadding },
+    };
+    if (themeViews) {
+      // Every variant shares the same surface fallback in base.container.
+      const { backgroundColor, border, ...decoration } = variantStyles ?? {};
+      const container =
+        border === 'none' ? { ...decoration, borderWidth: 0 } : decoration;
+      return {
+        styles: mergeDesignSystemViews(base, themeViews, { container }, views),
+      };
+    }
+    return {
+      styles: {
+        container: { ...base.container, ...views?.container },
+        header: { ...base.header, ...views?.header },
+        content: { ...base.content, ...views?.content },
+        footer: { ...base.footer, ...views?.footer },
+      },
+    };
+  }, [defaultStyles, shape, sizePadding, themeViews, variantStyles, views]);
   const hasExplicitStructure = React.Children.toArray(children).some(
     (child) =>
       React.isValidElement(child) &&
@@ -148,13 +162,10 @@ export const CardView: React.FC<CardProps> = ({
         child.type === CardContent ||
         child.type === CardFooter)
   );
-  const { themeMode } = theme;
-  const currentThemeMode = elementMode || themeMode;
-  const variantStyles = getCardVariants(currentThemeMode)[variant];
   const mergedRootProps = {
     width: isFullWidth ? '100%' : 'auto',
     overflow: 'hidden',
-    ...variantStyles,
+    ...(!themeViews && variantStyles),
     ...contextValue.styles.container,
     ...props,
     style: { ...contextValue.styles.container?.style, ...style },

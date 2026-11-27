@@ -17,6 +17,8 @@ import { IconSizes, Sizes, VariantStyles, StateStyles } from './Checkbox.style';
 import { Text } from 'app-studio';
 import { Horizontal } from 'app-studio';
 import { Vertical } from 'app-studio';
+import { getCheckboxSelection } from './Checkbox.state';
+import { mergeDesignSystemViews } from 'src/design-system/theme';
 
 const CheckboxView: React.FC<CheckboxViewProps> = ({
   id,
@@ -38,7 +40,8 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
   defaultIsSelected = false,
   setIsSelected = () => {},
   setIsHovered = () => {},
-  views = { checkbox: {}, label: {} },
+  views: instanceViews = {},
+  themeViews,
   infoText,
   helperText,
   ...props
@@ -47,7 +50,15 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
   const checkboxId = id ?? generatedId;
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [isFocused, setIsFocused] = React.useState(false);
-  const checked = Boolean(isChecked || isSelected);
+  const { checked, toggle } = getCheckboxSelection({
+    isChecked,
+    isSelected,
+    isReadOnly,
+    isDisabled,
+    onChange,
+    onValueChange,
+    setIsSelected,
+  });
 
   // `indeterminate` only exists as a DOM property, never as an attribute.
   React.useEffect(() => {
@@ -56,20 +67,12 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
 
   const handleHover = () => setIsHovered(!isHovered);
 
-  const handleChange = () => {
-    if (!isReadOnly && !isDisabled) {
-      if (setIsSelected) setIsSelected(!isSelected);
-      if (onChange) onChange(!isChecked);
-      if (onValueChange) onValueChange(!isChecked);
-    }
-  };
-
   /**
    * Determine the variant based on component state
    */
   const variant = isIndeterminate
     ? 'indeterminate'
-    : isChecked || isSelected
+    : checked
     ? 'selected'
     : 'unselected';
 
@@ -83,6 +86,13 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
     : isHovered
     ? StateStyles.hover[variant]
     : {};
+  const views = themeViews
+    ? mergeDesignSystemViews<NonNullable<CheckboxViewProps['views']>>(
+        themeViews,
+        { checkbox: { ...VariantStyles[variant], ...stateStyle } },
+        instanceViews
+      )
+    : instanceViews;
 
   /**
    * Styles for the checkbox component
@@ -166,7 +176,7 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
           <Center
             position="relative"
             {...checkboxStyle.checkbox}
-            {...(isFocused ? StateStyles.focus[variant] : {})}
+            {...(isFocused ? StateStyles.focus : {})}
           >
             {/* Real control: a transparent input covering the visible box, so
                 the element found by role/name is the one that receives clicks */}
@@ -177,7 +187,7 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
               name={name}
               checked={checked}
               aria-checked={isIndeterminate ? 'mixed' : undefined}
-              onChange={handleChange}
+              onChange={toggle}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
               disabled={isDisabled}
@@ -205,7 +215,7 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
                 transition="opacity 0.2s ease"
               />
             ) : (
-              (isChecked || isSelected) &&
+              checked &&
               (icon ?? (
                 <TickIcon
                   widthHeight={IconSizes[size]}

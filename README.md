@@ -23,7 +23,7 @@ automatically.
   `exports`/`react-native` conditions; `customConditions: ["react-native"]`
   lets `tsc` resolve the right typings for consumers
 - **Safe React Native root** — on RN, `@app-studio/components` never pulls
-  zustand, formik, date-fns or react-dom; the components that need them are
+  zustand, formik or react-dom; the components that need them are
   explicit subpaths (`@app-studio/components/native/Modal`…), see the
   [React Native guide](./docs/getting-started/react-native.md#the-native-root-entry-stays-runnable-on-a-plain-react-native-runtime)
 - **Production Ready** — battle-tested in real apps

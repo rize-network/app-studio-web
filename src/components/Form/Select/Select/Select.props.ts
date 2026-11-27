@@ -75,6 +75,7 @@ export interface SelectProps
   isScrollable?: boolean;
 }
 export interface SelectViewProps extends SelectProps {
+  themeContainer?: ViewProps;
   value: string | Array<string>;
   setValue: (value: string | string[]) => void;
   hide: boolean;

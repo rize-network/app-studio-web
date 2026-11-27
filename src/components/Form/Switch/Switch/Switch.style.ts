@@ -120,14 +120,9 @@ export const ColorSchemes = {
       activeOpacity: 0.9,
     },
     focus: {
-      active: {
-        outline: 'none',
-        boxShadow: '0 0 0 2px white, 0 0 0 4px theme-primary',
-      },
-      inactive: {
-        outline: 'none',
-        boxShadow: '0 0 0 2px white, 0 0 0 4px color-gray-200',
-      },
+      outline: '2px solid theme-primary',
+      outlineOffset: 2,
+      boxShadow: '0 0 0 2px color-white',
     },
   },
 };

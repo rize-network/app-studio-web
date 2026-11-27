@@ -1,5 +1,4 @@
 import React from 'react';
-import format from 'date-fns/format';
 
 import { DatePickerProps } from './DatePicker.props';
 
@@ -8,6 +7,14 @@ import { DatePickerProps } from './DatePicker.props';
 // `yyyy-MM-dd` string, so anything else falls back to the default.
 const toDateString = (value: DatePickerProps['value']): string | undefined =>
   typeof value === 'string' ? value : undefined;
+
+function todayAsDateInputValue() {
+  const today = new Date();
+  const year = String(today.getFullYear()).padStart(4, '0');
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 export const useDatePickerState = ({
   value,
@@ -19,7 +26,7 @@ export const useDatePickerState = ({
     () =>
       toDateString(value) ??
       toDateString(defaultValue) ??
-      format(new Date(), 'yyyy-MM-dd')
+      todayAsDateInputValue()
   );
 
   // Controlled usage: when the consumer drives `value`, the bound input value

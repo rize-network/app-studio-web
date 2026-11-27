@@ -9,7 +9,7 @@ import {
   writeFile,
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { test } from 'node:test';
 import { createRegistry, loadManifest } from '../packages/cli/author.mjs';
 import { runInstall } from '../packages/cli/install.mjs';
@@ -82,6 +82,156 @@ test('plans without writing, installs shared files once and compares edited copi
   );
 });
 
+test('reports upstream removals across the installed dependency graph', async (t) => {
+  const entries = {
+    screen: item('screen', { registryDependencies: ['shared', 'retired'] }),
+    shared: item('shared'),
+    retired: item('retired'),
+  };
+  entries.shared.files.push({ path: 'orphan.tsx', content: 'export {};\n' });
+  const { directory, run, reports } = await fixture(t, entries);
+  await run('screen');
+  const ledger = JSON.parse(
+    await readFile(join(directory, '.app-studio/registry-lock.json'), 'utf8')
+  );
+  const address = (name) => new URL(name + '.json', registry).href;
+  const orphan = Object.keys(ledger.items[address('shared')].files).find(
+    (path) => path.endsWith('/orphan.tsx')
+  );
+  const retired = ledger.items[address('retired')].entry;
+  await writeFile(join(directory, orphan), '// local edit\n');
+
+  entries.shared.files.pop();
+  entries.screen.registryDependencies = ['shared'];
+  reports.length = 0;
+  await run('screen', { mode: 'diff' });
+  assert(reports.includes(`removed upstream: ${orphan}`));
+  assert(reports.includes(`removed upstream: ${retired}`));
+  assert.equal(
+    await readFile(join(directory, orphan), 'utf8'),
+    '// local edit\n'
+  );
+  assert.equal(
+    await readFile(join(directory, retired), 'utf8'),
+    entries.retired.files[0].content
+  );
+
+  delete ledger.items[address('screen')].registryDependencies;
+  await writeFile(
+    join(directory, '.app-studio/registry-lock.json'),
+    JSON.stringify(ledger)
+  );
+  reports.length = 0;
+  await run('screen', { mode: 'diff' });
+  assert(reports.includes(`removed upstream: ${orphan}`));
+});
+
+test('reports missing and incompatible dependencies for the selected platform', async (t) => {
+  const button = item('button', {
+    dependencies: [
+      '@example/styles@^2',
+      'allowed-peer@^1',
+      'installed-peer@^3',
+    ],
+  });
+  button.meta.appStudio.dependencies = {
+    web: ['allowed-peer@>=1.2'],
+    ios: ['native-peer@^2'],
+  };
+  const { directory, run, reports } = await fixture(t, { button });
+  for (const [name, version] of [
+    ['allowed-peer', '1.3.0'],
+    ['installed-peer', '2.0.0'],
+  ]) {
+    const folder = join(directory, 'node_modules', name);
+    await mkdir(folder, { recursive: true });
+    await writeFile(
+      join(folder, 'package.json'),
+      JSON.stringify({ name, version, exports: './index.js' })
+    );
+  }
+  await run('button', { platform: 'web', dryRun: true });
+  const preflight = reports.join('\n');
+  assert.match(
+    preflight,
+    /Dependency version not found in this project: @example\/styles\. Install "@example\/styles@\^2"\./
+  );
+  assert.match(
+    preflight,
+    /Incompatible dependency: installed-peer@2\.0\.0\. Install "installed-peer@\^3"/
+  );
+  assert.doesNotMatch(
+    preflight,
+    /Dependency version not found in this project: allowed-peer|Incompatible dependency: allowed-peer|native-peer/
+  );
+  await assert.rejects(
+    readFile(join(directory, '.app-studio/registry-lock.json')),
+    { code: 'ENOENT' }
+  );
+});
+
+test('localizes imports from independent registries with identically named items', async (t) => {
+  const first = 'https://first.example/r/badge.json';
+  const second = 'https://second.example/r/badge.json';
+  const consumer = item('consumer', { registryDependencies: [first, second] });
+  consumer.meta.appStudio.registryImports = {
+    '@first/ui/badge': first,
+    '@second/ui/badge': second,
+  };
+  consumer.files[0].content = [
+    "import { Badge as FirstBadge } from '@first/ui/badge';",
+    "export type BadgeProps = import('@second/ui/badge').BadgeProps;",
+    "export { Badge as SecondBadge } from '@second/ui/badge';",
+    "declare module '@first/ui/badge' { interface BadgeRegistry { tone: string } }",
+    "export const load = () => import('@first/ui/badge');",
+    "export const description = '@first/ui/badge';",
+    "// import { Badge } from '@second/ui/badge';",
+    'export const Consumer = () => <FirstBadge />;',
+  ].join('\n');
+  const items = {
+    [new URL('consumer.json', registry).href]: consumer,
+    [first]: item('badge'),
+    [second]: item('badge'),
+  };
+  const load = async (url) => items[url];
+  const { directory, run, reports } = await fixture(t, {});
+  await run('consumer', { load, platform: 'universal', dryRun: true });
+  await assert.rejects(
+    readFile(join(directory, '.app-studio/registry-lock.json')),
+    {
+      code: 'ENOENT',
+    }
+  );
+  await run('consumer', { load, platform: 'universal' });
+  const { items: installed } = JSON.parse(
+    await readFile(join(directory, '.app-studio/registry-lock.json'), 'utf8')
+  );
+  const entry = installed[new URL('consumer.json', registry).href].entry;
+  const source = await readFile(join(directory, entry), 'utf8');
+  const relative = (address) =>
+    posix
+      .relative(posix.dirname(entry), installed[address].entry)
+      .replace(/\.tsx$/, '');
+  assert.notEqual(relative(first), relative(second));
+  assert.equal(
+    source,
+    [
+      `import { Badge as FirstBadge } from "${relative(first)}";`,
+      `export type BadgeProps = import("${relative(second)}").BadgeProps;`,
+      `export { Badge as SecondBadge } from "${relative(second)}";`,
+      `declare module "${relative(
+        first
+      )}" { interface BadgeRegistry { tone: string } }`,
+      `export const load = () => import("${relative(first)}");`,
+      "export const description = '@first/ui/badge';",
+      "// import { Badge } from '@second/ui/badge';",
+      'export const Consumer = () => <FirstBadge />;',
+    ].join('\n')
+  );
+  await run('consumer', { load, platform: 'universal', mode: 'diff' });
+  assert.equal(reports.at(-1), 'No file changes.');
+});
+
 test('rejects interrupted, incompatible, cyclic and malformed manifests before writing', async (t) => {
   const web = item('web');
   web.meta.appStudio.platforms = ['web'];
@@ -91,8 +241,14 @@ test('rejects interrupted, incompatible, cyclic and malformed manifests before w
     shared: item('shared'),
     cycle: item('cycle', { registryDependencies: ['cycle'] }),
     invalid: item('invalid'),
+    'invalid-import': item('invalid-import'),
+    typography: item('typography'),
   };
   entries.invalid.files.unshift({ path: '../escape.tsx', content: '' });
+  entries['invalid-import'].meta.appStudio.registryImports = {
+    '@other/ui/badge': 'https://other.example/r/badge.json',
+  };
+  entries.typography.meta.appStudio.engineByPlatform = { android: '>=0.10.0' };
   const { directory, run } = await fixture(t, entries);
   await assert.rejects(run('one'), /Interrupted download/);
   await assert.rejects(
@@ -102,10 +258,17 @@ test('rejects interrupted, incompatible, cyclic and malformed manifests before w
   await assert.rejects(run('web', { engine: '0.8.0' }), /requires app-studio/);
   await assert.rejects(run('cycle'), /Circular/);
   await assert.rejects(run('invalid'), /Invalid registry file path/);
+  await assert.rejects(run('invalid-import'), /Invalid registry imports/);
+  await assert.rejects(
+    run('typography', { platform: 'universal' }),
+    /requires app-studio >=0.10.0 on android/
+  );
   await assert.rejects(
     readFile(join(directory, '.app-studio/registry-lock.json')),
     { code: 'ENOENT' }
   );
+  await run('typography', { platform: 'ios' });
+  await run('typography', { platform: 'android', engine: '0.10.0' });
 });
 
 test('does not follow symlinks or leave files after a collision during install', async (t) => {

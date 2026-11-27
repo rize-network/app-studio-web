@@ -4,6 +4,7 @@ import { Shadow, ViewProps } from 'app-studio';
 import { Elevation } from '../../../../utils/elevation';
 
 export interface ContentProps extends Omit<ViewProps, 'size' | 'shadow'> {
+  themeContainer?: ViewProps;
   /**
    * Shadow applied to the field shell. Accepts the design-system primitives
    * (boolean / number / Shadow), the consumer's elevation token, or a raw

@@ -180,6 +180,11 @@ export const getButtonVariants = (
   const focusRing = `0 0 0 2px ${cssVar('color-white')}, 0 0 0 4px ${cssVar(
     effectiveBorder
   )}`;
+  const focusVisible = {
+    outline: `2px solid ${cssVar(effectiveBorder)}`,
+    outlineOffset: 2,
+    boxShadow: focusRing,
+  };
 
   return {
     filled: {
@@ -190,7 +195,7 @@ export const getButtonVariants = (
       borderColor: effectiveBg,
       _hover: { opacity: 0.92 },
       _active: { opacity: 0.96 },
-      _focusVisible: { outline: 'none', boxShadow: focusRing },
+      _focusVisible: focusVisible,
       transition:
         'background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease',
     },
@@ -202,7 +207,7 @@ export const getButtonVariants = (
       backgroundColor: 'transparent',
       _hover: { opacity: 0.9 },
       _active: { opacity: 0.95 },
-      _focusVisible: { outline: 'none', boxShadow: focusRing },
+      _focusVisible: focusVisible,
       transition: 'background-color 0.2s ease, opacity 0.2s ease',
     },
     outline: {
@@ -213,7 +218,7 @@ export const getButtonVariants = (
       backgroundColor: 'transparent',
       _hover: { opacity: 0.9 },
       _active: { opacity: 0.95 },
-      _focusVisible: { outline: 'none', boxShadow: focusRing },
+      _focusVisible: focusVisible,
       transition:
         'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
     },
@@ -225,7 +230,7 @@ export const getButtonVariants = (
       backgroundColor: 'transparent',
       _hover: { opacity: 0.86 },
       _active: { opacity: 0.94 },
-      _focusVisible: { outline: 'none', boxShadow: focusRing },
+      _focusVisible: focusVisible,
       transition: 'background-color 0.2s ease, color 0.2s ease',
     },
     link: {
@@ -245,7 +250,7 @@ export const getButtonVariants = (
       } as ViewProps['style'],
       _hover: { opacity: 0.8 },
       _active: { opacity: 0.9 },
-      _focusVisible: { outline: 'none', boxShadow: focusRing },
+      _focusVisible: focusVisible,
       transition: 'opacity 0.2s ease',
     },
     subtle: {
@@ -264,7 +269,7 @@ export const getButtonVariants = (
       _active: {
         backgroundColor: alphaColor(effectiveBorder, reversed ? 380 : 240),
       },
-      _focusVisible: { outline: 'none', boxShadow: focusRing },
+      _focusVisible: focusVisible,
       transition:
         'background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
     },

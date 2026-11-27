@@ -7,12 +7,16 @@ exports[`Tabs matches snapshot 1`] = `
 >
   <div
     className="ais-center wh-100 gp-20px bbm-none dy-flex fdn-row"
+    onKeyDown={[Function]}
     ref={[Function]}
+    role="tablist"
   >
     <div
+      aria-controls="_r_0_-panel-0"
       aria-selected={true}
       className="dy-flex ais-center jct-center cror-pointer tn-background-color-0p2s-ease-color-0p2s-ease-border-color-0p2s-ease-box-shadow-0p2s-ease-opacity-0p2s-ease mht-44px pg-0-4px brs-0px cr-var--theme-primary bbm-3px-solid bcrr-var--theme-primary fdn-row gp-8px"
       data-state="active"
+      id="_r_0_-tab-0"
       onClick={[Function]}
       ref={[Function]}
       role="tab"
@@ -32,12 +36,16 @@ exports[`Tabs matches snapshot 1`] = `
           className="fsee-normal tdn-none fse-14px lht-20px lsg--0p01em cr-inherit fwt-600 vy-hidden gcn-1 grw-1"
           ref={[Function]}
           style={{}}
-        />
+        >
+          Tab 1
+        </span>
         <span
           className="fsee-normal tdn-none fse-14px lht-20px lsg--0p01em cr-inherit fwt-600 gcn-1 grw-1"
           ref={[Function]}
           style={{}}
-        />
+        >
+          Tab 1
+        </span>
       </div>
     </div>
   </div>
@@ -45,7 +53,15 @@ exports[`Tabs matches snapshot 1`] = `
     className="wh-100 ht-100 ht-100 wh-100 ptp-12px"
     ref={[Function]}
   >
-    Content 1
+    <div
+      aria-labelledby="_r_0_-tab-0"
+      id="_r_0_-panel-0"
+      ref={[Function]}
+      role="tabpanel"
+      tabIndex={0}
+    >
+      Content 1
+    </div>
   </div>
 </div>
 `;

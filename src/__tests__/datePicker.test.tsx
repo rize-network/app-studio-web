@@ -17,6 +17,17 @@ test('renders DatePicker component', () => {
   expect(DatePickerElement).toBeInTheDocument();
 });
 
+test('defaults to the current local calendar date', () => {
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date(2026, 0, 2, 0, 30));
+    render(<DatePicker name="date" />);
+    expect(screen.getByRole('textbox')).toHaveValue('2026-01-02');
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 test('is found by role and accessible name from the label', () => {
   render(<DatePicker name="birthday" label="Birthday" />);
   const input = screen.getByRole('textbox', { name: 'Birthday' });

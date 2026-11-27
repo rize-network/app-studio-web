@@ -2,11 +2,14 @@ import React from 'react';
 import { SelectProps } from './Select/Select.props';
 import { useSelectState } from './Select/Select.state';
 import SelectView from './Select/Select.view';
-import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
+import { useFieldDesignSystemProps } from '../../Input/useFieldDesignSystemProps';
 
 // Defines a functional component named 'SelectComponent', which is expected to receive 'SelectProps' as properties.
 const SelectComponent: React.FC<SelectProps> = (props) => {
-  const mergedProps = useMergedDesignSystemComponentProps('select', props);
+  const { props: mergedProps, themeContainer } = useFieldDesignSystemProps(
+    'select',
+    props
+  );
   // Ensure options is always an array
   const safeProps = {
     ...mergedProps,
@@ -21,6 +24,7 @@ const SelectComponent: React.FC<SelectProps> = (props) => {
     <SelectView
       {...selectStates}
       {...safeProps}
+      themeContainer={themeContainer}
       // Restated after the props spread: `safeProps` now carries `value`, and
       // in uncontrolled mode that is `undefined` — letting it through would
       // blank out the selection the state hook just resolved.

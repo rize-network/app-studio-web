@@ -39,6 +39,16 @@ Use `ThemeProvider` for tokens and `ResponsiveProvider` for responsive rules, as
 
 Install only the peers required by the components you use. Follow their version-specific setup and run pod installation when your iOS project requires it.
 
+### Expo pilot dependencies
+
+The sign-in and settings blocks build on iOS and Android with npm imports or editable source, without Reanimated or Worklets. In an Expo project, install the safe-area and SVG dependencies with Expo's version selection:
+
+```bash
+npx expo install react-native-safe-area-context react-native-svg
+```
+
+Add Zustand if you use the pilot Modal. Install Reanimated and any Worklets dependency required by its version when your app uses features that depend on them.
+
 ## Differences to plan for
 
 - **Availability:** some components are web-only. Check the compatibility matrix before importing a screen's controls.

@@ -26,7 +26,9 @@ export function SettingsPanel({
   return (
     <Card>
       <Card.Header>
-        <Text fontWeight="bold">Settings</Text>
+        <Text fontWeight="bold" color="theme-text">
+          Settings
+        </Text>
       </Card.Header>
       <Card.Content>
         <Vertical gap={12}>

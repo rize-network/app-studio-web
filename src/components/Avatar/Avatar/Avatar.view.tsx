@@ -18,8 +18,8 @@ export const AvatarView = ({
   fallback = 'IM',
   views,
   imageError,
-  setImageError,
-  onClick = () => {},
+  onImageError,
+  onClick,
   children,
 }: AvatarViewProps) => {
   // Determines the size of the avatar by mapping the size prop to the predefined AvatarSizeMap.
@@ -53,7 +53,7 @@ export const AvatarView = ({
           style={imageStyle}
           width={avatarSize}
           height={avatarSize}
-          onError={() => setImageError(true)}
+          onError={onImageError}
         />
       ) : (
         <Text

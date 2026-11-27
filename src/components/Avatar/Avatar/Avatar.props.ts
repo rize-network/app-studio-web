@@ -7,7 +7,7 @@ export interface AvatarProps {
   src?: string;
   // Optional size of the avatar, predefined in 'Size' type.
   size?: Size;
-  // URL or path for the fallback image if the source fails to load.
+  // Text displayed when the source is empty or fails to load.
   fallback?: string;
   // Optional custom styles for the avatar, defined by 'AvatarStyles'.
   views?: AvatarStyles;
@@ -20,6 +20,5 @@ export interface AvatarProps {
 export interface AvatarViewProps extends AvatarProps {
   // Signals whether there was an error when loading the avatar image.
   imageError: boolean;
-  // Function to change the state of image load error.
-  setImageError: React.Dispatch<React.SetStateAction<boolean>>;
+  onImageError: () => void;
 }

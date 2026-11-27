@@ -9,7 +9,9 @@ import AppStudioPage from 'src/pages/appStudio.page';
 
 // Lazy-load heavy page components to reduce initial bundle size
 const DocsPage = lazy(() => import('src/pages/docs/docs.page'));
-const RegistryDirectory = lazy(() => import('src/pages/docs/RegistryDirectory'));
+const RegistryDirectory = lazy(
+  () => import('src/pages/docs/RegistryDirectory')
+);
 const ComponentCatalog = lazy(() => import('src/pages/docs/ComponentCatalog'));
 const GalleryComparePage = lazy(() => import('src/pages/galleryCompare.page'));
 const GalleryLivePage = lazy(() => import('src/pages/galleryLive.page'));

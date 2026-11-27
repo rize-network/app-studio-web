@@ -21,7 +21,15 @@ export function Example() {
 
 The pilot includes Button, Card, TextField, Checkbox, Switch, Select, Tabs, Modal, Alert, Avatar, SignIn and SettingsPanel. Each has a lowercase npm subpath, for example `text-field` and `settings-panel`. The root entry remains available for existing web applications. Routing and Formik integrations have separate `/link`, `/router` and `/formik` entries. A targeted web Button uses a browser link for `to`. Use the existing root Button or the `/link` entry for React Router navigation.
 
-Start with the component defaults. Set theme tokens and component defaults in the provider, choose a component variant, then use props and the typed `views` slots for instance overrides. Existing components may apply a themed `views` override above variant styles. Use theme tokens or the component's variant config for colors so these overrides do not erase variation between styles. Import `designSystemConfigs` from `@app-studio/components/presets` only when you need the preset catalogue. An explicit config with `/theme` shares the same context as the original provider.
+Use `app-studio` 0.10.0 or later for the iOS and Android pilot. This version supports changing the provider's appearance on native and converts the shared letter spacing for Android's text renderer.
+
+Give a data-driven `Tabs` or compound `Tabs.List` an `aria-label` to identify the group. On the web, Left and Right move focus and select an adjacent tab, and Home and End jump to the first and last enabled tab. On native, the built-in triggers expose their tab role and selected state. Provide the trigger's interaction and accessible name when supplying a custom `renderTab`.
+
+Give `Select` a visible `label` or an explicit `aria-label`. The native trigger exposes its current option and whether the picker is open. A read-only or disabled picker stays closed.
+
+The lightweight `/theme` provider applies base styles, theme defaults, the selected variant, and then the instance’s props and typed `views`. An outline Button therefore keeps its transparent background when the theme sets a general button background. A background set on the instance’s `views.container` takes precedence. Slots without variant styles use the base, theme and instance layers. A nested provider uses its own theme defaults.
+
+The root provider keeps legacy precedence by default. Set `stylePrecedence="standard"` on the root provider to migrate a subtree, or `stylePrecedence="legacy"` on the lightweight provider to keep an existing theme’s ordering. Both provider entries share the same context. Import `designSystemConfigs` from `@app-studio/components/presets` to load the preset catalogue.
 
 Specialized components can require additional peers. If an import fails with a missing module, check the matching manifest and install the missing dependency for your target. For example, the named modal store uses Zustand, and icons use Lucide on their platform. The older aggregate entry can require several integration packages even if the app uses only one of its exports.
 
@@ -33,7 +41,9 @@ npx @app-studio/cli add sign-in --platform universal
 npx @app-studio/cli diff sign-in --platform universal
 ```
 
-The CLI prints the entry path and required npm dependencies. Install those dependencies with your project’s package manager. Then import from the printed path under `components/app-studio/`. The source keeps its existing TypeScript and platform implementations, and uses the `app-studio` engine. Official entries that use the shared theme also import `@app-studio/components/theme`, so copied and npm components can use the same provider.
+The CLI prints the entry path and required npm dependencies for the selected platform. It identifies packages whose installed versions are missing or incompatible and prints the required ranges. Install those dependencies with your project’s package manager. Then import from the printed path under `components/app-studio/`. The source keeps its TypeScript and platform implementations and uses the `app-studio` engine. Starting with registry 0.12.1, entries that use the shared theme copy it as a registry dependency. The copied components can run without installing `@app-studio/components`.
+
+Run `npx @app-studio/cli add theme --platform universal` to print the provider's local entry path. Import `DesignSystemProvider` from that path and use it to wrap your components. In a project that mixes copied source with the npm package, the local provider and the npm `/theme` provider use the same context when both are from 0.12.1 or later.
 
 Files and version hashes are tracked in `.app-studio/registry-lock.json`. Commit that file alongside the copied code. Re-running `add` reuses shared, unchanged files. Use `diff` to review changes and merge them in your editor. The installer never overwrites local source or executes registry hooks.
 
@@ -51,7 +61,28 @@ Replace the template's title, author and home page. Host the generated `dist/reg
 npx @app-studio/cli add https://components.example.com/r/status.json --platform web
 ```
 
-The format uses [shadcn registry items](https://ui.shadcn.com/docs/registry/registry-item-json). Set `meta.appStudio` to the source entry, version, supported platforms (`web`, `ios`, `android`), compatible App Studio engine range and license. Use `dependencies` for shared npm packages and `meta.appStudio.dependencies` for additional packages by platform. Name platform variants with the standard `.native`, `.ios` or `.android` file suffix. Built items carry their source and license as text. Keep file locations relative to the registry root and internal imports relative to one another. In `registryDependencies`, a bare name resolves beside its parent item, and a full HTTPS URL can bring in an entry from another registry. Use npm import paths when code itself needs to import across independently hosted registries.
+The format uses [shadcn registry items](https://ui.shadcn.com/docs/registry/registry-item-json). Set `meta.appStudio` to the source entry, version, supported platforms (`web`, `ios`, `android`), compatible App Studio engine range and license. Use `dependencies` for shared npm packages and `meta.appStudio.dependencies` for additional packages by platform. Name platform variants with the standard `.native`, `.ios` or `.android` file suffix. Built items carry their source and license as text. Keep file locations relative to the registry root and internal imports relative to one another. In `registryDependencies`, a bare name resolves beside its parent item, and a full HTTPS URL can bring in an entry from another registry.
+
+An optional `meta.appStudio.engineByPlatform` map overrides the engine range for selected platforms. For example, set `android` to `>=0.10.0` while keeping the general range for web and iOS. CLI 0.1.1 checks each requested platform before installing files.
+
+With CLI 0.1.1 or later, map package specifiers and aliases to declared registry dependencies using `meta.appStudio.registryImports`. For example, an item that imports `@app-studio/components/button` can add the following to its manifest:
+
+```json
+{
+  "registryDependencies": [
+    "https://app-studio-6167b.web.app/registry/button.json"
+  ],
+  "meta": {
+    "appStudio": {
+      "registryImports": {
+        "@app-studio/components/button": "https://app-studio-6167b.web.app/registry/button.json"
+      }
+    }
+  }
+}
+```
+
+The CLI rewrites matching ES module imports, re-exports, literal `import()` references and TypeScript module augmentations to the dependency's local entry. CommonJS `require()` and computed import expressions retain their original code. An ordinary npm import can still be used when an item needs a package dependency.
 
 A component can extend the built-in theme without changes to the official package:
 
@@ -63,19 +94,52 @@ declare module '@app-studio/components/theme' {
 }
 ```
 
-Call `useDesignSystemComponentProps('my-team-status')` in a component and merge its typed local overrides. Include examples for the default, disabled and loading states wherever applicable, as well as keyboard or screen reader behavior and platform differences.
+Call `useDesignSystemComponentProps('my-team-status')` to read typed theme defaults. Components with style variants can call `useDesignSystemComponentLayers` to receive `themeViews` separately from the instance props, then call `mergeDesignSystemViews` with the base, theme, selected variant and instance views in that order. In legacy mode the hook supplies the merged views through `props.views`. Include examples for the default, disabled and loading states wherever applicable, as well as keyboard or screen reader behavior and platform differences.
 
-To submit a registry to the directory, open a pull request adding entries to `registry/community.json`. Provide an HTTPS item URL, name, title, category, author, license, maintenance status, supported platforms, dependencies and verification evidence. Maintainers check the manifest, license, example and installation. A native device verification label requires evidence on the relevant platform with its accessibility checks. Styling and accessibility claims should include their test environment.
+To distribute the component as editable source, add the official `theme.json` URL to `registryDependencies` and map `@app-studio/components/theme` to that URL in `registryImports`. Place the augmentation in a file with an import or export. The CLI maps both the provider import and the augmentation to the installed theme.
+
+<h2 id="submit-to-the-directory">Submit to the directory</h2>
+
+Open a pull request adding the component to `registry/community.json`. Use the name, title, author, version and license from the item manifest. Add an HTTPS item URL, a short description of when to use the component, its category, its supported platforms and its npm dependencies per platform. The maintenance values are `active`, `maintenance` and `archived`.
+
+```json
+{
+  "name": "status-label",
+  "title": "Status label",
+  "description": "Show account status next to a profile.",
+  "category": "Feedback",
+  "author": "Your registry team",
+  "version": "1.0.0",
+  "license": "MIT",
+  "maintenance": "active",
+  "url": "https://components.example.com/r/status-label.json",
+  "platforms": ["web", "ios"],
+  "dependencies": { "web": [], "ios": [] },
+  "verification": {
+    "web": {
+      "kind": "browser",
+      "environment": "Chrome on macOS",
+      "evidence": "https://components.example.com/qa/browser"
+    }
+  }
+}
+```
+
+List the npm requirements shown by `add --dry-run` for each platform. Maintainers check the manifest, license, example and installation. Use `browser` for web evidence, and `simulator` or `device` for native evidence. Each entry states the environment and links to the run. Physical iOS and Android entries also require `screenReader` set to `VoiceOver` or `TalkBack`, respectively, and an HTTPS `accessibilityEvidence` link. Platforms awaiting evidence display **Verification pending**.
+
+Run `npm run check:community` to check the listing format. During review, save a copy of the actual hosted item manifest and run `npm run check:community -- "$item_url" ./downloaded-item.json` to check the manifest and listing together. Anyone can install your registry directly by URL before the directory review.
 
 ## Try web style extraction
 
-The optional Vite plugin is a prototype for plain `Element` layout props.
+App Studio engine 0.10.0 includes an optional Vite plugin for literal layout props on `Element`, `View`, `Horizontal`, `Vertical` and `Center`.
 
 ```ts
 import { defineConfig } from 'vite';
-import { appStudioStaticStyles } from '@app-studio/components/vite';
+import { appStudioStaticStyles } from 'app-studio/vite';
 
 export default defineConfig({ plugins: [appStudioStaticStyles()] });
 ```
 
-Install TypeScript in the Vite project. Production builds can extract literal layout props into CSS. Dynamic values, theme colors, responsive and interactive props, spreads, and custom styles continue through the engine. Use the same plugin configuration for Vite client and SSR builds. React Native uses the existing native renderer. This prototype remains opt-in while runtime benchmarks are collected.
+Install TypeScript in the Vite project. Production builds extract supported numbers, single lengths and layout keywords into CSS. When the element is fully static, the compiler also emits the wrapper's defaults and the component skips runtime style lookup. A prop that overlaps the wrapper’s defaults, such as `display` on `Vertical`, keeps the element on the runtime path. Dynamic values, theme colors, responsive and interactive props, spreads, and custom styles also use the runtime path. Use the same plugin configuration for Vite client and SSR builds and load the extracted CSS from the client manifest, including in any iframe that renders compiled components. React Native uses the native renderer.
+
+The earlier `@app-studio/components/vite` entry supports literal layout props on `Element`.

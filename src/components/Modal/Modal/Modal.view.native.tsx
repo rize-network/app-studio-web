@@ -63,13 +63,23 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
         <Center
           flex={1}
           backgroundColor="color-dark-50-360"
-          onPress={handlePress}
           {...OverlayAlignments[position]}
           {...views?.container}
         >
           <View
+            position="absolute"
+            top={0}
+            bottom={0}
+            left={0}
+            right={0}
+            onPress={isClosePrevented ? undefined : handlePress}
+            accessible={false}
+            importantForAccessibility="no"
+          />
+          <View
             accessibilityViewIsModal={isOpen}
             onAccessibilityEscape={handlePress}
+            pointerEvents="box-none"
             flex={1}
             width="100%"
             justifyContent="center"
@@ -127,13 +137,19 @@ export const ModalHeader: React.FC<HeaderProps> = React.memo(
     iconSize = 'md',
     buttonSize,
     buttonPosition = 'right',
+    closeButtonLabel = 'Close dialog',
     views,
     onClose: onCloseProp,
     ...props
   }) => {
     const onClose = onCloseProp ? onCloseProp : hideModal;
     const buttonIcon = (
-      <View onPress={onClose}>
+      <View
+        accessible
+        accessibilityRole="button"
+        accessibilityLabel={closeButtonLabel}
+        onPress={onClose}
+      >
         <CloseIcon
           widthHeight={HeaderIconSizes[buttonSize ?? iconSize]}
           color={buttonColor}

@@ -1,7 +1,9 @@
 import { readFileSync, statSync } from 'node:fs';
 import { dirname, posix } from 'node:path';
+import semver from 'semver';
 import ts from 'typescript';
 import { writeRegistry } from '../packages/cli/author.mjs';
+import { validateCommunityDirectory } from './community-registry.mjs';
 import {
   itemSchema,
   officialRegistry,
@@ -9,12 +11,27 @@ import {
 } from '../packages/cli/registry.mjs';
 
 const pilot = await readJSON('registry/pilot.json');
+validateCommunityDirectory(await readJSON('registry/community.json'));
 const pkg = await readJSON('package.json');
 const version = process.argv[3] ?? pkg.version;
 const engine = '>=0.9.5';
-const entries = new Map(
-  Object.entries(pilot).map(([id, item]) => [`src/${item.entry}.ts`, id])
-);
+const engineCompatibility = semver.gte(version, '0.12.1-0')
+  ? { engine, engineByPlatform: { ios: '>=0.10.0', android: '>=0.10.0' } }
+  : { engine };
+const items = Object.entries(pilot).map(([id, item]) => [
+  id,
+  { ...item, entry: `src/${item.entry}.ts` },
+]);
+items.push([
+  'theme',
+  {
+    title: 'Theme',
+    category: 'Foundations',
+    type: 'registry:lib',
+    entry: 'src/design-system/theme.tsx',
+  },
+]);
+const entries = new Map(items.map(([id, item]) => [item.entry, id]));
 const source = new Map();
 const platforms = ['web', 'ios', 'android'];
 
@@ -42,7 +59,7 @@ function readSource(file) {
 }
 
 function buildItem([id, item]) {
-  const entry = `src/${item.entry}.ts`;
+  const { entry } = item;
   const contents = new Map();
   const registryDependencies = new Set();
   const dependencies = {};
@@ -61,14 +78,6 @@ function buildItem([id, item]) {
       for (const { fileName, pos, end } of imports.sort(
         (a, b) => b.pos - a.pos
       )) {
-        if (fileName === 'src/design-system/theme') {
-          output =
-            output.slice(0, pos + 1) +
-            '@app-studio/components/theme' +
-            output.slice(end + 1);
-          npm.add(`@app-studio/components@${version}`);
-          continue;
-        }
         if (fileName.startsWith('.') || fileName.startsWith('src/')) {
           const base = fileName.startsWith('src/')
             ? fileName
@@ -126,7 +135,7 @@ function buildItem([id, item]) {
     meta: {
       appStudio: {
         entry,
-        engine,
+        ...engineCompatibility,
         version,
         license: 'MIT',
         platforms,
@@ -144,9 +153,8 @@ function buildItem([id, item]) {
   };
 }
 
-const items = Object.entries(pilot).map(buildItem);
 await writeRegistry(process.argv[2] ?? 'dist/registry', {
   name: 'app-studio',
   homepage: officialRegistry,
-  items,
+  items: items.map(buildItem),
 });

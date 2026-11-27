@@ -15,7 +15,7 @@
     "success": "#16a34a",
     "warning": "#d97706",
     "error": "#dc2626",
-    "onPrimary": "#ffffff",
+    "onPrimary": "color-white",
     "canvas": "color-white",
     "surface": "color-gray-50",
     "text": "color-black",

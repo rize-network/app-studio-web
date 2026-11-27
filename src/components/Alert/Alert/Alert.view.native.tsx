@@ -3,24 +3,40 @@ import { AccessibilityInfo, Platform } from 'react-native';
 import { View, Text, Vertical, Horizontal, useTheme } from 'app-studio';
 import { AlertProps } from './Alert.props';
 import { getThemes } from './Alert.style';
+import { mergeDesignSystemViews } from 'src/design-system/theme';
 
 export const AlertView = React.memo(
   ({
     icon,
     title = '',
-    views,
+    views: instanceViews,
+    themeViews,
     description = '',
     variant = 'default',
     themeMode: elementMode,
     children,
     ...props
-  }: AlertProps) => {
+  }: AlertProps & { themeViews?: AlertProps['views'] }) => {
     const { themeMode } = useTheme();
     const currentThemeMode = elementMode || themeMode;
     const themes = useMemo(
       () => getThemes(currentThemeMode),
       [currentThemeMode]
     );
+    const palette = themes[variant];
+    const { backgroundColor, borderColor } = palette.container;
+    const views = themeViews
+      ? mergeDesignSystemViews(
+          themeViews,
+          {
+            container: { backgroundColor, borderColor },
+            title: palette.content,
+            description: palette.content,
+            icon: palette.icon,
+          },
+          instanceViews
+        )
+      : instanceViews;
 
     const urgent = variant === 'error' || variant === 'warning';
     useEffect(() => {
@@ -40,8 +56,8 @@ export const AlertView = React.memo(
         borderRadius={8}
         borderWidth={1}
         borderStyle="solid"
-        borderColor={themes[variant].container.borderColor}
-        backgroundColor={themes[variant].container.backgroundColor}
+        borderColor={borderColor}
+        backgroundColor={backgroundColor}
         {...views?.container}
         {...props}
       >
@@ -56,7 +72,7 @@ export const AlertView = React.memo(
               fontSize={14}
               fontWeight="600"
               lineHeight={20}
-              color={themes[variant].content.color}
+              color={palette.content.color}
               {...views?.title}
             >
               {title}
@@ -66,7 +82,7 @@ export const AlertView = React.memo(
             fontSize={12}
             fontWeight="400"
             lineHeight={16}
-            color={themes[variant].content.color}
+            color={palette.content.color}
             {...views?.description}
           >
             {description || children}

@@ -1,4 +1,4 @@
-// Web entry: every component. Components that need zustand, formik, date-fns,
+// Web entry: every component. Components that need zustand, formik,
 // react-dom or react-router-dom on native too live here rather than in
 // `index.shared.tsx`; on React Native they are reachable through
 // `@app-studio/components/native/<Name>` (see package.json `exports`).

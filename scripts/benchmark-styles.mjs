@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { gzipSync } from 'node:zlib';
-import { extractStaticStyles } from '../compiler/vite.mjs';
+import { extractStaticStyles } from 'app-studio/vite';
 
 const require = createRequire(import.meta.url);
 const engineRequire = createRequire(require.resolve('app-studio'));
@@ -28,30 +28,39 @@ function render(props) {
 }
 
 const dynamic = render(styles);
-const extracted = render({ className });
-assert.equal(extracted.html, dynamic.html);
 assert.equal(compiled.css, dynamic.css);
-assert.equal(extracted.css, '');
+const fixtures = [
+  { name: 'Runtime styles', props: styles },
+  { name: 'Stylesheet with runtime style lookup', props: { className } },
+  {
+    name: 'Stylesheet with compiled style lookup',
+    props: { className, __appStudioStatic: true },
+  },
+];
 
-function median(props) {
-  for (let index = 0; index < 15; index++) render(props);
-  const samples = Array.from({ length: 51 }, () => {
+for (const { props } of fixtures.slice(1)) {
+  const result = render(props);
+  assert.equal(result.html, dynamic.html);
+  assert.equal(result.css, '');
+}
+
+const samples = fixtures.map(() => []);
+const warmup = 30;
+const repetitions = 90;
+for (let repetition = 0; repetition < warmup + repetitions; repetition++) {
+  for (let offset = 0; offset < fixtures.length; offset++) {
+    const index = (offset + repetition) % fixtures.length;
     const start = performance.now();
-    render(props);
-    return performance.now() - start;
-  }).sort((a, b) => a - b);
-  return samples[25].toFixed(2);
+    render(fixtures[index].props);
+    if (repetition >= warmup) samples[index].push(performance.now() - start);
+  }
 }
 
 console.log(
-  `Runtime CSS: ${
-    gzipSync(dynamic.css).length
-  } bytes gzip generated per SSR registry; median render ${median(styles)} ms`
+  `The four CSS rules total ${gzipSync(compiled.css).length} bytes gzip.`
 );
-console.log(
-  `Extracted CSS: ${
-    gzipSync(compiled.css).length
-  } bytes gzip in the static stylesheet; median render ${median({
-    className,
-  })} ms`
-);
+for (const [index, { name }] of fixtures.entries()) {
+  const sorted = samples[index].sort((a, b) => a - b);
+  const median = (sorted[repetitions / 2 - 1] + sorted[repetitions / 2]) / 2;
+  console.log(`${name}: ${median.toFixed(3)} ms median for 100 elements`);
+}

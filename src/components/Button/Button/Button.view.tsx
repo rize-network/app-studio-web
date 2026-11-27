@@ -17,7 +17,11 @@ import {
   getButtonVariants,
   cssVar,
 } from './Button.style';
-import { useDesignSystem, deepMerge } from 'src/design-system/theme';
+import {
+  useDesignSystem,
+  deepMerge,
+  mergeDesignSystemViews,
+} from 'src/design-system/theme';
 import { Variant } from './Button.type';
 
 // --- Helper: Button Content ---
@@ -590,7 +594,10 @@ const StandardButton: React.FC<
 
 // --- Main Component ---
 const ButtonView = React.memo(
-  React.forwardRef<HTMLElement, ButtonViewProps>(
+  React.forwardRef<
+    HTMLElement,
+    ButtonViewProps & { themeViews?: ButtonProps['views'] }
+  >(
     (
       {
         /* behaviour */
@@ -625,7 +632,8 @@ const ButtonView = React.memo(
         /* misc */
         shadow,
         onClick,
-        views = {},
+        views: instanceViews = {},
+        themeViews,
         animation,
         loaderProps,
         config: buttonConfig,
@@ -689,7 +697,18 @@ const ButtonView = React.memo(
       const base = explicitTextColor
         ? { ...variantBase, color: explicitTextColor }
         : variantBase;
-      const finalContentColor = (base?.color as string) ?? textColorKey;
+      const views = themeViews
+        ? mergeDesignSystemViews<NonNullable<ButtonProps['views']>>(
+            themeViews,
+            { container: base },
+            instanceViews
+          )
+        : instanceViews;
+      const slotColor =
+        themeViews && (views.container?.style?.color ?? views.container?.color);
+      const finalContentColor = (slotColor ||
+        base.color ||
+        textColorKey) as string;
 
       // Render content logic safely
       const content = (

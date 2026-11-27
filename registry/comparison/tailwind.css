@@ -8,6 +8,10 @@
   --color-primary-foreground: white;
   --color-card: var(--surface);
   --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-accent: var(--selection);
+  --color-accent-foreground: var(--ink);
   --color-input: var(--border);
   --color-ring: #6694ff;
   --color-destructive: var(--error);
@@ -17,10 +21,26 @@
   --ink: #171717;
   --border: #767676;
   --error: #9e1828;
+  --selection: #ebf0fa;
+  --focus-outline: #1d4ed8;
 }
 .dark {
   --surface: #262626;
   --ink: #fafafa;
   --border: #a3a3a3;
   --error: #ffb2ba;
+  --selection: #404040;
+  --focus-outline: #93c5fd;
+}
+:is([data-slot='input'], [data-slot='select-trigger']) {
+  color: var(--ink);
+}
+:is(
+    [data-slot='input'],
+    [data-slot='button'],
+    [data-slot='select-trigger'],
+    [data-slot='switch']
+  ):focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
 }

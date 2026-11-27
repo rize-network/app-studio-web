@@ -1,0 +1,21 @@
+name: AppStudioPilotAcceptance
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  AppStudioPilotUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.appstudio.pilotui.qa
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: '5.0'
+schemes:
+  AppStudioPilotAcceptance:
+    build:
+      targets:
+        AppStudioPilotUITests: [test]
+    test:
+      targets: [AppStudioPilotUITests]

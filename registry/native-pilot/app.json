@@ -4,6 +4,7 @@
     "slug": "app-studio-native-pilot",
     "scheme": "app-studio-pilot",
     "version": "1.0.0",
+    "plugins": ["./with-scene-lifecycle.cjs"],
     "platforms": ["ios", "android"],
     "ios": { "bundleIdentifier": "dev.appstudio.pilotqa" },
     "android": { "package": "dev.appstudio.pilotqa" }

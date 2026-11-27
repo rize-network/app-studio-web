@@ -29,6 +29,7 @@ export interface CheckboxProps
   infoText?: string;
 }
 export interface CheckboxViewProps extends CheckboxProps {
+  themeViews?: CheckboxStyles;
   isHovered?: boolean;
   setIsHovered?: (hovered: boolean) => void;
   isChecked?: boolean;

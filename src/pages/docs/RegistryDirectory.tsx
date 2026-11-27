@@ -5,24 +5,53 @@ import community from '../../../registry/community.json';
 import { TextField } from 'src/components/Form/TextField/TextField';
 
 type Platform = 'web' | 'ios' | 'android';
-type Listing = {
+type ListingBase = {
   name: string;
   title: string;
   category: string;
   author: string;
   license: string;
-  maintenance: string;
-  verification: string;
   platforms: Platform[];
-  dependencies?: string[];
-  url?: string;
 };
+type Verification = {
+  kind: 'browser' | 'simulator' | 'device';
+  environment: string;
+  evidence: string;
+  screenReader?: 'VoiceOver' | 'TalkBack';
+  accessibilityEvidence?: string;
+};
+type CommunityListing = ListingBase & {
+  url: string;
+  version: string;
+  description: string;
+  maintenance: 'active' | 'maintenance' | 'archived';
+  dependencies: Partial<Record<Platform, string[]>>;
+  verification?: Partial<Record<Platform, Verification>>;
+};
+type Listing = (ListingBase & { url?: never }) | CommunityListing;
 type RegistryIndex = {
   items: {
     name: string;
+    dependencies?: string[];
     registryDependencies?: string[];
-    meta: { appStudio: { dependencies: Record<Platform, string[]> } };
+    meta: { appStudio: { dependencies?: Partial<Record<Platform, string[]>> } };
   }[];
+};
+
+const platformNames: Record<Platform, string> = {
+  web: 'Web',
+  ios: 'iOS',
+  android: 'Android',
+};
+const maintenanceLabels = {
+  active: 'Actively maintained',
+  maintenance: 'Maintenance only',
+  archived: 'Archived',
+};
+const verificationLabels = {
+  browser: 'Browser tested',
+  simulator: 'Simulator tested',
+  device: 'Physical device tested',
 };
 
 const official: Listing[] = Object.entries(pilot).map(([name, item]) => ({
@@ -31,15 +60,14 @@ const official: Listing[] = Object.entries(pilot).map(([name, item]) => ({
   category: item.category,
   author: 'App Studio',
   license: 'MIT',
-  maintenance: 'Maintained by App Studio',
-  verification: 'Pilot · device verification pending',
   platforms: ['web', 'ios', 'android'],
 }));
+const communityListings: CommunityListing[] = community;
 
 function registryDependencies(
   index: RegistryIndex,
   name: string,
-  platform: string
+  platform: Platform
 ) {
   const seen = new Set<string>();
   const required = new Set<string>();
@@ -47,28 +75,63 @@ function registryDependencies(
     const item = index.items.find((candidate) => candidate.name === id);
     if (!item || seen.has(id)) return;
     seen.add(id);
-    const dependencies = item.meta.appStudio.dependencies;
-    for (const value of platform
-      ? dependencies[platform as Platform]
-      : Object.values(dependencies).flat()) {
+    for (const value of [
+      ...(item.dependencies ?? []),
+      ...(item.meta.appStudio.dependencies?.[platform] ?? []),
+    ]) {
       required.add(value);
     }
     for (const dependency of item.registryDependencies ?? []) visit(dependency);
   }
   visit(name);
-  return [...required].sort();
+  return seen.has(name) ? [...required].sort() : undefined;
+}
+
+function CommunityEvidence({
+  item,
+  platform,
+}: {
+  item: CommunityListing;
+  platform: Platform;
+}) {
+  const check = item.verification?.[platform];
+  return (
+    <p>
+      {platformNames[platform]} ·{' '}
+      {check ? (
+        <>
+          {verificationLabels[check.kind]} · {check.environment} ·{' '}
+          <a href={check.evidence}>Test evidence</a>
+          {check.kind === 'device' && check.accessibilityEvidence && (
+            <>
+              {' · '}
+              <a href={check.accessibilityEvidence}>
+                {check.screenReader} evidence
+              </a>
+            </>
+          )}
+        </>
+      ) : (
+        'Verification pending'
+      )}
+    </p>
+  );
 }
 
 export default function RegistryDirectory() {
   const [query, setQuery] = useState('');
-  const [platform, setPlatform] = useState('');
+  const [platform, setPlatform] = useState<Platform | ''>('');
   const [index, setIndex] = useState<RegistryIndex>();
   const term = query.trim().toLowerCase();
   const matches = (item: Listing) =>
-    (!platform || item.platforms.includes(platform as Platform)) &&
-    [item.title, item.name, item.category, item.author].some((part) =>
-      part.toLowerCase().includes(term)
-    );
+    (!platform || item.platforms.includes(platform)) &&
+    [
+      item.title,
+      item.name,
+      item.category,
+      item.author,
+      item.url ? item.description : '',
+    ].some((part) => part.toLowerCase().includes(term));
 
   useEffect(() => {
     const abort = new AbortController();
@@ -86,24 +149,49 @@ export default function RegistryDirectory() {
     return (
       <div className="docs-component-grid">
         {visible.map((item) => {
-          const required =
-            item.dependencies ??
-            (!item.url && index
-              ? registryDependencies(index, item.name, platform)
-              : undefined);
-          const target = item.url ?? item.name;
+          const installPlatform =
+            platform ||
+            (item.platforms.includes('web') ? 'web' : item.platforms[0]);
+          const required = item.url
+            ? item.dependencies[installPlatform]
+            : index && registryDependencies(index, item.name, installPlatform);
+          const manifestURL = item.url
+            ? new URL(item.url).href
+            : `/registry/${item.name}.json`;
+          const target = item.url
+            ? "'" + manifestURL.replace(/'/g, "'\\''") + "'"
+            : item.name;
           return (
-            <article className="docs-component-card" key={target}>
+            <article
+              className="docs-component-card"
+              key={item.url ?? item.name}
+            >
               <span className="docs-card-category">{item.category}</span>
               <h3>{item.title}</h3>
               <p>
                 {item.author} · {item.license} · {item.platforms.join(', ')}
               </p>
+              {item.url ? (
+                <>
+                  <p>{item.description}</p>
+                  <p>
+                    {maintenanceLabels[item.maintenance]} · {item.version}
+                  </p>
+                  {(platform ? [platform] : item.platforms).map((value) => (
+                    <CommunityEvidence
+                      key={value}
+                      item={item}
+                      platform={value}
+                    />
+                  ))}
+                </>
+              ) : (
+                <p>
+                  Maintained by App Studio · Pilot · device verification pending
+                </p>
+              )}
               <p>
-                {item.maintenance} · {item.verification}
-              </p>
-              <p>
-                Dependencies ·{' '}
+                Dependencies for {platformNames[installPlatform]} ·{' '}
                 {required
                   ? ['app-studio', ...required].join(', ')
                   : 'See registry item'}
@@ -111,16 +199,16 @@ export default function RegistryDirectory() {
               <p>
                 <code>
                   npx @app-studio/cli add {target}
-                  {platform ? ' --platform ' + platform : ''}
+                  {platform || installPlatform !== 'web'
+                    ? ' --platform ' + installPlatform
+                    : ''}
                 </code>
               </p>
               <div>
                 {!item.url && (
                   <code>{'@app-studio/components/' + item.name}</code>
                 )}
-                <a href={item.url ?? `/registry/${item.name}.json`}>
-                  Source manifest
-                </a>
+                <a href={manifestURL}>Source manifest</a>
               </div>
             </article>
           );
@@ -151,7 +239,9 @@ export default function RegistryDirectory() {
           Platform{' '}
           <select
             value={platform}
-            onChange={(event) => setPlatform(event.target.value)}
+            onChange={(event) =>
+              setPlatform(event.target.value as Platform | '')
+            }
           >
             <option value="">All</option>
             <option value="web">Web</option>
@@ -166,12 +256,14 @@ export default function RegistryDirectory() {
       </section>
       <section aria-label="Community components">
         <h2>Community components</h2>
-        {community.length ? (
-          renderListings(community)
+        {communityListings.length ? (
+          renderListings(communityListings)
         ) : (
           <p>
             Have a registry to share?{' '}
-            <Link to="/docs/registry-guide">Submit it to the directory.</Link>
+            <Link to="/docs/registry-guide#submit-to-the-directory">
+              Submit it to the directory.
+            </Link>
           </p>
         )}
       </section>

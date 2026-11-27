@@ -79,6 +79,7 @@ function SignIn({ onSubmit }) {
       )}
       <Button
         disabled={pending}
+        accessibilityRole="button"
         accessibilityState={{ busy: pending, disabled: pending }}
         onPress={submit}
         icon={pending ? Spinner : undefined}
@@ -110,6 +111,7 @@ function SettingsPanel({
       <Text>Appearance</Text>
       <Button
         accessibilityLabel="Appearance"
+        accessibilityRole="combobox"
         accessibilityState={{ expanded: open }}
         onPress={() => setOpen(true)}
       >
@@ -150,6 +152,8 @@ function SettingsPanel({
       <Text>Notifications</Text>
       <Switch
         accessibilityLabel="Notifications"
+        accessibilityRole="switch"
+        accessibilityState={{ checked: notifications }}
         checked={notifications}
         onCheckedChange={onNotificationsChange}
       >

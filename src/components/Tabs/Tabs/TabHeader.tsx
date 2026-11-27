@@ -3,6 +3,8 @@ import { Element, Text, ViewProps } from 'app-studio';
 import { Tab } from './Tabs.type';
 
 export interface TabHeaderProps {
+  id: string;
+  controls?: string;
   /** The tab data */
   tab: Tab;
   /** Whether this tab is currently active */
@@ -23,6 +25,8 @@ export interface TabHeaderProps {
  */
 export const TabHeader: React.FC<TabHeaderProps> = React.memo(
   ({
+    id,
+    controls,
     tab,
     isActive,
     onClick,
@@ -59,13 +63,11 @@ export const TabHeader: React.FC<TabHeaderProps> = React.memo(
             strokeWidth: isActive ? 2.5 : 2,
           })
         : tab.icon;
+    const label = tab.title ?? tab.label;
 
     return (
       <Element
         as="div"
-        role="tab"
-        aria-selected={isActive}
-        tabIndex={isActive ? 0 : -1}
         display="flex"
         alignItems="center"
         justifyContent="center"
@@ -75,6 +77,11 @@ export const TabHeader: React.FC<TabHeaderProps> = React.memo(
         flexDirection={getFlexDirection()}
         gap={getGap()}
         onClick={onClick}
+        id={id}
+        role="tab"
+        aria-selected={isActive}
+        aria-controls={controls}
+        tabIndex={isActive ? 0 : -1}
         data-state={isActive ? 'active' : 'inactive'}
       >
         {/* 
@@ -90,16 +97,18 @@ export const TabHeader: React.FC<TabHeaderProps> = React.memo(
         {/* Grid wrapper to prevent layout shift when font weight changes */}
         <Element display="grid" alignItems="center" justifyContent="center">
           {/* Invisible bold text to reserve space */}
-          <Text
-            {...textStyles}
-            fontWeight="600"
-            visibility="hidden"
-            gridColumn="1"
-            gridRow="1"
-            aria-hidden="true"
-          >
-            {tab.title}
-          </Text>
+          {(typeof label === 'string' || typeof label === 'number') && (
+            <Text
+              {...textStyles}
+              fontWeight="600"
+              visibility="hidden"
+              gridColumn="1"
+              gridRow="1"
+              aria-hidden="true"
+            >
+              {label}
+            </Text>
+          )}
           {/* Visible text */}
           <Text
             {...textStyles}
@@ -107,7 +116,7 @@ export const TabHeader: React.FC<TabHeaderProps> = React.memo(
             gridColumn="1"
             gridRow="1"
           >
-            {tab.title}
+            {label}
           </Text>
         </Element>
       </Element>

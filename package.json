@@ -1,6 +1,6 @@
 {
   "name": "@app-studio/components",
-  "version": "0.12.0",
+  "version": "0.12.2",
   "main": "dist/web.cjs.js",
   "module": "dist/web.esm.mjs",
   "react-native": "dist/native/components/index.native.js",
@@ -402,6 +402,7 @@
     "analyze": "size-limit --why",
     "prerelease": "npm run build:package",
     "release": "release-it",
+    "prepack": "npm run build:registry",
     "postpublish": "npm run promote:latest",
     "promote:latest": "npm dist-tag add \"${npm_package_name}@${npm_package_version}\" latest && npm dist-tag ls \"${npm_package_name}\"",
     "bot-doc": "ts-node bot/index.ts",
@@ -424,11 +425,14 @@
     "build:package": "npm run typecheck && npm run build && npm run typecheck:native && npm run build:native && npm run check:native-entry && npm run build:registry && npm run bench:package",
     "check:native-entry": "node scripts/check-native-entry.mjs",
     "build:registry": "node scripts/build-registry.mjs",
-    "test:registry": "node --test scripts/registry.test.mjs scripts/compiler.test.mjs",
+    "check:community": "node scripts/check-community-registry.mjs",
+    "test:registry": "node --test scripts/registry.test.mjs scripts/community-registry.test.mjs scripts/compiler.test.mjs",
     "check:package": "node scripts/check-package.mjs",
     "bench:package": "node scripts/benchmark-package.mjs --check",
     "bench:styles": "node scripts/benchmark-styles.mjs",
-    "prepare:pilot-release": "node scripts/prepare-pilot-release.mjs"
+    "prepare:pilot-release": "node scripts/prepare-pilot-release.mjs",
+    "check:pilot-release": "node scripts/check-pilot-release.mjs",
+    "publish": "npm publish --tag latest --access public --ignore-scripts"
   },
   "eslintConfig": {
     "extends": [
@@ -498,7 +502,6 @@
     "commitlint": "^18.2.0",
     "compression": "^1.8.1",
     "css-loader": "^6.7.4",
-    "date-fns": "^2.30.0",
     "dotenv": "^16.4.5",
     "eslint": "^8.57.1",
     "eslint-plugin-import": "^2.27.5",

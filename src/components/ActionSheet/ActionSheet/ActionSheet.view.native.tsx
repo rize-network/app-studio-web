@@ -8,6 +8,7 @@ import {
   ScrollView,
   TouchableWithoutFeedback,
   useWindowDimensions,
+  type AccessibilityProps,
 } from 'react-native';
 import { Horizontal, Text, Vertical, View } from 'app-studio';
 import { TickIcon } from '../../Icon/FixedIcons';
@@ -18,6 +19,10 @@ import {
   ActionSheetItemSizes,
   ActionSheetTextSizes,
 } from './ActionSheet.style';
+
+const modalAccessibility: AccessibilityProps = {
+  accessibilityViewIsModal: true,
+};
 
 const getItemKey = (item: ActionSheetItem, index: number) =>
   item.id ?? item.value ?? `action-sheet-item-${index}`;
@@ -177,15 +182,19 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
       animationType={animationType}
       onRequestClose={handleClose}
     >
-      <TouchableWithoutFeedback onPress={handleBackdropPress}>
+      <TouchableWithoutFeedback
+        accessible={false}
+        onPress={handleBackdropPress}
+      >
         <View flex={1} backgroundColor="color-dark-50-360" {...views?.overlay}>
           <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             keyboardVerticalOffset={0}
             style={{ flex: 1, justifyContent: 'flex-end' }}
           >
-            <TouchableWithoutFeedback>
+            <TouchableWithoutFeedback accessible={false}>
               <Vertical
+                {...modalAccessibility}
                 width="100%"
                 maxHeight={resolvedMaxHeight as any}
                 backgroundColor="color-white"
@@ -280,9 +289,21 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
                           key={getItemKey(item, index)}
                           alignItems="center"
                           gap={12}
+                          accessible
+                          accessibilityRole="button"
+                          accessibilityLabel={
+                            typeof item.label === 'string'
+                              ? item.label
+                              : undefined
+                          }
+                          accessibilityState={{
+                            selected,
+                            disabled: Boolean(disabled),
+                          }}
                           opacity={disabled ? 0.5 : 1}
-                          onPress={() => handleItemPress(item)}
-                          onClick={() => handleItemPress(item)}
+                          onPress={
+                            disabled ? undefined : () => handleItemPress(item)
+                          }
                           {...ActionSheetItemSizes[size]}
                           {...views?.item}
                         >
@@ -350,8 +371,9 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
                       justifyContent="center"
                       borderRadius={14}
                       backgroundColor="color-gray-100"
+                      accessible
+                      accessibilityRole="button"
                       onPress={handleCancel}
-                      onClick={handleCancel}
                       {...views?.cancelButton}
                     >
                       <Text

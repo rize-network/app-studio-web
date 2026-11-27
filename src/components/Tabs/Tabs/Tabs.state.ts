@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Tab } from './Tabs.type';
 
+export const getTabId = (tab: Tab) => tab.value ?? tab.title;
+
 /**
  * Custom hook to manage the state of the active tab.
  * @param propTabs - The array of tab objects provided as props.
@@ -12,66 +14,36 @@ export const useTabsState = (
   defaultValue?: string | number,
   value?: string | number
 ) => {
-  // Helper to extract the identifier (value or title) from a tab
-  const getTabId = (tab: Tab) =>
-    tab.value !== undefined ? tab.value : tab.title;
-
-  // Find the initial tab based on defaultValue, or default to the first tab.
-  const findInitialTab = (): Tab | undefined => {
-    if (!propTabs || propTabs.length === 0) {
-      return undefined;
-    }
-    if (defaultValue !== undefined) {
-      const foundTab = propTabs.find((tab) => getTabId(tab) === defaultValue);
-      if (foundTab) {
-        return foundTab;
-      }
-    }
-    return propTabs[0];
-  };
-
-  const [internalActiveTab, setInternalActiveTab] = useState<Tab | undefined>(
-    findInitialTab()
-  );
-
-  // Determine the effective active tab
-  // In controlled mode (value provided), find the tab matching value.
-  // In uncontrolled mode, use internal state.
+  const initialTab =
+    (defaultValue === undefined
+      ? undefined
+      : propTabs.find((tab) => getTabId(tab) === defaultValue)) ?? propTabs[0];
+  const [selection, setSelection] = useState(() => ({
+    defaultValue,
+    id: initialTab && getTabId(initialTab),
+  }));
   const activeTab =
     value !== undefined
       ? propTabs.find((tab) => getTabId(tab) === value)
-      : internalActiveTab;
+      : (selection.defaultValue === defaultValue
+          ? propTabs.find((tab) => getTabId(tab) === selection.id)
+          : undefined) ?? initialTab;
+  const activeId = activeTab && getTabId(activeTab);
+
+  useEffect(() => {
+    if (
+      value === undefined &&
+      (selection.id !== activeId || selection.defaultValue !== defaultValue)
+    ) {
+      setSelection({ defaultValue, id: activeId });
+    }
+  }, [activeId, defaultValue, selection, value]);
 
   const setActiveTab = (tab: Tab) => {
-    // Only update internal state if uncontrolled
     if (value === undefined) {
-      setInternalActiveTab(tab);
+      setSelection({ defaultValue, id: getTabId(tab) });
     }
   };
-
-  // Effect to update internal active tab if defaultValue changes or tabs change
-  useEffect(() => {
-    if (value !== undefined) return; // Skip logic if controlled
-
-    const newInitialTab = findInitialTab();
-    const currentActiveTabStillValid =
-      internalActiveTab &&
-      propTabs.some((t) => getTabId(t) === getTabId(internalActiveTab));
-
-    // If current tab is invalid, or if defaultValue changed and suggests a different tab
-    // (Note: The original logic forced reset on defaultValue change, we keep that behavior)
-    if (
-      newInitialTab &&
-      (!currentActiveTabStillValid ||
-        (defaultValue !== undefined &&
-          internalActiveTab &&
-          getTabId(internalActiveTab) !== defaultValue))
-    ) {
-      setInternalActiveTab(newInitialTab);
-    } else if (!newInitialTab && internalActiveTab) {
-      setInternalActiveTab(undefined);
-    }
-  }, [propTabs, defaultValue]); // Remove internalActiveTab dependency to avoid loops, though it shouldn't cause one if guarded
 
   return {
     activeTab,
@@ -92,7 +64,7 @@ export const useTabsCompoundState = (
   onValueChange?: (value: string | number) => void
 ) => {
   const [internalValue, setInternalValue] = useState<string | number | null>(
-    defaultValue || null
+    defaultValue ?? null
   );
 
   // Use controlled value if provided, otherwise use internal state

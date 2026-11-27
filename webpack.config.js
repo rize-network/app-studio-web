@@ -10,7 +10,6 @@ module.exports = {
     'app-studio': 'appStudio',
     'react-router-dom': 'reactRouterDom',
     contrast: 'contrast',
-    'date-fns/format': 'format',
     formik: 'formik',
     zustand: 'zustand',
   },

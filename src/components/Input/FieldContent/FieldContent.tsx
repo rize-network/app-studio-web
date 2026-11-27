@@ -13,6 +13,7 @@ import { fieldSizeProps } from '../fieldSizes';
 import { Horizontal } from 'app-studio';
 
 import { ContentProps } from './FieldContent/FieldContent.props';
+import { mergeDesignSystemViews } from 'src/design-system/theme';
 
 export const FieldContent: React.FC<ContentProps> = ({
   label,
@@ -29,6 +30,7 @@ export const FieldContent: React.FC<ContentProps> = ({
   isDisabled = false,
   isReadOnly = false,
   views = { pickerBox: {} },
+  themeContainer,
   ...props
 }) => {
   const { themeMode } = useTheme();
@@ -41,6 +43,23 @@ export const FieldContent: React.FC<ContentProps> = ({
     : isInteractive
     ? 'theme-primary'
     : 'color-gray-200';
+  const variantStyle = InputVariants[variant];
+  let container = views?.container;
+  if (themeContainer) {
+    const { borderRadius, ...style } = variantStyle ?? {};
+    const decoration =
+      variant === 'none'
+        ? { borderWidth: 0, backgroundColor: 'transparent' }
+        : {
+            ...style,
+            borderColor: error || isInteractive ? color : style.borderColor,
+          };
+    container = mergeDesignSystemViews(
+      { container: themeContainer },
+      { container: decoration },
+      { container }
+    ).container;
+  }
 
   return (
     <Horizontal
@@ -61,6 +80,7 @@ export const FieldContent: React.FC<ContentProps> = ({
       fontSize={Typography.fontSizes[size]}
       cursor={isDisabled ? 'not-allowed' : isReadOnly ? 'auto' : 'text'}
       opacity={isDisabled ? 0.7 : 1}
+      _focusWithin={{ outline: '2px solid theme-primary', outlineOffset: 2 }}
       transition="border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease"
       // Sizing belongs to the shell, not to each field: without it every field
       // rendered at roughly `md` height whatever size was asked for. Placed
@@ -68,8 +88,8 @@ export const FieldContent: React.FC<ContentProps> = ({
       {...fieldSizeProps(size)}
       {...(typeof shadow === 'object' && shadow !== null ? shadow : {})}
       {...Shapes[shape]}
-      {...InputVariants[variant]}
-      {...views?.container}
+      {...(!themeContainer && variantStyle)}
+      {...container}
       {...props}
     >
       {children}

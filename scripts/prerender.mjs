@@ -3,6 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import assert from 'node:assert/strict';
 import { pageMarkdown, writeAiDocuments } from './ai-docs.mjs';
+import { writeBenchmarkArtifacts } from './benchmark-docs.mjs';
 import { load } from 'cheerio';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,6 +50,7 @@ writeAiDocuments({
   output: resolve(root, 'build'),
   markdownPath,
 });
+writeBenchmarkArtifacts(root, resolve(root, 'build'));
 writeFileSync(
   resolve(root, 'build/sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${publicPaths

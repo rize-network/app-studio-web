@@ -96,6 +96,7 @@ export interface TextFieldProps
 }
 // The TextFieldViewProps interface extends TextFieldProps and adds props specific to the view-layer customization of the component.
 export interface TextFieldViewProps extends TextFieldProps {
+  themeContainer?: ViewProps;
   // Optional property to give hints to the user about how to fill in the TextField.
   hint?: string;
   // Optional function that allows changing the hint text.

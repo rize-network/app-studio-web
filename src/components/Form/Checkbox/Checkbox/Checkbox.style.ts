@@ -85,18 +85,9 @@ export const StateStyles = {
     },
   },
   focus: {
-    selected: {
-      outline: 'none',
-      boxShadow: '0 0 0 2px white, 0 0 0 4px theme-primary',
-    },
-    unselected: {
-      outline: 'none',
-      boxShadow: '0 0 0 2px white, 0 0 0 4px theme-primary',
-    },
-    indeterminate: {
-      outline: 'none',
-      boxShadow: '0 0 0 2px white, 0 0 0 4px theme-primary',
-    },
+    outline: '2px solid theme-primary',
+    outlineOffset: 2,
+    boxShadow: '0 0 0 2px color-white',
   },
   disabled: {
     selected: {

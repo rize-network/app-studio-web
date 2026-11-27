@@ -5,14 +5,14 @@ import { ButtonElement } from './Button/Button.element';
 // Importing TypeScript type for button properties to ensure the component receives the correct props.
 import ButtonView from './Button/Button.view';
 import { useHover } from 'app-studio';
-import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
+import { useDesignSystemComponentLayers } from 'src/design-system/theme';
 // Forwards `ref` to the rendered button (web) or its underlying view (native),
 // sharing the node with the hover tracker.
 export const createButton = (
   linkComponent?: React.ComponentType<LinkProps>
 ) => {
   const ButtonComponent = React.forwardRef<ButtonElement, ButtonProps>(
-    (props: any, ref) => {
+    (props, ref) => {
       const [hoverRef, hover] = useHover();
       const setRef = React.useCallback(
         (node: ButtonElement | null) => {
@@ -26,7 +26,10 @@ export const createButton = (
         },
         [hoverRef, ref]
       );
-      const mergedProps = useMergedDesignSystemComponentProps('button', props);
+      const { props: mergedProps, themeViews } = useDesignSystemComponentLayers(
+        'button',
+        props
+      );
 
       // Provenance-aware content color: only THIS instance can declare an
       // explicit content color — via `textColor`, or by passing the CSS-meaning
@@ -46,6 +49,7 @@ export const createButton = (
           ref={setRef}
           isHovered={hover}
           {...mergedProps}
+          themeViews={themeViews}
           explicitTextColor={explicitTextColor}
           linkComponent={linkComponent}
         />

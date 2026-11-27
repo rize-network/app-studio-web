@@ -2,7 +2,7 @@ import React from 'react';
 import renderer from './actRenderer.test-utils';
 import { Avatar } from 'src/components';
 
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 afterEach(() => {
   cleanup();
@@ -31,6 +31,19 @@ test('applies the correct CSS properties', () => {
     borderWidth: '1px',
     borderStyle: 'solid',
   });
+});
+
+test('shows the fallback after a failed image and renders again for a new source', () => {
+  const { container, rerender } = render(
+    <Avatar src="/missing.png" fallback="AS" />
+  );
+  const firstImage = container.querySelector('img');
+  expect(firstImage).toHaveAttribute('src', '/missing.png');
+  fireEvent.error(firstImage!);
+  expect(screen.getByText('AS')).toBeVisible();
+  rerender(<Avatar src="/recover.png" fallback="AS" />);
+  expect(container.querySelector('img')).toHaveAttribute('src', '/recover.png');
+  expect(screen.queryByText('AS')).not.toBeInTheDocument();
 });
 
 test('Avatar to match snapshot', () => {

@@ -1,13 +1,14 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cp, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import semver from 'semver';
 
 const version = process.argv[2];
-if (!version || !semver.valid(version) || !semver.prerelease(version)) {
-  throw new Error('Pass a prerelease version, for example 0.12.0-rc.1.');
+if (!version || !semver.valid(version)) {
+  throw new Error('Pass a version, for example 0.12.0 or 0.12.0-rc.1.');
 }
+const tag = semver.prerelease(version) ? 'next' : 'latest';
 
 const root = resolve('.');
 const output = resolve('cache', 'pilot-release');
@@ -61,7 +62,7 @@ await writeFile(
     {
       ...manifest,
       version,
-      publishConfig: { ...manifest.publishConfig, tag: 'next' },
+      publishConfig: { ...manifest.publishConfig, tag },
     },
     null,
     2
@@ -81,6 +82,17 @@ await cp(join(staging, 'dist/registry'), join(directory, 'registry'), {
 });
 
 const archives = [pack(staging), pack(resolve('packages/cli'))];
+const engineArchive = process.env.APP_STUDIO_ENGINE_ARCHIVE;
+if (engineArchive) {
+  const name = basename(engineArchive);
+  if (!/^app-studio-[\w.-]+\.tgz$/.test(name))
+    throw new Error('Pass a packed app-studio engine archive (.tgz).');
+  await cp(engineArchive, join(directory, name), {
+    force: false,
+    errorOnExist: true,
+  });
+  archives.unshift(name);
+}
 const hashes = [];
 for (const name of archives) {
   const content = await readFile(join(directory, name));

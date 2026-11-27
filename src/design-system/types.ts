@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 export type DesignSystemAppearance = 'light' | 'dark';
+export type DesignSystemStylePrecedence = 'standard' | 'legacy';
 
 /** Augment this interface from the package's theme entry to register your components. */
 export interface DesignSystemComponentRegistry {}
@@ -116,15 +117,7 @@ export interface DesignSystemTokens {
 }
 
 export interface DesignSystemComponentConfig extends Record<string, any> {
-  /**
-   * Per-slot style defaults applied ABOVE the component's variant styles.
-   * Contract: shape + typography only (radius, font, letterSpacing, casing…).
-   * Never put colors here for variant-driven components (Button): a
-   * `views.container.backgroundColor` flattens ghost/outline/subtle into
-   * solid blocks. Colors go through the top-level `color`/`textColor` keys,
-   * or `config.variants.<variant>` for per-variant overrides (merged UNDER
-   * each variant's own styles).
-   */
+  /** Per-slot defaults. Standard precedence applies the selected variant on top. */
   views?: Record<string, DesignSystemViewProps>;
   config?: Record<string, any>;
 }
@@ -178,6 +171,7 @@ export interface DesignSystemContextValue {
   config?: DesignSystemConfig;
   configId?: string;
   isEnabled: boolean;
+  stylePrecedence?: DesignSystemStylePrecedence;
 }
 
 export interface DesignSystemScopeProps {

@@ -12,10 +12,12 @@ export interface DesignSystemProviderProps extends ThemeProviderProps {
 export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
   config,
   configId,
+  stylePrecedence = 'legacy',
   ...props
 }) => (
   <ThemeProvider
     {...props}
+    stylePrecedence={stylePrecedence}
     config={config ?? designSystemConfigs[configId as DesignSystemConfigId]}
   />
 );
@@ -23,5 +25,6 @@ export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
 export {
   useDesignSystem,
   useDesignSystemComponentProps,
+  useDesignSystemComponentLayers,
   useMergedDesignSystemComponentProps,
 } from './theme';

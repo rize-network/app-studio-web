@@ -438,6 +438,7 @@ const SelectView: React.FC<SelectViewProps> = ({
   size = 'md',
   shape = 'default',
   variant = 'default',
+  themeContainer,
   views = {
     text: {},
     icon: {},
@@ -682,6 +683,7 @@ const SelectView: React.FC<SelectViewProps> = ({
         views={views}
         shadow={shadow}
         variant={variant}
+        themeContainer={themeContainer}
         value={value}
         color={'theme-primary'}
         isHovered={isHovered}

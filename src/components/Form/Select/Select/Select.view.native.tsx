@@ -132,6 +132,7 @@ const SelectView: React.FC<SelectViewProps> = ({
   size = 'md',
   shape = 'default',
   variant = 'default',
+  themeContainer,
   views = {
     text: {},
     icon: {},
@@ -188,15 +189,21 @@ const SelectView: React.FC<SelectViewProps> = ({
 
   const showLabel = !!label;
   const layoutViews = withoutFieldShellView(views);
+  const canOpen = !isDisabled && !isReadOnly && options.length > 0;
+  const selectedText = (Array.isArray(value) ? value : [value])
+    .filter((selected) => selected !== '')
+    .map(
+      (selected) =>
+        options.find((option) => option.value === selected)?.label ?? selected
+    )
+    .join(', ');
 
   return (
     <FieldContainer
       width="100%"
-      id={id}
       helperText={helperText}
       error={error}
       views={layoutViews}
-      onPress={handlePressTrigger}
     >
       <FieldContent
         label={label}
@@ -206,6 +213,7 @@ const SelectView: React.FC<SelectViewProps> = ({
         views={views}
         shadow={shadow}
         variant={variant}
+        themeContainer={themeContainer}
         value={value}
         color={'theme-primary'}
         isHovered={isHovered}
@@ -219,10 +227,31 @@ const SelectView: React.FC<SelectViewProps> = ({
         paddingLeft={fieldSizeStyles[size].shellPaddingX}
         paddingRight={fieldSizeStyles[size].shellPaddingX}
         {...(views as any)?.content}
+        onPress={canOpen ? handlePressTrigger : undefined}
+        nativeID={props.nativeID ?? id}
+        testID={props.testID}
+        accessible
+        accessibilityRole="combobox"
+        accessibilityLabel={
+          props.accessibilityLabel ??
+          props['aria-label'] ??
+          label ??
+          placeholder
+        }
+        accessibilityState={{ expanded: !hide, disabled: !canOpen }}
+        accessibilityValue={{ text: selectedText || placeholder }}
       >
         <FieldWrapper>
           {showLabel && (
-            <FieldLabel error={error} views={{ label: views?.label }}>
+            <FieldLabel
+              error={error}
+              views={{
+                label: {
+                  color: error ? 'theme-error' : 'theme-text',
+                  ...views?.label,
+                },
+              }}
+            >
               {label}
             </FieldLabel>
           )}

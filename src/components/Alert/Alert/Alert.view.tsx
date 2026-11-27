@@ -9,10 +9,16 @@ import { View, useTheme } from 'app-studio';
 import { Text } from 'app-studio';
 import { Vertical } from 'app-studio';
 import { Horizontal } from 'app-studio';
-import { WarningIcon, InfoIcon, ErrorIcon, SuccessIcon } from '../../Icon/FixedIcons';
+import {
+  WarningIcon,
+  InfoIcon,
+  ErrorIcon,
+  SuccessIcon,
+} from '../../Icon/FixedIcons';
 import { AlertProps } from './Alert.props';
 import { getThemes } from './Alert.style';
 import { Variant } from './Alert.type';
+import { mergeDesignSystemViews } from 'src/design-system/theme';
 
 const defaultRoles: Record<Variant, AlertProps['role']> = {
   default: 'alert',
@@ -29,21 +35,35 @@ export const AlertView = React.memo(
   ({
     icon,
     title = '',
-    views,
+    views: instanceViews,
+    themeViews,
     description = '',
     variant = 'default',
     themeMode: elementMode,
     children,
     ...props
-  }: AlertProps) => {
+  }: AlertProps & { themeViews?: AlertProps['views'] }) => {
     const { themeMode } = useTheme();
     const currentThemeMode = elementMode || themeMode;
     const themes = useMemo(
       () => getThemes(currentThemeMode),
       [currentThemeMode]
     );
+    const palette = themes[variant];
+    const views = themeViews
+      ? mergeDesignSystemViews(
+          themeViews,
+          {
+            container: palette.container,
+            title: palette.content,
+            description: palette.content,
+            icon: palette.icon,
+          },
+          instanceViews
+        )
+      : instanceViews;
     // The icon's colour, from the theme: set on its wrapper (below), which the SVG inherits.
-    const iconColor = views?.icon?.color ?? themes[variant].icon.color;
+    const iconColor = views?.icon?.color ?? palette.icon.color;
     // Select the appropriate icon based on the variant
     const getIcon = () => {
       if (icon) return icon;
@@ -80,9 +100,9 @@ export const AlertView = React.memo(
         borderRadius="8px" // Consistent with design system (rounded-md)
         borderWidth="1px"
         borderStyle="solid"
-        borderColor={themes[variant].container.borderColor}
-        backgroundColor={themes[variant].container.backgroundColor}
-        boxShadow={themes[variant].container.boxShadow}
+        borderColor={palette.container.borderColor}
+        backgroundColor={palette.container.backgroundColor}
+        boxShadow={palette.container.boxShadow}
         // Animation
         transition="background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease"
         // Apply custom container styles and any other props
@@ -106,7 +126,7 @@ export const AlertView = React.memo(
               fontSize="14px"
               fontWeight="600"
               lineHeight="20px"
-              color={themes[variant].content.color}
+              color={palette.content.color}
               {...views?.title}
             >
               {title}
@@ -116,7 +136,7 @@ export const AlertView = React.memo(
             fontSize="12px"
             fontWeight="400"
             lineHeight="16px"
-            color={themes[variant].content.color}
+            color={palette.content.color}
             {...views?.description}
           >
             {description || children}

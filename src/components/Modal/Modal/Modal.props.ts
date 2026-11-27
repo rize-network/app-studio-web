@@ -87,6 +87,8 @@ export interface HeaderProps extends Omit<ViewProps, 'size'> {
   // Size of the close button icon; alias of `iconSize` (wins when both are
   // provided).
   buttonSize?: Size;
+  /** Accessible name for the header close button. */
+  closeButtonLabel?: string;
   // Optional variant override forwarded by callers (tests/examples).
   variant?: string;
   // Callback function triggered when the header's close button is activated.

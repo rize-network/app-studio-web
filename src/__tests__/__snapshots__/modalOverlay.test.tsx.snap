@@ -2,7 +2,7 @@
 
 exports[`Modal Overlay to match snapshot 1`] = `
 <div
-  className="wh-100 ht-100 pn-fixed tp-0px lt-0px wh-100 ht-100 zix-1000 vy-visible oy-1 tn-opacity-0p2s-ease-visibility-0p2s-ease dy-flex jct-center ais-center cror-pointer"
+  className="wh-100 ht-100 pn-fixed tp-0px lt-0px wh-100 ht-100 zix-1000 vy-visible oy-1 pes-auto tn-opacity-0p2s-ease dy-flex jct-center ais-center cror-pointer"
   onClick={[Function]}
   ref={[Function]}
 >

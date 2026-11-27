@@ -1,4 +1,10 @@
-import React, { createContext, ReactNode, useContext, useMemo } from 'react';
+import React, {
+  Context,
+  createContext,
+  ReactNode,
+  useContext,
+  useMemo,
+} from 'react';
 import { ThemeProvider, useTheme } from 'app-studio';
 import defaultConfig from './configs/default.json';
 import { DesignSystemScope } from './DesignSystemScope';
@@ -8,15 +14,37 @@ import {
   DesignSystemComponentName,
   DesignSystemConfig,
   DesignSystemContextValue,
+  DesignSystemStylePrecedence,
 } from './types';
 import {
   getDesignSystemComponentProps,
+  mergeComponentDefaults,
   mergeDesignSystemComponentProps,
 } from './utils';
 
-const DesignSystemContext = createContext<DesignSystemContextValue>({
-  isEnabled: false,
-});
+const contextKey = Symbol.for(
+  '@app-studio/components/design-system-context/v1'
+);
+
+function getDesignSystemContext() {
+  // A copied theme and the npm entry can coexist in one React tree. Share the
+  // context for that React runtime. Provider values still live in the tree.
+  const scope = globalThis as typeof globalThis & {
+    [contextKey]?: WeakMap<
+      typeof createContext,
+      Context<DesignSystemContextValue>
+    >;
+  };
+  const contexts = (scope[contextKey] ??= new WeakMap());
+  const existing = contexts.get(createContext);
+  if (existing) return existing;
+
+  const context = createContext<DesignSystemContextValue>({ isEnabled: false });
+  contexts.set(createContext, context);
+  return context;
+}
+
+const DesignSystemContext = getDesignSystemContext();
 
 export interface DesignSystemProviderProps {
   children: ReactNode;
@@ -37,6 +65,8 @@ export interface DesignSystemProviderProps {
    * config's `theme` is applied through a nested ThemeProvider.
    */
   inheritTheme?: boolean;
+  /** Standard precedence applies theme defaults, then variant styles, then instance overrides. */
+  stylePrecedence?: DesignSystemStylePrecedence;
 }
 
 export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
@@ -45,6 +75,7 @@ export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
   mode,
   targetWindow,
   inheritTheme = false,
+  stylePrecedence = 'standard',
 }) => {
   const resolvedConfig = config ?? (defaultConfig as DesignSystemConfig);
 
@@ -55,14 +86,24 @@ export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
   const { themeMode } = useTheme();
   const effectiveMode: DesignSystemAppearance =
     mode ?? themeMode ?? resolvedConfig.metadata.defaultAppearance;
+  const theme = useMemo(
+    () => ({ ...resolvedConfig.theme }),
+    [resolvedConfig.theme]
+  );
+  const themeOptions = {
+    mode: effectiveMode,
+    targetWindow,
+    transparentWrapper: true,
+  };
 
   const value = useMemo(
     () => ({
       config: resolvedConfig,
       configId: resolvedConfig.metadata.id,
       isEnabled: true,
+      stylePrecedence,
     }),
-    [resolvedConfig]
+    [resolvedConfig, stylePrecedence]
   );
 
   // Delegate token resolution to app-studio's ThemeProvider: it emits
@@ -89,14 +130,7 @@ export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
 
   return (
     <DesignSystemContext.Provider value={value}>
-      {/* No cast: app-studio's `theme` prop accepts ThemeSlots, which
-          DesignSystemTheme satisfies structurally. */}
-      <ThemeProvider
-        theme={resolvedConfig.theme}
-        mode={effectiveMode}
-        targetWindow={targetWindow}
-        transparentWrapper
-      >
+      <ThemeProvider theme={theme} {...themeOptions}>
         {scoped}
       </ThemeProvider>
     </DesignSystemContext.Provider>
@@ -110,10 +144,11 @@ export const useDesignSystemComponentProps = <
 >(
   componentName: Name
 ): DesignSystemComponentConfigFor<Name> => {
-  const { config } = useDesignSystem();
+  const { config, stylePrecedence } = useDesignSystem();
   return getDesignSystemComponentProps(
     componentName,
-    config
+    config,
+    stylePrecedence
   ) as DesignSystemComponentConfigFor<Name>;
 };
 
@@ -126,6 +161,29 @@ export const useMergedDesignSystemComponentProps = <
   const { config } = useDesignSystem();
   return mergeDesignSystemComponentProps(componentName, props, config);
 };
+
+/** Keep theme views separate until the component knows which variant to apply. */
+export function useDesignSystemComponentLayers<
+  T extends { views?: Record<string, any> }
+>(
+  componentName: DesignSystemComponentName,
+  props: T
+): { props: T; themeViews?: T['views'] } {
+  const { config, stylePrecedence } = useDesignSystem();
+  const defaults = getDesignSystemComponentProps(
+    componentName,
+    config,
+    stylePrecedence
+  );
+  if (stylePrecedence !== 'standard') {
+    return { props: mergeComponentDefaults(defaults, props) };
+  }
+  const { views, ...otherDefaults } = defaults;
+  return {
+    props: mergeComponentDefaults(otherDefaults, props),
+    themeViews: (views ?? {}) as T['views'],
+  };
+}
 
 export * from './types';
 export * from './utils';

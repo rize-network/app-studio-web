@@ -6,7 +6,7 @@
 //   node scripts/check-native-entry.mjs [entry ...]
 //
 // Default entry: dist/native/components/index.native.js (the package's
-// `react-native` root). Components that need more (zustand, formik, date-fns,
+// `react-native` root). Components that need more (zustand, formik,
 // react-dom, react-router-dom…) are only reachable through their explicit
 // `@app-studio/components/native/<Name>` subpaths.
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -31,7 +31,11 @@ const slimEntries = [
 ];
 const entries = process.argv.slice(2);
 if (entries.length === 0)
-  entries.push('dist/native/components/index.native.js', ...slimEntries);
+  entries.push(
+    'dist/native/components/index.native.js',
+    'dist/native/components/Form/DatePicker/DatePicker.js',
+    ...slimEntries
+  );
 
 // `from '…'`, a side-effect `import '…'` at line start, `import('…')`, `require('…')`.
 const SPECIFIER =

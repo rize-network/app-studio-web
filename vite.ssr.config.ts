@@ -21,7 +21,7 @@ export default defineConfig({
     },
   },
   ssr: {
-    noExternal: ['app-studio', 'react-router-dom', 'date-fns'],
+    noExternal: ['app-studio', 'react-router-dom'],
   },
   build: {
     ssr: 'src/entry-hero.tsx',

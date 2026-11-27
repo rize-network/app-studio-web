@@ -15,6 +15,10 @@ export interface TabsProps {
   onTabChange?: (activeTab: Tab) => void;
   /** Optional styles object to customize the appearance of the tabs container, headers, text, and content area. */
   views?: TabsStyles;
+  /** Accessible name for the data-driven tab list. */
+  'aria-label'?: string;
+  /** ID of the element naming the data-driven tab list. */
+  'aria-labelledby'?: string;
   /** Visual presentation style for the tab list. */
   variant?: TabsVariant;
   /** Optional position of the icon relative to the text in tab headers. */
@@ -63,6 +67,10 @@ export interface TabsProps {
  * These props are derived or passed down from the main Tabs component.
  */
 export interface TabsViewProps {
+  id: string;
+  themeViews?: TabsStyles;
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
   variant?: TabsVariant;
   iconPosition?: 'left' | 'right' | 'bottom' | 'top'; // Added iconPosition prop
   /** The original array of tab objects. */
@@ -89,6 +97,8 @@ export interface TabsViewProps {
  * Props for TabsList compound component
  */
 export interface TabsListProps {
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
   /** Children (TabsTrigger components) */
   children: React.ReactNode;
   /** Custom styles for the list container */

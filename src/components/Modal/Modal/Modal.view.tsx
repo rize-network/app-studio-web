@@ -115,7 +115,12 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
         onClick={handleClick}
         visibility={isOpen ? 'visible' : 'hidden'}
         opacity={isOpen ? 1 : 0}
-        transition="opacity 0.2s ease, visibility 0.2s ease"
+        pointerEvents={isOpen ? 'auto' : 'none'}
+        transition={
+          isOpen
+            ? 'opacity 0.2s ease'
+            : 'opacity 0.2s ease, visibility 0s linear 0.2s'
+        }
         {...views?.container}
       >
         <Element
@@ -201,18 +206,30 @@ export const ModalHeader: React.FC<HeaderProps> = React.memo(
     iconSize = 'md',
     buttonSize,
     buttonPosition = 'right',
+    closeButtonLabel = 'Close dialog',
     views,
     onClose: onCloseProp,
     ...props
   }) => {
     const onClose = onCloseProp ? onCloseProp : hideModal;
     const buttonIcon = (
-      <View onClick={() => onClose()}>
+      <Element
+        as="button"
+        type="button"
+        aria-label={closeButtonLabel}
+        display="inline-flex"
+        alignItems="center"
+        justifyContent="center"
+        padding={4}
+        border={0}
+        backgroundColor="transparent"
+        onClick={() => onClose()}
+      >
         <CloseIcon
           widthHeight={HeaderIconSizes[buttonSize ?? iconSize]}
           color={buttonColor}
         />
-      </View>
+      </Element>
     );
     return (
       <Horizontal

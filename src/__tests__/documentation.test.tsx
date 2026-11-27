@@ -38,6 +38,33 @@ import {
   playgroundPreviewCode,
 } from 'src/pages/docs/components/playground.utils';
 
+vi.mock('../../registry/community.json', () => ({
+  default: [
+    {
+      name: 'status-label',
+      title: 'Status label',
+      description: 'Show account status next to a profile.',
+      category: 'Feedback',
+      author: 'Example maintainer',
+      version: '1.0.0',
+      license: 'MIT',
+      maintenance: 'active',
+      url: 'https://components.example.com/r/status-label.json?version=1&channel=stable',
+      platforms: ['ios', 'android'],
+      dependencies: { ios: [], android: ['react-native-svg@>=13'] },
+      verification: {
+        ios: {
+          kind: 'device',
+          environment: 'iPhone 14 Pro, iOS 27',
+          evidence: 'https://components.example.com/qa/ios',
+          screenReader: 'VoiceOver',
+          accessibilityEvidence: 'https://components.example.com/qa/voiceover',
+        },
+      },
+    },
+  ],
+}));
+
 beforeEach(() => {
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 });
@@ -701,5 +728,40 @@ test('registry search matches usage and links to the platform install command', 
   );
   expect(
     screen.queryByRole('heading', { name: 'Button' })
+  ).not.toBeInTheDocument();
+});
+
+test('community listings use a supported install platform and display evidence by platform', () => {
+  vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Offline'));
+  show('/docs/registry');
+  fireEvent.change(screen.getByRole('textbox', { name: 'Search registry' }), {
+    target: { value: 'next to a profile' },
+  });
+  const section = within(
+    screen.getByRole('region', { name: 'Community components' })
+  );
+  const url =
+    'https://components.example.com/r/status-label.json?version=1&channel=stable';
+  expect(
+    section.getByText(`npx @app-studio/cli add '${url}' --platform ios`)
+  ).toBeInTheDocument();
+  expect(
+    section.getByRole('link', { name: 'VoiceOver evidence' })
+  ).toHaveAttribute('href', 'https://components.example.com/qa/voiceover');
+  expect(
+    section.getByText(/Android · Verification pending/)
+  ).toBeInTheDocument();
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Platform' }), {
+    target: { value: 'android' },
+  });
+  expect(
+    section.getByText(`npx @app-studio/cli add '${url}' --platform android`)
+  ).toBeInTheDocument();
+  expect(
+    section.getByText(/Dependencies for Android · app-studio, react-native-svg/)
+  ).toBeInTheDocument();
+  expect(
+    section.queryByRole('link', { name: 'VoiceOver evidence' })
   ).not.toBeInTheDocument();
 });

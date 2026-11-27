@@ -17,6 +17,33 @@ test('exposes a real checkbox input with an accessible name', () => {
   fireEvent.click(input);
   expect(onChange).toHaveBeenCalledWith(true);
   expect(input).toBeChecked();
+  fireEvent.click(input);
+  expect(onChange).toHaveBeenLastCalledWith(false);
+  expect(input).not.toBeChecked();
+});
+
+test('controlled selection follows the supplied value even when activation requests a change', () => {
+  const onValueChange = vi.fn();
+  const { rerender } = render(
+    <Checkbox
+      label="Updates"
+      isChecked={false}
+      defaultIsSelected
+      onValueChange={onValueChange}
+    />
+  );
+  const checkbox = screen.getByRole('checkbox', { name: 'Updates' });
+  expect(checkbox).not.toBeChecked();
+  fireEvent.click(checkbox);
+  expect(onValueChange).toHaveBeenLastCalledWith(true);
+  expect(checkbox).not.toBeChecked();
+  rerender(
+    <Checkbox label="Updates" isChecked onValueChange={onValueChange} />
+  );
+  expect(checkbox).toBeChecked();
+  fireEvent.click(checkbox);
+  expect(onValueChange).toHaveBeenLastCalledWith(false);
+  expect(checkbox).toBeChecked();
 });
 
 test('indeterminate state is exposed as mixed', () => {

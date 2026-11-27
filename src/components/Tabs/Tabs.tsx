@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { TabsProps } from './Tabs/Tabs.props';
-import { useTabsState, useTabsCompoundState } from './Tabs/Tabs.state';
+import {
+  getTabId,
+  useTabsState,
+  useTabsCompoundState,
+} from './Tabs/Tabs.state';
 import {
   TabsView,
   TabsContext,
@@ -9,14 +13,18 @@ import {
   TabsContent,
 } from './Tabs/Tabs.view';
 import { Tab } from './Tabs/Tabs.type'; // Import Tab type
-import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
+import { useDesignSystemComponentLayers } from 'src/design-system/theme';
 
 /**
  * Tabs component allows users to navigate between different sections of content.
  * Supports both data-driven approach (with tabs prop) and compound component pattern.
  */
 const TabsComponent: React.FC<TabsProps> = (props) => {
-  const mergedProps = useMergedDesignSystemComponentProps('tabs', props);
+  const id = useId();
+  const { props: mergedProps, themeViews } = useDesignSystemComponentLayers(
+    'tabs',
+    props
+  );
   const {
     tabs,
     views,
@@ -30,6 +38,8 @@ const TabsComponent: React.FC<TabsProps> = (props) => {
     value,
     onValueChange,
     children,
+    'aria-label': label,
+    'aria-labelledby': labelledBy,
   } = mergedProps;
   // For compound component pattern
   const compoundState = useTabsCompoundState(
@@ -44,7 +54,9 @@ const TabsComponent: React.FC<TabsProps> = (props) => {
   // If using compound component pattern (children provided)
   if (children) {
     return (
-      <TabsContext.Provider value={{ ...compoundState, variant }}>
+      <TabsContext.Provider
+        value={{ ...compoundState, variant, id, views, themeViews }}
+      >
         {children}
       </TabsContext.Provider>
     );
@@ -54,8 +66,6 @@ const TabsComponent: React.FC<TabsProps> = (props) => {
   if (tabs) {
     // Handler function to change the active tab and trigger the callback
     const handleTabClick = (tab: Tab) => {
-      const getTabId = (t: Tab) => (t.value !== undefined ? t.value : t.title);
-
       // Only update state and call callback if the clicked tab is different from the current one
       if (
         !dataState.activeTab ||
@@ -72,8 +82,12 @@ const TabsComponent: React.FC<TabsProps> = (props) => {
     // Render the presentation component with the necessary props
     return (
       <TabsView
+        id={id}
+        aria-label={label}
+        aria-labelledby={labelledBy}
         tabs={tabs}
         views={views}
+        themeViews={themeViews}
         activeTab={dataState.activeTab} // Pass the activeTab object from state
         handleTabClick={handleTabClick} // Pass the click handler
         renderTab={renderTab}

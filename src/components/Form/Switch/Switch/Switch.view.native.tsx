@@ -20,6 +20,8 @@ const SwitchView: React.FC<SwitchViewProps> = ({
   id,
   name,
   label,
+  accessibilityLabel,
+  'aria-label': ariaLabel,
   isChecked,
   labelPosition = 'right',
   size = 'sm',
@@ -55,19 +57,23 @@ const SwitchView: React.FC<SwitchViewProps> = ({
     opacity: isDisabled ? 0.6 : 1,
     ...views.label,
   };
+  const labelColor =
+    views.label?.color ?? (isDisabled ? 'color-gray-400' : 'theme-text');
 
   return (
     <View {...containerStyle} {...props}>
       <Horizontal gap={12} alignItems="center">
         {labelPosition === 'left' && label && (
-          <Text
-            fontWeight="500"
-            color={isDisabled ? 'color-gray-400' : 'inherit'}
-          >
+          <Text fontWeight="500" color={labelColor}>
             {label}
           </Text>
         )}
         <RNSwitch
+          accessibilityLabel={
+            accessibilityLabel ??
+            ariaLabel ??
+            (typeof label === 'string' ? label : undefined)
+          }
           value={checked}
           disabled={isDisabled || isReadOnly}
           onValueChange={handleToggle}
@@ -79,10 +85,7 @@ const SwitchView: React.FC<SwitchViewProps> = ({
           ios_backgroundColor={getColor(ColorSchemes.default.inactive)}
         />
         {labelPosition === 'right' && label && (
-          <Text
-            fontWeight="500"
-            color={isDisabled ? 'color-gray-400' : 'inherit'}
-          >
+          <Text fontWeight="500" color={labelColor}>
             {label}
           </Text>
         )}

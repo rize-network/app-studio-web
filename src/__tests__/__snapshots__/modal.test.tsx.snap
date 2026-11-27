@@ -2,7 +2,7 @@
 
 exports[`Modal to match snapshot 1`] = `
 <div
-  className="wh-100 ht-100 pn-fixed tp-0px lt-0px wh-100 ht-100 zix-1000 vy-visible oy-1 tn-opacity-0p2s-ease-visibility-0p2s-ease dy-flex jct-center ais-center cror-pointer"
+  className="wh-100 ht-100 pn-fixed tp-0px lt-0px wh-100 ht-100 zix-1000 vy-visible oy-1 pes-auto tn-opacity-0p2s-ease dy-flex jct-center ais-center cror-pointer"
   onClick={[Function]}
   ref={[Function]}
 >
@@ -27,10 +27,12 @@ exports[`Modal to match snapshot 1`] = `
         className="plt-24px prt-24px ptp-16px pbm-16px jct-space-between ais-center pvl-16 phl-24 bbwh-1px bbse-solid bbcr-var--color-gray-200 mobile--plt-16px mobile--prt-16px mobile--ptp-12px mobile--pbm-12px dy-flex fdn-row"
         ref={[Function]}
       >
-        <div
-          className="cror-pointer"
+        <button
+          aria-label="Close dialog"
+          className="dy-inline-flex ais-center jct-center pg-4px br-0 bcr-transparent cror-pointer"
           onClick={[Function]}
           ref={[Function]}
+          type="button"
         >
           <div
             className="wh-28px ht-28px wht-28 cr-var--theme-primary dy-flex ais-center jct-center tm-rotate0deg"
@@ -58,7 +60,7 @@ exports[`Modal to match snapshot 1`] = `
               />
             </svg>
           </div>
-        </div>
+        </button>
         Modal Container
       </div>
       <div
@@ -72,7 +74,7 @@ exports[`Modal to match snapshot 1`] = `
         ref={[Function]}
       >
         <button
-          className="plt-20px prt-20px ptp-9px pbm-9px mht-40px phl-20 pvl-9 fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-8px tn-background-color-0p2s-ease-border-color-0p2s-ease-opacity-0p2s-ease cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-none--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
+          className="plt-20px prt-20px ptp-9px pbm-9px mht-40px phl-20 pvl-9 fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-8px tn-background-color-0p2s-ease-border-color-0p2s-ease-opacity-0p2s-ease cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
           disabled={false}
           ref={[Function]}
           type="button"

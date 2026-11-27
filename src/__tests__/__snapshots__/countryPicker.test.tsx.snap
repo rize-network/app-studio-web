@@ -7,7 +7,7 @@ exports[`CountryPicker component > CountryPicker to match snapshot 1`] = `
   ref={[Function]}
 >
   <div
-    className="gp-8px wh-100 bsgg-border-box dy-flex fwp-nowrap ais-center jct-flex-start bsee-solid bcrr-var--color-gray-200 bcr-transparent fse-20px cror-text oy-1 tn-border-color-0p2s-ease-box-shadow-0p2s-ease-background-color-0p2s-ease mht-56px ptp-13px pbm-13px plt-16px prt-16px brs-9999px bwh-1px cr-var--theme-primary bcrr-var--theme-primary--focus oe-none--focus bsw-0-0-0-3px-var--theme-primary--focus bcrr-var--theme-primary--focus-visible oe-none--focus-visible bsw-0-0-0-3px-var--theme-primary--focus-visible fdn-row"
+    className="gp-8px wh-100 bsgg-border-box dy-flex fwp-nowrap ais-center jct-flex-start bsee-solid bcrr-var--color-gray-200 bcr-transparent fse-20px cror-text oy-1 oe-2px-solid-var--theme-primary--focus-within oot-2px--focus-within tn-border-color-0p2s-ease-box-shadow-0p2s-ease-background-color-0p2s-ease mht-56px ptp-13px pbm-13px plt-16px prt-16px brs-9999px bwh-1px cr-var--theme-primary bcrr-var--theme-primary--focus oe-none--focus bsw-0-0-0-3px-var--theme-primary--focus bcrr-var--theme-primary--focus-visible oe-none--focus-visible bsw-0-0-0-3px-var--theme-primary--focus-visible fdn-row"
     ref={[Function]}
   >
     <div

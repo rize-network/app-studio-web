@@ -61,6 +61,12 @@ const list = (value) =>
   Array.isArray(value) && value.every((entry) => typeof entry === 'string');
 const npmDependency =
   /^(@[a-z0-9._-]+\/[a-z0-9._-]+|[a-z0-9][a-z0-9._-]*)(?:@([^@]+))?$/;
+export function dependencyParts(value) {
+  const match = typeof value === 'string' ? value.match(npmDependency) : null;
+  return match && !/\/\.{1,2}$/.test(match[1]) ? match : null;
+}
+const moduleSpecifier =
+  /^(?:@[a-z0-9._-]*\/|#)?[a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*$/i;
 
 export function validateItem(item, { content = true } = {}) {
   const meta = item?.meta?.appStudio;
@@ -110,8 +116,7 @@ export function validateItem(item, { content = true } = {}) {
     ...(item.dependencies ?? []),
     ...Object.values(meta.dependencies ?? {}).flat(),
   ]) {
-    const match =
-      typeof dependency === 'string' && dependency.match(npmDependency);
+    const match = dependencyParts(dependency);
     if (!match || (match[2] && !semver.validRange(match[2]))) {
       throw new Error(`Invalid npm dependency in ${item.name}: ${dependency}`);
     }
@@ -119,6 +124,37 @@ export function validateItem(item, { content = true } = {}) {
   for (const [platform, deps] of Object.entries(meta.dependencies ?? {})) {
     if (!meta.platforms.includes(platform) || !list(deps)) {
       throw new Error(`Invalid platform dependencies in ${item.name}`);
+    }
+  }
+  if ('engineByPlatform' in meta) {
+    const engines = meta.engineByPlatform;
+    if (
+      !engines ||
+      typeof engines !== 'object' ||
+      Array.isArray(engines) ||
+      Object.entries(engines).some(
+        ([platform, range]) =>
+          !meta.platforms.includes(platform) ||
+          typeof range !== 'string' ||
+          !semver.validRange(range)
+      )
+    ) {
+      throw new Error(`Invalid platform engine compatibility in ${item.name}`);
+    }
+  }
+  if ('registryImports' in meta) {
+    const imports = meta.registryImports;
+    if (
+      !imports ||
+      typeof imports !== 'object' ||
+      Array.isArray(imports) ||
+      Object.entries(imports).some(
+        ([specifier, ref]) =>
+          !moduleSpecifier.test(specifier) ||
+          !(item.registryDependencies ?? []).includes(ref)
+      )
+    ) {
+      throw new Error(`Invalid registry imports in ${item.name}`);
     }
   }
   const paths = new Set();
@@ -195,9 +231,10 @@ export async function resolveItems(url, platform, engine, load = fetchItem) {
     const meta = item.meta.appStudio;
     if (!meta.platforms.includes(platform))
       throw new Error(`${item.name} does not support ${platform}`);
-    if (!semver.satisfies(engine, meta.engine, { includePrerelease: true })) {
+    const engineRange = meta.engineByPlatform?.[platform] ?? meta.engine;
+    if (!semver.satisfies(engine, engineRange, { includePrerelease: true })) {
       throw new Error(
-        `${item.name} requires app-studio ${meta.engine}. Installed: ${engine}`
+        `${item.name} requires app-studio ${engineRange} on ${platform}. Installed: ${engine}`
       );
     }
     for (const ref of item.registryDependencies ?? []) {

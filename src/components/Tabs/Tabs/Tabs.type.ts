@@ -23,6 +23,10 @@ export type Tab = {
  * Context type for managing tab state in compound components
  */
 export interface TabsContextType {
+  /** Scope DOM IDs to this tabs instance. */
+  id: string;
+  views?: TabsStyles;
+  themeViews?: TabsStyles;
   /** Currently active tab value */
   activeValue: string | number | null;
   /** Function to set the active tab */

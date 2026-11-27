@@ -27,7 +27,9 @@ export default function ComponentCatalog() {
           Browse the library, try a few controls, then open a component’s
           reference or its existing examples.
         </p>
-        <Link to="/docs/registry">Browse installable components and registries</Link>
+        <Link to="/docs/registry">
+          Browse installable components and registries
+        </Link>
       </header>
       <div className="docs-catalog-preview">
         <div>

@@ -160,11 +160,7 @@ const SwitchView: React.FC<SwitchViewProps> = ({
         {...SliderPadding[size]}
         {...sliderDimensions}
         {...views['slider']}
-        {...(isFocused
-          ? checked
-            ? ColorSchemes.states.focus.active
-            : ColorSchemes.states.focus.inactive
-          : {})}
+        {...(isFocused ? ColorSchemes.states.focus : {})}
       >
         {/* Real control: a transparent input covering the whole track, so the
             element found by role/name is the one that receives clicks */}

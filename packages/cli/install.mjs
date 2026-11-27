@@ -13,8 +13,11 @@ import {
   writeFile,
 } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
+import semver from 'semver';
+import { localizeImports } from './imports.mjs';
 import {
   confined,
+  dependencyParts,
   digest,
   fetchItem,
   itemURL,
@@ -26,6 +29,11 @@ import {
 
 const ledgerPath = '.app-studio/registry-lock.json';
 const lockPath = '.app-studio/install.lock';
+
+function registryDirectory(address) {
+  const namespace = digest(new URL('.', address).href).slice(0, 16);
+  return `components/app-studio/${namespace}`;
+}
 
 async function engineVersion(root) {
   try {
@@ -55,6 +63,58 @@ async function localFile(root, path) {
   });
 }
 
+async function reportPeerVersions(root, dependencies, report) {
+  if (!dependencies.length) return;
+  const resolver = createRequire(join(root, 'package.json'));
+  const requirements = new Map();
+  for (const specifier of dependencies) {
+    const [, name, range = '*'] = dependencyParts(specifier);
+    if (!requirements.has(name)) requirements.set(name, new Set());
+    requirements.get(name).add(range);
+  }
+
+  for (const [name, ranges] of requirements) {
+    const installed = await installedPeerVersion(resolver, name);
+    const versions = [...ranges];
+    if (
+      installed &&
+      versions.every((range) => semver.satisfies(installed, range))
+    )
+      continue;
+
+    const required =
+      versions.length === 1
+        ? JSON.stringify(versions[0] === '*' ? name : `${name}@${versions[0]}`)
+        : `${name} at a version that satisfies all of ${versions
+            .map((range) => JSON.stringify(range))
+            .join(', ')}`;
+    report(
+      installed
+        ? `Incompatible dependency: ${name}@${installed}. Install ${required} in this project.`
+        : `Dependency version not found in this project: ${name}. Install ${required}.`
+    );
+  }
+}
+
+async function installedPeerVersion(resolver, name) {
+  try {
+    const manifest = await readJSON(resolver.resolve(`${name}/package.json`));
+    if (manifest.name === name && semver.valid(manifest.version))
+      return manifest.version;
+  } catch {
+    // Many packages keep package.json private in their exports map.
+  }
+  for (const directory of resolver.resolve.paths(name) ?? []) {
+    try {
+      const manifest = await readJSON(join(directory, name, 'package.json'));
+      if (manifest.name === name && semver.valid(manifest.version))
+        return manifest.version;
+    } catch {
+      // A diagnostic must not prevent the user from reviewing or copying source.
+    }
+  }
+}
+
 async function plan(url, selected, engine, load = fetchItem) {
   const sources = new Map();
   const dependencies = new Set();
@@ -68,8 +128,14 @@ async function plan(url, selected, engine, load = fetchItem) {
     const resolved = await resolveItems(url, platform, engine, read);
     for (const [address, item] of resolved) {
       const meta = item.meta.appStudio;
-      const namespace = digest(new URL('.', address).href).slice(0, 16);
-      const directory = `components/app-studio/${namespace}`;
+      const directory = registryDirectory(address);
+      const imports = new Map(
+        Object.entries(meta.registryImports ?? {}).map(([specifier, ref]) => {
+          const dependencyURL = itemURL(ref, address);
+          const entry = resolved.get(dependencyURL).meta.appStudio.entry;
+          return [specifier, `${registryDirectory(dependencyURL)}/${entry}`];
+        })
+      );
       for (const value of [
         ...(item.dependencies ?? []),
         ...(meta.dependencies?.[platform] ?? []),
@@ -79,19 +145,23 @@ async function plan(url, selected, engine, load = fetchItem) {
       const files = {};
       for (const file of item.files) {
         const path = `${directory}/${file.path}`;
-        const hash = digest(file.content);
+        const content = await localizeImports(path, file.content, imports);
+        const hash = digest(content);
         const key = path.toLowerCase();
         const existing = sources.get(key);
         if (existing && (existing.hash !== hash || existing.path !== path)) {
           throw new Error(`Conflicting registry files: ${path}`);
         }
-        sources.set(key, { path, hash, content: file.content });
+        sources.set(key, { path, hash, content });
         files[path] = hash;
       }
       items[address] = {
         version: meta.version,
         entry: `${directory}/${meta.entry}`,
         files,
+        registryDependencies: (item.registryDependencies ?? []).map((ref) =>
+          itemURL(ref, address)
+        ),
       };
     }
   }
@@ -111,6 +181,21 @@ async function state(root) {
     throw new Error('Unsupported App Studio registry lock file');
   }
   return value;
+}
+
+function installedFiles(items, addresses) {
+  const files = new Set();
+  const visited = new Set();
+  const pending = [...addresses];
+  while (pending.length) {
+    const address = pending.pop();
+    if (visited.has(address) || !items[address]) continue;
+    visited.add(address);
+    const item = items[address];
+    for (const path of Object.keys(item.files ?? {})) files.add(path);
+    pending.push(...(item.registryDependencies ?? []));
+  }
+  return files;
 }
 
 async function changes(root, plan, previous, installing) {
@@ -167,7 +252,10 @@ export async function runInstall({
       const installed = previous.items[url];
       if (!installed) throw new Error(`This item is not tracked: ${url}`);
       report(`${installed.version} → ${proposal.items[url].version}`);
-      for (const path of Object.keys(installed.files)) {
+      for (const path of installedFiles(
+        previous.items,
+        Object.keys(proposal.items)
+      )) {
         if (!proposal.sources.has(path.toLowerCase()))
           diff.push({ path, status: 'removed upstream' });
       }
@@ -197,6 +285,7 @@ export async function runInstall({
         'none beyond the platform and app-studio'
       }`
     );
+    await reportPeerVersions(root, proposal.dependencies, report);
     for (const { path } of diff) report(`Add ${path}`);
     if (dryRun) return;
 

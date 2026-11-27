@@ -5,6 +5,9 @@
   "scripts": {
     "build": "node build.mjs"
   },
+  "devDependencies": {
+    "axe-core": "4.11.1"
+  },
   "dependencies": {
     "@tailwindcss/vite": "4.3.5",
     "@tamagui/config": "3.3.3",

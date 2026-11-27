@@ -105,6 +105,12 @@ export const guidePages = [
     description: 'Install, customize, and publish App Studio components.',
   },
   {
+    slug: 'performance',
+    title: 'Performance benchmarks',
+    section: 'Guides',
+    description: 'Read and reproduce the App Studio component benchmarks.',
+  },
+  {
     slug: 'troubleshooting',
     title: 'Troubleshooting',
     section: 'Guides',

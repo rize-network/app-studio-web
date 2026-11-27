@@ -5389,7 +5389,7 @@
             "required": false,
             "description": "Style overrides for the named internal parts.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 108
+            "line": 110
           },
           {
             "name": "children",
@@ -5397,7 +5397,7 @@
             "required": true,
             "description": "Content rendered inside the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 113
+            "line": 115
           },
           {
             "name": "shape",
@@ -5405,7 +5405,7 @@
             "required": false,
             "description": "Shape preset for the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 115
+            "line": 117
           },
           {
             "name": "isFullScreen",
@@ -5413,7 +5413,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 117
+            "line": 119
           },
           {
             "name": "isOpen",
@@ -5421,7 +5421,7 @@
             "required": false,
             "description": "Controls whether the component is open.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 119
+            "line": 121
           },
           {
             "name": "onClose",
@@ -5429,7 +5429,7 @@
             "required": false,
             "description": "Called when the user requests dismissal.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 121
+            "line": 123
           },
           {
             "name": "isClosePrevented",
@@ -5437,7 +5437,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 123
+            "line": 125
           },
           {
             "name": "blur",
@@ -5445,7 +5445,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 125
+            "line": 127
           },
           {
             "name": "variant",
@@ -5453,7 +5453,7 @@
             "required": false,
             "description": "Visual treatment of the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 127
+            "line": 129
           },
           {
             "name": "buttonColor",
@@ -5461,7 +5461,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 129
+            "line": 131
           },
           {
             "name": "buttonPosition",
@@ -5469,7 +5469,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 131
+            "line": 133
           },
           {
             "name": "position",
@@ -5477,7 +5477,7 @@
             "required": false,
             "description": "Position of the element or notification.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 133
+            "line": 135
           },
           {
             "name": "shadow",
@@ -5485,7 +5485,7 @@
             "required": false,
             "description": "Shadow or elevation styling.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 135
+            "line": 137
           }
         ],
         "inherited": []
@@ -5542,12 +5542,20 @@
             "line": 89
           },
           {
+            "name": "closeButtonLabel",
+            "type": "string",
+            "required": false,
+            "description": "Accessible name for the header close button.",
+            "source": "src/components/Modal/Modal/Modal.props.ts",
+            "line": 91
+          },
+          {
             "name": "variant",
             "type": "string",
             "required": false,
             "description": "Visual treatment of the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 91
+            "line": 93
           },
           {
             "name": "onClose",
@@ -5555,7 +5563,7 @@
             "required": false,
             "description": "Called when the user requests dismissal.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 93
+            "line": 95
           }
         ],
         "inherited": []
@@ -5569,7 +5577,7 @@
             "required": false,
             "description": "Content rendered inside the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 139
+            "line": 141
           },
           {
             "name": "views",
@@ -5577,7 +5585,7 @@
             "required": false,
             "description": "Style overrides for the named internal parts.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 141
+            "line": 143
           },
           {
             "name": "buttonColor",
@@ -5585,7 +5593,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 146
+            "line": 148
           },
           {
             "name": "variant",
@@ -5593,7 +5601,7 @@
             "required": false,
             "description": "Visual treatment of the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 148
+            "line": 150
           }
         ],
         "inherited": []
@@ -5607,7 +5615,7 @@
             "required": false,
             "description": "Content rendered inside the component.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 152
+            "line": 154
           },
           {
             "name": "views",
@@ -5615,7 +5623,7 @@
             "required": false,
             "description": "Style overrides for the named internal parts.",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 154
+            "line": 156
           }
         ],
         "inherited": []
@@ -5629,7 +5637,7 @@
             "required": true,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 98
+            "line": 100
           },
           {
             "name": "onShow",
@@ -5637,7 +5645,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 100
+            "line": 102
           },
           {
             "name": "onHide",
@@ -5645,7 +5653,7 @@
             "required": false,
             "description": "",
             "source": "src/components/Modal/Modal/Modal.props.ts",
-            "line": 102
+            "line": 104
           }
         ],
         "inherited": []
@@ -9257,7 +9265,7 @@
             "type": "CheckboxStyles",
             "required": false,
             "description": "Style overrides for the named internal parts.",
-            "defaultValue": "{ checkbox: {}, label: {} }",
+            "defaultValue": "{}",
             "source": "src/components/Form/Checkbox/Checkbox/Checkbox.props.ts",
             "line": 26
           },
@@ -9624,7 +9632,8 @@
         },
         {
           "name": "views",
-          "kind": "json"
+          "kind": "json",
+          "initial": {}
         },
         {
           "name": "infoText",
@@ -27027,6 +27036,22 @@
             "line": 17
           },
           {
+            "name": "aria-label",
+            "type": "string",
+            "required": false,
+            "description": "Accessible name for the data-driven tab list.",
+            "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+            "line": 19
+          },
+          {
+            "name": "aria-labelledby",
+            "type": "string",
+            "required": false,
+            "description": "ID of the element naming the data-driven tab list.",
+            "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+            "line": 21
+          },
+          {
             "name": "variant",
             "type": "TabsVariant",
             "required": false,
@@ -27037,7 +27062,7 @@
               "\"segmented\""
             ],
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 19
+            "line": 23
           },
           {
             "name": "iconPosition",
@@ -27051,7 +27076,7 @@
               "\"top\""
             ],
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 21
+            "line": 25
           },
           {
             "name": "renderTab",
@@ -27059,7 +27084,7 @@
             "required": false,
             "description": "Optional custom renderer for a single tab header.\nReceives the tab data, whether it's currently active, and an onClick handler to activate the tab.",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 26
+            "line": 30
           },
           {
             "name": "renderContent",
@@ -27067,7 +27092,7 @@
             "required": false,
             "description": "Optional custom renderer for the content area.\nReceives the currently active tab object.\nIf not provided, the `content` property from the active tab object will be rendered.",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 36
+            "line": 40
           },
           {
             "name": "keepMounted",
@@ -27075,7 +27100,7 @@
             "required": false,
             "description": "By default only the ACTIVE tab's content is mounted — inactive tabs do\nnot exist in the DOM (their state resets on switch, and tests must\nactivate a tab before asserting on its content). Set `keepMounted` to\nmount every tab's content up front and toggle visibility with\n`display: none`, preserving internal state across switches. Only applies\nto the data-driven `tabs` path; `renderContent` still receives the active\ntab only.",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 47
+            "line": 51
           },
           {
             "name": "value",
@@ -27083,7 +27108,7 @@
             "required": false,
             "description": "Current value for controlled compound component pattern",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 50
+            "line": 54
           },
           {
             "name": "onValueChange",
@@ -27091,7 +27116,7 @@
             "required": false,
             "description": "Callback when tab value changes in compound component pattern. Receives\nthe tab's value — matching `Tabs.type.ts` and `Tabs.state.ts`, which\nalready declared `string | number` while this one said `any`.",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 56
+            "line": 60
           },
           {
             "name": "children",
@@ -27099,7 +27124,7 @@
             "required": false,
             "description": "Children for compound component pattern",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 58
+            "line": 62
           }
         ],
         "inherited": []
@@ -27108,12 +27133,28 @@
         "name": "Tabs.List",
         "props": [
           {
+            "name": "aria-label",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+            "line": 100
+          },
+          {
+            "name": "aria-labelledby",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+            "line": 101
+          },
+          {
             "name": "children",
             "type": "string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<string | number | bigint | boolean | React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | null | undefined> | null",
             "required": true,
             "description": "Children (TabsTrigger components)",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 93
+            "line": 103
           },
           {
             "name": "views",
@@ -27121,7 +27162,7 @@
             "required": false,
             "description": "Custom styles for the list container",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 95
+            "line": 105
           }
         ],
         "inherited": []
@@ -27135,7 +27176,7 @@
             "required": true,
             "description": "Unique value for this tab",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 105
+            "line": 115
           },
           {
             "name": "children",
@@ -27143,7 +27184,7 @@
             "required": true,
             "description": "Children content for the trigger",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 107
+            "line": 117
           },
           {
             "name": "disabled",
@@ -27151,7 +27192,7 @@
             "required": false,
             "description": "Whether this trigger is disabled",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 109
+            "line": 119
           },
           {
             "name": "views",
@@ -27159,7 +27200,7 @@
             "required": false,
             "description": "Custom styles for the trigger",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 111
+            "line": 121
           }
         ],
         "inherited": []
@@ -27173,7 +27214,7 @@
             "required": true,
             "description": "Value that this content corresponds to",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 122
+            "line": 132
           },
           {
             "name": "children",
@@ -27181,7 +27222,7 @@
             "required": true,
             "description": "Children content to display when this tab is active",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 124
+            "line": 134
           },
           {
             "name": "views",
@@ -27189,7 +27230,7 @@
             "required": false,
             "description": "Custom styles for the content",
             "source": "src/components/Tabs/Tabs/Tabs.props.ts",
-            "line": 126
+            "line": 136
           }
         ],
         "inherited": []
@@ -27253,6 +27294,14 @@
         {
           "name": "views",
           "kind": "json"
+        },
+        {
+          "name": "aria-label",
+          "kind": "string"
+        },
+        {
+          "name": "aria-labelledby",
+          "kind": "string"
         },
         {
           "name": "iconPosition",

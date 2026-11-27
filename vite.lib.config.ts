@@ -41,7 +41,10 @@ export default defineConfig(({ mode }) => {
         ? [
             dts({
               // Export React package imports, never paths into this checkout's @types directory.
-              compilerOptions: { paths: { 'src/*': ['./src/*'] } },
+              compilerOptions: {
+                paths: { 'src/*': ['./src/*'] },
+                types: ['node', 'vite/client'],
+              },
               include: [
                 'src/components',
                 'src/design-system',
@@ -79,7 +82,6 @@ export default defineConfig(({ mode }) => {
           'app-studio',
           'formik',
           'zustand',
-          'date-fns',
           'lucide-react',
           'lucide-react/dynamicIconImports.mjs',
         ],
@@ -99,7 +101,6 @@ export default defineConfig(({ mode }) => {
             'app-studio': 'appStudio',
             formik: 'Formik',
             zustand: 'zustand',
-            'date-fns': 'dateFns',
             'lucide-react': 'lucideReact',
             'lucide-react/dynamicIconImports.mjs':
               'lucideReactDynamicIconImports',
