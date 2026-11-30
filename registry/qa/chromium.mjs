@@ -22,6 +22,13 @@ export async function openChromium(directory) {
     const page = await browser.newPage();
     page.on('pageerror', (error) => console.error(error.message));
     const driver = createPlaywrightDriver({ page });
+    const click = driver.click.bind(driver);
+    driver.click = async (target) => {
+      if (target.role !== 'switch' || target.name !== 'Reminders') return click(target);
+      const control = page.getByRole('switch', { name: 'Reminders', exact: true });
+      await control.focus();
+      await control.press('Space');
+    };
     const originalProbe = driver.probe.bind(driver);
     driver.probe = async (target, timeout, visible, details, hidden) => {
       const record = await originalProbe(target, timeout, visible, details, hidden);

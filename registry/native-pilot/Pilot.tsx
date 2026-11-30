@@ -23,6 +23,10 @@ interface PilotProps {
     onAppearanceChange: (value: string) => void;
     notifications: boolean;
     onNotificationsChange: (value: boolean) => void;
+    reminders?: {
+      enabled: boolean;
+      onChange: (value: boolean) => void;
+    };
   }>;
   Components?: React.ComponentType;
 }
@@ -43,6 +47,7 @@ export function Pilot({
 }: PilotProps) {
   const [appearance, setAppearance] = useState('light');
   const [notifications, setNotifications] = useState(false);
+  const [reminders, setReminders] = useState(false);
   const [screen, setScreen] = useState<Screen>(() => {
     const start = process.env.EXPO_PUBLIC_PILOT_START;
     if (start === 'components' && Components) return start;
@@ -105,6 +110,11 @@ export function Pilot({
                 notifications={notifications}
                 onAppearanceChange={setAppearance}
                 onNotificationsChange={setNotifications}
+                reminders={
+                  process.env.EXPO_PUBLIC_PILOT_REMINDERS === '1'
+                    ? { enabled: reminders, onChange: setReminders }
+                    : undefined
+                }
               />
             )}
           </Provider>
