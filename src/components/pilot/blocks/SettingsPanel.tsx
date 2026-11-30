@@ -15,6 +15,10 @@ export interface SettingsPanelProps {
   notifications: boolean;
   onAppearanceChange: (appearance: string) => void;
   onNotificationsChange: (enabled: boolean) => void;
+  reminders?: {
+    enabled: boolean;
+    onChange: (enabled: boolean) => void;
+  };
 }
 
 export function SettingsPanel({
@@ -22,6 +26,7 @@ export function SettingsPanel({
   notifications,
   onAppearanceChange,
   onNotificationsChange,
+  reminders,
 }: SettingsPanelProps) {
   return (
     <Card>
@@ -43,6 +48,13 @@ export function SettingsPanel({
             isChecked={notifications}
             onChange={onNotificationsChange}
           />
+          {reminders && (
+            <Switch
+              label="Reminders"
+              isChecked={reminders.enabled}
+              onChange={reminders.onChange}
+            />
+          )}
         </Vertical>
       </Card.Content>
     </Card>
