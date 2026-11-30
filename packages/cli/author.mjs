@@ -16,6 +16,33 @@ import {
   validateItem,
 } from './registry.mjs';
 
+export async function loadQaScenarios(root, items) {
+  const scenarios = new Map();
+  for (const item of items) {
+    validateItem(item);
+    for (const { id, path } of item.meta.appStudio.qa?.scenarios ?? []) {
+      if (!scenarios.has(path)) {
+        const content = await readFile(
+          await confined(resolve(root), path),
+          'utf8'
+        );
+        scenarios.set(path, { content, scenario: JSON.parse(content) });
+      }
+      const { scenario } = scenarios.get(path);
+      if (
+        scenario?.schemaVersion !== 3 ||
+        scenario.kind !== 'scenario' ||
+        scenario.id !== id
+      ) {
+        throw new Error(
+          `Invalid Scenario v3 ${path} for ${item.name}: expected ${id}`
+        );
+      }
+    }
+  }
+  return new Map([...scenarios].map(([path, { content }]) => [path, content]));
+}
+
 export async function loadManifest(file) {
   const manifest = await readJSON(file);
   if (
@@ -70,14 +97,34 @@ export async function loadManifest(file) {
     done.add(item.name);
   }
   for (const item of items) visit(item);
-  return { ...manifest, items };
+  const qaScenarios = await loadQaScenarios(root, items);
+  return { ...manifest, items, qaScenarios };
 }
 
-export async function writeRegistry(directory, manifest) {
+export async function writeRegistry(
+  directory,
+  { qaScenarios = new Map(), ...manifest }
+) {
   if (manifest.items.some((item) => item.name === 'registry')) {
     throw new Error('The name registry is reserved for the index');
   }
-  await mkdir(directory, { recursive: true });
+  const root = resolve(directory);
+  const scenarioPaths = new Set();
+  for (const item of manifest.items) {
+    validateItem(item);
+    for (const { path } of item.meta.appStudio.qa?.scenarios ?? []) {
+      scenarioPaths.add(path);
+    }
+  }
+  const sidecars = await Promise.all(
+    [...scenarioPaths].map(async (path) => {
+      const content = qaScenarios.get(path);
+      if (content === undefined)
+        throw new Error(`Missing QA scenario: ${path}`);
+      return { target: await confined(root, path), content };
+    })
+  );
+  await mkdir(root, { recursive: true });
   const index = {
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     ...manifest,
@@ -86,17 +133,14 @@ export async function writeRegistry(directory, manifest) {
       files: files.map(({ content, ...file }) => file),
     })),
   };
-  for (const item of manifest.items) {
-    validateItem(item);
-    await writeFile(
-      await confined(resolve(directory), `${item.name}.json`),
-      json(item)
-    );
+  for (const { target, content } of sidecars) {
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, content);
   }
-  await writeFile(
-    await confined(resolve(directory), 'registry.json'),
-    json(index)
-  );
+  for (const item of manifest.items) {
+    await writeFile(await confined(root, `${item.name}.json`), json(item));
+  }
+  await writeFile(await confined(root, 'registry.json'), json(index));
 }
 
 export async function createRegistry(directory) {

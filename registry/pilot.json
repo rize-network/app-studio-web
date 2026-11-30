@@ -69,6 +69,16 @@
     "title": "SettingsPanel",
     "entry": "components/pilot/settings-panel",
     "category": "Forms",
-    "type": "registry:block"
+    "type": "registry:block",
+    "qa": {
+      "schemaVersion": 1,
+      "scenarios": [
+        {
+          "id": "settings/notifications:best",
+          "path": "qa/settings-notifications.scenario.json",
+          "platforms": ["web", "android"]
+        }
+      ]
+    }
   }
 }

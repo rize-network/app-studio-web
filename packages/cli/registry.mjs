@@ -68,6 +68,46 @@ export function dependencyParts(value) {
 const moduleSpecifier =
   /^(?:@[a-z0-9._-]*\/|#)?[a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*$/i;
 
+const scenarioId = /^[a-z0-9][a-z0-9./_:-]*$/;
+
+function validateQa(item) {
+  const meta = item.meta.appStudio;
+  const qa = meta.qa;
+  const invalid = new Error(`Invalid QA scenarios in ${item.name}`);
+  if (
+    !qa ||
+    qa.schemaVersion !== 1 ||
+    Object.keys(qa).length !== 2 ||
+    !Array.isArray(qa.scenarios) ||
+    qa.scenarios.length === 0
+  ) {
+    throw invalid;
+  }
+  const ids = new Set();
+  const paths = new Set();
+  for (const scenario of qa.scenarios) {
+    if (
+      !scenario ||
+      Object.keys(scenario).length !== 3 ||
+      typeof scenario.id !== 'string' ||
+      !scenarioId.test(scenario.id) ||
+      typeof scenario.path !== 'string' ||
+      !scenario.path.startsWith('qa/') ||
+      !scenario.path.endsWith('.scenario.json') ||
+      !list(scenario.platforms) ||
+      scenario.platforms.length === 0 ||
+      new Set(scenario.platforms).size !== scenario.platforms.length ||
+      scenario.platforms.some((platform) => !meta.platforms.includes(platform))
+    ) {
+      throw invalid;
+    }
+    const path = sourcePath(scenario.path).toLowerCase();
+    if (ids.has(scenario.id) || paths.has(path)) throw invalid;
+    ids.add(scenario.id);
+    paths.add(path);
+  }
+}
+
 export function validateItem(item, { content = true } = {}) {
   const meta = item?.meta?.appStudio;
   if (
@@ -157,6 +197,7 @@ export function validateItem(item, { content = true } = {}) {
       throw new Error(`Invalid registry imports in ${item.name}`);
     }
   }
+  if ('qa' in meta) validateQa(item);
   const paths = new Set();
   for (const file of item.files) {
     const path = sourcePath(file?.path).toLowerCase();
