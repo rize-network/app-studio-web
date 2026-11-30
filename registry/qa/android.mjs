@@ -14,7 +14,7 @@ const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '', pr
 export async function prepareAndroid() {
   const sdk = process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT;
   const adb = sdk ? join(sdk, 'platform-tools', 'adb') : 'adb';
-  const { stdout } = await execute(adb, ['devices']);
+  const { stdout } = await execute(adb, ['devices'], { timeout: 30000 });
   const emulators = [...stdout.matchAll(/^(emulator-\d+)\s+device$/gm)].map(([, serial]) => serial);
   const serial = process.env.QA_ANDROID_SERIAL ?? (emulators.length === 1 ? emulators[0] : undefined);
   if (!emulators.includes(serial)) {
@@ -75,11 +75,18 @@ export async function openAndroid(android, directory) {
   await command(adb, ['-s', serial, 'install', '--no-incremental', '-r', join(directory, 'android/app/build/outputs/apk/release/app-release.apk')]);
 
   const xmlPath = `/data/local/tmp/app-studio-settings-qa-${randomUUID()}.xml`;
+  let observedUrl = 'app-studio-pilot://';
   async function tree() {
     const dump = await device('shell', 'timeout', '15', 'uiautomator', 'dump', xmlPath);
     if (!dump.includes('dumped to:')) throw new Error(`Android UI tree unavailable: ${dump.toString().trim()}`);
     const source = (await device('exec-out', 'cat', xmlPath)).toString();
-    return flatten(xml.parse(source).hierarchy?.node).filter((node) => node.package === packageId);
+    const nodes = flatten(xml.parse(source).hierarchy?.node).filter((node) => node.package === packageId);
+    if (nodes.some((node) => node.checkable === 'true' && node['content-desc'] === 'Notifications')) {
+      observedUrl = 'app-studio-pilot://settings';
+    } else if (nodes.some((node) => node.class === 'android.widget.EditText' && node['content-desc'] === 'Email')) {
+      observedUrl = 'app-studio-pilot://sign-in';
+    }
+    return nodes;
   }
   async function find(target, timeoutMs) {
     const deadline = Date.now() + timeoutMs;
@@ -121,6 +128,7 @@ export async function openAndroid(android, directory) {
         const [left, top, right, bottom] = bounds;
         await device('shell', 'input', 'tap', String(Math.round((left + right) / 2)), String(Math.round((top + bottom) / 2)));
       },
+      url: async () => observedUrl,
       requests: () => [],
       consoleErrors: () => [],
     },
