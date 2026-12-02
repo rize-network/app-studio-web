@@ -1,0 +1,1029 @@
+{
+  "date": "2026-11-28",
+  "device": "iPhone 14 Pro",
+  "os": "iOS 27.2.1",
+  "engine": "0.10.0",
+  "components": "0.12.3",
+  "fixture": "App.performance.tsx",
+  "profile": "Instruments Activity Monitor, signed iOS Release shell, Hermes",
+  "bundleSha256": {
+    "npm": "b4dde629dcfef42d2a05efca3b254c7f0c342b23a4c0c099382cfd387698c5d8",
+    "source": "ec8165d042e71d95df082b92c8028cf64c7c8a86830a60a0f079c85529d3304b"
+  },
+  "workload": "8 cycles in Settings: notifications on, Dark, Light, notifications off. 320 ms between updates. First cycle is a warm-up. Theme and notification callbacks are invoked programmatically.",
+  "metrics": {
+    "initialSettingsLayoutMs": "Benchmark entry module evaluated to the first native onLayout event on the settings wrapper, after dependencies load",
+    "reactCommitMs": "Controlled setting callback to the wrapper React layout effect after the expected state commits",
+    "nextJsFrameMs": "Controlled setting callback to the first requestAnimationFrame after the observed React commit",
+    "memoryWindows": {
+      "beforeUpdates": "Idle Settings, one second or more after the entry starts, at least 0.25 seconds before the first update",
+      "afterUpdates": "Idle Settings, one second or more after the last update, at least 0.1 seconds before the report is written"
+    }
+  },
+  "runs": [
+    {
+      "run": "01-npm",
+      "distribution": "npm",
+      "initialSettingsLayoutMs": 20.12,
+      "stateUpdates": [
+        {
+          "cycle": 0,
+          "step": "notifications-on",
+          "reactCommitMs": 10.082,
+          "nextJsFrameMs": 11.055
+        },
+        {
+          "cycle": 0,
+          "step": "dark",
+          "reactCommitMs": 13.016,
+          "nextJsFrameMs": 18.797
+        },
+        {
+          "cycle": 0,
+          "step": "light",
+          "reactCommitMs": 8.404,
+          "nextJsFrameMs": 16.693
+        },
+        {
+          "cycle": 0,
+          "step": "notifications-off",
+          "reactCommitMs": 9.163,
+          "nextJsFrameMs": 16.627
+        },
+        {
+          "cycle": 1,
+          "step": "notifications-on",
+          "reactCommitMs": 9.089,
+          "nextJsFrameMs": 16.536
+        },
+        {
+          "cycle": 1,
+          "step": "dark",
+          "reactCommitMs": 8.968,
+          "nextJsFrameMs": 16.497
+        },
+        {
+          "cycle": 1,
+          "step": "light",
+          "reactCommitMs": 12.445,
+          "nextJsFrameMs": 19.151
+        },
+        {
+          "cycle": 1,
+          "step": "notifications-off",
+          "reactCommitMs": 12.257,
+          "nextJsFrameMs": 16.739
+        },
+        {
+          "cycle": 2,
+          "step": "notifications-on",
+          "reactCommitMs": 8.737,
+          "nextJsFrameMs": 16.562
+        },
+        {
+          "cycle": 2,
+          "step": "dark",
+          "reactCommitMs": 11.009,
+          "nextJsFrameMs": 16.958
+        },
+        {
+          "cycle": 2,
+          "step": "light",
+          "reactCommitMs": 11.404,
+          "nextJsFrameMs": 19.683
+        },
+        {
+          "cycle": 2,
+          "step": "notifications-off",
+          "reactCommitMs": 9.016,
+          "nextJsFrameMs": 16.67
+        },
+        {
+          "cycle": 3,
+          "step": "notifications-on",
+          "reactCommitMs": 10.166,
+          "nextJsFrameMs": 16.521
+        },
+        {
+          "cycle": 3,
+          "step": "dark",
+          "reactCommitMs": 9.594,
+          "nextJsFrameMs": 16.612
+        },
+        {
+          "cycle": 3,
+          "step": "light",
+          "reactCommitMs": 10.405,
+          "nextJsFrameMs": 18.93
+        },
+        {
+          "cycle": 3,
+          "step": "notifications-off",
+          "reactCommitMs": 11.156,
+          "nextJsFrameMs": 16.596
+        },
+        {
+          "cycle": 4,
+          "step": "notifications-on",
+          "reactCommitMs": 8.601,
+          "nextJsFrameMs": 16.57
+        },
+        {
+          "cycle": 4,
+          "step": "dark",
+          "reactCommitMs": 10.056,
+          "nextJsFrameMs": 16.491
+        },
+        {
+          "cycle": 4,
+          "step": "light",
+          "reactCommitMs": 12.308,
+          "nextJsFrameMs": 18.923
+        },
+        {
+          "cycle": 4,
+          "step": "notifications-off",
+          "reactCommitMs": 10.092,
+          "nextJsFrameMs": 16.658
+        },
+        {
+          "cycle": 5,
+          "step": "notifications-on",
+          "reactCommitMs": 8.688,
+          "nextJsFrameMs": 16.618
+        },
+        {
+          "cycle": 5,
+          "step": "dark",
+          "reactCommitMs": 10.253,
+          "nextJsFrameMs": 16.529
+        },
+        {
+          "cycle": 5,
+          "step": "light",
+          "reactCommitMs": 11.216,
+          "nextJsFrameMs": 19.253
+        },
+        {
+          "cycle": 5,
+          "step": "notifications-off",
+          "reactCommitMs": 10.631,
+          "nextJsFrameMs": 16.624
+        },
+        {
+          "cycle": 6,
+          "step": "notifications-on",
+          "reactCommitMs": 3.713,
+          "nextJsFrameMs": 16.877
+        },
+        {
+          "cycle": 6,
+          "step": "dark",
+          "reactCommitMs": 9.946,
+          "nextJsFrameMs": 16.654
+        },
+        {
+          "cycle": 6,
+          "step": "light",
+          "reactCommitMs": 9.387,
+          "nextJsFrameMs": 16.639
+        },
+        {
+          "cycle": 6,
+          "step": "notifications-off",
+          "reactCommitMs": 10.259,
+          "nextJsFrameMs": 16.705
+        },
+        {
+          "cycle": 7,
+          "step": "notifications-on",
+          "reactCommitMs": 8.986,
+          "nextJsFrameMs": 16.529
+        },
+        {
+          "cycle": 7,
+          "step": "dark",
+          "reactCommitMs": 11.087,
+          "nextJsFrameMs": 17.068
+        },
+        {
+          "cycle": 7,
+          "step": "light",
+          "reactCommitMs": 11.946,
+          "nextJsFrameMs": 20.527
+        },
+        {
+          "cycle": 7,
+          "step": "notifications-off",
+          "reactCommitMs": 10.682,
+          "nextJsFrameMs": 16.756
+        }
+      ],
+      "memory": {
+        "beforeUpdates": [
+          {
+            "sinceEntryMs": 1157.726,
+            "physicalFootprintBytes": 27395744,
+            "residentBytes": 81133568
+          },
+          {
+            "sinceEntryMs": 2159.066,
+            "physicalFootprintBytes": 27395744,
+            "residentBytes": 81133568
+          },
+          {
+            "sinceEntryMs": 3190.465,
+            "physicalFootprintBytes": 28133024,
+            "residentBytes": 82509824
+          }
+        ],
+        "afterUpdates": [
+          {
+            "sinceEntryMs": 15527.08,
+            "physicalFootprintBytes": 28886688,
+            "residentBytes": 83836928
+          },
+          {
+            "sinceEntryMs": 16592.635,
+            "physicalFootprintBytes": 28886688,
+            "residentBytes": 83836928
+          },
+          {
+            "sinceEntryMs": 17594.849,
+            "physicalFootprintBytes": 28984992,
+            "residentBytes": 83935232
+          }
+        ]
+      }
+    },
+    {
+      "run": "02-source",
+      "distribution": "source",
+      "initialSettingsLayoutMs": 35.46,
+      "stateUpdates": [
+        {
+          "cycle": 0,
+          "step": "notifications-on",
+          "reactCommitMs": 4.632,
+          "nextJsFrameMs": 14.518
+        },
+        {
+          "cycle": 0,
+          "step": "dark",
+          "reactCommitMs": 5.364,
+          "nextJsFrameMs": 16.55
+        },
+        {
+          "cycle": 0,
+          "step": "light",
+          "reactCommitMs": 3.369,
+          "nextJsFrameMs": 16.677
+        },
+        {
+          "cycle": 0,
+          "step": "notifications-off",
+          "reactCommitMs": 4.325,
+          "nextJsFrameMs": 16.674
+        },
+        {
+          "cycle": 1,
+          "step": "notifications-on",
+          "reactCommitMs": 4.65,
+          "nextJsFrameMs": 16.66
+        },
+        {
+          "cycle": 1,
+          "step": "dark",
+          "reactCommitMs": 3.593,
+          "nextJsFrameMs": 16.706
+        },
+        {
+          "cycle": 1,
+          "step": "light",
+          "reactCommitMs": 4.841,
+          "nextJsFrameMs": 16.67
+        },
+        {
+          "cycle": 1,
+          "step": "notifications-off",
+          "reactCommitMs": 5.195,
+          "nextJsFrameMs": 16.685
+        },
+        {
+          "cycle": 2,
+          "step": "notifications-on",
+          "reactCommitMs": 3.421,
+          "nextJsFrameMs": 16.707
+        },
+        {
+          "cycle": 2,
+          "step": "dark",
+          "reactCommitMs": 4.925,
+          "nextJsFrameMs": 16.604
+        },
+        {
+          "cycle": 2,
+          "step": "light",
+          "reactCommitMs": 4.703,
+          "nextJsFrameMs": 16.642
+        },
+        {
+          "cycle": 2,
+          "step": "notifications-off",
+          "reactCommitMs": 3.248,
+          "nextJsFrameMs": 16.657
+        },
+        {
+          "cycle": 3,
+          "step": "notifications-on",
+          "reactCommitMs": 4.401,
+          "nextJsFrameMs": 16.676
+        },
+        {
+          "cycle": 3,
+          "step": "dark",
+          "reactCommitMs": 4.835,
+          "nextJsFrameMs": 16.656
+        },
+        {
+          "cycle": 3,
+          "step": "light",
+          "reactCommitMs": 3.589,
+          "nextJsFrameMs": 16.676
+        },
+        {
+          "cycle": 3,
+          "step": "notifications-off",
+          "reactCommitMs": 4.446,
+          "nextJsFrameMs": 16.646
+        },
+        {
+          "cycle": 4,
+          "step": "notifications-on",
+          "reactCommitMs": 4.557,
+          "nextJsFrameMs": 16.698
+        },
+        {
+          "cycle": 4,
+          "step": "dark",
+          "reactCommitMs": 4.303,
+          "nextJsFrameMs": 16.735
+        },
+        {
+          "cycle": 4,
+          "step": "light",
+          "reactCommitMs": 4.692,
+          "nextJsFrameMs": 16.63
+        },
+        {
+          "cycle": 4,
+          "step": "notifications-off",
+          "reactCommitMs": 4.24,
+          "nextJsFrameMs": 16.661
+        },
+        {
+          "cycle": 5,
+          "step": "notifications-on",
+          "reactCommitMs": 4.668,
+          "nextJsFrameMs": 16.653
+        },
+        {
+          "cycle": 5,
+          "step": "dark",
+          "reactCommitMs": 5.16,
+          "nextJsFrameMs": 16.585
+        },
+        {
+          "cycle": 5,
+          "step": "light",
+          "reactCommitMs": 4.691,
+          "nextJsFrameMs": 16.637
+        },
+        {
+          "cycle": 5,
+          "step": "notifications-off",
+          "reactCommitMs": 4.345,
+          "nextJsFrameMs": 16.659
+        },
+        {
+          "cycle": 6,
+          "step": "notifications-on",
+          "reactCommitMs": 4.5,
+          "nextJsFrameMs": 16.649
+        },
+        {
+          "cycle": 6,
+          "step": "dark",
+          "reactCommitMs": 5.007,
+          "nextJsFrameMs": 16.638
+        },
+        {
+          "cycle": 6,
+          "step": "light",
+          "reactCommitMs": 4.856,
+          "nextJsFrameMs": 16.673
+        },
+        {
+          "cycle": 6,
+          "step": "notifications-off",
+          "reactCommitMs": 4.327,
+          "nextJsFrameMs": 16.646
+        },
+        {
+          "cycle": 7,
+          "step": "notifications-on",
+          "reactCommitMs": 4.491,
+          "nextJsFrameMs": 16.674
+        },
+        {
+          "cycle": 7,
+          "step": "dark",
+          "reactCommitMs": 5.021,
+          "nextJsFrameMs": 16.713
+        },
+        {
+          "cycle": 7,
+          "step": "light",
+          "reactCommitMs": 4.749,
+          "nextJsFrameMs": 16.612
+        },
+        {
+          "cycle": 7,
+          "step": "notifications-off",
+          "reactCommitMs": 3.447,
+          "nextJsFrameMs": 16.699
+        }
+      ],
+      "memory": {
+        "beforeUpdates": [
+          {
+            "sinceEntryMs": 1137.454,
+            "physicalFootprintBytes": 26789536,
+            "residentBytes": 80723968
+          },
+          {
+            "sinceEntryMs": 2142.265,
+            "physicalFootprintBytes": 26789536,
+            "residentBytes": 80723968
+          },
+          {
+            "sinceEntryMs": 3148.321,
+            "physicalFootprintBytes": 27559584,
+            "residentBytes": 81707008
+          }
+        ],
+        "afterUpdates": [
+          {
+            "sinceEntryMs": 15456.179,
+            "physicalFootprintBytes": 28886688,
+            "residentBytes": 83542016
+          },
+          {
+            "sinceEntryMs": 16471.959,
+            "physicalFootprintBytes": 28886688,
+            "residentBytes": 83542016
+          },
+          {
+            "sinceEntryMs": 17467.435,
+            "physicalFootprintBytes": 28903072,
+            "residentBytes": 83558400
+          }
+        ]
+      }
+    },
+    {
+      "run": "03-source",
+      "distribution": "source",
+      "initialSettingsLayoutMs": 17.29,
+      "stateUpdates": [
+        {
+          "cycle": 0,
+          "step": "notifications-on",
+          "reactCommitMs": 4.507,
+          "nextJsFrameMs": 13.334
+        },
+        {
+          "cycle": 0,
+          "step": "dark",
+          "reactCommitMs": 5.85,
+          "nextJsFrameMs": 16.664
+        },
+        {
+          "cycle": 0,
+          "step": "light",
+          "reactCommitMs": 4.238,
+          "nextJsFrameMs": 16.666
+        },
+        {
+          "cycle": 0,
+          "step": "notifications-off",
+          "reactCommitMs": 4.9,
+          "nextJsFrameMs": 16.621
+        },
+        {
+          "cycle": 1,
+          "step": "notifications-on",
+          "reactCommitMs": 5.401,
+          "nextJsFrameMs": 16.657
+        },
+        {
+          "cycle": 1,
+          "step": "dark",
+          "reactCommitMs": 4.659,
+          "nextJsFrameMs": 16.671
+        },
+        {
+          "cycle": 1,
+          "step": "light",
+          "reactCommitMs": 5.53,
+          "nextJsFrameMs": 16.6
+        },
+        {
+          "cycle": 1,
+          "step": "notifications-off",
+          "reactCommitMs": 5.817,
+          "nextJsFrameMs": 16.714
+        },
+        {
+          "cycle": 2,
+          "step": "notifications-on",
+          "reactCommitMs": 4.045,
+          "nextJsFrameMs": 16.594
+        },
+        {
+          "cycle": 2,
+          "step": "dark",
+          "reactCommitMs": 6.011,
+          "nextJsFrameMs": 16.946
+        },
+        {
+          "cycle": 2,
+          "step": "light",
+          "reactCommitMs": 5.109,
+          "nextJsFrameMs": 16.646
+        },
+        {
+          "cycle": 2,
+          "step": "notifications-off",
+          "reactCommitMs": 3.955,
+          "nextJsFrameMs": 16.673
+        },
+        {
+          "cycle": 3,
+          "step": "notifications-on",
+          "reactCommitMs": 5.307,
+          "nextJsFrameMs": 16.675
+        },
+        {
+          "cycle": 3,
+          "step": "dark",
+          "reactCommitMs": 5.532,
+          "nextJsFrameMs": 16.707
+        },
+        {
+          "cycle": 3,
+          "step": "light",
+          "reactCommitMs": 4.504,
+          "nextJsFrameMs": 16.654
+        },
+        {
+          "cycle": 3,
+          "step": "notifications-off",
+          "reactCommitMs": 5.26,
+          "nextJsFrameMs": 16.585
+        },
+        {
+          "cycle": 4,
+          "step": "notifications-on",
+          "reactCommitMs": 4.48,
+          "nextJsFrameMs": 16.611
+        },
+        {
+          "cycle": 4,
+          "step": "dark",
+          "reactCommitMs": 4.892,
+          "nextJsFrameMs": 16.655
+        },
+        {
+          "cycle": 4,
+          "step": "light",
+          "reactCommitMs": 5.272,
+          "nextJsFrameMs": 16.6
+        },
+        {
+          "cycle": 4,
+          "step": "notifications-off",
+          "reactCommitMs": 4.94,
+          "nextJsFrameMs": 16.679
+        },
+        {
+          "cycle": 5,
+          "step": "notifications-on",
+          "reactCommitMs": 4.531,
+          "nextJsFrameMs": 16.663
+        },
+        {
+          "cycle": 5,
+          "step": "dark",
+          "reactCommitMs": 5.069,
+          "nextJsFrameMs": 17.071
+        },
+        {
+          "cycle": 5,
+          "step": "light",
+          "reactCommitMs": 6.005,
+          "nextJsFrameMs": 16.595
+        },
+        {
+          "cycle": 5,
+          "step": "notifications-off",
+          "reactCommitMs": 4.884,
+          "nextJsFrameMs": 16.737
+        },
+        {
+          "cycle": 6,
+          "step": "notifications-on",
+          "reactCommitMs": 5.719,
+          "nextJsFrameMs": 16.642
+        },
+        {
+          "cycle": 6,
+          "step": "dark",
+          "reactCommitMs": 5.826,
+          "nextJsFrameMs": 16.643
+        },
+        {
+          "cycle": 6,
+          "step": "light",
+          "reactCommitMs": 5.623,
+          "nextJsFrameMs": 16.632
+        },
+        {
+          "cycle": 6,
+          "step": "notifications-off",
+          "reactCommitMs": 7.59,
+          "nextJsFrameMs": 16.574
+        },
+        {
+          "cycle": 7,
+          "step": "notifications-on",
+          "reactCommitMs": 3.771,
+          "nextJsFrameMs": 16.653
+        },
+        {
+          "cycle": 7,
+          "step": "dark",
+          "reactCommitMs": 4.598,
+          "nextJsFrameMs": 16.7
+        },
+        {
+          "cycle": 7,
+          "step": "light",
+          "reactCommitMs": 5.158,
+          "nextJsFrameMs": 12.476
+        },
+        {
+          "cycle": 7,
+          "step": "notifications-off",
+          "reactCommitMs": 4.225,
+          "nextJsFrameMs": 16.674
+        }
+      ],
+      "memory": {
+        "beforeUpdates": [
+          {
+            "sinceEntryMs": 1122.107,
+            "physicalFootprintBytes": 26855096,
+            "residentBytes": 80773120
+          },
+          {
+            "sinceEntryMs": 2184.451,
+            "physicalFootprintBytes": 26855096,
+            "residentBytes": 80773120
+          },
+          {
+            "sinceEntryMs": 3194.288,
+            "physicalFootprintBytes": 27657912,
+            "residentBytes": 81788928
+          }
+        ],
+        "afterUpdates": [
+          {
+            "sinceEntryMs": 15470.967,
+            "physicalFootprintBytes": 28788408,
+            "residentBytes": 83460096
+          },
+          {
+            "sinceEntryMs": 16484.891,
+            "physicalFootprintBytes": 28788408,
+            "residentBytes": 83460096
+          },
+          {
+            "sinceEntryMs": 17490.001,
+            "physicalFootprintBytes": 28853944,
+            "residentBytes": 83525632
+          }
+        ]
+      }
+    },
+    {
+      "run": "04-npm",
+      "distribution": "npm",
+      "initialSettingsLayoutMs": 19.644,
+      "stateUpdates": [
+        {
+          "cycle": 0,
+          "step": "notifications-on",
+          "reactCommitMs": 9.268,
+          "nextJsFrameMs": 20.238
+        },
+        {
+          "cycle": 0,
+          "step": "dark",
+          "reactCommitMs": 12.026,
+          "nextJsFrameMs": 17.42
+        },
+        {
+          "cycle": 0,
+          "step": "light",
+          "reactCommitMs": 9.426,
+          "nextJsFrameMs": 16.615
+        },
+        {
+          "cycle": 0,
+          "step": "notifications-off",
+          "reactCommitMs": 9.778,
+          "nextJsFrameMs": 16.676
+        },
+        {
+          "cycle": 1,
+          "step": "notifications-on",
+          "reactCommitMs": 9.178,
+          "nextJsFrameMs": 16.619
+        },
+        {
+          "cycle": 1,
+          "step": "dark",
+          "reactCommitMs": 7.67,
+          "nextJsFrameMs": 16.565
+        },
+        {
+          "cycle": 1,
+          "step": "light",
+          "reactCommitMs": 9.753,
+          "nextJsFrameMs": 16.543
+        },
+        {
+          "cycle": 1,
+          "step": "notifications-off",
+          "reactCommitMs": 12.364,
+          "nextJsFrameMs": 16.712
+        },
+        {
+          "cycle": 2,
+          "step": "notifications-on",
+          "reactCommitMs": 8.773,
+          "nextJsFrameMs": 16.673
+        },
+        {
+          "cycle": 2,
+          "step": "dark",
+          "reactCommitMs": 8.764,
+          "nextJsFrameMs": 16.655
+        },
+        {
+          "cycle": 2,
+          "step": "light",
+          "reactCommitMs": 9.747,
+          "nextJsFrameMs": 16.527
+        },
+        {
+          "cycle": 2,
+          "step": "notifications-off",
+          "reactCommitMs": 6.065,
+          "nextJsFrameMs": 16.664
+        },
+        {
+          "cycle": 3,
+          "step": "notifications-on",
+          "reactCommitMs": 9.027,
+          "nextJsFrameMs": 16.623
+        },
+        {
+          "cycle": 3,
+          "step": "dark",
+          "reactCommitMs": 10.332,
+          "nextJsFrameMs": 16.465
+        },
+        {
+          "cycle": 3,
+          "step": "light",
+          "reactCommitMs": 9.109,
+          "nextJsFrameMs": 16.614
+        },
+        {
+          "cycle": 3,
+          "step": "notifications-off",
+          "reactCommitMs": 10.951,
+          "nextJsFrameMs": 16.615
+        },
+        {
+          "cycle": 4,
+          "step": "notifications-on",
+          "reactCommitMs": 9.545,
+          "nextJsFrameMs": 16.629
+        },
+        {
+          "cycle": 4,
+          "step": "dark",
+          "reactCommitMs": 9.7,
+          "nextJsFrameMs": 16.5
+        },
+        {
+          "cycle": 4,
+          "step": "light",
+          "reactCommitMs": 9.559,
+          "nextJsFrameMs": 16.575
+        },
+        {
+          "cycle": 4,
+          "step": "notifications-off",
+          "reactCommitMs": 9.988,
+          "nextJsFrameMs": 16.622
+        },
+        {
+          "cycle": 5,
+          "step": "notifications-on",
+          "reactCommitMs": 8.462,
+          "nextJsFrameMs": 16.639
+        },
+        {
+          "cycle": 5,
+          "step": "dark",
+          "reactCommitMs": 10.746,
+          "nextJsFrameMs": 16.53
+        },
+        {
+          "cycle": 5,
+          "step": "light",
+          "reactCommitMs": 10.235,
+          "nextJsFrameMs": 16.651
+        },
+        {
+          "cycle": 5,
+          "step": "notifications-off",
+          "reactCommitMs": 9.745,
+          "nextJsFrameMs": 16.715
+        },
+        {
+          "cycle": 6,
+          "step": "notifications-on",
+          "reactCommitMs": 9.868,
+          "nextJsFrameMs": 16.675
+        },
+        {
+          "cycle": 6,
+          "step": "dark",
+          "reactCommitMs": 11.041,
+          "nextJsFrameMs": 16.971
+        },
+        {
+          "cycle": 6,
+          "step": "light",
+          "reactCommitMs": 9.681,
+          "nextJsFrameMs": 16.591
+        },
+        {
+          "cycle": 6,
+          "step": "notifications-off",
+          "reactCommitMs": 10.738,
+          "nextJsFrameMs": 16.703
+        },
+        {
+          "cycle": 7,
+          "step": "notifications-on",
+          "reactCommitMs": 9.372,
+          "nextJsFrameMs": 16.642
+        },
+        {
+          "cycle": 7,
+          "step": "dark",
+          "reactCommitMs": 10.962,
+          "nextJsFrameMs": 16.824
+        },
+        {
+          "cycle": 7,
+          "step": "light",
+          "reactCommitMs": 10.022,
+          "nextJsFrameMs": 16.807
+        },
+        {
+          "cycle": 7,
+          "step": "notifications-off",
+          "reactCommitMs": 6.01,
+          "nextJsFrameMs": 16.725
+        }
+      ],
+      "memory": {
+        "beforeUpdates": [
+          {
+            "sinceEntryMs": 1179.706,
+            "physicalFootprintBytes": 26756768,
+            "residentBytes": 80855040
+          },
+          {
+            "sinceEntryMs": 2193.397,
+            "physicalFootprintBytes": 26691232,
+            "residentBytes": 80855040
+          },
+          {
+            "sinceEntryMs": 3216.292,
+            "physicalFootprintBytes": 27920056,
+            "residentBytes": 82264064
+          }
+        ],
+        "afterUpdates": [
+          {
+            "sinceEntryMs": 15511.107,
+            "physicalFootprintBytes": 28821176,
+            "residentBytes": 83492864
+          },
+          {
+            "sinceEntryMs": 16515.617,
+            "physicalFootprintBytes": 28821176,
+            "residentBytes": 83492864
+          },
+          {
+            "sinceEntryMs": 17577.666,
+            "physicalFootprintBytes": 28903096,
+            "residentBytes": 83574784
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "npm": {
+      "initialSettingsLayoutMedianMs": 19.882,
+      "stateUpdateMediansMs": {
+        "notifications-on": {
+          "reactCommitMs": 9.006,
+          "nextJsFrameMs": 16.621
+        },
+        "dark": {
+          "reactCommitMs": 10.154,
+          "nextJsFrameMs": 16.588
+        },
+        "light": {
+          "reactCommitMs": 10.128,
+          "nextJsFrameMs": 16.729
+        },
+        "notifications-off": {
+          "reactCommitMs": 10.445,
+          "nextJsFrameMs": 16.687
+        }
+      },
+      "memoryMediansMiB": {
+        "beforeUpdates": {
+          "physicalFootprint": 25.822,
+          "residentMemory": 77.242
+        },
+        "afterUpdates": {
+          "physicalFootprint": 27.517,
+          "residentMemory": 79.789
+        }
+      }
+    },
+    "source": {
+      "initialSettingsLayoutMedianMs": 26.375,
+      "stateUpdateMediansMs": {
+        "notifications-on": {
+          "reactCommitMs": 4.515,
+          "nextJsFrameMs": 16.659
+        },
+        "dark": {
+          "reactCommitMs": 4.966,
+          "nextJsFrameMs": 16.685
+        },
+        "light": {
+          "reactCommitMs": 4.848,
+          "nextJsFrameMs": 16.635
+        },
+        "notifications-off": {
+          "reactCommitMs": 4.396,
+          "nextJsFrameMs": 16.667
+        }
+      },
+      "memoryMediansMiB": {
+        "beforeUpdates": {
+          "physicalFootprint": 25.58,
+          "residentMemory": 77.008
+        },
+        "afterUpdates": {
+          "physicalFootprint": 27.502,
+          "residentMemory": 79.633
+        }
+      }
+    }
+  }
+}

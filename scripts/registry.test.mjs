@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs';
 import {
   mkdtemp,
   mkdir,
+  readdir,
   readFile,
   rm,
   symlink,
@@ -271,6 +272,35 @@ test('rejects interrupted, incompatible, cyclic and malformed manifests before w
   await run('typography', { platform: 'android', engine: '0.10.0' });
 });
 
+test('rejects directory collisions in an install plan before writing', async (t) => {
+  const entries = {
+    screen: item('screen', { registryDependencies: ['styles', 'icon'] }),
+    styles: item('styles'),
+    icon: item('icon'),
+  };
+  const { directory, run } = await fixture(t, entries);
+  entries.icon.files.push({
+    path: 'styles.tsx/color.ts',
+    content: 'export const color = "blue";\n',
+  });
+  await assert.rejects(
+    run('screen', { dryRun: true }),
+    /Path collision.*styles\.tsx/
+  );
+  await assert.rejects(run('screen'), /Path collision.*styles\.tsx/);
+
+  entries.icon.files.at(-1).path = 'UI/icon.ts';
+  entries.styles.files.push({
+    path: 'ui/color.ts',
+    content: 'export const color = "blue";\n',
+  });
+  await assert.rejects(run('screen'), /Path collision.*ui/i);
+  assert.deepEqual(await readdir(directory), ['package.json']);
+
+  entries.icon.files.at(-1).path = 'ui/icon.ts';
+  await run('screen');
+});
+
 test('does not follow symlinks or leave files after a collision during install', async (t) => {
   const { directory, run } = await fixture(t, {
     one: item('one', { registryDependencies: ['shared'] }),
@@ -309,4 +339,22 @@ test('the author template builds without the official repository', async (t) => 
     join(directory, 'example/registry.json')
   );
   assert.match(items[0].files[0].content, /export function Status/);
+});
+
+test('author validation catches directory casing conflicts across items', async (t) => {
+  const { directory } = await fixture(t, {});
+  const first = item('first');
+  const second = item('second');
+  first.files[0].path = first.meta.appStudio.entry = 'UI/First.tsx';
+  second.files[0].path = second.meta.appStudio.entry = 'ui/Second.tsx';
+  const manifest = join(directory, 'registry.json');
+  await writeFile(
+    manifest,
+    JSON.stringify({ name: 'example', items: [first, second] })
+  );
+
+  await assert.rejects(
+    loadManifest(manifest),
+    /Path collision.*ui\/Second\.tsx/
+  );
 });

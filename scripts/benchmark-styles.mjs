@@ -7,10 +7,20 @@ const require = createRequire(import.meta.url);
 const engineRequire = createRequire(require.resolve('app-studio'));
 const React = engineRequire('react');
 const { renderToString } = engineRequire('react-dom/server');
-const { Element, StyleRegistry, createStyleRegistry } = require('app-studio');
-const styles = { padding: 16, gap: 8, display: 'flex', alignItems: 'center' };
-const jsx =
-  "import { Element } from 'app-studio'; <Element padding={16} gap={8} display='flex' alignItems='center' />";
+const {
+  Element,
+  Horizontal,
+  StyleRegistry,
+  createStyleRegistry,
+} = require('app-studio');
+const wrapping = process.argv.includes('--wrapping');
+const Component = wrapping ? Horizontal : Element;
+const styles = wrapping
+  ? { gap: 16, alignItems: 'center', flexWrap: 'wrap' }
+  : { padding: 16, gap: 8, display: 'flex', alignItems: 'center' };
+const jsx = wrapping
+  ? "import { Horizontal } from 'app-studio'; <Horizontal gap={16} alignItems='center' flexWrap='wrap' />"
+  : "import { Element } from 'app-studio'; <Element padding={16} gap={8} display='flex' alignItems='center' />";
 const compiled = extractStaticStyles(jsx, '/fixture.tsx');
 const className = compiled.code.match(/className="([^"]+)"/)[1];
 
@@ -20,7 +30,7 @@ function render(props) {
     StyleRegistry,
     { registry },
     Array.from({ length: 100 }, (_, key) =>
-      React.createElement(Element, { ...props, key }, 'Item')
+      React.createElement(Component, { ...props, key }, 'Item')
     )
   );
   const html = renderToString(tree);
@@ -31,7 +41,9 @@ const dynamic = render(styles);
 assert.equal(compiled.css, dynamic.css);
 const fixtures = [
   { name: 'Runtime styles', props: styles },
-  { name: 'Stylesheet with runtime style lookup', props: { className } },
+  ...(wrapping
+    ? []
+    : [{ name: 'Stylesheet with runtime style lookup', props: { className } }]),
   {
     name: 'Stylesheet with compiled style lookup',
     props: { className, __appStudioStatic: true },
@@ -57,7 +69,7 @@ for (let repetition = 0; repetition < warmup + repetitions; repetition++) {
 }
 
 console.log(
-  `The four CSS rules total ${gzipSync(compiled.css).length} bytes gzip.`
+  `The stylesheet totals ${gzipSync(compiled.css).length} bytes gzip.`
 );
 for (const [index, { name }] of fixtures.entries()) {
   const sorted = samples[index].sort((a, b) => a - b);

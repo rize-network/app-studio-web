@@ -5,7 +5,7 @@ import { Button } from './shadcn/button';
 import { Card, CardContent, CardHeader, CardTitle } from './shadcn/card';
 import { Input } from './shadcn/input';
 import { useSignIn } from './useSignIn';
-import './tailwind.css';
+import './tailwind-sign-in.css';
 
 export function Screen({ onSubmit }) {
   const form = useSignIn(onSubmit);

@@ -1,3 +1,4 @@
+// prettier-ignore
 async (page) => {
   const url = new URL(page.url());
   const origin = url.origin;
@@ -11,6 +12,8 @@ async (page) => {
         'settings-app-studio',
         'settings-tailwind',
         'settings-tamagui',
+        'settings-app-studio-engine',
+        'settings-tailwind-engine',
         'styles-off',
         'styles-on',
       ];

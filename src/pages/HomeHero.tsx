@@ -22,7 +22,8 @@ import {
 
 const starter = `import { ThemeProvider, ResponsiveProvider,
   Vertical } from 'app-studio';
-import { Button, Text } from '@app-studio/components';
+import { Text } from 'app-studio';
+import { Button } from '@app-studio/components/button';
 
 export default function App() {
   return (
@@ -48,23 +49,20 @@ export const HomeHero = () => (
           <ArrowUpRight size={14} />
         </a>
         <h1>
-          React UI.
-          <br />
-          Built to
-          <br />
-          <span className="m-highlight">compose.</span>
+          Ready-to-use controls.{' '}
+          <span className="m-highlight">Your design.</span>
         </h1>
         <p>
-          A TypeScript component library for React and React Native. Build
-          consistent interfaces with shared themes, style props, and documented
-          APIs.
+          Import the React components you need. Style their named parts with
+          typed props, or install editable source when you need to change
+          behavior.
         </p>
         <div className="m-actions">
           <a className="m-link-button" href="#get-started">
             Start building <ArrowRight size={17} />
           </a>
-          <a className="m-text-link" href="/button">
-            Explore components <ArrowUpRight size={16} />
+          <a className="m-text-link" href="/docs/registry">
+            Browse the registry <ArrowUpRight size={16} />
           </a>
         </div>
         <div className="m-hero-notes">
@@ -72,17 +70,16 @@ export const HomeHero = () => (
             <Check size={14} /> TypeScript first
           </span>
           <span>
-            <Check size={14} /> Source available
+            <Check size={14} /> npm or source
           </span>
           <span>
-            <Check size={14} /> Web + Native
+            <Check size={14} /> Web and Expo support by component
           </span>
         </div>
       </div>
       <ComponentShowcase />
     </section>
     <div className="m-container m-tech-strip">
-      <span className="m-mono">FAMILIAR TOOLS. A FRESH START.</span>
       <span>
         <Component size={20} /> React
       </span>
@@ -99,34 +96,31 @@ export const HomeHero = () => (
     </div>
     <section id="why-components" className="m-section m-container">
       <div className="m-split-heading">
-        <SectionHeading
-          eyebrow="THE REPETITIVE PART? ALREADY DONE."
-          title="Your ideas deserve more of your time."
-        />
+        <h2>Choose what you want to maintain.</h2>
         <p>
-          Spend less time rebuilding the same controls. Start with a consistent
-          foundation, then bring your own point of view.
+          Keep updates on npm for the controls you use as-is. Take ownership of
+          the source when you need to change how a control works.
         </p>
       </div>
       <div className="m-feature-grid">
         {[
           {
             icon: Component,
-            title: 'Compose. Don’t compromise.',
-            text: 'From buttons and inputs to dialogs and navigation. Start small, combine freely, and keep control of the result.',
+            title: 'Import only the controls you use.',
+            text: 'Pull in a Button from its own npm path. Add a Switch or Card when the screen needs one.',
             link: '/docs/Button',
             label: 'Meet the components',
           },
           {
             icon: Palette,
-            title: 'Your brand belongs here.',
-            text: 'Theme tokens, variants, and internal view overrides make a shared foundation feel like your own product.',
-            link: '/design-system',
-            label: 'Explore the design system',
+            title: 'Style the exact part you need.',
+            text: 'Change the padding on a Card header through views.header. Keep the component on npm and the override in your UI.',
+            link: '/compare/shadcn-ui',
+            label: 'See the Card example',
           },
           {
             icon: Keyboard,
-            title: 'Details that make a difference.',
+            title: 'Check the behavior before you ship.',
             text: 'Controls with labels, focus states, and keyboard interactions. Check each component’s examples for its supported behavior.',
             link: '/docs/Checkbox',
             label: 'Try an interactive control',

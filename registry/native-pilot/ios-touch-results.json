@@ -1,0 +1,1211 @@
+{
+  "date": "2026-11-28",
+  "hardware": "iPhone 14 Pro",
+  "os": "iOS 27.2.1",
+  "engineVersion": "0.10.0",
+  "componentsVersion": "0.12.3",
+  "instrument": "Instruments 27.2",
+  "input": "Tap sequence delivered to the physical device through Apple Device Hub",
+  "fixture": "Signed iOS Release native pilot, Settings, notifications on, three Dark to Light cycles, notifications off",
+  "window": "From the first host tap to 900 ms after the last, mapped to the trace start. Measurements are limited to the pilot process. Core Animation intervals do not measure touch-to-display latency.",
+  "npm": {
+    "hermesSha256": "652de40e715d1b231b10ec1358859002a5e43ba555d38c28a0448bf792a9ab0b",
+    "traceStart": "2026-11-28T10:44:22.308000+01:00",
+    "windowNanoseconds": [4359000000, 19573000000],
+    "taps": [
+      {
+        "action": "notifications-on",
+        "epochMs": 1795859066667
+      },
+      {
+        "action": "open-dark",
+        "epochMs": 1795859067453
+      },
+      {
+        "action": "choose-dark",
+        "epochMs": 1795859068647
+      },
+      {
+        "action": "open-light",
+        "epochMs": 1795859069750
+      },
+      {
+        "action": "choose-light",
+        "epochMs": 1795859070750
+      },
+      {
+        "action": "open-dark",
+        "epochMs": 1795859071937
+      },
+      {
+        "action": "choose-dark",
+        "epochMs": 1795859072995
+      },
+      {
+        "action": "open-light",
+        "epochMs": 1795859074069
+      },
+      {
+        "action": "choose-light",
+        "epochMs": 1795859075125
+      },
+      {
+        "action": "open-dark",
+        "epochMs": 1795859076207
+      },
+      {
+        "action": "choose-dark",
+        "epochMs": 1795859077577
+      },
+      {
+        "action": "open-light",
+        "epochMs": 1795859078627
+      },
+      {
+        "action": "choose-light",
+        "epochMs": 1795859079745
+      },
+      {
+        "action": "notifications-off",
+        "epochMs": 1795859080981
+      }
+    ],
+    "appUpdateCount": 72,
+    "appUpdateMedianMs": 1.399,
+    "appUpdateMaxMs": 7.653,
+    "appUpdates": [
+      {
+        "startNanoseconds": 4617662791,
+        "durationNanoseconds": 6757541
+      },
+      {
+        "startNanoseconds": 4634353583,
+        "durationNanoseconds": 1497333
+      },
+      {
+        "startNanoseconds": 4667811375,
+        "durationNanoseconds": 419208
+      },
+      {
+        "startNanoseconds": 4717866625,
+        "durationNanoseconds": 930166
+      },
+      {
+        "startNanoseconds": 4734662625,
+        "durationNanoseconds": 911125
+      },
+      {
+        "startNanoseconds": 4801177833,
+        "durationNanoseconds": 983625
+      },
+      {
+        "startNanoseconds": 4834553875,
+        "durationNanoseconds": 5127666
+      },
+      {
+        "startNanoseconds": 4851227625,
+        "durationNanoseconds": 1394166
+      },
+      {
+        "startNanoseconds": 4967970791,
+        "durationNanoseconds": 1171708
+      },
+      {
+        "startNanoseconds": 5034760208,
+        "durationNanoseconds": 1691416
+      },
+      {
+        "startNanoseconds": 5101407416,
+        "durationNanoseconds": 2252541
+      },
+      {
+        "startNanoseconds": 5151445833,
+        "durationNanoseconds": 1257666
+      },
+      {
+        "startNanoseconds": 5168167375,
+        "durationNanoseconds": 1888166
+      },
+      {
+        "startNanoseconds": 5201491000,
+        "durationNanoseconds": 2106708
+      },
+      {
+        "startNanoseconds": 5251597833,
+        "durationNanoseconds": 7231541
+      },
+      {
+        "startNanoseconds": 5301564541,
+        "durationNanoseconds": 1046500
+      },
+      {
+        "startNanoseconds": 5318263416,
+        "durationNanoseconds": 3276875
+      },
+      {
+        "startNanoseconds": 5335076750,
+        "durationNanoseconds": 999541
+      },
+      {
+        "startNanoseconds": 5351725208,
+        "durationNanoseconds": 7350166
+      },
+      {
+        "startNanoseconds": 5368332166,
+        "durationNanoseconds": 373833
+      },
+      {
+        "startNanoseconds": 5385075208,
+        "durationNanoseconds": 490125
+      },
+      {
+        "startNanoseconds": 5401819916,
+        "durationNanoseconds": 762000
+      },
+      {
+        "startNanoseconds": 5418375916,
+        "durationNanoseconds": 877083
+      },
+      {
+        "startNanoseconds": 5451726375,
+        "durationNanoseconds": 1494541
+      },
+      {
+        "startNanoseconds": 5468615500,
+        "durationNanoseconds": 722916
+      },
+      {
+        "startNanoseconds": 5485094500,
+        "durationNanoseconds": 1302666
+      },
+      {
+        "startNanoseconds": 5518448916,
+        "durationNanoseconds": 1193041
+      },
+      {
+        "startNanoseconds": 5568445250,
+        "durationNanoseconds": 679500
+      },
+      {
+        "startNanoseconds": 5585174875,
+        "durationNanoseconds": 1178333
+      },
+      {
+        "startNanoseconds": 5618517750,
+        "durationNanoseconds": 719916
+      },
+      {
+        "startNanoseconds": 5651880000,
+        "durationNanoseconds": 1033916
+      },
+      {
+        "startNanoseconds": 5685243291,
+        "durationNanoseconds": 2588041
+      },
+      {
+        "startNanoseconds": 5885415083,
+        "durationNanoseconds": 467666
+      },
+      {
+        "startNanoseconds": 6560972791,
+        "durationNanoseconds": 5303375
+      },
+      {
+        "startNanoseconds": 7078198500,
+        "durationNanoseconds": 1403166
+      },
+      {
+        "startNanoseconds": 7661862208,
+        "durationNanoseconds": 7296041
+      },
+      {
+        "startNanoseconds": 8178965000,
+        "durationNanoseconds": 465541
+      },
+      {
+        "startNanoseconds": 8645982541,
+        "durationNanoseconds": 6137916
+      },
+      {
+        "startNanoseconds": 9163013875,
+        "durationNanoseconds": 1428583
+      },
+      {
+        "startNanoseconds": 9846850166,
+        "durationNanoseconds": 6725000
+      },
+      {
+        "startNanoseconds": 10363923375,
+        "durationNanoseconds": 552375
+      },
+      {
+        "startNanoseconds": 10881008333,
+        "durationNanoseconds": 5457750
+      },
+      {
+        "startNanoseconds": 11398132666,
+        "durationNanoseconds": 2315500
+      },
+      {
+        "startNanoseconds": 11965191416,
+        "durationNanoseconds": 7501375
+      },
+      {
+        "startNanoseconds": 12482208083,
+        "durationNanoseconds": 406500
+      },
+      {
+        "startNanoseconds": 13021313125,
+        "durationNanoseconds": 5120708
+      },
+      {
+        "startNanoseconds": 13032712416,
+        "durationNanoseconds": 2907708
+      },
+      {
+        "startNanoseconds": 13534566625,
+        "durationNanoseconds": 1653333
+      },
+      {
+        "startNanoseconds": 13549740416,
+        "durationNanoseconds": 344416
+      },
+      {
+        "startNanoseconds": 14407250375,
+        "durationNanoseconds": 6629791
+      },
+      {
+        "startNanoseconds": 14934189708,
+        "durationNanoseconds": 599583
+      },
+      {
+        "startNanoseconds": 15484602041,
+        "durationNanoseconds": 5451041
+      },
+      {
+        "startNanoseconds": 16001674208,
+        "durationNanoseconds": 1052125
+      },
+      {
+        "startNanoseconds": 16535462458,
+        "durationNanoseconds": 7420500
+      },
+      {
+        "startNanoseconds": 17052541166,
+        "durationNanoseconds": 692500
+      },
+      {
+        "startNanoseconds": 17652959458,
+        "durationNanoseconds": 4462875
+      },
+      {
+        "startNanoseconds": 18170136083,
+        "durationNanoseconds": 1405750
+      },
+      {
+        "startNanoseconds": 18878858583,
+        "durationNanoseconds": 7652583
+      },
+      {
+        "startNanoseconds": 18945590833,
+        "durationNanoseconds": 1293916
+      },
+      {
+        "startNanoseconds": 18978966166,
+        "durationNanoseconds": 1034666
+      },
+      {
+        "startNanoseconds": 18995670541,
+        "durationNanoseconds": 2298416
+      },
+      {
+        "startNanoseconds": 19062344666,
+        "durationNanoseconds": 975791
+      },
+      {
+        "startNanoseconds": 19088017166,
+        "durationNanoseconds": 5423875
+      },
+      {
+        "startNanoseconds": 19229212916,
+        "durationNanoseconds": 926125
+      },
+      {
+        "startNanoseconds": 19295853541,
+        "durationNanoseconds": 1806833
+      },
+      {
+        "startNanoseconds": 19362627375,
+        "durationNanoseconds": 2434875
+      },
+      {
+        "startNanoseconds": 19395957000,
+        "durationNanoseconds": 1160125
+      },
+      {
+        "startNanoseconds": 19429305625,
+        "durationNanoseconds": 1432166
+      },
+      {
+        "startNanoseconds": 19462688916,
+        "durationNanoseconds": 1836916
+      },
+      {
+        "startNanoseconds": 19496024166,
+        "durationNanoseconds": 1045125
+      },
+      {
+        "startNanoseconds": 19512732750,
+        "durationNanoseconds": 1204750
+      },
+      {
+        "startNanoseconds": 19562725583,
+        "durationNanoseconds": 1193958
+      }
+    ],
+    "appHitches": [
+      {
+        "startNanoseconds": 8688511500,
+        "durationNanoseconds": 16684500
+      },
+      {
+        "startNanoseconds": 13058613833,
+        "durationNanoseconds": 16670166
+      },
+      {
+        "startNanoseconds": 15527217958,
+        "durationNanoseconds": 25005250
+      },
+      {
+        "startNanoseconds": 17695582250,
+        "durationNanoseconds": 25005250
+      }
+    ],
+    "instrument": "Animation Hitches",
+    "orientation": "landscape"
+  },
+  "source": {
+    "hermesSha256": "fe9c3e989b9aeb4d4ff267cc83f2af5c491dc9fa3271402ca97d53d1b685aec4",
+    "instrument": "Core Animation Commits",
+    "orientation": "portrait",
+    "traceStart": "2026-11-28T11:25:52.297000+01:00",
+    "traceEnd": "2026-11-28T11:26:18.719000+01:00",
+    "windowNanoseconds": [9928000000, 25285000000],
+    "taps": [
+      {
+        "action": "notifications-on",
+        "epochMs": 1795861562225
+      },
+      {
+        "action": "open-dark",
+        "epochMs": 1795861563018
+      },
+      {
+        "action": "choose-dark",
+        "epochMs": 1795861564224
+      },
+      {
+        "action": "open-light",
+        "epochMs": 1795861565373
+      },
+      {
+        "action": "choose-light",
+        "epochMs": 1795861566503
+      },
+      {
+        "action": "open-dark",
+        "epochMs": 1795861567593
+      },
+      {
+        "action": "choose-dark",
+        "epochMs": 1795861568802
+      },
+      {
+        "action": "open-light",
+        "epochMs": 1795861569939
+      },
+      {
+        "action": "choose-light",
+        "epochMs": 1795861571014
+      },
+      {
+        "action": "open-dark",
+        "epochMs": 1795861572126
+      },
+      {
+        "action": "choose-dark",
+        "epochMs": 1795861573261
+      },
+      {
+        "action": "open-light",
+        "epochMs": 1795861574351
+      },
+      {
+        "action": "choose-light",
+        "epochMs": 1795861575485
+      },
+      {
+        "action": "notifications-off",
+        "epochMs": 1795861576682
+      }
+    ],
+    "appCommitCount": 188,
+    "appCommitMedianMs": 0.782,
+    "appCommitP95Ms": 3.692,
+    "appCommitMaxMs": 6.293,
+    "appCommits": [
+      {
+        "startNanoseconds": 10211634875,
+        "durationNanoseconds": 3692458
+      },
+      {
+        "startNanoseconds": 10224349500,
+        "durationNanoseconds": 724500
+      },
+      {
+        "startNanoseconds": 10241074625,
+        "durationNanoseconds": 875666
+      },
+      {
+        "startNanoseconds": 10259352250,
+        "durationNanoseconds": 784416
+      },
+      {
+        "startNanoseconds": 10276066750,
+        "durationNanoseconds": 873416
+      },
+      {
+        "startNanoseconds": 10292887166,
+        "durationNanoseconds": 992667
+      },
+      {
+        "startNanoseconds": 10309564583,
+        "durationNanoseconds": 994292
+      },
+      {
+        "startNanoseconds": 10326147500,
+        "durationNanoseconds": 997583
+      },
+      {
+        "startNanoseconds": 10342920125,
+        "durationNanoseconds": 909291
+      },
+      {
+        "startNanoseconds": 10359753416,
+        "durationNanoseconds": 1141000
+      },
+      {
+        "startNanoseconds": 10376131833,
+        "durationNanoseconds": 779292
+      },
+      {
+        "startNanoseconds": 10393234083,
+        "durationNanoseconds": 902083
+      },
+      {
+        "startNanoseconds": 10419503416,
+        "durationNanoseconds": 5029834
+      },
+      {
+        "startNanoseconds": 10426116083,
+        "durationNanoseconds": 865458
+      },
+      {
+        "startNanoseconds": 10443035166,
+        "durationNanoseconds": 958500
+      },
+      {
+        "startNanoseconds": 10459550166,
+        "durationNanoseconds": 1102917
+      },
+      {
+        "startNanoseconds": 10476567083,
+        "durationNanoseconds": 1132458
+      },
+      {
+        "startNanoseconds": 10493152708,
+        "durationNanoseconds": 1088917
+      },
+      {
+        "startNanoseconds": 10509688083,
+        "durationNanoseconds": 1560917
+      },
+      {
+        "startNanoseconds": 10526605208,
+        "durationNanoseconds": 1382083
+      },
+      {
+        "startNanoseconds": 10542949041,
+        "durationNanoseconds": 803334
+      },
+      {
+        "startNanoseconds": 10559571666,
+        "durationNanoseconds": 813834
+      },
+      {
+        "startNanoseconds": 10576319291,
+        "durationNanoseconds": 1327375
+      },
+      {
+        "startNanoseconds": 10593264625,
+        "durationNanoseconds": 1042416
+      },
+      {
+        "startNanoseconds": 10609646250,
+        "durationNanoseconds": 1200375
+      },
+      {
+        "startNanoseconds": 10626691333,
+        "durationNanoseconds": 1771083
+      },
+      {
+        "startNanoseconds": 10643143916,
+        "durationNanoseconds": 1576500
+      },
+      {
+        "startNanoseconds": 10659732708,
+        "durationNanoseconds": 1101875
+      },
+      {
+        "startNanoseconds": 10676369583,
+        "durationNanoseconds": 1136125
+      },
+      {
+        "startNanoseconds": 10693352416,
+        "durationNanoseconds": 1680792
+      },
+      {
+        "startNanoseconds": 10709826750,
+        "durationNanoseconds": 1566375
+      },
+      {
+        "startNanoseconds": 10726708333,
+        "durationNanoseconds": 978833
+      },
+      {
+        "startNanoseconds": 10743362375,
+        "durationNanoseconds": 1520625
+      },
+      {
+        "startNanoseconds": 10759879791,
+        "durationNanoseconds": 1424000
+      },
+      {
+        "startNanoseconds": 10776557500,
+        "durationNanoseconds": 1013125
+      },
+      {
+        "startNanoseconds": 10793553291,
+        "durationNanoseconds": 1290584
+      },
+      {
+        "startNanoseconds": 10810004708,
+        "durationNanoseconds": 975208
+      },
+      {
+        "startNanoseconds": 10833412166,
+        "durationNanoseconds": 1502000
+      },
+      {
+        "startNanoseconds": 10843210375,
+        "durationNanoseconds": 717166
+      },
+      {
+        "startNanoseconds": 10859996791,
+        "durationNanoseconds": 1237167
+      },
+      {
+        "startNanoseconds": 10876992500,
+        "durationNanoseconds": 1011916
+      },
+      {
+        "startNanoseconds": 10894355625,
+        "durationNanoseconds": 956916
+      },
+      {
+        "startNanoseconds": 10910048875,
+        "durationNanoseconds": 663708
+      },
+      {
+        "startNanoseconds": 10926631416,
+        "durationNanoseconds": 1052834
+      },
+      {
+        "startNanoseconds": 10931903750,
+        "durationNanoseconds": 2770250
+      },
+      {
+        "startNanoseconds": 10943132625,
+        "durationNanoseconds": 248291
+      },
+      {
+        "startNanoseconds": 10959944791,
+        "durationNanoseconds": 480250
+      },
+      {
+        "startNanoseconds": 10976836791,
+        "durationNanoseconds": 594292
+      },
+      {
+        "startNanoseconds": 10993465666,
+        "durationNanoseconds": 541792
+      },
+      {
+        "startNanoseconds": 11010124916,
+        "durationNanoseconds": 569250
+      },
+      {
+        "startNanoseconds": 11026766916,
+        "durationNanoseconds": 399625
+      },
+      {
+        "startNanoseconds": 11043504458,
+        "durationNanoseconds": 463750
+      },
+      {
+        "startNanoseconds": 11060101500,
+        "durationNanoseconds": 398375
+      },
+      {
+        "startNanoseconds": 11076767708,
+        "durationNanoseconds": 431375
+      },
+      {
+        "startNanoseconds": 11093435416,
+        "durationNanoseconds": 330750
+      },
+      {
+        "startNanoseconds": 11110106041,
+        "durationNanoseconds": 366917
+      },
+      {
+        "startNanoseconds": 11126741541,
+        "durationNanoseconds": 410250
+      },
+      {
+        "startNanoseconds": 11143349625,
+        "durationNanoseconds": 361166
+      },
+      {
+        "startNanoseconds": 11160133166,
+        "durationNanoseconds": 494167
+      },
+      {
+        "startNanoseconds": 11176817458,
+        "durationNanoseconds": 410875
+      },
+      {
+        "startNanoseconds": 11193500791,
+        "durationNanoseconds": 391417
+      },
+      {
+        "startNanoseconds": 11210080875,
+        "durationNanoseconds": 339875
+      },
+      {
+        "startNanoseconds": 11226807416,
+        "durationNanoseconds": 377625
+      },
+      {
+        "startNanoseconds": 11243573541,
+        "durationNanoseconds": 561625
+      },
+      {
+        "startNanoseconds": 11260088666,
+        "durationNanoseconds": 314875
+      },
+      {
+        "startNanoseconds": 11276549916,
+        "durationNanoseconds": 898167
+      },
+      {
+        "startNanoseconds": 11343358333,
+        "durationNanoseconds": 122250
+      },
+      {
+        "startNanoseconds": 11443420708,
+        "durationNanoseconds": 182292
+      },
+      {
+        "startNanoseconds": 11460066500,
+        "durationNanoseconds": 155000
+      },
+      {
+        "startNanoseconds": 12152240166,
+        "durationNanoseconds": 3871709
+      },
+      {
+        "startNanoseconds": 12156526416,
+        "durationNanoseconds": 132625
+      },
+      {
+        "startNanoseconds": 12557977500,
+        "durationNanoseconds": 93666
+      },
+      {
+        "startNanoseconds": 12569384708,
+        "durationNanoseconds": 101083
+      },
+      {
+        "startNanoseconds": 12658019291,
+        "durationNanoseconds": 97334
+      },
+      {
+        "startNanoseconds": 12669334083,
+        "durationNanoseconds": 533708
+      },
+      {
+        "startNanoseconds": 13170458500,
+        "durationNanoseconds": 77416
+      },
+      {
+        "startNanoseconds": 13271372166,
+        "durationNanoseconds": 268834
+      },
+      {
+        "startNanoseconds": 13303161458,
+        "durationNanoseconds": 715708
+      },
+      {
+        "startNanoseconds": 13307174375,
+        "durationNanoseconds": 3223250
+      },
+      {
+        "startNanoseconds": 13671521875,
+        "durationNanoseconds": 69458
+      },
+      {
+        "startNanoseconds": 13711172500,
+        "durationNanoseconds": 77583
+      },
+      {
+        "startNanoseconds": 13811257791,
+        "durationNanoseconds": 143584
+      },
+      {
+        "startNanoseconds": 13820246916,
+        "durationNanoseconds": 143875
+      },
+      {
+        "startNanoseconds": 14437381333,
+        "durationNanoseconds": 4562167
+      },
+      {
+        "startNanoseconds": 14442310541,
+        "durationNanoseconds": 110750
+      },
+      {
+        "startNanoseconds": 14843672416,
+        "durationNanoseconds": 94792
+      },
+      {
+        "startNanoseconds": 14854383666,
+        "durationNanoseconds": 104917
+      },
+      {
+        "startNanoseconds": 14943702916,
+        "durationNanoseconds": 91167
+      },
+      {
+        "startNanoseconds": 14954467000,
+        "durationNanoseconds": 564250
+      },
+      {
+        "startNanoseconds": 15471542500,
+        "durationNanoseconds": 88750
+      },
+      {
+        "startNanoseconds": 15488204875,
+        "durationNanoseconds": 78500
+      },
+      {
+        "startNanoseconds": 15506089125,
+        "durationNanoseconds": 261208
+      },
+      {
+        "startNanoseconds": 15538248250,
+        "durationNanoseconds": 689250
+      },
+      {
+        "startNanoseconds": 15542081125,
+        "durationNanoseconds": 3149916
+      },
+      {
+        "startNanoseconds": 15946041333,
+        "durationNanoseconds": 66958
+      },
+      {
+        "startNanoseconds": 16039378750,
+        "durationNanoseconds": 75291
+      },
+      {
+        "startNanoseconds": 16055355333,
+        "durationNanoseconds": 186875
+      },
+      {
+        "startNanoseconds": 16739173750,
+        "durationNanoseconds": 4492000
+      },
+      {
+        "startNanoseconds": 16744267000,
+        "durationNanoseconds": 154166
+      },
+      {
+        "startNanoseconds": 17145729666,
+        "durationNanoseconds": 102834
+      },
+      {
+        "startNanoseconds": 17156219250,
+        "durationNanoseconds": 130125
+      },
+      {
+        "startNanoseconds": 17245679583,
+        "durationNanoseconds": 86792
+      },
+      {
+        "startNanoseconds": 17256306375,
+        "durationNanoseconds": 571583
+      },
+      {
+        "startNanoseconds": 17757409625,
+        "durationNanoseconds": 73291
+      },
+      {
+        "startNanoseconds": 17777613166,
+        "durationNanoseconds": 78292
+      },
+      {
+        "startNanoseconds": 17824621625,
+        "durationNanoseconds": 278333
+      },
+      {
+        "startNanoseconds": 17856727125,
+        "durationNanoseconds": 704125
+      },
+      {
+        "startNanoseconds": 17860340750,
+        "durationNanoseconds": 2819750
+      },
+      {
+        "startNanoseconds": 18263999125,
+        "durationNanoseconds": 209833
+      },
+      {
+        "startNanoseconds": 18358625708,
+        "durationNanoseconds": 91792
+      },
+      {
+        "startNanoseconds": 18373817166,
+        "durationNanoseconds": 163792
+      },
+      {
+        "startNanoseconds": 18924307708,
+        "durationNanoseconds": 4605583
+      },
+      {
+        "startNanoseconds": 18929238250,
+        "durationNanoseconds": 129625
+      },
+      {
+        "startNanoseconds": 19330618791,
+        "durationNanoseconds": 90959
+      },
+      {
+        "startNanoseconds": 19341253666,
+        "durationNanoseconds": 99375
+      },
+      {
+        "startNanoseconds": 19430620625,
+        "durationNanoseconds": 90750
+      },
+      {
+        "startNanoseconds": 19441290541,
+        "durationNanoseconds": 190292
+      },
+      {
+        "startNanoseconds": 19942356666,
+        "durationNanoseconds": 59667
+      },
+      {
+        "startNanoseconds": 19958360333,
+        "durationNanoseconds": 57292
+      },
+      {
+        "startNanoseconds": 20026405416,
+        "durationNanoseconds": 316792
+      },
+      {
+        "startNanoseconds": 20058477708,
+        "durationNanoseconds": 826333
+      },
+      {
+        "startNanoseconds": 20062597666,
+        "durationNanoseconds": 4512042
+      },
+      {
+        "startNanoseconds": 20467878791,
+        "durationNanoseconds": 63625
+      },
+      {
+        "startNanoseconds": 20560763958,
+        "durationNanoseconds": 75042
+      },
+      {
+        "startNanoseconds": 20575560833,
+        "durationNanoseconds": 111875
+      },
+      {
+        "startNanoseconds": 21159301541,
+        "durationNanoseconds": 4946375
+      },
+      {
+        "startNanoseconds": 21164714750,
+        "durationNanoseconds": 120583
+      },
+      {
+        "startNanoseconds": 21566182583,
+        "durationNanoseconds": 91458
+      },
+      {
+        "startNanoseconds": 21576422875,
+        "durationNanoseconds": 107416
+      },
+      {
+        "startNanoseconds": 21666105291,
+        "durationNanoseconds": 155417
+      },
+      {
+        "startNanoseconds": 21676408500,
+        "durationNanoseconds": 693083
+      },
+      {
+        "startNanoseconds": 22178935541,
+        "durationNanoseconds": 86917
+      },
+      {
+        "startNanoseconds": 22244696375,
+        "durationNanoseconds": 271958
+      },
+      {
+        "startNanoseconds": 22276873666,
+        "durationNanoseconds": 771792
+      },
+      {
+        "startNanoseconds": 22280768291,
+        "durationNanoseconds": 3231209
+      },
+      {
+        "startNanoseconds": 22680462208,
+        "durationNanoseconds": 151500
+      },
+      {
+        "startNanoseconds": 22784298750,
+        "durationNanoseconds": 97541
+      },
+      {
+        "startNanoseconds": 22793947583,
+        "durationNanoseconds": 136542
+      },
+      {
+        "startNanoseconds": 23411054125,
+        "durationNanoseconds": 2946750
+      },
+      {
+        "startNanoseconds": 23414298250,
+        "durationNanoseconds": 111041
+      },
+      {
+        "startNanoseconds": 23815762583,
+        "durationNanoseconds": 95958
+      },
+      {
+        "startNanoseconds": 23828140125,
+        "durationNanoseconds": 103333
+      },
+      {
+        "startNanoseconds": 23915720166,
+        "durationNanoseconds": 244792
+      },
+      {
+        "startNanoseconds": 23928126333,
+        "durationNanoseconds": 152792
+      },
+      {
+        "startNanoseconds": 24429239625,
+        "durationNanoseconds": 78375
+      },
+      {
+        "startNanoseconds": 24445247958,
+        "durationNanoseconds": 72875
+      },
+      {
+        "startNanoseconds": 24570491375,
+        "durationNanoseconds": 4790375
+      },
+      {
+        "startNanoseconds": 24591498333,
+        "durationNanoseconds": 1413500
+      },
+      {
+        "startNanoseconds": 24603904541,
+        "durationNanoseconds": 897334
+      },
+      {
+        "startNanoseconds": 24620758791,
+        "durationNanoseconds": 996709
+      },
+      {
+        "startNanoseconds": 24637294875,
+        "durationNanoseconds": 1021583
+      },
+      {
+        "startNanoseconds": 24654063291,
+        "durationNanoseconds": 1038042
+      },
+      {
+        "startNanoseconds": 24670817875,
+        "durationNanoseconds": 1275916
+      },
+      {
+        "startNanoseconds": 24687377916,
+        "durationNanoseconds": 1035500
+      },
+      {
+        "startNanoseconds": 24704194708,
+        "durationNanoseconds": 749333
+      },
+      {
+        "startNanoseconds": 24720677291,
+        "durationNanoseconds": 778834
+      },
+      {
+        "startNanoseconds": 24737459208,
+        "durationNanoseconds": 1423958
+      },
+      {
+        "startNanoseconds": 24754063458,
+        "durationNanoseconds": 1178083
+      },
+      {
+        "startNanoseconds": 24787447375,
+        "durationNanoseconds": 6292958
+      },
+      {
+        "startNanoseconds": 24804135041,
+        "durationNanoseconds": 1067750
+      },
+      {
+        "startNanoseconds": 24820816166,
+        "durationNanoseconds": 1098875
+      },
+      {
+        "startNanoseconds": 24837595375,
+        "durationNanoseconds": 1600750
+      },
+      {
+        "startNanoseconds": 24854199416,
+        "durationNanoseconds": 1457584
+      },
+      {
+        "startNanoseconds": 24870923416,
+        "durationNanoseconds": 1182750
+      },
+      {
+        "startNanoseconds": 24887540958,
+        "durationNanoseconds": 1345875
+      },
+      {
+        "startNanoseconds": 24904287666,
+        "durationNanoseconds": 1189375
+      },
+      {
+        "startNanoseconds": 24920887500,
+        "durationNanoseconds": 1093458
+      },
+      {
+        "startNanoseconds": 24937617916,
+        "durationNanoseconds": 1249917
+      },
+      {
+        "startNanoseconds": 24954280458,
+        "durationNanoseconds": 1024458
+      },
+      {
+        "startNanoseconds": 24970930166,
+        "durationNanoseconds": 1460459
+      },
+      {
+        "startNanoseconds": 24987754791,
+        "durationNanoseconds": 1044209
+      },
+      {
+        "startNanoseconds": 25004421750,
+        "durationNanoseconds": 1759500
+      },
+      {
+        "startNanoseconds": 25020975416,
+        "durationNanoseconds": 1239917
+      },
+      {
+        "startNanoseconds": 25037672333,
+        "durationNanoseconds": 1600083
+      },
+      {
+        "startNanoseconds": 25054378791,
+        "durationNanoseconds": 987292
+      },
+      {
+        "startNanoseconds": 25071081458,
+        "durationNanoseconds": 1609292
+      },
+      {
+        "startNanoseconds": 25087690166,
+        "durationNanoseconds": 1575625
+      },
+      {
+        "startNanoseconds": 25104602083,
+        "durationNanoseconds": 1529375
+      },
+      {
+        "startNanoseconds": 25121307708,
+        "durationNanoseconds": 1387167
+      },
+      {
+        "startNanoseconds": 25137754250,
+        "durationNanoseconds": 1352416
+      },
+      {
+        "startNanoseconds": 25154661083,
+        "durationNanoseconds": 1782500
+      },
+      {
+        "startNanoseconds": 25171310458,
+        "durationNanoseconds": 1387875
+      },
+      {
+        "startNanoseconds": 25187841833,
+        "durationNanoseconds": 1482042
+      },
+      {
+        "startNanoseconds": 25204618666,
+        "durationNanoseconds": 1303084
+      },
+      {
+        "startNanoseconds": 25221312666,
+        "durationNanoseconds": 1399250
+      },
+      {
+        "startNanoseconds": 25238025708,
+        "durationNanoseconds": 1162833
+      },
+      {
+        "startNanoseconds": 25254596666,
+        "durationNanoseconds": 954667
+      },
+      {
+        "startNanoseconds": 25271462083,
+        "durationNanoseconds": 940417
+      }
+    ]
+  }
+}

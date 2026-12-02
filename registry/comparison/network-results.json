@@ -1,0 +1,175 @@
+{
+  "browser": "Chrome",
+  "encoding": "gzip",
+  "downloads": {
+    "settings-app-studio-engine": {
+      "files": [
+        {
+          "type": "html",
+          "gzipBytes": 324,
+          "decodedBytes": 564,
+          "transferredBytes": 624,
+          "path": "/settings-app-studio-engine/"
+        },
+        {
+          "type": "js",
+          "gzipBytes": 1212,
+          "decodedBytes": 2662,
+          "transferredBytes": 1512,
+          "path": "/settings-app-studio-engine/assets/index-P3gKjC8B.js"
+        },
+        {
+          "type": "js",
+          "gzipBytes": 126,
+          "decodedBytes": 116,
+          "transferredBytes": 426,
+          "path": "/settings-app-studio-engine/assets/_commonjsHelpers-CqkleIqs.js"
+        },
+        {
+          "type": "js",
+          "gzipBytes": 60138,
+          "decodedBytes": 192644,
+          "transferredBytes": 60438,
+          "path": "/settings-app-studio-engine/assets/react-runtime-AOrlgitG.js"
+        },
+        {
+          "type": "js",
+          "gzipBytes": 30314,
+          "decodedBytes": 100922,
+          "transferredBytes": 30614,
+          "path": "/settings-app-studio-engine/assets/app-studio-engine-0-h50c2e.js"
+        }
+      ],
+      "runtimeStyleRules": 15,
+      "runtimeStyleBytes": 62091
+    },
+    "settings-tailwind-engine": {
+      "files": [
+        {
+          "type": "html",
+          "gzipBytes": 303,
+          "decodedBytes": 466,
+          "transferredBytes": 603,
+          "path": "/settings-tailwind-engine/"
+        },
+        {
+          "type": "js",
+          "gzipBytes": 1043,
+          "decodedBytes": 2207,
+          "transferredBytes": 1343,
+          "path": "/settings-tailwind-engine/assets/index-Ca-Kq07U.js"
+        },
+        {
+          "type": "css",
+          "gzipBytes": 607,
+          "decodedBytes": 1153,
+          "transferredBytes": 907,
+          "path": "/settings-tailwind-engine/assets/index-DMys3ZP-.css"
+        },
+        {
+          "type": "js",
+          "gzipBytes": 60081,
+          "decodedBytes": 192564,
+          "transferredBytes": 60381,
+          "path": "/settings-tailwind-engine/assets/react-runtime-DZDYuGYY.js"
+        }
+      ],
+      "runtimeStyleRules": 0,
+      "runtimeStyleBytes": 0
+    },
+    "settings-app-studio": {
+      "files": [
+        {
+          "type": "html",
+          "gzipBytes": 245,
+          "decodedBytes": 314,
+          "transferredBytes": 545,
+          "path": "/settings-app-studio/"
+        },
+        {
+          "type": "js",
+          "gzipBytes": 101523,
+          "decodedBytes": 333729,
+          "transferredBytes": 101823,
+          "path": "/settings-app-studio/assets/index-DPXBfROL.js"
+        }
+      ],
+      "runtimeStyleRules": 125,
+      "runtimeStyleBytes": 65877
+    },
+    "settings-tailwind": {
+      "files": [
+        {
+          "type": "html",
+          "gzipBytes": 273,
+          "decodedBytes": 385,
+          "transferredBytes": 573,
+          "path": "/settings-tailwind/"
+        },
+        {
+          "type": "js",
+          "gzipBytes": 103817,
+          "decodedBytes": 326344,
+          "transferredBytes": 104117,
+          "path": "/settings-tailwind/assets/index-CJrpSuLF.js"
+        },
+        {
+          "type": "css",
+          "gzipBytes": 4252,
+          "decodedBytes": 17127,
+          "transferredBytes": 4552,
+          "path": "/settings-tailwind/assets/index-A0MtjMSK.css"
+        }
+      ],
+      "runtimeStyleRules": 0,
+      "runtimeStyleBytes": 0
+    },
+    "app-studio": {
+      "files": [
+        {
+          "type": "html",
+          "gzipBytes": 243,
+          "decodedBytes": 314,
+          "transferredBytes": 543,
+          "path": "/app-studio/"
+        },
+        {
+          "type": "js",
+          "gzipBytes": 103055,
+          "decodedBytes": 341242,
+          "transferredBytes": 103355,
+          "path": "/app-studio/assets/index-DQOUnejz.js"
+        }
+      ],
+      "runtimeStyleRules": 113,
+      "runtimeStyleBytes": 66958
+    },
+    "tailwind": {
+      "files": [
+        {
+          "type": "html",
+          "gzipBytes": 274,
+          "decodedBytes": 385,
+          "transferredBytes": 574,
+          "path": "/tailwind/"
+        },
+        {
+          "type": "js",
+          "gzipBytes": 73660,
+          "decodedBytes": 235277,
+          "transferredBytes": 73960,
+          "path": "/tailwind/assets/index-B6jQrFg0.js"
+        },
+        {
+          "type": "css",
+          "gzipBytes": 4175,
+          "decodedBytes": 17429,
+          "transferredBytes": 4475,
+          "path": "/tailwind/assets/index-9hV_cQUy.css"
+        }
+      ],
+      "runtimeStyleRules": 0,
+      "runtimeStyleBytes": 0
+    }
+  }
+}

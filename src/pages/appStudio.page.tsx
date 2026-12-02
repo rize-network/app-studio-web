@@ -22,7 +22,6 @@ import {
   MarketingLayout,
   Questions,
   QuickStart,
-  SectionHeading,
 } from './marketing/MarketingLayout';
 
 const starter = `import { ThemeProvider, ResponsiveProvider,
@@ -47,6 +46,20 @@ export default function App() {
   );
 }`;
 
+const comparisons = [
+  [
+    'Tailwind CSS',
+    'Style a React screen with typed CSS props.',
+    '/compare/tailwind-css',
+  ],
+  [
+    'shadcn/ui',
+    'Customize a component you can upgrade or own.',
+    '/compare/shadcn-ui',
+  ],
+  ['Material UI', 'Share a settings screen with Expo.', '/compare/material-ui'],
+];
+
 export function StylePlayground() {
   const [dark, setDark] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -61,7 +74,7 @@ export function StylePlayground() {
     dark ? 200 : 900
   }">Make it yours.</Text>\n</Vertical>`;
   return (
-    <div className="m-playground">
+    <div className="m-playground" id="style-playground">
       <CodeWindow code={sample} filename="YourComponent.tsx">
         <div className="m-playground-toolbar">
           <span>
@@ -95,7 +108,9 @@ export function StylePlayground() {
             gap={12}
             borderRadius={16}
             backgroundColor={dark ? 'color-gray-900' : 'color-white'}
-            animate={Animation.fadeIn({ duration: '0.5s' })}
+            animate={
+              animation ? Animation.fadeIn({ duration: '0.5s' }) : undefined
+            }
             width="100%"
           >
             <div
@@ -107,7 +122,7 @@ export function StylePlayground() {
               <Sparkles size={23} />
             </div>
             <Text
-              as="h3"
+              as="p"
               fontSize={22}
               fontWeight={650}
               color={`color-${color}-${dark ? 200 : 900}`}
@@ -129,7 +144,7 @@ export function StylePlayground() {
               rightIcon={<ArrowRight size={15} />}
               onClick={() => setAnimation(animation + 1)}
             >
-              Replay animation
+              Play animation
             </Button>
           </Vertical>
         </div>
@@ -164,26 +179,24 @@ export default function AppStudioPage() {
       <section className="m-container m-hero m-studio-hero">
         <div className="m-hero-copy">
           <a className="m-announcement" href="/docs/AppStudio">
-            <span className="m-status-dot" /> APP-STUDIO / STYLING FRAMEWORK{' '}
+            <span className="m-status-dot" /> APP STUDIO · STYLING FOR REACT{' '}
             <ArrowUpRight size={14} />
           </a>
           <h1>
-            Your styles.
-            <br />
-            Your components.
-            <br />
-            <span className="m-highlight">One API.</span>
+            Style React with{' '}
+            <span className="m-highlight">the CSS you know.</span>
           </h1>
           <p>
-            Style React with the props you already understand. Layout, themes,
-            responsive design, and motion — together in your component.
+            Type <code>padding</code>, <code>gap</code> or{' '}
+            <code>backgroundColor</code> in JSX. Get TypeScript autocomplete and
+            keep responsive values, themes and motion next to your markup.
           </p>
           <div className="m-actions">
             <a className="m-link-button" href="#get-started">
               Get started <ArrowRight size={17} />
             </a>
-            <a className="m-text-link" href="/docs/AppStudio">
-              Read the docs <ArrowUpRight size={16} />
+            <a className="m-text-link" href="#comparisons">
+              Compare UI stacks <ArrowRight size={16} />
             </a>
           </div>
           <div className="m-hero-notes">
@@ -201,7 +214,6 @@ export default function AppStudioPage() {
         <StylePlayground />
       </section>
       <div className="m-container m-tech-strip">
-        <span className="m-mono">ONE CONNECTED STYLING SYSTEM</span>
         <span>
           <Braces size={19} /> Style props
         </span>
@@ -217,31 +229,28 @@ export default function AppStudioPage() {
       </div>
       <section className="m-section m-container">
         <div className="m-split-heading">
-          <SectionHeading
-            eyebrow="CLOSE TO YOUR COMPONENT. OUT OF YOUR WAY."
-            title="Less context switching. More clarity."
-          />
+          <h2>Make the change where you see it.</h2>
           <p>
-            Read the structure and the styling in the same place. A View for
-            your layout. Tokens for your colors. Props for the details.
+            Read the markup and the styling together. Change a single value
+            without hunting for the rule that sets it.
           </p>
         </div>
         <div className="m-feature-grid">
           {[
             {
               icon: Braces,
-              title: 'CSS you already know.',
-              text: 'Use padding, gap, borderRadius, and other typed style props directly. Compose layouts with View, Horizontal, and Vertical.',
+              title: 'Let React set the value.',
+              text: 'Use gap={compact ? 8 : 12} when spacing depends on state. TypeScript checks the prop at the call site.',
             },
             {
               icon: Palette,
-              title: 'Tokens that connect the dots.',
-              text: 'Define your theme once. Use theme-primary and color tokens throughout your interface, with light and dark palettes.',
+              title: 'Change the theme in one place.',
+              text: 'Set light and dark values for theme-primary once. Components that use the token pick up the new color.',
             },
             {
               icon: Move,
-              title: 'Made to respond and move.',
-              text: 'Adapt layouts with the media prop. Add Animation presets on web, and use Reanimated for supported native motion.',
+              title: 'Keep responsive rules with the layout.',
+              text: 'Set the default padding and its mobile override on the same component. Review both values in one diff.',
             },
           ].map(({ icon: Icon, title, text }) => (
             <article className="m-feature" key={title}>
@@ -260,16 +269,11 @@ export default function AppStudioPage() {
       <section className="m-engine-section">
         <div className="m-container m-engine-grid">
           <div>
-            <span className="m-eyebrow">TWO PACKAGES. CLEAR ROLES.</span>
-            <h2>
-              Start at the layer
-              <br />
-              that works for you.
-            </h2>
+            <h2>Start with styles. Add the controls you need.</h2>
             <p>
-              App Studio gives you the primitives. The component library builds
-              on them. Use either starting point without learning a second
-              styling language.
+              Use <code>app-studio</code> to style your own UI. Add a Button,
+              Switch or complete settings panel when you want the behavior
+              already built.
             </p>
             <a className="m-text-link" href="/components">
               Discover the component library <ArrowRight size={16} />
@@ -277,22 +281,26 @@ export default function AppStudioPage() {
           </div>
           <div className="m-layer-stack">
             <a href="/components">
-              <span className="m-layer-number">02 / THE BUILDING BLOCKS</span>
               <h3>
                 <Layers size={24} /> @app-studio/components{' '}
                 <ArrowUpRight size={19} />
               </h3>
-              <p>Buttons, inputs, dialogs, navigation, and more.</p>
+              <p>
+                Install by component. Use an npm import or bring the source into
+                your project.
+              </p>
             </a>
             <div className="m-layer-connector" aria-hidden="true">
               built on ↓
             </div>
             <a href="/docs/AppStudio" className="m-layer-core">
-              <span className="m-layer-number">01 / THE FOUNDATION</span>
               <h3>
                 <Braces size={24} /> app-studio <ArrowUpRight size={19} />
               </h3>
-              <p>Layout primitives · style props · tokens · motion</p>
+              <p>
+                Style your own layouts with typed props, shared theme tokens and
+                motion.
+              </p>
             </a>
             <div className="m-layer-platforms">
               <span>
@@ -304,6 +312,40 @@ export default function AppStudioPage() {
             </div>
           </div>
         </div>
+      </section>
+      <section
+        id="comparisons"
+        className="m-container m-section m-stack-comparisons"
+        aria-labelledby="stack-comparisons-title"
+      >
+        <h2 id="stack-comparisons-title">
+          Compare with the stack you use today.
+        </h2>
+        <div className="m-stack-options">
+          {comparisons.map(([name, task, href]) => (
+            <a key={name} href={href}>
+              <h3>
+                {name} <ArrowUpRight aria-hidden="true" size={17} />
+              </h3>
+              <p>{task}</p>
+            </a>
+          ))}
+        </div>
+        <a
+          className="m-agent-workflow"
+          href="/compare/tailwind-css#agent-recipe"
+        >
+          <div>
+            <h3>Give your agent a working example.</h3>
+            <p>
+              See how DeepSeek handled Play, Pause, Replay and reduced motion
+              with the same task and two prompts.
+            </p>
+          </div>
+          <span>
+            See the runs <ArrowUpRight aria-hidden="true" size={17} />
+          </span>
+        </a>
       </section>
       <QuickStart studio code={starter} />
       <DeveloperResources studio />

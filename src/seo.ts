@@ -12,12 +12,12 @@ export const marketingPages = {
   '/components': {
     title: 'App Studio Components — React UI for web and native',
     description:
-      'Composable React and React Native components, TypeScript APIs, theme tokens, and practical documentation. Build your next interface with App Studio Components.',
+      'Import the React components you need or install editable source. Customize named parts with typed props and check React Native support in the registry.',
   },
   '/': {
-    title: 'App Studio — Your styles. Your components. One API.',
+    title: 'App Studio — Typed CSS style props for React',
     description:
-      'Build React and React Native interfaces with typed style props, responsive layouts, theme tokens, and animations. Discover the App Studio styling engine.',
+      'Style React with familiar CSS properties in JSX. Use typed props, themes, responsive values and motion, then add ready-to-use controls when you need them.',
   },
 };
 export interface PageMetadata {

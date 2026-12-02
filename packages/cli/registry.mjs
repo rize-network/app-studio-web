@@ -36,6 +36,29 @@ export function sourcePath(path) {
   return path;
 }
 
+export function validatePathTree(paths) {
+  const entries = new Map();
+  for (const path of paths) {
+    const parts = path.split('/');
+    let current = '';
+    for (const [index, part] of parts.entries()) {
+      current = index === 0 ? part : `${current}/${part}`;
+      const isFile = index === parts.length - 1;
+      const key = current.toLowerCase();
+      const previous = entries.get(key);
+      if (previous) {
+        if (previous.path !== current || previous.isFile !== isFile) {
+          throw new Error(
+            `Path collision: ${path} conflicts with ${previous.source}`
+          );
+        }
+      } else {
+        entries.set(key, { path: current, isFile, source: path });
+      }
+    }
+  }
+}
+
 // The path is always relative to a directory chosen by the consumer.
 export async function confined(root, path) {
   const target = resolve(root, path);
@@ -172,6 +195,7 @@ export function validateItem(item, { content = true } = {}) {
     }
     paths.add(path);
   }
+  validatePathTree(item.files.map(({ path }) => path));
   if (
     !paths.has(sourcePath(meta.entry).toLowerCase()) ||
     !item.files.some((file) => file.path === meta.entry)

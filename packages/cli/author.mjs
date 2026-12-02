@@ -14,6 +14,7 @@ import {
   readJSON,
   slug,
   validateItem,
+  validatePathTree,
 } from './registry.mjs';
 
 export async function loadManifest(file) {
@@ -27,12 +28,17 @@ export async function loadManifest(file) {
   }
   const root = dirname(resolve(file));
   const names = new Set();
-  const items = [];
   for (const item of manifest.items) {
     validateItem(item, { content: false });
     if (names.has(item.name))
       throw new Error(`Duplicate registry item: ${item.name}`);
     names.add(item.name);
+  }
+  validatePathTree(
+    manifest.items.flatMap((item) => item.files.map(({ path }) => path))
+  );
+  const items = [];
+  for (const item of manifest.items) {
     items.push({
       ...item,
       $schema: itemSchema,

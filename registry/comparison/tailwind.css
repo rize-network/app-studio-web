@@ -1,7 +1,4 @@
 @import 'tailwindcss' source(none);
-@source "./tailwind.tsx";
-@source "./settings-tailwind.tsx";
-@source "./shadcn";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme inline {
   --color-primary: #2457bd;
@@ -31,16 +28,4 @@
   --error: #ffb2ba;
   --selection: #404040;
   --focus-outline: #93c5fd;
-}
-:is([data-slot='input'], [data-slot='select-trigger']) {
-  color: var(--ink);
-}
-:is(
-    [data-slot='input'],
-    [data-slot='button'],
-    [data-slot='select-trigger'],
-    [data-slot='switch']
-  ):focus-visible {
-  outline: 2px solid var(--focus-outline);
-  outline-offset: 2px;
 }

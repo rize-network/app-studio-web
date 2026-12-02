@@ -1,0 +1,14 @@
+@import './tailwind.css';
+@source './tailwind.tsx';
+@source './shadcn/alert.tsx';
+@source './shadcn/button.tsx';
+@source './shadcn/card.tsx';
+@source './shadcn/input.tsx';
+
+[data-slot='input'] {
+  color: var(--ink);
+}
+:is([data-slot='input'], [data-slot='button']):focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
+}

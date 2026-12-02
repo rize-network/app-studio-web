@@ -12,31 +12,54 @@ The Button reference was measured from the library build at `70824c5` with app-s
 
 For package verification, build the web and native outputs and the registry, then run `npm run check:package`. It installs tarballs into a throwaway consumer, checks Vite, Node SSR, CommonJS, TypeScript and React Native export conditions, and compiles the installed source alongside npm imports. Use `npm run check:package -- --metro` for the additional iOS and Android Metro release-mode bundles when the React Native CLI toolchain is available.
 
-## Web sign-in and settings comparison
+## Web performance by layer
 
-The [comparison project](comparison/README.md) builds the same screen in each stack, including React and the same validation, wait and rejection. Here the unit is bytes gzip for initial JavaScript and emitted CSS.
+The [comparison project](comparison/README.md) uses the public `app-studio` 0.10.0 engine and `@app-studio/components` 0.12.3. The totals count JavaScript and CSS response bodies in gzip, including React. Chrome confirmed the App Studio and Tailwind figures in fresh browser contexts against a test server that compresses every HTML, JS and CSS file. The [network file list](comparison/network-results.json) reports each request and its body size, with the HTML response listed separately. The Tamagui figures use the matching production build assets.
 
-| Screen and stack           | Initial JS gzip | Emitted CSS gzip | npm packages in initial JS | First contentful paint |   JS heap |
-| -------------------------- | --------------: | ---------------: | -------------------------: | ---------------------: | --------: |
-| Sign-in · App Studio       |       103,036 B |              0 B |                          9 |                  68 ms | 3,464 KiB |
-| Sign-in · Tailwind/shadcn  |        73,660 B |          5,140 B |                          9 |                  48 ms | 2,929 KiB |
-| Sign-in · Tamagui          |       120,510 B |              0 B |                         32 |                 100 ms | 6,282 KiB |
-| Settings · App Studio      |       101,544 B |              0 B |                          9 |                  64 ms | 3,543 KiB |
-| Settings · Tailwind/shadcn |       103,817 B |          5,140 B |                         41 |                  64 ms | 3,519 KiB |
-| Settings · Tamagui         |       146,635 B |              0 B |                         50 |                 112 ms | 6,925 KiB |
+### Styling engine with native HTML controls
 
-The App Studio fixtures used the 0.12.1 components and 0.10.0 engine archives. Stack versions are pinned in the comparison project. Each first contentful paint and heap value is the median of seven fresh Chrome contexts on the same Mac. Heap was collected after a forced GC. These localhost measurements describe the fixtures and are sensitive to machine load. Raw initial JS/CSS bytes were respectively 341,153/0, 235,277/23,080 and 363,219/0 for sign-in, and 333,773/0, 326,344/23,080 and 440,704/0 for settings. The Tailwind fixture uses one shared stylesheet for both screens.
+Both Settings builds use the same React 19 screen, browser appearance picker and notification switch. App Studio supplies layout and light/dark theme tokens through `app-studio`. Tailwind CSS supplies compiled utilities for the same layout and colors, with Preflight omitted to preserve the native form control defaults. This comparison measures a styling choice in an existing React app.
 
-App Studio and Tamagui generate styles at runtime. Using fixed imports for built-in icons reduced emitted lazy icon chunks from 1,668 to zero for the App Studio sign-in screen. The six comparison screens passed the same keyboard and axe-core checks in light and dark mode. Each fixture retained its focus indicator in forced colors, exposed validation, pending and rejected sign-in states, and let users select a theme by keyboard without resetting notifications. The Tailwind fixture applies its theme to the portaled menu and keeps the background controls inert while the menu is open. [Reproduce the comparison audit](comparison/README.md#qualify-the-comparison-screens-for-accessibility)
+| React styling stack | React, React DOM and Scheduler | App and bundler helpers | Styling engine JS | CSS | JS + CSS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| React + App Studio | 60,138 B | 1,338 B | 30,314 B | 0 B | 91,790 B |
+| React + Tailwind CSS | 60,081 B | 1,043 B | 0 B | 607 B | 61,731 B |
 
-| Settings interaction            | App Studio | Tailwind/shadcn | Tamagui |
-| ------------------------------- | ---------: | --------------: | ------: |
-| Toggle notifications with Space |     8.8 ms |         10.7 ms |  8.5 ms |
-| Select a light or dark theme    |    14.3 ms |         14.1 ms | 14.1 ms |
+Chrome matched the panels’ colors, border, padding and width at 390 and 1024 px. Both screens passed the same keyboard and theme-state checks and the axe scan.
 
-The interaction figures are medians over seven measured repetitions following one warm-up. The script measures from key or pointer down to the first animation frame that observes the new state. Results include browser frame scheduling. The small differences are below a frame.
+Each row reports gzip response bodies. Vite puts React, React DOM and Scheduler in a separate chunk in both builds. App Studio’s chunk includes the style resolver, theme and palette logic, and styling dependencies. Its first render generated 15 rules in inline stylesheets. Tailwind delivers one stylesheet, 1,153 bytes when decoded, containing the theme and utilities retained for this screen. The network log includes every file and verifies that each response came from an uncached transfer.
+
+### Screens composed from selected components
+
+App Studio Settings imports Card, Select and Switch. Sign-in imports Card, TextField, Button and Alert. Both import engine primitives from `app-studio` and the lightweight `@app-studio/components/theme` provider. The build checks the module graph for the full component entry, presets, demos and unrelated integrations. Tailwind CSS scans the code for each screen and only the shadcn/ui components that screen uses.
+
+| Screen and stack | Initial JS gzip | Emitted CSS gzip | Total gzip | npm packages in initial JS |
+| --- | ---: | ---: | ---: | ---: |
+| Sign-in · App Studio + Components | 103,055 B | 0 B | 103,055 B | 9 |
+| Sign-in · Tailwind CSS + shadcn/ui | 73,660 B | 4,175 B | 77,835 B | 9 |
+| Sign-in · Tamagui | 120,510 B | 0 B | 120,510 B | 32 |
+| Settings · App Studio + Components | 101,523 B | 0 B | 101,523 B | 9 |
+| Settings · Tailwind CSS + shadcn/ui | 103,817 B | 4,252 B | 108,069 B | 41 |
+| Settings · Tamagui | 146,635 B | 0 B | 146,635 B | 50 |
+
+App Studio + Components ships 6,546 fewer bytes on this Settings fixture than Tailwind CSS + shadcn/ui. Tailwind CSS + shadcn/ui ships 25,220 fewer bytes on Sign-in. The [machine-readable results](comparison/results.json) list the App Studio modules Vite retained. The tables describe these fixtures. [Reproduce the comparison and accessibility checks](comparison/README.md)
+
+| Screen and stack | Median first contentful paint | JS heap after GC |
+| --- | ---: | ---: |
+| Styling only · App Studio engine | 88 ms | 3,010 KiB |
+| Styling only · Tailwind CSS | 64 ms | 2,399 KiB |
+| Sign-in · App Studio + Components | 132 ms | 3,465 KiB |
+| Sign-in · Tailwind CSS + shadcn/ui | 68 ms | 2,929 KiB |
+| Sign-in · Tamagui | 104 ms | 6,281 KiB |
+| Settings · App Studio + Components | 76 ms | 3,541 KiB |
+| Settings · Tailwind CSS + shadcn/ui | 64 ms | 3,519 KiB |
+| Settings · Tamagui | 136 ms | 6,927 KiB |
+
+Browser metrics are medians from seven fresh Chrome contexts on the same Mac, with rotating run order. The notification toggle and theme change also passed on the three composed Settings screens. Their medians were 7.4 and 12.7 ms for App Studio + Components, 9.7 and 14.2 ms for Tailwind CSS + shadcn/ui, and 9.7 and 14.9 ms for Tamagui. These timings include frame scheduling and describe this localhost run.
 
 The 100-element fixture generates four rules. An earlier Chrome fixture measured median first contentful paint of 44 ms with and without extraction. With the current engine, `npm run bench:styles` measures 0.713 ms for runtime styles, 0.451 ms with the generated stylesheet and runtime style lookup, and 0.430 ms when the compiler skips runtime style lookup. Each median uses 90 runs after 30 warm-ups, with the order rotated. All three render identical HTML. The stylesheet covers the same rules and weighs 105 B gzip.
+
+The compiler now extracts literal `flexWrap`, `alignSelf` and `position` values, including string literals written as JSX expressions. On the checked-in design-system examples, the number of compiled elements increased from 1 to 7 for Button, 3 to 6 for Card, 7 to 13 for Avatar, and 3 to 4 for Modal. Run `npm run bench:styles -- --wrapping` to time the `Horizontal` layout used in these examples. In Node SSR, the median for 100 wrapping rows went from 0.858 ms to 0.555 ms with extraction, with identical HTML and a 128 B gzip stylesheet. These timings use 90 runs after 30 warm-ups per mode. They measure layout rendering in isolation.
 
 ### Compiler on the copied pilot blocks
 
@@ -54,6 +77,10 @@ With the theme also copied from the registry, both screens build from eight npm 
 The updated 0.10.0 engine skips an extra render for elements without an entry animation. In a production Chrome build with extraction disabled, the same 100 elements rendered their React hosts 200 times with the earlier engine and 100 times with the updated engine. Three runtime CSS rules were present in both builds. [Reproduce the initial-render fixture](comparison/README.md#measure-the-engines-initial-render-work)
 
 The updated compiler also extracts the sign-in form's layout, taking its count from two transformed modules to three. It preserves browser validation settings and submit handlers. The copied sign-in build delivers 102,866 B gzip with extraction off and 103,015 B with it on. Settings delivers 101,491 B and 101,659 B, respectively. Chrome counted 109 runtime CSS rules for sign-in and 123 for settings in each mode.
+
+### Compiler transformation time
+
+The local engine candidate asks TypeScript to resolve the imported component only after its JSX call passes the static style checks. Against the published 0.10.0 compiler, the median time to transform the same 37 modules from the copied 0.12.3 pilot and measurement fixtures fell from **90.5 to 34.5 ms** in the first run and **86.9 to 33.9 ms** in the second. Each run measured 60 alternating rounds after 12 warm-ups on Node.js 24.22.2. Both compilers produced identical results for all 37 modules and extracted styles in five. The generated Vite client and SSR files matched byte for byte. This is a build-time transformation measurement. [Raw samples and compiler hashes](comparison/compiler-transform-results.json) · [Reproduction steps](comparison/README.md#measure-compiler-transformation-time)
 
 ## Web accessibility checks
 
@@ -76,7 +103,28 @@ The RC reduces the App Studio bundles by about 38% on both platforms. Metro incl
 
 The sign-in and settings screens rendered on the iOS 26.5 simulator. On an iPhone 14 Pro running iOS 27.2.1, the original build crashed after the launch command returned success. The fixture now creates the React Native window through UIKit's scene lifecycle. The corrected Release rendered sign-in and opened Settings from a cold-start link on the iOS 27 simulator.
 
-On the physical iPhone 14 Pro, the expanded npm pilot rejected an empty sign-in submission and kept notifications enabled through a Dark → Light cycle. The component gallery passed checkbox selection, a tab change, avatar fallback and recovery, and modal dismissal by its close button. Tapping the modal body kept it open. Completing sign-in with synthetic credentials and confirming VoiceOver focus and announcements remain open on that device.
+On the physical iPhone 14 Pro, both distribution modes ran through sign-in, settings and the component gallery with VoiceOver. The focused retest of the local `0.12.4-voiceover.0` candidate verified single field-label announcements, automatic validation announcements on repeated empty submissions, and the simulated rejection after entering test data. [Release and accessibility status](RELEASE.md)
+
+The two signed 0.12.3 distributions were also measured on that iPhone with the Instruments App Launch template. The median elapsed time from system interface initialization to the end of initial native frame rendering was **226.3 ms** for npm and **207.3 ms** for copied source. The median time to active foreground was **232.5 ms** and **219.7 ms**, respectively. There were two launches per mode with pairs in opposite order and warm system caches. These samples measure UIKit launch stages. React sign-in readiness and interaction latency require separate measurements. [Samples and bundle hashes](native-pilot/ios-launch-results.json) · [Reproduction steps](native-pilot/README.md#measure-ios-launch)
+
+Instruments Activity Monitor sampled the 0.12.3 pilot at rest. Physical footprint was **22.55 MiB** on sign-in and **23.25 MiB** in Light settings for npm, and **22.63 MiB** and **22.74 MiB** for source. The run yielded one complete npm pair of screens and two source pairs. Instruments could not attach in the second npm run, so these values are baseline observations. [Memory samples](native-pilot/ios-pilot-memory-results.json)
+
+### Controlled settings updates on iPhone
+
+Both 0.12.3 distributions ran in the same signed Release shell on the iPhone 14 Pro. The fixture started in Light and ran eight cycles of Notifications on, Dark, Light and Notifications off. The runs alternated npm, source, source and npm, with the first cycle discarded from each timing series. The table reports medians across fourteen measured updates per action and distribution.
+
+| Settings metric | npm | Copied source |
+| --- | ---: | ---: |
+| Initial settings layout after imports | 19.9 ms | 26.4 ms |
+| Notifications on to React commit | 9.0 ms | 4.5 ms |
+| Dark theme to React commit | 10.2 ms | 5.0 ms |
+| Light theme to React commit | 10.1 ms | 4.8 ms |
+| Notifications off to React commit | 10.4 ms | 4.4 ms |
+| Each action to the first JavaScript frame | 16.6–16.7 ms | 16.6–16.7 ms |
+| Idle physical footprint before updates | 25.82 MiB | 25.58 MiB |
+| Idle physical footprint after updates | 27.52 MiB | 27.50 MiB |
+
+The state-update fixture invokes the controlled callbacks directly. The timings cover React and JavaScript scheduling. Gesture dispatch, picker animations and presentation on the display require a separate run. The memory figures include the benchmark fixture. [Raw samples and bundle hashes](native-pilot/ios-settings-performance-results.json) · [Reproduction steps](native-pilot/README.md#measure-controlled-settings-updates-and-memory)
 
 The iOS 27 simulator also rendered both screens from a Release build that imported the two blocks from editable source installed by CLI 0.1.1. The source build opened Settings directly through the same cold-start link.
 
@@ -134,9 +182,15 @@ The fixture now omits Reanimated and Worklets by default. Expo 56 still builds b
 
 The comparison uses the same pilot inputs, package versions, ARM64 Android 36 emulator and signed Android Release shell. Only the Hermes bundle changes. Each memory figure is the median of two runs with reversed order in the second pair. Snapshots were taken three seconds after Sign-in appeared and two seconds after each Settings step. The smaller dependency graph cuts Hermes bytecode by about one third and reduces PSS after the theme cycle by about 53% on this emulator. The measurements above on the physical iPhone used the build with both animation peers. [Reproduction steps](native-pilot/README.md) · [Raw samples and build hashes](native-pilot/android-animation-memory-results.json)
 
+### iPhone touch-driven settings
+
+On the iPhone 14 Pro, the signed 0.12.3 npm build recorded 72 App Studio render updates during a touch-driven settings run in landscape. The median update took **1.399 ms**, with a **7.653 ms** maximum. Instruments detected four animation hitches of **16.7 to 25.0 ms** in the same interaction window.
+
+The copied-source build completed the same fourteen taps in portrait. A lighter Instruments configuration captured 188 Core Animation commits with a median duration of **0.782 ms**, a 95th percentile of **3.692 ms** and a maximum of **6.293 ms**. Both runs toggled notifications and completed three Dark → Light cycles through the picker. The two captures use different orientations and report different render intervals. [Timing samples and bundle hashes](native-pilot/ios-touch-results.json)
+
 ## Remaining release gates
 
-- Complete the sign-in and accessibility checklist with VoiceOver on the installed iPhone. Run the fixture with TalkBack on a physical Android device. Measure rendering and interaction timing on both devices and repeat the memory comparison on physical hardware with the smaller dependency graph.
+- Run the fixture with TalkBack on a physical Android device. Measure touch and picker animation on Android, and complete matched Android memory runs with the smaller dependency graph.
 - Record independent install results from two external registry authors. The local HTTP test installed the official sign-in item and two identically named items from separate test registries without collisions; that exercise does not count as independent adoption.
 
 The [public npm and hosted registry checks](RELEASE.md) passed for the stable pilot. A subsequent archive corrects the registry version metadata embedded in the npm package.

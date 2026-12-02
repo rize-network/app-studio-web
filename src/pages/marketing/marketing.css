@@ -313,7 +313,7 @@
   font-size: 8px;
   margin-bottom: -7px;
 }
-.m-demo-card h3 {
+.m-demo-card .m-demo-title {
   font-size: 18px;
   line-height: 1.4;
   letter-spacing: -0.55px;
@@ -1175,6 +1175,68 @@
 .m-playground {
   min-width: 0;
   transform: none;
+  scroll-margin-top: 85px;
+}
+.m-hero-copy code {
+  color: #174992;
+  font-size: 0.9em;
+}
+.m-stack-comparisons {
+  scroll-margin-top: 65px;
+}
+.m-stack-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+.m-stack-options > a,
+.m-agent-workflow {
+  border: 1px solid var(--m-line);
+  border-radius: 12px;
+  padding: clamp(16px, 2.4vw, 25px);
+}
+.m-stack-options > a:hover {
+  border-color: #9ab4eb;
+  background: #f5f8ff;
+}
+.m-stack-options h3,
+.m-agent-workflow h3 {
+  font-size: 19px;
+  font-weight: 800;
+}
+.m-stack-options h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.m-stack-options p {
+  color: var(--m-muted);
+  margin-top: 5px;
+}
+.marketing .m-agent-workflow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 14px;
+  background: #142849;
+  color: #f6f9ff;
+}
+.marketing .m-agent-workflow:hover {
+  background: #1b3866;
+}
+.m-agent-workflow h3 {
+  color: inherit;
+}
+.m-agent-workflow p {
+  color: #d3e2ff;
+  margin-top: 4px;
+}
+.m-agent-workflow > span {
+  font-weight: 800;
 }
 .m-playground pre {
   font-size: 11px;
@@ -1343,7 +1405,7 @@
   .m-controls-card {
     padding: 12px;
   }
-  .m-demo-card h3 {
+  .m-demo-card .m-demo-title {
     font-size: 16px;
   }
   .m-controls-card h3 {
@@ -1458,7 +1520,7 @@
   .m-demo-card {
     padding: 22px;
   }
-  .m-demo-card h3 {
+  .m-demo-card .m-demo-title {
     font-size: 21px;
   }
   .m-controls-card h3 {
@@ -1613,7 +1675,7 @@
   .m-demo-card p {
     font-size: 12px;
   }
-  .m-demo-card h3 {
+  .m-demo-card .m-demo-title {
     font-size: 23px;
   }
   .m-demo-tag,

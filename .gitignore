@@ -30,7 +30,10 @@ dist
 /openweb
 /cache
 /.claude
-/.github
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/pilot.yml
 /build-ssr
 
 /public/registry/

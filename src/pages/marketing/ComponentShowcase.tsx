@@ -23,20 +23,14 @@ export function ComponentShowcase() {
   return (
     <div className="m-showcase" aria-label="Interactive component examples">
       <div className="m-canvas-label m-mono">
-        <span className="m-status-dot" /> REAL COMPONENTS. GO AHEAD, TRY THEM.
+        <span className="m-status-dot" /> TRY THE COMPONENTS
       </div>
       <div className="m-showcase-grid">
         <div className="m-demo-card m-project-card">
           <div className="m-demo-icon">
             <Layers size={23} />
           </div>
-          <span className="m-demo-tag">COMPONENT PREVIEW</span>
-          <h3>
-            Compose your
-            <br />
-            next interface.
-          </h3>
-          <p>Controlled inputs. Typed callbacks. Shared styling.</p>
+          <h2 className="m-demo-title">Create a project</h2>
           <TextField
             label="Project name"
             value={project}
@@ -57,18 +51,14 @@ export function ComponentShowcase() {
             {created ? 'Project created' : 'Create a project'}
           </Button>
           <span className="m-demo-feedback" role="status">
-            {created
-              ? `“${project.trim()}” is ready. Demo only — nothing is saved.`
-              : 'A real TextField and Button. No mockup.'}
+            {created ? `“${project.trim()}” is ready in this preview.` : ''}
           </span>
         </div>
         <div className="m-demo-card m-controls-card">
-          <span className="m-card-caption">CONTROLLED COMPONENTS</span>
-          <h3>Inputs and controls.</h3>
+          <h2 className="m-demo-title">Notification settings</h2>
           <div className="m-control-row">
             <div>
-              <strong>Stay in the loop</strong>
-              <small>Only the updates that matter.</small>
+              <strong>Notifications</strong>
             </div>
             <Switch
               aria-label="Enable notifications"
@@ -83,23 +73,16 @@ export function ComponentShowcase() {
           </div>
           <div className="m-control-row">
             <Checkbox
-              label="Include the good stuff"
+              label="Include project updates"
               isChecked={selected}
               onChange={setSelected}
             />
-          </div>
-          <div className="m-mini-tags">
-            <span>
-              <span className="m-status-dot" /> All systems go
-            </span>
-            <span>⌘ K</span>
-            <span className="m-green-tag">New release</span>
           </div>
         </div>
         <div className="m-demo-card m-tabs-card">
           <div className="m-tabs-heading">
             <CreditCard size={18} />
-            <span>One component. Your style.</span>
+            <span>Button variants</span>
           </div>
           <Tabs
             defaultValue="preview"
@@ -144,7 +127,6 @@ export function ComponentShowcase() {
         </div>
       </div>
       <div className="m-showcase-caption">
-        <span>Not a screenshot. Your future building blocks.</span>
         <a href="/button">
           Explore Button <ArrowUpRight size={13} />
         </a>

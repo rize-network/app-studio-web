@@ -45,7 +45,7 @@ test('every public page has unique indexable metadata and safe server-rendered h
   );
   expect(getPageMetadata('/docs/AppStudio').path).toBe('/docs/core');
   expect(getPageMetadata('/').title).toBe(
-    'App Studio — Your styles. Your components. One API.'
+    'App Studio — Typed CSS style props for React'
   );
   expect(getPageMetadata('/components').title).toContain(
     'App Studio Components'

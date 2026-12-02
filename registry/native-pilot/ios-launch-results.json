@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-28",
+  "device": "iPhone 14 Pro",
+  "os": "iOS 27.2.1",
+  "template": "Instruments App Launch",
+  "engine": "0.10.0",
+  "components": "0.12.3",
+  "bundleSha256": {
+    "npm": "652de40e715d1b231b10ec1358859002a5e43ba555d38c28a0448bf792a9ab0b",
+    "source": "fe9c3e989b9aeb4d4ff267cc83f2af5c491dc9fa3271402ca97d53d1b685aec4"
+  },
+  "workload": "Reinstall the signed Release pilot, start a new process, and collect a five-second trace. Discard the calibration run. System caches are warm.",
+  "definitions": {
+    "nativeInitialFrameNs": "Instruments system interface initialization start to initial frame rendering end.",
+    "foregroundActiveNs": "Instruments system interface initialization start to active foreground start."
+  },
+  "runs": [
+    {
+      "run": 1,
+      "distribution": "npm",
+      "nativeInitialFrameNs": 205486292,
+      "foregroundActiveNs": 211625459
+    },
+    {
+      "run": 2,
+      "distribution": "source",
+      "nativeInitialFrameNs": 222509916,
+      "foregroundActiveNs": 241211291
+    },
+    {
+      "run": 3,
+      "distribution": "source",
+      "nativeInitialFrameNs": 192008667,
+      "foregroundActiveNs": 198227292
+    },
+    {
+      "run": 4,
+      "distribution": "npm",
+      "nativeInitialFrameNs": 247075083,
+      "foregroundActiveNs": 253306041
+    }
+  ],
+  "mediansMs": {
+    "npm": {
+      "nativeInitialFrame": 226.281,
+      "foregroundActive": 232.466
+    },
+    "source": {
+      "nativeInitialFrame": 207.259,
+      "foregroundActive": 219.719
+    }
+  }
+}

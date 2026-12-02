@@ -61,6 +61,7 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
   const IconColor = getColor(isDisabled ? 'color-gray-400' : 'color-gray-500');
   const showLabel = !!label;
   const isTextArea = isMultiline ?? multiline ?? false;
+  const inputPlaceholder = placeholder || hint;
 
   const fieldSizeStyles = {
     xs: { minHeight: 24, shellPaddingY: 6, shellPaddingX: 10, fontSize: 12 },
@@ -151,6 +152,8 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
           {showLabel && (
             <FieldLabel
               error={error}
+              accessible={false}
+              importantForAccessibility="no-hide-descendants"
               views={{
                 label: {
                   color: error ? 'theme-error' : 'theme-text',
@@ -166,7 +169,9 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
             name={name}
             editable={!isReadOnly && !isDisabled}
             autoFocus={isAutoFocus}
-            placeholder={placeholder || hint}
+            placeholder={
+              inputPlaceholder === label ? undefined : inputPlaceholder
+            }
             placeholderTextColor={getColor('color-gray-400')}
             keyboardType={typeProp === 'email' ? 'email-address' : undefined}
             secureTextEntry={secureTextEntry}

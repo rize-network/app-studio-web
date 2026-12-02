@@ -5,6 +5,7 @@ import { usePasswordState } from './Password/Password.state';
 import { View } from 'app-studio';
 import { CloseEyeIcon, OpenEyeIcon } from '../../Icon/Icon';
 import TextFieldView from '../TextField/TextField/TextField.view';
+import { useFieldDesignSystemProps } from '../../Input/useFieldDesignSystemProps';
 
 /**
  * The reveal toggle has to fit inside the field, so it scales with it.
@@ -27,14 +28,21 @@ const PasswordComponent: React.FC<PasswordProps> = ({
   hiddenIcon,
   ...props
 }) => {
-  const { isVisible, setIsVisible, ...passwordProps } = usePasswordState(props);
+  const { props: mergedProps, themeContainer } = useFieldDesignSystemProps(
+    'input',
+    props
+  );
+  const { isVisible, setIsVisible, ...passwordProps } =
+    usePasswordState(mergedProps);
 
-  const box = TOGGLE_BOX[props.size ?? 'md'] ?? TOGGLE_BOX.md;
+  const box = TOGGLE_BOX[mergedProps.size ?? 'md'] ?? TOGGLE_BOX.md;
   const icon = box - 2;
 
   return (
     <TextFieldView
       {...passwordProps}
+      {...mergedProps}
+      themeContainer={themeContainer}
       type={isVisible ? 'text' : 'password'}
       isClearable={false}
       right={
@@ -46,10 +54,10 @@ const PasswordComponent: React.FC<PasswordProps> = ({
           height={`${box}px`}
           minWidth={`${box}px`}
           color="color-gray-500"
-          cursor={props.isDisabled ? 'not-allowed' : 'pointer'}
+          cursor={mergedProps.isDisabled ? 'not-allowed' : 'pointer'}
           transition="color 0.2s ease"
           onClick={() => {
-            if (!props.isDisabled) {
+            if (!mergedProps.isDisabled) {
               setIsVisible(!isVisible);
             }
           }}

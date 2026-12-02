@@ -1,0 +1,10 @@
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './settings-tailwind-engine.tsx';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Match the App Studio border box without changing native form controls. */
+section[aria-labelledby='settings-title'] {
+  box-sizing: border-box;
+}

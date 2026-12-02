@@ -1,0 +1,169 @@
+{
+  "date": "2026-11-28",
+  "device": "iPhone 14 Pro",
+  "os": "iOS 27.2.1",
+  "template": "Instruments Activity Monitor",
+  "engine": "0.10.0",
+  "components": "0.12.3",
+  "bundleSha256": {
+    "npm": "652de40e715d1b231b10ec1358859002a5e43ba555d38c28a0448bf792a9ab0b",
+    "source": "fe9c3e989b9aeb4d4ff267cc83f2af5c491dc9fa3271402ca97d53d1b685aec4"
+  },
+  "workload": "Reinstall the signed Release app, relaunch the pilot on the requested screen, wait three seconds, and attach an Activity Monitor trace for five seconds. Use the median of samples from the pilot process after the first second of the trace.",
+  "definitions": {
+    "physicalFootprintBytes": "Activity Monitor memory-physical-footprint",
+    "residentBytes": "Activity Monitor memory-real"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "distribution": "npm",
+      "screen": "sign-in",
+      "samples": [
+        {
+          "startNs": 1176296500,
+          "physicalFootprintBytes": 23643856,
+          "residentBytes": 81133568
+        },
+        {
+          "startNs": 2169698541,
+          "physicalFootprintBytes": 23643856,
+          "residentBytes": 81133568
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "distribution": "npm",
+      "screen": "settings",
+      "samples": [
+        {
+          "startNs": 1172418375,
+          "physicalFootprintBytes": 24381088,
+          "residentBytes": 83427328
+        },
+        {
+          "startNs": 2167140375,
+          "physicalFootprintBytes": 24381088,
+          "residentBytes": 83345408
+        },
+        {
+          "startNs": 3166380500,
+          "physicalFootprintBytes": 24381088,
+          "residentBytes": 83247104
+        },
+        {
+          "startNs": 4172302166,
+          "physicalFootprintBytes": 24381088,
+          "residentBytes": 83247104
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "distribution": "source",
+      "screen": "sign-in",
+      "samples": [
+        {
+          "startNs": 1161247375,
+          "physicalFootprintBytes": 23725728,
+          "residentBytes": 81231872
+        },
+        {
+          "startNs": 2157869250,
+          "physicalFootprintBytes": 23725728,
+          "residentBytes": 81231872
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "distribution": "source",
+      "screen": "settings",
+      "samples": [
+        {
+          "startNs": 1156920708,
+          "physicalFootprintBytes": 24348344,
+          "residentBytes": 82444288
+        },
+        {
+          "startNs": 2188541875,
+          "physicalFootprintBytes": 24348344,
+          "residentBytes": 82264064
+        },
+        {
+          "startNs": 3193940250,
+          "physicalFootprintBytes": 24348344,
+          "residentBytes": 82264064
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "distribution": "source",
+      "screen": "sign-in",
+      "samples": [
+        {
+          "startNs": 1207230333,
+          "physicalFootprintBytes": 23742112,
+          "residentBytes": 81264640
+        },
+        {
+          "startNs": 2236919875,
+          "physicalFootprintBytes": 23742112,
+          "residentBytes": 81264640
+        },
+        {
+          "startNs": 3238295625,
+          "physicalFootprintBytes": 23742112,
+          "residentBytes": 81264640
+        },
+        {
+          "startNs": 4245604708,
+          "physicalFootprintBytes": 23742112,
+          "residentBytes": 81264640
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "distribution": "source",
+      "screen": "settings",
+      "samples": [
+        {
+          "startNs": 1218048916,
+          "physicalFootprintBytes": 23332560,
+          "residentBytes": 81494016
+        },
+        {
+          "startNs": 2270612333,
+          "physicalFootprintBytes": 23332560,
+          "residentBytes": 81494016
+        }
+      ]
+    }
+  ],
+  "samplingLimit": "One complete npm run and two complete source runs. Instruments could not attach for the second npm run. A diagnostic trace used a different launch and navigation procedure, so it was excluded from these results.",
+  "mediansMiB": {
+    "npm": {
+      "sign-in": {
+        "physicalFootprint": 22.549,
+        "residentMemory": 77.375
+      },
+      "settings": {
+        "physicalFootprint": 23.252,
+        "residentMemory": 79.438
+      }
+    },
+    "source": {
+      "sign-in": {
+        "physicalFootprint": 22.634,
+        "residentMemory": 77.484
+      },
+      "settings": {
+        "physicalFootprint": 22.736,
+        "residentMemory": 78.086
+      }
+    }
+  }
+}

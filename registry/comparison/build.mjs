@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, readdir, readFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -74,9 +74,18 @@ const targets = compareCompiler
 const sourceAliases = compareCompiler
   ? await resolveRegistrySources(['sign-in', 'settings-panel', 'theme'])
   : {};
-for (const [settings, name] of [false, true].flatMap((mode) =>
+const screens = [false, true].flatMap((mode) =>
   targets.map((name) => [mode, name])
-)) {
+);
+if (!compareCompiler && !appStudioOnly) {
+  screens.push([true, 'app-studio-engine'], [true, 'tailwind-engine']);
+}
+const measurements = {};
+const reactPackage = /\/node_modules\/(react|react-dom|scheduler)\//;
+const enginePackage =
+  /\/node_modules\/(app-studio|color-convert|color-name|hyphenate-style-name)\//;
+
+for (const [settings, name] of screens) {
   const plugins = [react()];
   let extractedModules = 0;
   if (name === 'source-on') {
@@ -91,11 +100,21 @@ for (const [settings, name] of [false, true].flatMap((mode) =>
       },
     });
   }
-  if (name === 'tailwind') {
+  if (name === 'tailwind' || name === 'tailwind-engine') {
     const { default: tailwind } = await import('@tailwindcss/vite');
     plugins.push(tailwind());
   }
   const path = settings ? 'settings-' + name : name;
+  const stylingOnly = name.endsWith('-engine');
+  const screen = compareCompiler
+    ? settings
+      ? 'settings-app-studio'
+      : 'app-studio'
+    : name === 'app-studio'
+    ? settings
+      ? 'composed-settings'
+      : 'composed-sign-in'
+    : path;
   const outDir = resolve('dist', path);
   await mkdir(outDir, { recursive: true });
   const result = await build({
@@ -107,13 +126,8 @@ for (const [settings, name] of [false, true].flatMap((mode) =>
     resolve: {
       alias: {
         ...sourceAliases,
-        'benchmark-screen': resolve(
-          compareCompiler
-            ? settings
-              ? 'settings-app-studio.tsx'
-              : 'app-studio.tsx'
-            : path + '.tsx'
-        ),
+        'benchmark-screen': resolve(screen + '.tsx'),
+        '@/lib/utils': resolve('cn.ts'),
         cn: resolve('cn.ts'),
       },
     },
@@ -122,6 +136,18 @@ for (const [settings, name] of [false, true].flatMap((mode) =>
       target: 'es2022',
       emptyOutDir: true,
       chunkSizeWarningLimit: 900,
+      rollupOptions: stylingOnly
+        ? {
+            output: {
+              onlyExplicitManualChunks: true,
+              manualChunks(id) {
+                const path = id.replaceAll('\\', '/');
+                if (reactPackage.test(path)) return 'react-runtime';
+                if (enginePackage.test(path)) return 'app-studio-engine';
+              },
+            },
+          }
+        : undefined,
     },
   });
   const outputs = result.output;
@@ -134,7 +160,28 @@ for (const [settings, name] of [false, true].flatMap((mode) =>
     if (chunk?.type === 'chunk') for (const dep of chunk.imports) visit(dep);
   }
   visit(entry.fileName);
+  if (stylingOnly) {
+    const chunks = outputs.filter(
+      (file) => file.type === 'chunk' && initial.has(file.fileName)
+    );
+    const reactRuntime = chunks.find((file) => file.name === 'react-runtime');
+    assert(reactRuntime, `${path} must measure React in a separate file`);
+    const engine = chunks.find((file) => file.name === 'app-studio-engine');
+    assert.equal(Boolean(engine), name === 'app-studio-engine');
+    for (const chunk of chunks) {
+      for (const [id, module] of Object.entries(chunk.modules)) {
+        if (!module.renderedLength) continue;
+        const source = id.replaceAll('\\', '/');
+        if (reactPackage.test(source)) assert.equal(chunk, reactRuntime);
+        if (enginePackage.test(source)) assert.equal(chunk, engine);
+        if (chunk === engine) {
+          assert(enginePackage.test(source), `${id} reached the engine file`);
+        }
+      }
+    }
+  }
   const packages = new Set();
+  const appStudioModules = new Set();
   for (const path of initial) {
     const chunk = outputs.find((file) => file.fileName === path);
     for (const [id, module] of Object.entries(chunk.modules)) {
@@ -146,7 +193,55 @@ for (const [settings, name] of [false, true].flatMap((mode) =>
         .at(-1);
       if (!packagePath) continue;
       const parts = packagePath.split('/');
-      packages.add(parts.slice(0, parts[0].startsWith('@') ? 2 : 1).join('/'));
+      const packageName = parts
+        .slice(0, parts[0].startsWith('@') ? 2 : 1)
+        .join('/');
+      packages.add(packageName);
+      if (
+        packageName === 'app-studio' ||
+        packageName === '@app-studio/components'
+      ) {
+        appStudioModules.add(packagePath);
+      }
+    }
+  }
+  if (name === 'app-studio' || name.endsWith('-engine')) {
+    const allModules = outputs
+      .filter((item) => item.type === 'chunk')
+      .flatMap((item) =>
+        Object.keys(item.modules).map((id) => id.replaceAll('\\', '/'))
+      );
+    const components = allModules.filter((id) =>
+      id.includes('/node_modules/@app-studio/components/')
+    );
+    if (name === 'app-studio') {
+      assert(
+        packages.has('app-studio') && packages.has('@app-studio/components'),
+        `${path} must render both packages`
+      );
+      assert(
+        !components.some((id) =>
+          /\/dist\/(web\.esm|web\.cjs|presets)|designSystem\.page/.test(id)
+        ),
+        `${path} reached the component barrel, presets or demo pages`
+      );
+      assert(
+        !allModules.some((id) =>
+          /\/node_modules\/(formik|react-router[^/]*)\//.test(id)
+        ),
+        `${path} reached an unrelated integration`
+      );
+    } else {
+      assert.equal(
+        components.length,
+        0,
+        `${path} reached the component library`
+      );
+      assert.equal(
+        packages.has('app-studio'),
+        name === 'app-studio-engine',
+        `${path} engine dependency`
+      );
     }
   }
   const js = [...initial].reduce(
@@ -165,6 +260,12 @@ for (const [settings, name] of [false, true].flatMap((mode) =>
         )
     )
   ).reduce((a, b) => a + b, 0);
+  measurements[path] = {
+    jsGzip: js,
+    cssGzip: css,
+    packages: [...packages].sort(),
+    appStudioModules: [...appStudioModules].sort(),
+  };
   console.log(
     `${path}: ${js} bytes initial JS gzip from ${
       packages.size
@@ -174,6 +275,31 @@ for (const [settings, name] of [false, true].flatMap((mode) =>
   );
   if (name === 'source-on')
     console.log(`${path}: ${extractedModules} modules with extracted styles`);
+}
+
+if (!compareCompiler && !appStudioOnly) {
+  const names = [
+    'app-studio',
+    '@app-studio/components',
+    'tailwindcss',
+    'react',
+    'tamagui',
+    'vite',
+  ];
+  const versions = Object.fromEntries(
+    await Promise.all(
+      names.map(async (name) => [
+        name,
+        JSON.parse(
+          await readFile(resolve('node_modules', name, 'package.json'), 'utf8')
+        ).version,
+      ])
+    )
+  );
+  await writeFile(
+    resolve('dist/comparison-results.json'),
+    JSON.stringify({ versions, measurements }, null, 2) + '\n'
+  );
 }
 
 for (const compiled of compareCompiler || appStudioOnly ? [] : [false, true]) {

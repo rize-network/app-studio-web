@@ -25,6 +25,7 @@ import {
   platforms,
   readJSON,
   resolveItems,
+  validatePathTree,
 } from './registry.mjs';
 
 const ledgerPath = '.app-studio/registry-lock.json';
@@ -165,6 +166,7 @@ async function plan(url, selected, engine, load = fetchItem) {
       };
     }
   }
+  validatePathTree(Array.from(sources.values(), ({ path }) => path));
   return {
     sources,
     dependencies: [...dependencies].sort(),

@@ -1,48 +1,24 @@
 stages:
-  - install
   - renovate
-  - build
-  - test
-
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - node_modules/
-
-install:
-  stage: install
-  image: node:latest
-  script:
-    - |
-      if [ -d ../app-studio ]; then
-        npm install --cache .npm
-      else
-        npm install --no-save app-studio@0.9.5 --cache .npm
-      fi
+  - verify
 
 renovate:
   stage: renovate
-  variables:
-    RENOVATE_TOKEN: 'glpat-uSR-fM626y2z1p3RW1Qv'
   image: renovate/renovate
+  rules:
+    - if: '$RENOVATE_TOKEN'
   script:
-    - npx renovate --platform gitlab --token $RENOVATE_TOKEN studiolabs/open.studio/web/front-demo
+    - npx renovate --platform gitlab studiolabs/open.studio/web/front-demo
 
-build:
-  stage: build
-  image: node:latest
+verify:
+  stage: verify
+  image: node:24
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
   script:
-    - npm run build
-    - npm run build:native
-    - npm run build:registry
-    - npm run test:registry
-    - npm run test:ai-docs
-    - npm run check:package
-    - npm run bench:package
-
-test:
-  stage: test
-  image: node:latest
-  script:
-    - npm run lint:fix
-    - npm run test
+    - HUSKY=0 npm ci --legacy-peer-deps --cache .npm --prefer-offline
+    - npm run check:pilot-ci

@@ -4,10 +4,10 @@ The fixture runs the sign-in form and settings panel with the package as a consu
 
 To test all ten pilot components, copy `App.components.tsx` over `App.tsx` in your scratch project before building. The third screen adds Checkbox, Tabs, Avatar and Modal. It can also be opened with `app-studio-pilot://components`. The original two-screen entry remains the one used by the bundle benchmark.
 
-Copy this folder to a scratch directory. Use components 0.12.1 with engine 0.10.0:
+Copy this folder to a scratch directory. For the public pilot, use components 0.12.3 with engine 0.10.0:
 
 ```sh
-npm install --ignore-scripts --legacy-peer-deps @app-studio/components@0.12.1
+npm install --ignore-scripts --legacy-peer-deps @app-studio/components@0.12.3
 npx expo export --platform all
 npx expo prebuild --platform ios
 npx expo run:ios --configuration Release
@@ -88,8 +88,8 @@ The tests exercise invalid and valid form submission, the native switch's access
 
 Check the following on each target. Record the OS, device, archive version and whether VoiceOver or TalkBack was enabled.
 
-1. Open the sign-in screen. The screen reader should announce the email and password labels, followed by the sign-in action in reading order.
-2. Submit with empty fields. Confirm the error appears and its announcement is clear. Enter a synthetic email and password, submit again and verify the disabled state followed by the simulated rejection.
+1. Open the sign-in screen. The screen reader should announce each field label once and identify the password as a secure field, followed by the sign-in action in reading order.
+2. Submit with empty fields twice. The error should announce itself each time while focus stays on the submit button. Enter a synthetic email and password, submit again and verify the disabled state followed by the simulated rejection.
 3. Switch to settings. Toggle notifications, open the appearance picker and select Dark. Confirm that notifications stay enabled and the controls remain readable.
 4. Return to Light. Check focus when the appearance picker opens and closes, and confirm that hardware back or dismiss behaves normally.
 5. Open Components. Confirm that the screen reader announces the checked, unchecked, mixed and disabled checkbox states. Change Product updates and confirm its announced state changes. Select Activity and verify its selected state and content.
@@ -98,6 +98,39 @@ Check the following on each target. Record the OS, device, archive version and w
 For a settings-first smoke test, export with `EXPO_PUBLIC_PILOT_START=settings`. Once the fixture is running, `app-studio-pilot://settings` and `app-studio-pilot://sign-in` open the corresponding screens. The simulator may ask for confirmation the first time it opens the scheme.
 
 For the physical-device performance pass, run the Android verifier on the phone, then repeat the same theme sequence on the iPhone with Instruments attached to the signed pilot. Use **Animation Hitches** for frame behavior and **Allocations** for memory. Start on Light, enable Notifications, and return to Light after each Dark selection. Use the same number of cycles and the same handset when repeating a comparison.
+
+### Measure iOS launch
+
+Use the same physical iPhone and signed Release shell for both distributions. Do a calibration run, then capture npm, source, source and npm in that order. Reinstall the selected build before each trace and start with the pilot process stopped. Keep system caches warm across the sequence.
+
+```sh
+xcrun devicectl device install app --device "$iphone" "$app"
+xcrun xctrace record --template 'App Launch' --device "$iphone" \
+  --time-limit 5s --output "$trace" --launch -- dev.appstudio.pilotqa
+xcrun xctrace export --input "$trace" \
+  --xpath '/trace-toc/run[@number="1"]/data/table[@schema="life-cycle-period"]'
+```
+
+Use the `start-time` of `Initializing - System Interface Initialization` as the origin. Subtract that origin from the end of `Launching - Initial Frame Rendering` and from the start of `Foreground - Active`. Save raw durations and Hermes bundle hashes with the median per build. [Recorded launch samples](ios-launch-results.json)
+
+For idle memory, launch each screen separately. Use the regular launch for sign-in and the `app-studio-pilot://settings` payload for Light settings. Wait at least three seconds, attach the **Activity Monitor** template to the pilot’s process ID, and record for five seconds. Export the `activity-monitor-process-live` table. Filter to the pilot, discard the first second of samples, and compute the median physical footprint and resident memory per screen and run. [Recorded idle memory samples](ios-pilot-memory-results.json)
+
+### Measure controlled settings updates and memory
+
+Build the signed iOS Release pilot from `App.performance.tsx` in place of `App.tsx`. For copied source, install `settings-panel`, `sign-in` and `theme` for iOS with the CLI and replace the three package imports with their installed entries. Set `EXPO_PUBLIC_PILOT_DISTRIBUTION` to `npm` or `source` at bundle time. Use the same handset and native shell, and run npm, source, source and npm in order.
+
+```sh
+xcrun devicectl device install app --device "$iphone" "$app"
+xcrun xctrace record --template 'Activity Monitor' --device "$iphone" \
+  --time-limit 25s --output "$trace" --launch -- dev.appstudio.pilotqa
+xcrun devicectl device copy from --device "$iphone" \
+  --domain-type appDataContainer --domain-identifier dev.appstudio.pilotqa \
+  --source Documents/pilot-state-performance.json --destination "$report"
+xcrun xctrace export --input "$trace" \
+  --xpath '/trace-toc/run[@number="1"]/data/table[@schema="activity-monitor-process-live"]'
+```
+
+The fixture starts in Light and runs eight cycles of notifications on, Dark, Light and notifications off. The first cycle is a warm-up. The report measures initial settings layout after imports, then callback-to-React-commit and callback-to-first-JavaScript-frame durations. The fixture calls the controlled settings callbacks directly. Picker presentation, touch dispatch and final display presentation are outside these timings. Use the recorded epoch timestamps and the trace’s start date to sample the pilot’s memory before and after the update sequence. [Recorded samples](ios-settings-performance-results.json) · [React Native layout timing](https://reactnative.dev/docs/view#onlayout) · [Apple Animation Hitches](https://developer.apple.com/documentation/xcode/understanding-hitches-in-your-app)
 
 Exported Hermes bundles check package resolution and native compilation. Launch, touch input and assistive technology are separate checks.
 

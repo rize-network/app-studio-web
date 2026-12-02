@@ -43,7 +43,7 @@ for (const line of checksums.trim().split('\n')) {
     sha256,
     filename
   );
-  const { name, version, publishConfig } = JSON.parse(
+  const { name, version, publishConfig, exports } = JSON.parse(
     packedFile(archive, 'package.json')
   );
   assert(archiveNames.includes(name), `Unexpected package name ${name}`);
@@ -54,7 +54,7 @@ for (const line of checksums.trim().split('\n')) {
   const integrity = `sha512-${createHash('sha512')
     .update(bytes)
     .digest('base64')}`;
-  release.set(name, { archive, version, tag, integrity });
+  release.set(name, { archive, version, tag, integrity, exports });
 }
 assert.deepEqual(
   [...release.keys()].sort(),
@@ -79,7 +79,15 @@ async function readRegistryFile(name) {
 }
 
 const index = await readRegistryFile('registry');
-assert(Array.isArray(index.items) && index.items.length > 0, 'Empty registry');
+const pilot = JSON.parse(
+  await readFile(new URL('../registry/pilot.json', import.meta.url), 'utf8')
+);
+assert(Array.isArray(index.items), 'Missing registry index items');
+assert.deepEqual(
+  index.items.map((item) => item?.name).sort(),
+  [...Object.keys(pilot), 'theme'].sort(),
+  'The registry must contain every pilot component, block and theme'
+);
 for (const item of index.items) {
   assert(
     typeof item?.name === 'string' &&
@@ -94,9 +102,25 @@ for (const item of index.items) {
   const source = await readRegistryFile(item.name);
   validateItem(source);
   assert.equal(source.name, item.name);
+  const { files, ...metadata } = source;
+  assert.deepEqual(
+    item,
+    { ...metadata, files: files.map(({ content, ...file }) => file) },
+    `${item.name} index metadata differs from the item manifest`
+  );
   const meta = source.meta.appStudio;
   assert.equal(meta.version, components.version, item.name);
-  assert.equal(item.meta.appStudio.version, components.version, item.name);
+  assert.equal(meta.npmImport, `@app-studio/components/${item.name}`);
+  const subpath = components.exports?.[`./${item.name}`];
+  assert(subpath?.import?.default, `Missing ESM export for ${meta.npmImport}`);
+  assert(
+    subpath.require?.default,
+    `Missing CommonJS export for ${meta.npmImport}`
+  );
+  assert(
+    subpath['react-native']?.default,
+    `Missing native export for ${meta.npmImport}`
+  );
   for (const platform of meta.platforms) {
     const range = meta.engineByPlatform?.[platform] ?? meta.engine;
     assert(

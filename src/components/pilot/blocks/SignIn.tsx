@@ -16,22 +16,28 @@ export function SignIn({ onSubmit }: SignInProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<{
+    message: string;
+    attempt: number;
+  } | null>(null);
 
   async function submit() {
     if (pending) return;
     const address = email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address) || !password) {
-      setError('Enter a valid email address and password.');
+      setError((previous) => ({
+        message: 'Enter a valid email address and password.',
+        attempt: (previous?.attempt ?? 0) + 1,
+      }));
       return;
     }
     setPending(true);
-    setError('');
+    setError(null);
     try {
       await onSubmit({ email: address, password });
       setPassword('');
     } catch {
-      setError('Sign-in failed. Please try again.');
+      setError({ message: 'Sign-in failed. Please try again.', attempt: 0 });
     } finally {
       setPending(false);
     }
@@ -71,7 +77,9 @@ export function SignIn({ onSubmit }: SignInProps) {
             isRequired
             isDisabled={pending}
           />
-          {error && <Alert variant="error" title={error} />}
+          {error && (
+            <Alert key={error.attempt} variant="error" title={error.message} />
+          )}
           <Button
             isLoading={pending}
             aria-busy={pending || undefined}

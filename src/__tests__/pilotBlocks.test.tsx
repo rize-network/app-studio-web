@@ -17,10 +17,18 @@ test('sign-in validates input, disables duplicate submits and reports a rejected
   const user = userEvent.setup();
   render(<SignIn onSubmit={onSubmit} />);
   const submit = screen.getByRole('button', { name: 'Sign in' });
+  const validationMessage = 'Enter a valid email address and password.';
   await user.click(submit);
-  expect(screen.getByRole('alert')).toHaveTextContent(
-    'Enter a valid email address'
-  );
+  const firstError = screen.getByRole('alert');
+  expect(firstError).toHaveTextContent(validationMessage);
+  expect(submit).toHaveFocus();
+
+  await user.click(submit);
+  const repeatedError = screen.getByRole('alert');
+  expect(repeatedError).toHaveTextContent(validationMessage);
+  // Each alert mount triggers the native announcement, even for identical text.
+  expect(repeatedError).not.toBe(firstError);
+  expect(submit).toHaveFocus();
   expect(onSubmit).not.toHaveBeenCalled();
 
   fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {

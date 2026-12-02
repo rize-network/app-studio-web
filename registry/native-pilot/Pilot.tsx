@@ -25,6 +25,7 @@ interface PilotProps {
     onNotificationsChange: (value: boolean) => void;
   }>;
   Components?: React.ComponentType;
+  initialScreen?: Screen;
 }
 
 const screens = [
@@ -40,11 +41,12 @@ export function Pilot({
   SignIn,
   SettingsPanel,
   Components,
+  initialScreen,
 }: PilotProps) {
   const [appearance, setAppearance] = useState('light');
   const [notifications, setNotifications] = useState(false);
   const [screen, setScreen] = useState<Screen>(() => {
-    const start = process.env.EXPO_PUBLIC_PILOT_START;
+    const start = initialScreen ?? process.env.EXPO_PUBLIC_PILOT_START;
     if (start === 'components' && Components) return start;
     return start === 'settings' ? start : 'sign-in';
   });

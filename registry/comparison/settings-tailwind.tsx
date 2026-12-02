@@ -8,7 +8,7 @@ import {
   SelectValue,
 } from './shadcn/select';
 import { Switch } from './shadcn/switch';
-import './tailwind.css';
+import './tailwind-settings.css';
 
 export function Screen({
   mode,

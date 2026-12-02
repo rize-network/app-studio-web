@@ -1,0 +1,13 @@
+@import './tailwind.css';
+@source './settings-tailwind.tsx';
+@source './shadcn/card.tsx';
+@source './shadcn/select.tsx';
+@source './shadcn/switch.tsx';
+
+[data-slot='select-trigger'] {
+  color: var(--ink);
+}
+:is([data-slot='select-trigger'], [data-slot='switch']):focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
+}
