@@ -1,0 +1,46 @@
+{
+  "version": "2",
+  "commands": {
+    "scenario.web": "npm --prefix registry/qa run verify -- web",
+    "scenario.android": "npm --prefix registry/qa run verify -- android"
+  },
+  "scenario": {
+    "specs": "registry/qa/settings-notifications.scenario.json",
+    "run": {
+      "live": "scenario.web"
+    },
+    "engines": {
+      "chromium": {
+        "run": {
+          "live": "scenario.web"
+        },
+        "evidence": "visual"
+      },
+      "expo-android": {
+        "run": {
+          "live": "scenario.android"
+        },
+        "evidence": "visual"
+      }
+    },
+    "defaults": {
+      "mode": "live",
+      "profile": "proof"
+    },
+    "evidence": "registry/qa/artifacts"
+  },
+  "repo": {
+    "name": "@app-studio/components"
+  },
+  "layers": [
+    {
+      "key": "registry-settings",
+      "title": "Registry settings",
+      "restsOn": "A built pilot registry and installed QA test dependencies.",
+      "means": "The installed settings panel did not satisfy the shared scenario.",
+      "commands": [
+        "scenario.web"
+      ]
+    }
+  ]
+}

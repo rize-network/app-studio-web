@@ -2,7 +2,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { dirname, posix } from 'node:path';
 import semver from 'semver';
 import ts from 'typescript';
-import { writeRegistry } from '../packages/cli/author.mjs';
+import { loadQaScenarios, writeRegistry } from '../packages/cli/author.mjs';
 import { validateCommunityDirectory } from './community-registry.mjs';
 import {
   itemSchema,
@@ -141,6 +141,7 @@ function buildItem([id, item]) {
         platforms,
         dependencies,
         npmImport: `@app-studio/components/${id}`,
+        ...(item.qa === undefined ? {} : { qa: item.qa }),
       },
     },
     files: [...contents]
@@ -153,8 +154,10 @@ function buildItem([id, item]) {
   };
 }
 
+const builtItems = items.map(buildItem);
 await writeRegistry(process.argv[2] ?? 'dist/registry', {
   name: 'app-studio',
   homepage: officialRegistry,
-  items: items.map(buildItem),
+  items: builtItems,
+  qaScenarios: await loadQaScenarios('registry', builtItems),
 });

@@ -1,0 +1,19 @@
+{
+  "name": "app-studio-registry-qa-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "@app-studio/qa-cli": "0.13.5",
+    "@app-studio/qa-studio": "0.13.5",
+    "app-studio": "0.10.0",
+    "fast-xml-parser": "5.7.1",
+    "lucide-react": "0.562.0",
+    "playwright": "1.65.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "vite": "5.4.21"
+  }
+}

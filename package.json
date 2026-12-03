@@ -423,7 +423,7 @@
     "check:native-entry": "node scripts/check-native-entry.mjs",
     "build:registry": "node scripts/build-registry.mjs",
     "check:community": "node scripts/check-community-registry.mjs",
-    "test:registry": "node --test scripts/registry.test.mjs scripts/community-registry.test.mjs scripts/compiler.test.mjs",
+    "test:registry": "node --test scripts/registry.test.mjs scripts/community-registry.test.mjs scripts/compiler.test.mjs scripts/registry-qa.test.mjs",
     "check:package": "node scripts/check-package.mjs",
     "check:pilot-ci": "npm run build:package && npm run test:registry && npm run test:ai-docs && npm run test:unwatch && npm run check:package -- --metro",
     "bench:package": "node scripts/benchmark-package.mjs --check",

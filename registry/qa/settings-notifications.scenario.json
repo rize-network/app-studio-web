@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 3,
+  "kind": "scenario",
+  "id": "settings/notifications:best",
+  "feature": "settings/notifications",
+  "title": "Change notifications and retain them with a new appearance",
+  "problem": {
+    "actor": "pilot user",
+    "situation": "The settings screen starts in Light with notifications disabled.",
+    "trigger": "The user wants notifications and prefers Dark appearance.",
+    "observed": "Notifications are unchecked before editing the settings."
+  },
+  "solvedWhen": [
+    { "id": "notifications-stay-enabled", "description": "Notifications remain enabled after changing the appearance to Dark." }
+  ],
+  "start": { "path": "/settings", "seed": "settings:defaults", "dataMode": "live" },
+  "integrationSeam": "The installed settings panel commits its controlled preferences to the pilot application's state and themes the rendered screen.",
+  "timeoutMs": 90000,
+  "flow": [
+    {
+      "id": "defaults",
+      "label": "Observe unchecked Notifications and Light appearance",
+      "action": "expect",
+      "assertions": [
+        { "type": "value-equals", "target": { "role": "switch", "name": "Notifications" }, "expected": false },
+        { "type": "value-equals", "target": { "role": "combobox", "name": "Appearance" }, "expected": "Light" }
+      ],
+      "checkpoint": { "phase": "problem" }
+    },
+    {
+      "id": "enable",
+      "label": "Enable Notifications",
+      "action": "click",
+      "target": { "role": "switch", "name": "Notifications" },
+      "assertions": [
+        { "type": "value-equals", "target": { "role": "switch", "name": "Notifications" }, "expected": true }
+      ]
+    },
+    {
+      "id": "open-appearance",
+      "label": "Open Appearance",
+      "action": "click",
+      "target": { "role": "combobox", "name": "Appearance" }
+    },
+    {
+      "id": "choose-dark",
+      "label": "Choose Dark",
+      "action": "click",
+      "target": { "role": "option", "name": "Dark" }
+    },
+    {
+      "id": "retained",
+      "label": "Verify Dark appearance and enabled Notifications",
+      "action": "expect",
+      "assertions": [
+        { "type": "value-equals", "target": { "role": "combobox", "name": "Appearance" }, "expected": "Dark" },
+        { "type": "value-equals", "target": { "role": "switch", "name": "Notifications" }, "expected": true }
+      ],
+      "checkpoint": { "phase": "solution", "proves": ["notifications-stay-enabled"] }
+    }
+  ]
+}
