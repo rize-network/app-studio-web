@@ -210,19 +210,16 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
             }}
           />
         )}
-
         {isAgentRunning && (
           <Horizontal
             justifyContent="center"
             alignItems="center"
             gap={8}
             padding="8px 0"
-            animate={{
+            enter={{
               from: { opacity: 0, y: -10 },
-              to: { opacity: 1, y: 0 },
-              duration: '0.3s',
+              duration: 300,
             }}
-            // animationDuration="0.3s"
             {...views?.loadingIndicator}
           >
             <LoadingSpinnerIcon
@@ -234,7 +231,6 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
             <Text color="color-gray-500">{loadingText}</Text>
           </Horizontal>
         )}
-
         <View position="relative" width="100%" overflow="visible">
           {/* Input Area */}
           <View
@@ -443,14 +439,12 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
             </Horizontal>
           </View>
         </View>
-
         {/* Bottom Tip (Error Message) */}
         {errorMessage && (
           <Text color="theme-error" marginTop="4px" {...views?.bottomTip}>
             {errorMessage}
           </Text>
         )}
-
         {/* Agent Running Indicator */}
       </View>
     );

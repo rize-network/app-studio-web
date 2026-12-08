@@ -2,7 +2,7 @@
  * TitleView (React Native) — full parity port of the web TitleView.
  *
  *   - Restored: highlightText regex split into segments, animate /
- *     highlightAnimate pass-through (now actually animated by Reanimated),
+ *     highlightKeyframes pass-through (now actually animated by Reanimated),
  *     TypewriterEffect and SlideEffect (their .native.tsx siblings render the
  *     RN-friendly versions), useTitleState (shared, already portable),
  *     useInView (stub returns inView:true, so animations fire on mount).
@@ -14,12 +14,8 @@
  */
 
 import React from 'react';
-import {
-  Element,
-  useInView,
-  Text as DefaultText,
-  AnimationProps,
-} from 'app-studio';
+import { Element, useInView, Text as DefaultText } from 'app-studio';
+import type { KeyframesConfig } from 'app-studio';
 import { TitleProps } from './Title.props';
 import { useTitleState } from './Title.state';
 import {
@@ -48,8 +44,8 @@ const TitleView: React.FC<TitleProps> = ({
   highlightSecondaryColor,
   size = 'lg',
   views,
-  highlightAnimate,
-  animate,
+  highlightKeyframes,
+  keyframes,
   animationLoop = 1,
   highlightAnimationLoop = 1,
   highlightTypewriter: propHighlightTypewriter = false,
@@ -104,23 +100,30 @@ const TitleView: React.FC<TitleProps> = ({
   );
 
   const applyAnimationLoop = (
-    animation: AnimationProps | AnimationProps[] | undefined,
+    config: KeyframesConfig | undefined,
     loopControl: number | 'infinite'
-  ): AnimationProps | AnimationProps[] | undefined => {
-    if (!animation) return animation;
-    if (Array.isArray(animation)) {
-      return animation.map((anim) => ({
-        ...anim,
-        iterationCount: loopControl.toString(),
-      }));
+  ): KeyframesConfig | undefined =>
+    config ? { ...config, iterations: loopControl } : config;
+
+  const controlledKeyframes = applyAnimationLoop(keyframes, animationLoop);
+  const controlledHighlightKeyframes = Array.isArray(highlightKeyframes)
+    ? highlightKeyframes.map((config) =>
+        applyAnimationLoop(config, highlightAnimationLoop)
+      )
+    : applyAnimationLoop(highlightKeyframes, highlightAnimationLoop);
+  const getHighlightKeyframes = (content: string) => {
+    if (!Array.isArray(controlledHighlightKeyframes)) {
+      return controlledHighlightKeyframes;
     }
-    return { ...animation, iterationCount: loopControl.toString() };
+    const index = Array.isArray(activeHighlightTarget)
+      ? activeHighlightTarget.findIndex(
+          (target) => String(target).toLowerCase() === content.toLowerCase()
+        )
+      : 0;
+    return (
+      controlledHighlightKeyframes[index] ?? controlledHighlightKeyframes[0]
+    );
   };
-  const controlledAnimate = applyAnimationLoop(animate, animationLoop);
-  const controlledHighlightAnimate = applyAnimationLoop(
-    highlightAnimate,
-    highlightAnimationLoop
-  );
 
   const text =
     typeof finalDisplayedText === 'string'
@@ -131,7 +134,7 @@ const TitleView: React.FC<TitleProps> = ({
 
   const containerProps = {
     ref,
-    animate: inView ? controlledAnimate : undefined,
+    keyframes: inView ? controlledKeyframes : undefined,
     fontSize,
     ...(centered ? { textAlign: 'center' as const } : {}),
     ...(_responsive ? ResponsiveTypography[size] : {}),
@@ -215,7 +218,7 @@ const TitleView: React.FC<TitleProps> = ({
             <DefaultText
               key={`highlight-${idx}`}
               fontSize={fontSize}
-              animate={inView ? controlledHighlightAnimate : undefined}
+              keyframes={inView ? getHighlightKeyframes(part.text) : undefined}
               {...baseTextStyles}
               {...(!highlightSlide ? highlightProps : {})}
               {...views?.highlight}
@@ -234,7 +237,7 @@ const TitleView: React.FC<TitleProps> = ({
       <Element {...containerProps} {...(props as any)} {...views?.container}>
         <DefaultText
           fontSize={fontSize}
-          animate={inView ? controlledHighlightAnimate : undefined}
+          keyframes={inView ? getHighlightKeyframes(text) : undefined}
           {...baseTextStyles}
           {...(!highlightSlide ? highlightProps : {})}
           {...views?.highlight}

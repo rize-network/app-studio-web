@@ -58,11 +58,10 @@ export const AttachmentPreview: React.FC<AttachmentPreviewProps> = ({
             border="1px solid #E2E8F0"
             backgroundColor="color-white"
             position="relative"
-            animate={{
+            enter={{
               from: { opacity: 0, scale: 0.9 },
-              to: { opacity: 1, scale: 1 },
+              duration: 200,
             }}
-            animationDuration={0.2}
             {...views?.item}
           >
             <HoverCard>

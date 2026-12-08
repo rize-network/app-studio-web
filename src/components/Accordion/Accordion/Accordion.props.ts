@@ -1,6 +1,7 @@
 import React from 'react';
 import { ViewProps } from 'app-studio';
 import {
+  AccordionIconVariant,
   AccordionStyles,
   Shape,
   Variant,
@@ -25,6 +26,8 @@ export interface AccordionProps
   shape?: Shape;
   // Specifies the visual variant or theme for the accordion component.
   variant?: Variant;
+  // Toggle indicator style (`'chevron'` default or `'plusMinus'`).
+  iconVariant?: AccordionIconVariant;
   // Customizes the styling properties for various sub-parts of the Accordion component.
   views?: AccordionStyles;
 }
@@ -55,6 +58,8 @@ export interface AccordionTriggerProps extends ViewProps {
   };
   // If true, the trigger renders as its child element, passing all its props to the child.
   asChild?: boolean;
+  // Override the accordion's icon style for this trigger (`'chevron'` or `'plusMinus'`).
+  iconVariant?: AccordionIconVariant;
 }
 // Defines the properties for the collapsible content area of an Accordion item.
 export interface AccordionContentProps {

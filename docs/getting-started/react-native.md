@@ -17,7 +17,7 @@ cd ios && pod install
 ```
 
 ```tsx
-import { ThemeProvider, View, Animation } from 'app-studio';
+import { ThemeProvider, View } from 'app-studio';
 import { Button, Text, TextField, Loader } from '@app-studio/components';
 
 export default function App() {
@@ -26,7 +26,7 @@ export default function App() {
       <View padding={16} gap={12}>
         <Text>Hello from React Native</Text>
         <TextField label="Name" />
-        <Button animate={Animation.fadeIn({ duration: '0.5s' })}>
+        <Button enter="fade">
           Press me
         </Button>
         <Loader type="dotted" size="md" />
@@ -38,7 +38,7 @@ export default function App() {
 
 There is a full smoke-test app at `../app-studio-rn-demo/App.tsx` that
 exercises Button, TextField, Switch, Loader, Modal, Title, Alert, Tabs,
-Tooltip, Gradient, ProgressBar, Pagination and three Animation presets.
+Tooltip, Gradient, ProgressBar, Pagination and v1 motion presets.
 
 ### Install the Expo pilot with fewer dependencies
 
@@ -160,7 +160,7 @@ are platform-neutral and shared by both builds.
 | `lucide-react-native`         | every icon (Icon, Pagination chevrons, …)      | yes¹      |
 | `react-native-svg`            | Loader (default/dotted/quarter), ProgressBar (circle), Accordion chevron²    | yes       |
 | `react-native-linear-gradient`| `<Gradient/>` actual gradients                 | yes       |
-| `react-native-reanimated`     | `animate={Animation.…()}` on any component     | yes       |
+| `react-native-reanimated`     | `enter`, `loop`, and `keyframes` motion props    | yes       |
 | `formik`                      | `<Formik/>` integration                        | yes       |
 | `zustand`                     | Modal/Toast/Drawer stores                      | no        |
 
@@ -288,41 +288,39 @@ column count intentional.
 
 ## Animations on React Native
 
-`app-studio` exposes the same `Animation.*` factories on both platforms:
+App Studio v1 uses the same motion props on web and native. React Native runs
+`enter`, `loop`, `transition`, and `keyframes` through the optional
+`react-native-reanimated` peer. Without that peer, elements render statically.
 
 ```tsx
-import { Animation, View } from 'app-studio';
+import { View } from 'app-studio';
 
-<View animate={Animation.fadeIn({ duration: '0.6s' })}>…</View>
+<View enter="fadeUp">…</View>
 
-<View animate={Animation.pulse({
-  duration: '1.2s',
-  iterationCount: 'infinite',
-  direction: 'alternate',
-})} />
+<View loop="pulse" widthHeight={12} borderRadius={999} />
 
-<View animate={[
-  Animation.slideInUp({ duration: '0.5s' }),
-]} />
+<View
+  keyframes={{
+    from: { opacity: 0, scale: 0.96 },
+    to: { opacity: 1, scale: 1 },
+    duration: 400,
+    ease: 'out',
+  }}
+/>
 ```
 
-On RN this is interpreted by the **`useAnimation` hook** (in
-`app-studio/src/native/useAnimation.ts`) which:
+The native motion engine uses Reanimated on the UI thread, pauses ambient loops
+for reduced motion and backgrounded apps, and gracefully degrades when the peer
+is absent. CSS scroll-linked `scroll` animations are API-compatible but do not
+run on React Native; use Reanimated scroll handlers for native scroll effects.
 
-- Parses `duration` (`"1s"`, `"500ms"`, `"0.3s"`) into ms
-- Maps CSS `timingFunction` (`linear`, `ease`, `ease-in`, `ease-out`,
-  `ease-in-out`, `cubic-bezier(...)`) to `Easing.bezier(...)`
-- Translates CSS transforms (`translateX(-100%)`, `scale(0.5)`,
-  `rotate(180deg)`, `skewX`, …) into RN transform arrays. Percentage
-  translates are resolved against `Dimensions.get('window')`.
-- Unrolls multi-stop keyframes (`'20%'`, `'40%'`, …) into a
-  `withSequence(withTiming, withTiming, …)` chain.
-- Honours `iterationCount` (`'infinite'` → `-1`) and `direction: 'alternate'`
-  via `withRepeat(anim, count, reverse)`.
-- Honours `delay` via `withDelay`.
+For entrances tied to viewport visibility, use `Reveal` or `useInView`:
 
-Without `react-native-reanimated` installed, `useAnimation` is a no-op and
-the element renders statically (no crash).
+```tsx
+import { Reveal } from 'app-studio';
+
+<Reveal enter="fadeUp">Shown as the section enters view</Reveal>
+```
 
 ### Limitations
 
@@ -365,7 +363,7 @@ Then copy `app-studio-rn-demo/App.tsx` to `MyApp/App.tsx` as a starter.
 | Icons render as empty wrappers                           | `npm install lucide-react-native`                                                                         |
 | `<Loader/>` shows `<ActivityIndicator/>` instead of SVG  | `npm install react-native-svg` (+ `cd ios && pod install`)                                                |
 | `<Gradient/>` renders as a flat color                    | `npm install react-native-linear-gradient` (+ pod install)                                                |
-| `animate={…}` doesn't move                               | `npm install react-native-reanimated` and add `'react-native-reanimated/plugin'` to `babel.config.js`     |
+| Motion props stay static                               | `npm install react-native-reanimated` and add `'react-native-reanimated/plugin'` to `babel.config.js`     |
 | Build error about `HTMLDivElement` / `document`          | These are typed in shared `.tsx` files but never executed on RN — make sure your tsconfig has `lib: ["dom", "esnext"]` (RN never runs that code, TS just needs the symbols). |
 
 ### BlockEditor

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Animation, fadeInOnView } from 'app-studio';
+import { View, Reveal } from 'app-studio';
 import {
   DefaultDemo,
   StyleDemo,
@@ -10,21 +10,16 @@ import {
 const ProgressBarPage = () => {
   return (
     <View padding={40} gap={40}>
-      <View
-        as="h1"
-        fontSize={32}
-        fontWeight="bold"
-        animate={Animation.fadeInDown()}
-      >
+      <View as="h1" fontSize={32} fontWeight="bold" enter="fadeDown">
         Progress Bar
       </View>
-
-      <View
+      <Reveal
         backgroundColor="theme-surface"
         borderRadius={12}
         padding={24}
         shadow={2}
-        animate={fadeInOnView({ delay: '0.2s' })}
+        enter="fade"
+        delay={200}
       >
         <table
           style={{
@@ -80,7 +75,7 @@ const ProgressBarPage = () => {
             </tr>
           </tbody>
         </table>
-      </View>
+      </Reveal>
     </View>
   );
 };

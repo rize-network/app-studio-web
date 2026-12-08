@@ -725,13 +725,13 @@ export const GalleryLivePage = () => {
         return (
           <Vertical gap={6}>
             <Text fontSize={12} color="#4B5563">
-              mobile: 0–559
+              mobile: 0–639
             </Text>
             <Text fontSize={12} color="#4B5563">
-              tablet: 560–1079
+              tablet: 640–1023
             </Text>
             <Text fontSize={12} color="#4B5563">
-              desktop: 1080+
+              desktop: 1024+
             </Text>
           </Vertical>
         );

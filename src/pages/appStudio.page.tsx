@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Animation, Text, Vertical } from 'app-studio';
+import { Text, Vertical } from 'app-studio';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -25,7 +25,7 @@ import {
 } from './marketing/MarketingLayout';
 
 const starter = `import { ThemeProvider, ResponsiveProvider,
-  Vertical, Text, Animation } from 'app-studio';
+  Vertical, Text } from 'app-studio';
 
 export default function App() {
   return (
@@ -35,7 +35,7 @@ export default function App() {
           gap={16}
           padding={32}
           media={{ mobile: { padding: 16 } }}
-          animate={Animation.fadeIn()}
+          enter="fade"
         >
           <Text color="theme-primary" fontSize={28}>
             Make room for your ideas.
@@ -70,7 +70,7 @@ export function StylePlayground() {
     compact ? 12 : 24
   }} gap={12}\n  borderRadius={16}\n  backgroundColor="${
     dark ? 'color-gray-900' : 'color-white'
-  }"\n  animate={Animation.fadeIn()}\n>\n  <Text color="color-${color}-${
+  }"\n  enter="fade"\n>\n  <Text color="color-${color}-${
     dark ? 200 : 900
   }">Make it yours.</Text>\n</Vertical>`;
   return (
@@ -108,9 +108,7 @@ export function StylePlayground() {
             gap={12}
             borderRadius={16}
             backgroundColor={dark ? 'color-gray-900' : 'color-white'}
-            animate={
-              animation ? Animation.fadeIn({ duration: '0.5s' }) : undefined
-            }
+            enter="fade"
             width="100%"
           >
             <div

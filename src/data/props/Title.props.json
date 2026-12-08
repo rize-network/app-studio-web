@@ -24,12 +24,6 @@
     "description": "Provides an array of alternative texts to cycle through for highlighting, creating a dynamic effect.",
     "defaultValue": "undefined"
   },
-  "highlightAnimate": {
-    "type": "AnimationProps | AnimationProps[]",
-    "typeValues": [],
-    "description": "Defines animation properties for the highlighted text, allowing for custom motion effects.",
-    "defaultValue": "undefined"
-  },
   "highlightTypewriter": {
     "type": "boolean",
     "typeValues": [],
@@ -92,12 +86,6 @@
     "description": "Sets a secondary color for complex highlight styles that may involve gradients or dual-color effects.",
     "defaultValue": "undefined"
   },
-  "animate": {
-    "type": "AnimationProps | AnimationProps[]",
-    "typeValues": [],
-    "description": "Defines general animation properties for the entire title component, not just the highlighted parts.",
-    "defaultValue": "undefined"
-  },
   "animationLoop": {
     "type": "number | 'infinite'",
     "typeValues": [],
@@ -112,13 +100,7 @@
   },
   "size": {
     "type": "TitleSize",
-    "typeValues": [
-      "xs",
-      "sm",
-      "md",
-      "lg",
-      "xl"
-    ],
+    "typeValues": ["xs", "sm", "md", "lg", "xl"],
     "description": "Specifies the predefined size of the title (e.g., 'small', 'medium', 'large').",
     "defaultValue": "lg"
   },
@@ -148,6 +130,18 @@
     "type": "number",
     "typeValues": [],
     "description": "Sets the duration (in milliseconds) for the alternate animation effect.",
+    "defaultValue": "undefined"
+  },
+  "highlightKeyframes": {
+    "type": "KeyframesConfig | KeyframesConfig[]",
+    "typeValues": [],
+    "description": "Defines v1 keyframe motion for highlighted text.",
+    "defaultValue": "undefined"
+  },
+  "keyframes": {
+    "type": "KeyframesConfig",
+    "typeValues": [],
+    "description": "Defines v1 keyframe motion for the title.",
     "defaultValue": "undefined"
   }
 }

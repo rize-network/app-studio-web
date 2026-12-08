@@ -1,10 +1,6 @@
 import React from 'react';
-import {
-  AnimationProps,
-  Element,
-  useInView,
-  Text as DefaultText,
-} from 'app-studio';
+import { Element, useInView, Text as DefaultText } from 'app-studio';
+import type { KeyframesConfig } from 'app-studio';
 import { TitleProps } from './Title.props';
 import { useTitleState } from './Title.state';
 import {
@@ -44,8 +40,8 @@ const TitleView: React.FC<TitleProps> = ({
   highlightSecondaryColor,
   size = 'lg',
   views,
-  highlightAnimate,
-  animate,
+  highlightKeyframes,
+  keyframes,
   animationLoop = 1,
   highlightAnimationLoop = 1,
   highlightTypewriter: propHighlightTypewriter = false,
@@ -105,29 +101,33 @@ const TitleView: React.FC<TitleProps> = ({
     highlightColor,
     highlightSecondaryColor
   );
-  // A helper function designed to modify animation properties by setting the `iterationCount` based on a provided loop control value ('infinite' or a number).
+  // A helper function that applies the v1 `iterations` count to a keyframe config ('infinite' or a number).
   const applyAnimationLoop = (
-    animation: AnimationProps | AnimationProps[] | undefined,
+    config: KeyframesConfig | undefined,
     loopControl: number | 'infinite'
-  ): AnimationProps | AnimationProps[] | undefined => {
-    if (!animation) return animation;
-    if (Array.isArray(animation)) {
-      return animation.map((anim) => ({
-        ...anim,
-        iterationCount: loopControl.toString(),
-      }));
+  ): KeyframesConfig | undefined =>
+    config ? { ...config, iterations: loopControl } : config;
+
+  const controlledKeyframes = applyAnimationLoop(keyframes, animationLoop);
+  const controlledHighlightKeyframes = Array.isArray(highlightKeyframes)
+    ? highlightKeyframes.map((config) =>
+        applyAnimationLoop(config, highlightAnimationLoop)
+      )
+    : applyAnimationLoop(highlightKeyframes, highlightAnimationLoop);
+  const getHighlightKeyframes = (content: string) => {
+    if (!Array.isArray(controlledHighlightKeyframes)) {
+      return controlledHighlightKeyframes;
     }
-    // Returns a new animation object with the `iterationCount` property set to the `loopControl` value, converting it to a string as required.
-    return { ...animation, iterationCount: loopControl.toString() };
+    const index = Array.isArray(activeHighlightTarget)
+      ? activeHighlightTarget.findIndex(
+          (target) => String(target).toLowerCase() === content.toLowerCase()
+        )
+      : 0;
+    return (
+      controlledHighlightKeyframes[index] ?? controlledHighlightKeyframes[0]
+    );
   };
-  // Applies the `animationLoop` value to the main `animate` prop using `applyAnimationLoop` to control how many times the primary text animation repeats.
-  const controlledAnimate = applyAnimationLoop(animate, animationLoop);
-  // Applies the `highlightAnimationLoop` value to the `highlightAnimate` prop using `applyAnimationLoop`, controlling the repetition count for highlight-specific animations.
-  const controlledHighlightAnimate = applyAnimationLoop(
-    highlightAnimate,
-    highlightAnimationLoop
-  );
-  // Determines the final `text` string to be displayed, prioritizing `finalDisplayedText` from state, then the `children` prop, defaulting to an empty string if neither is available.
+
   const text =
     typeof finalDisplayedText === 'string'
       ? finalDisplayedText
@@ -137,7 +137,7 @@ const TitleView: React.FC<TitleProps> = ({
   // Aggregates all properties for the main container `Element`, including the `ref` for `useInView`, animation controls, semantic HTML tag (`as`), font sizing, responsive typography, and base text styles.
   const containerProps = {
     ref,
-    animate: inView ? controlledAnimate : undefined,
+    keyframes: inView ? controlledKeyframes : undefined,
     as: `h${level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6',
     fontSize,
     ...(centered ? { textAlign: 'center' as const } : {}),
@@ -226,7 +226,7 @@ const TitleView: React.FC<TitleProps> = ({
               key={`highlight-${idx}`}
               as="span"
               display="inline"
-              animate={inView ? controlledHighlightAnimate : undefined}
+              keyframes={inView ? getHighlightKeyframes(part.text) : undefined}
               {...(!highlightSlide ? highlightProps : {})}
               {...views?.highlight}
             >
@@ -243,7 +243,7 @@ const TitleView: React.FC<TitleProps> = ({
         <DefaultText
           as="span"
           display="inline"
-          animate={inView ? controlledHighlightAnimate : undefined}
+          keyframes={inView ? getHighlightKeyframes(text) : undefined}
           {...(!highlightSlide ? highlightProps : {})}
           {...views?.highlight}
         >

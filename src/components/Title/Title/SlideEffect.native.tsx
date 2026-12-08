@@ -3,14 +3,14 @@
  *   - Lines are laid out as a Vertical stack; words inside a line are a
  *     Horizontal with flexWrap. (Web uses inline-block + inline-flex which
  *     don't exist on RN.)
- *   - Each word is an animated <View/> with `animate={Animation.slideInUp/
- *     Down(...)}` — Reanimated takes care of timing/stagger via the per-word
- *     `delay`. The same state machine as web drives `entering`/`exiting`
- *     phases.
+ *   - Each word uses v1 keyframes; Reanimated applies timing and stagger via
+ *     the per-word `delay`. The same state machine as web drives `entering` and
+ *     `exiting` phases.
  */
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Element, Text as DefaultText, Animation } from 'app-studio';
+import { Element, Text as DefaultText } from 'app-studio';
+import type { KeyframesConfig } from 'app-studio';
 
 interface SlideEffectProps {
   text: string;
@@ -119,48 +119,36 @@ export const SlideEffect: React.FC<SlideEffectProps> = ({
             const currentGlobalIndex = globalWordIndex++;
             const delay = getDelay(currentGlobalIndex);
             const isLastInLine = wordIndex === lineWords.length - 1;
-            const durationStr = `${duration}ms`;
-            const delayStr = `${delay}ms`;
-
-            let wordAnimation: any;
+            let wordKeyframes: KeyframesConfig | undefined;
             if (phase === 'entering') {
-              wordAnimation = isUp
-                ? Animation.slideInUp({
-                    duration: durationStr,
-                    delay: delayStr,
-                    timingFunction: 'ease-out',
-                    fillMode: 'both',
-                  })
-                : Animation.slideInDown({
-                    duration: durationStr,
-                    delay: delayStr,
-                    timingFunction: 'ease-out',
-                    fillMode: 'both',
-                  });
+              wordKeyframes = {
+                from: {
+                  transform: isUp ? 'translateY(100%)' : 'translateY(-100%)',
+                  opacity: 0,
+                },
+                to: { transform: 'translateY(0)', opacity: 1 },
+                duration,
+                delay,
+                ease: 'out',
+                fill: 'both',
+              };
             } else if (phase === 'exiting') {
-              wordAnimation = isUp
-                ? {
-                    from: { transform: 'translateY(0)', opacity: 1 },
-                    to: { transform: 'translateY(-100%)', opacity: 0 },
-                    duration: durationStr,
-                    delay: delayStr,
-                    timingFunction: 'ease-in',
-                    fillMode: 'both',
-                  }
-                : {
-                    from: { transform: 'translateY(0)', opacity: 1 },
-                    to: { transform: 'translateY(100%)', opacity: 0 },
-                    duration: durationStr,
-                    delay: delayStr,
-                    timingFunction: 'ease-in',
-                    fillMode: 'both',
-                  };
+              wordKeyframes = {
+                from: { transform: 'translateY(0)', opacity: 1 },
+                to: {
+                  transform: isUp ? 'translateY(-100%)' : 'translateY(100%)',
+                  opacity: 0,
+                },
+                duration,
+                delay,
+                ease: 'in',
+                fill: 'both',
+              };
             }
-
             return (
               <Element
                 key={`${animKey}-${lineIndex}-${wordIndex}`}
-                animate={wordAnimation}
+                keyframes={wordKeyframes}
                 marginRight={isLastInLine ? 0 : 6}
               >
                 <TextComponent {...restWordProps} {...customWordStyle}>

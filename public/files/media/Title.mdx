@@ -3,11 +3,13 @@
 A versatile component for displaying headlines and text with various styling and animation options.
 
 ### **Import**
+
 ```tsx
 import { Title } from '@app-studio/web';
 ```
 
 ### **Default**
+
 ```tsx
 import React from 'react';
 import { Vertical } from 'app-studio';
@@ -30,6 +32,7 @@ export const DefaultTitle = () => {
 ```
 
 ### **animationLoop**
+
 Controls how many times the main animation should loop, or 'infinite' for continuous looping.
 
 - **Type:** `number | 'infinite'`
@@ -49,11 +52,11 @@ export const AnimationLoopTitle = () => {
     <Vertical gap={48}>
       {/* Title with single play animation (default) */}
       <Title
-        animate={{
+        keyframes={{
           from: { opacity: 0, transform: 'translateY(-20px)' },
           to: { opacity: 1, transform: 'translateY(0)' },
           duration: '1s',
-          timingFunction: 'ease-out',
+          ease: 'ease-out',
         }}
         animationLoop={1}
         highlightText="Once"
@@ -65,11 +68,11 @@ export const AnimationLoopTitle = () => {
 
       {/* Title with animation that plays 3 times */}
       <Title
-        animate={{
+        keyframes={{
           from: { transform: 'scale(0.8)' },
           to: { transform: 'scale(1)' },
           duration: '0.8s',
-          timingFunction: 'ease-in-out',
+          ease: 'ease-in-out',
         }}
         animationLoop={3}
         highlightText="Three"
@@ -82,11 +85,11 @@ export const AnimationLoopTitle = () => {
 
       {/* Title with infinite animation loop */}
       <Title
-        animate={{
+        keyframes={{
           from: { transform: 'translateX(-10px)' },
           to: { transform: 'translateX(10px)' },
           duration: '2s',
-          timingFunction: 'ease-in-out',
+          ease: 'ease-in-out',
           direction: 'alternate',
         }}
         animationLoop="infinite"
@@ -99,11 +102,11 @@ export const AnimationLoopTitle = () => {
 
       {/* Highlight animation with different loop control */}
       <Title
-        highlightAnimate={{
+        highlightKeyframes={{
           from: { transform: 'rotate(-5deg)' },
           to: { transform: 'rotate(5deg)' },
           duration: '1s',
-          timingFunction: 'ease-in-out',
+          ease: 'ease-in-out',
           direction: 'alternate',
         }}
         highlightAnimationLoop="infinite"
@@ -116,19 +119,19 @@ export const AnimationLoopTitle = () => {
 
       {/* Both title and highlight with different loop controls */}
       <Title
-        animate={{
+        keyframes={{
           from: { opacity: 0.5 },
           to: { opacity: 1 },
           duration: '2s',
-          timingFunction: 'ease-in-out',
+          ease: 'ease-in-out',
           direction: 'alternate',
         }}
         animationLoop="infinite"
-        highlightAnimate={{
+        highlightKeyframes={{
           from: { backgroundColor: 'theme-primary' },
           to: { backgroundColor: 'theme-secondary' },
           duration: '1.5s',
-          timingFunction: 'ease-in-out',
+          ease: 'ease-in-out',
           direction: 'alternate',
         }}
         highlightAnimationLoop="infinite"
@@ -140,7 +143,7 @@ export const AnimationLoopTitle = () => {
 
       {/* Bounce animation with limited loops */}
       <Title
-        animate={{
+        keyframes={{
           from: { transform: 'translateY(0)' },
           '20%': { transform: 'translateY(-30px)' },
           '40%': { transform: 'translateY(0)' },
@@ -148,7 +151,7 @@ export const AnimationLoopTitle = () => {
           '80%': { transform: 'translateY(0)' },
           to: { transform: 'translateY(0)' },
           duration: '2s',
-          timingFunction: 'ease-in-out',
+          ease: 'ease-in-out',
         }}
         animationLoop={2}
         highlightText="Bounce"
@@ -160,11 +163,11 @@ export const AnimationLoopTitle = () => {
 
       {/* Typewriter with infinite highlight animation */}
       <Title
-        highlightAnimate={{
+        highlightKeyframes={{
           from: { textShadow: '0 0 5px theme-primary' },
           to: { textShadow: '0 0 20px theme-primary' },
           duration: '1.5s',
-          timingFunction: 'ease-in-out',
+          ease: 'ease-in-out',
           direction: 'alternate',
         }}
         highlightAnimationLoop="infinite"
@@ -182,6 +185,7 @@ export const AnimationLoopTitle = () => {
 ```
 
 ### **responsive**
+
 Enables or disables responsive behavior for the title, adapting its appearance to different screen sizes.
 
 - **Type:** `boolean`
@@ -324,7 +328,7 @@ export const AlternatingTitle = () => {
         highlightStyle="gradient"
         highlightColor="theme-primary"
         highlightSecondaryColor="theme-secondary"
-        highlightAnimate={{
+        highlightKeyframes={{
           from: { opacity: 0 },
           to: { opacity: 1 },
           duration: '0.5s',
@@ -379,73 +383,73 @@ export const AnimatedTitle = () => {
   return (
     <Vertical gap={48}>
       <Title
-        animate={{
+        keyframes={{
           from: { opacity: 0 },
           to: { opacity: 1 },
           duration: '1.5s',
-          iterationCount: '1',
+          iterations: '1',
         }}
       >
         Fade In Animation
       </Title>
 
       <Title
-        animate={{
+        keyframes={{
           from: { transform: 'translateX(-100%)' },
           to: { transform: 'translateX(0)' },
           duration: '1s',
-          iterationCount: '1',
+          iterations: '1',
         }}
       >
         Slide In From Left
       </Title>
 
       <Title
-        animate={{
+        keyframes={{
           from: { transform: 'translateX(100%)' },
           to: { transform: 'translateX(0)' },
           duration: '1s',
-          iterationCount: '1',
+          iterations: '1',
         }}
       >
         Slide In From Right
       </Title>
 
       <Title
-        animate={{
+        keyframes={{
           from: { transform: 'translateY(-100%)' },
           to: { transform: 'translateY(0)' },
           duration: '1s',
-          iterationCount: '1',
+          iterations: '1',
         }}
       >
         Slide In From Top
       </Title>
 
       <Title
-        animate={{
+        keyframes={{
           from: { transform: 'translateY(100%)' },
           to: { transform: 'translateY(0)' },
           duration: '1s',
-          iterationCount: '1',
+          iterations: '1',
         }}
       >
         Slide In From Bottom
       </Title>
 
       <Title
-        animate={{
+        keyframes={{
           from: { clipPath: 'polygon(0 0, 0 0, 0 100%, 0% 100%)' },
           to: { clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' },
           duration: '1.5s',
-          iterationCount: '1',
+          iterations: '1',
         }}
       >
         Reveal Animation
       </Title>
 
       <Title
-        animate={{
+        keyframes={{
           from: { transform: 'translateY(0)' },
           '20%': { transform: 'translateY(-30px)' },
           '40%': { transform: 'translateY(0)' },
@@ -453,7 +457,7 @@ export const AnimatedTitle = () => {
           '80%': { transform: 'translateY(0)' },
           to: { transform: 'translateY(0)' },
           duration: '1s',
-          iterationCount: '1',
+          iterations: '1',
         }}
       >
         Bounce Animation
@@ -508,16 +512,16 @@ import { Title } from '../Title';
 export const DirectAnimationExample = () => {
   return (
     <Title
-      animate={{
+      keyframes={{
         from: { opacity: 0, transform: 'translateY(20px)' },
         to: { opacity: 1, transform: 'translateY(0)' },
         duration: '1s',
-        timingFunction: 'ease-out',
+        ease: 'ease-out',
       }}
       highlightText="animated"
       highlightStyle="background"
       highlightColor="theme-primary"
-      highlightAnimate={{
+      highlightKeyframes={{
         from: { opacity: 0 },
         to: { opacity: 1 },
         duration: '1.5s',
@@ -632,11 +636,11 @@ export const HeroTitle = () => {
       <Vertical gap={24} maxWidth={800} marginX="auto">
         <Title
           size="xl"
-          animate={{
+          keyframes={{
             from: { opacity: 0 },
             to: { opacity: 1 },
             duration: '1s',
-            iterationCount: '1',
+            iterations: '1',
           }}
           highlightText="Platform"
           highlightStyle="gradient"
@@ -686,7 +690,7 @@ export const HighlightTest = () => {
         highlightText="animated highlight"
         highlightStyle="background"
         highlightColor="theme-primary"
-        highlightAnimate={{
+        highlightKeyframes={{
           from: { opacity: 0, transform: 'scale(0.9)' },
           to: { opacity: 1, transform: 'scale(1)' },
           duration: '0.5s',
@@ -700,7 +704,7 @@ export const HighlightTest = () => {
         highlightText={['first', 'second', 'third']}
         highlightStyle="background"
         highlightColor="theme-primary"
-        highlightAnimate={[
+        highlightKeyframes={[
           {
             from: { opacity: 0, transform: 'translateY(-10px)' },
             to: { opacity: 1, transform: 'translateY(0)' },
@@ -1036,7 +1040,7 @@ export const TypewriterHighlightDemo = () => {
         highlightColor="theme-primary"
         highlightTypewriter={true}
         highlightTypewriterDuration={1500}
-        highlightAnimate={{
+        highlightKeyframes={{
           from: { opacity: 0.5, transform: 'scale(0.95)' },
           to: { opacity: 1, transform: 'scale(1)' },
           duration: '0.5s',
@@ -1078,4 +1082,3 @@ export const TypewriterHighlightDemo = () => {
   );
 };
 ```
-

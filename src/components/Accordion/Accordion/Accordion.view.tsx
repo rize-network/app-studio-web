@@ -4,11 +4,14 @@ import React, {
   Children,
   cloneElement,
   isValidElement,
-  useEffect,
-  useRef,
-  useState,
 } from 'react';
-import { View, Horizontal, Vertical, ViewProps } from 'app-studio';
+import {
+  View,
+  Horizontal,
+  Vertical,
+  ViewProps,
+  useReducedMotion,
+} from 'app-studio';
 import { AccordionContextType } from './Accordion.type';
 import {
   AccordionTriggerProps,
@@ -113,9 +116,13 @@ export const AccordionTrigger: React.FC<
   contentId,
   views,
   asChild = false,
+  iconVariant: iconVariantProp,
   ...props
 }) => {
-  const { toggleItem } = useAccordionContext();
+  const { toggleItem, iconVariant: contextIconVariant } = useAccordionContext();
+  const reducedMotion = useReducedMotion();
+  const effectiveIconVariant =
+    iconVariantProp ?? contextIconVariant ?? 'chevron';
   const designSystemAccordion = useDesignSystemComponentProps('accordion');
   const mergedViews = deepMerge(
     {
@@ -155,25 +162,77 @@ export const AccordionTrigger: React.FC<
       <View
         width={24}
         height={24}
+        flexShrink={0}
         display="flex"
         alignItems="center"
         justifyContent="center"
-        transition="transform 0.2s ease"
-        transform={isExpanded ? 'rotate(180deg)' : 'rotate(0deg)'}
+        transition={
+          reducedMotion
+            ? 'none'
+            : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+        transform={
+          effectiveIconVariant === 'chevron'
+            ? isExpanded
+              ? 'rotate(180deg)'
+              : 'rotate(0deg)'
+            : 'none'
+        }
         {...mergedViews?.icon}
       >
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M16.59 8.59L12 13.17L7.41 8.59L6 10L12 16L18 10L16.59 8.59Z"
-            fill="currentColor"
-          />
-        </svg>
+        {effectiveIconVariant === 'plusMinus' ? (
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <line
+              x1="3"
+              y1="8"
+              x2="13"
+              y2="8"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <line
+              x1="8"
+              y1="3"
+              x2="8"
+              y2="13"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              style={{
+                transformOrigin: '8px 8px',
+                transform: isExpanded
+                  ? 'rotate(90deg) scaleY(0)'
+                  : 'rotate(0deg) scaleY(1)',
+                opacity: isExpanded ? 0 : 1,
+                transition: reducedMotion
+                  ? 'none'
+                  : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease',
+              }}
+            />
+          </svg>
+        ) : (
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M16.59 8.59L12 13.17L7.41 8.59L6 10L12 16L18 10L16.59 8.59Z"
+              fill="currentColor"
+            />
+          </svg>
+        )}
       </View>
     </Horizontal>
   );
@@ -194,6 +253,7 @@ export const AccordionContent: React.FC<
   views,
   ...props
 }) => {
+  const reducedMotion = useReducedMotion();
   const designSystemAccordion = useDesignSystemComponentProps('accordion');
   const mergedViews = deepMerge(
     {
@@ -201,69 +261,29 @@ export const AccordionContent: React.FC<
     },
     views
   );
-  const transitionMs = 260;
-  const contentRef = useRef<HTMLDivElement | null>(null);
-  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [shouldRender, setShouldRender] = useState(Boolean(isExpanded));
-  const [maxHeight, setMaxHeight] = useState(isExpanded ? 'none' : '0px');
-  const [opacity, setOpacity] = useState(isExpanded ? 1 : 0);
-  useEffect(() => {
-    return () => {
-      if (closeTimeoutRef.current) {
-        clearTimeout(closeTimeoutRef.current);
-      }
-    };
-  }, []);
-  useEffect(() => {
-    if (closeTimeoutRef.current) {
-      clearTimeout(closeTimeoutRef.current);
-      closeTimeoutRef.current = null;
-    }
-    if (isExpanded) {
-      setShouldRender(true);
-      requestAnimationFrame(() => {
-        const nextHeight = contentRef.current?.scrollHeight ?? 0;
-        setMaxHeight(`${nextHeight}px`);
-        setOpacity(1);
-      });
-      return;
-    }
-    const currentHeight = contentRef.current?.scrollHeight ?? 0;
-    setMaxHeight(`${currentHeight}px`);
-    setOpacity(1);
-    requestAnimationFrame(() => {
-      setMaxHeight('0px');
-      setOpacity(0);
-    });
-    closeTimeoutRef.current = setTimeout(() => {
-      setShouldRender(false);
-    }, transitionMs);
-  }, [isExpanded, children]);
-  useEffect(() => {
-    if (!isExpanded || !shouldRender) return;
-    const nextHeight = contentRef.current?.scrollHeight ?? 0;
-    setMaxHeight(`${nextHeight}px`);
-  }, [children, isExpanded, shouldRender]);
-  if (!shouldRender) {
-    return null;
-  }
+  const open = Boolean(isExpanded);
   return (
     <View
       id={contentId}
       role="region"
       aria-labelledby={triggerId}
-      overflow="hidden"
-      maxHeight={maxHeight}
-      opacity={opacity}
-      transition={`max-height ${transitionMs}ms cubic-bezier(0.22, 1, 0.36, 1), opacity ${transitionMs}ms ease`}
-      data-state={isExpanded ? 'open' : 'closed'}
+      aria-hidden={!open}
+      display="grid"
+      gridTemplateRows={open ? '1fr' : '0fr'}
+      opacity={open ? 1 : 0}
+      transition={
+        reducedMotion
+          ? 'none'
+          : 'grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease'
+      }
+      data-state={open ? 'open' : 'closed'}
       data-disabled={isDisabled ? '' : undefined}
       style={{ backgroundColor: 'transparent' }}
       {...mergedViews?.container}
       {...props}
     >
-      <View ref={contentRef} padding={16}>
-        {children}
+      <View overflow="hidden" minHeight={0}>
+        <View padding={16}>{children}</View>
       </View>
     </View>
   );

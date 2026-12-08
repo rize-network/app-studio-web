@@ -198,7 +198,7 @@ describe('Title Component', () => {
   test('should render Title with animation loop control', () => {
     render(
       <Title
-        animate={{
+        keyframes={{
           from: { opacity: 0 },
           to: { opacity: 1 },
           duration: '1s',
@@ -216,7 +216,7 @@ describe('Title Component', () => {
   test('should render Title with infinite animation loop', () => {
     render(
       <Title
-        animate={{
+        keyframes={{
           from: { transform: 'translateX(-10px)' },
           to: { transform: 'translateX(10px)' },
           duration: '2s',
@@ -235,7 +235,7 @@ describe('Title Component', () => {
     render(
       <Title
         highlightText="Highlight"
-        highlightAnimate={{
+        highlightKeyframes={{
           from: { transform: 'scale(1)' },
           to: { transform: 'scale(1.1)' },
           duration: '0.5s',
@@ -254,14 +254,14 @@ describe('Title Component', () => {
     const tree = renderer
       .create(
         <Title
-          animate={{
+          keyframes={{
             from: { opacity: 0 },
             to: { opacity: 1 },
             duration: '1s',
           }}
           animationLoop={2}
           highlightText="Loop"
-          highlightAnimate={{
+          highlightKeyframes={{
             from: { transform: 'scale(1)' },
             to: { transform: 'scale(1.1)' },
             duration: '0.5s',

@@ -5,6 +5,8 @@ export type Shape = 'square' | 'rounded';
 export type Variant = 'default' | 'outline' | 'filled';
 // Specifies the interaction behavior of the Accordion, allowing either a single item or multiple items to be open simultaneously.
 export type AccordionType = 'single' | 'multiple';
+// Controls the built-in toggle indicator rendered inside AccordionTrigger.
+export type AccordionIconVariant = 'chevron' | 'plusMinus';
 // Defines the shape of the Accordion context, providing shared state and functions for its children.
 export interface AccordionContextType {
   // An array of item IDs that are currently open or expanded within the Accordion.
@@ -19,6 +21,8 @@ export interface AccordionContextType {
   collapsible: boolean;
   // A unique base ID for the Accordion, used to generate unique IDs for its individual items.
   baseId: string;
+  // Indicator style for trigger icons (`'chevron'` default or `'plusMinus'`).
+  iconVariant?: AccordionIconVariant;
 }
 // Defines the styling properties for various parts of the Accordion component, allowing for custom visual presentation.
 export interface AccordionStyles {

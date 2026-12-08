@@ -34,11 +34,10 @@ export const GuideTip: React.FC<GuideTipProps> = ({
       borderColor="color-blue-200"
       borderRadius="12px"
       marginBottom="16px"
-      animate={{
-        from: { opacity: 0, transform: 'translateX(-20px)' },
-        to: { opacity: 1, transform: 'translateX(0)' },
+      enter={{
+        from: { opacity: 0, x: -20 },
+        duration: 300,
       }}
-      animationDuration={0.3}
       {...views?.container}
     >
       <Text

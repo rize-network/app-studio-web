@@ -17,11 +17,11 @@ export const HeroTitle = () => {
       <Vertical gap={24} maxWidth={800} marginHorizontal="auto">
         <Title
           size="xl"
-          animate={{
+          keyframes={{
             from: { opacity: 0 },
             to: { opacity: 1 },
             duration: '1s',
-            iterationCount: '1',
+            iterations: '1',
           }}
           highlightText="Platform"
           highlightStyle="gradient"

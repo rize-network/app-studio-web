@@ -2,12 +2,11 @@
  * TypewriterEffect (React Native) — port of the web TypewriterEffect.
  *   - Same state machine (line / charIndex stepping).
  *   - `<br/>` replaced by `\n` so RN's <Text/> wraps lines.
- *   - Cursor blink uses `Animation.flash()` via the `animate` prop, which is
- *     now interpreted by Reanimated on native.
+ *   - Cursor blink uses a v1 `loop` keyframe config on native.
  */
 
 import React, { useEffect, useState } from 'react';
-import { Text as DefaultText, Animation } from 'app-studio';
+import { Text as DefaultText } from 'app-studio';
 
 interface TypewriterEffectProps {
   text: string | string[];
@@ -104,10 +103,15 @@ export const TypewriterEffect: React.FC<TypewriterEffectProps> = ({
               height="1em"
               marginLeft={1}
               backgroundColor={cursorColor}
-              animate={Animation.flash({
-                duration: '1s',
-                iterationCount: 'infinite',
-              })}
+              loop={{
+                keyframes: {
+                  from: { opacity: 1 },
+                  '50%': { opacity: 0 },
+                  to: { opacity: 1 },
+                },
+                duration: 1000,
+                iterations: 'infinite',
+              }}
               {...textStyle}
             >
               {' '}

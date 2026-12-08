@@ -1,4 +1,4 @@
-import { AnimationProps, ViewProps } from 'app-studio';
+import type { KeyframesConfig, ViewProps } from 'app-studio';
 import { HighlightStyle, TitleSize, TitleStyles } from './Title.type';
 // Defines the properties for the Title component, extending standard view properties.
 export interface TitleProps extends ViewProps {
@@ -24,8 +24,8 @@ export interface TitleProps extends ViewProps {
   // alternateHighlightText={["apps", "sites"]}. Otherwise rotation is disabled
   // and a dev-mode warning is logged.
   alternateHighlightText?: string[];
-  // Defines animation properties for the highlighted text, allowing for custom motion effects.
-  highlightAnimate?: AnimationProps | AnimationProps[];
+  // Defines v1 keyframe motion for highlighted text. Arrays assign one config per highlighted target.
+  highlightKeyframes?: KeyframesConfig | KeyframesConfig[];
   // Enables a typewriter effect for the highlighted text, revealing it character by character.
   highlightTypewriter?: boolean;
   // Sets the duration (in milliseconds) for the typewriter animation effect.
@@ -44,11 +44,9 @@ export interface TitleProps extends ViewProps {
   highlightColor?: string;
   // Sets a secondary color for complex highlight styles that may involve gradients or dual-color effects.
   highlightSecondaryColor?: string;
-  // Defines general animation properties for the entire title component, not just the highlighted parts.
-  animate?: AnimationProps | AnimationProps[];
-  // Controls how many times the main animation should loop, or 'infinite' for continuous looping.
+  // Controls how many times the title keyframes should run, or 'infinite' for continuous looping.
   animationLoop?: number | 'infinite';
-  // Controls how many times the highlight animation should loop, or 'infinite' for continuous looping.
+  // Controls how many times highlight keyframes should run, or 'infinite' for continuous looping.
   highlightAnimationLoop?: number | 'infinite';
   // Specifies the predefined size of the title (e.g., 'small', 'medium', 'large').
   size?: TitleSize;

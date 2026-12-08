@@ -27,6 +27,7 @@ const AccordionComponent: React.FC<AccordionProps> = (componentProps) => {
     collapsible = false,
     shape = 'rounded',
     variant = 'default',
+    iconVariant = 'chevron',
     views,
     ...props
   } = mergedProps;
@@ -51,6 +52,7 @@ const AccordionComponent: React.FC<AccordionProps> = (componentProps) => {
         type: accordionState.type,
         collapsible: accordionState.collapsible,
         baseId: accordionState.baseId,
+        iconVariant,
       }}
     >
       <AccordionView

@@ -90,7 +90,7 @@ export const TypewriterHighlightDemo = () => {
         highlightColor="theme-primary"
         highlightTypewriter={true}
         highlightTypewriterDuration={1500}
-        highlightAnimate={{
+        highlightKeyframes={{
           from: { opacity: 0.5, transform: 'scale(0.95)' },
           to: { opacity: 1, transform: 'scale(1)' },
           duration: '0.5s',

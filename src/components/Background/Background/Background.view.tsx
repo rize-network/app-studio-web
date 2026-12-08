@@ -97,8 +97,8 @@ const Meteors: React.FC<MeteorsProps> = ({
     >
       {meteors.map((idx) => {
         const leftValue = ((idx * 37) % 200) - 100 + 'px';
-        const delaySec = 0.2 + ((idx * 13) % 6) * 0.1 + 's';
-        const durSec = (1 + ((idx * 7) % 9)) / 2 + 's';
+        const delayMs = (0.2 + ((idx * 13) % 6) * 0.1) * 1000;
+        const durationMs = ((1 + ((idx * 7) % 9)) / 2) * 1000;
         const target = 300 + ((idx * 17) % 100) + 'px';
         return (
           <View
@@ -113,14 +113,13 @@ const Meteors: React.FC<MeteorsProps> = ({
             boxShadow="0 0 0 1px rgba(255, 255, 255, 0.1)"
             transform="rotate(215deg)"
             zIndex={0}
-            animate={{
+            loop={{
               from: { transform: 'translateX(-100%) translateY(-100%)' },
               to: { transform: `translateX(${target}) translateY(${target})` },
-              iterationCount: 'infinite',
-              timingFunction: 'linear',
-              fillMode: 'forwards',
-              duration: durSec,
-              delay: delaySec,
+              iterations: 'infinite',
+              ease: 'linear',
+              duration: durationMs,
+              delay: delayMs,
             }}
           >
             <View
@@ -246,8 +245,9 @@ const Particles: React.FC<ParticlesProps> = ({
         const startY = Math.random() * 300;
         const endX = Math.random() * 400;
         const endY = Math.random() * 300;
-        const duration = (Math.random() * 10 + 5) / getSpeedMultiplier();
-        const delay = Math.random() * 5;
+        const durationMs =
+          ((Math.random() * 10 + 5) / getSpeedMultiplier()) * 1000;
+        const delayMs = Math.random() * 5000;
         const shape = getRandomShape();
         const color = getRandomColor();
         const shapeStyles = {
@@ -271,7 +271,7 @@ const Particles: React.FC<ParticlesProps> = ({
               top: startY,
               ...shapeStyles[shape],
             }}
-            animate={{
+            loop={{
               from: {
                 transform: `translate(0px, 0px) scale(0.5)`,
                 opacity: 0,
@@ -282,11 +282,11 @@ const Particles: React.FC<ParticlesProps> = ({
                 }px) scale(1)`,
                 opacity: 0.7,
               },
-              iterationCount: 'infinite',
+              iterations: 'infinite',
               direction: 'alternate',
-              timingFunction: 'ease-in-out',
-              duration: `${duration}s`,
-              delay: `${delay}s`,
+              ease: 'ease-in-out',
+              duration: durationMs,
+              delay: delayMs,
             }}
           />
         );
@@ -352,7 +352,7 @@ const Grid: React.FC<GridProps> = ({
       {cells.map((cellIndex) => {
         const col = cellIndex % cols;
         const row = Math.floor(cellIndex / cols);
-        const delay = (col + row) * 0.1;
+        const delayMs = (col + row) * 100;
         return (
           <View
             key={cellIndex}
@@ -362,14 +362,14 @@ const Grid: React.FC<GridProps> = ({
             width={gridSize - 2}
             height={gridSize - 2}
             backgroundColor="transparent"
-            animate={{
+            loop={{
               from: { backgroundColor: 'transparent' },
               to: { backgroundColor: pulseColor },
-              iterationCount: 'infinite',
+              iterations: 'infinite',
               direction: 'alternate',
-              timingFunction: 'ease-in-out',
-              duration: `${getSpeedValue()}s`,
-              delay: `${delay}s`,
+              ease: 'ease-in-out',
+              duration: getSpeedValue() * 1000,
+              delay: delayMs,
             }}
           />
         );
@@ -420,7 +420,7 @@ const Ripples: React.FC<RipplesProps> = ({
             border: `2px solid ${ripple.color}`,
             backgroundColor: 'transparent',
           }}
-          animate={{
+          loop={{
             from: {
               transform: 'scale(0)',
               opacity: 1,
@@ -429,10 +429,10 @@ const Ripples: React.FC<RipplesProps> = ({
               transform: `scale(${maxSize / 20})`,
               opacity: 0,
             },
-            iterationCount: 'infinite',
-            timingFunction: 'ease-out',
-            duration: `${ripple.duration}s`,
-            delay: `${ripple.delay}s`,
+            iterations: 'infinite',
+            ease: 'ease-out',
+            duration: ripple.duration * 1000,
+            delay: ripple.delay * 1000,
           }}
         />
       ))}
@@ -449,7 +449,7 @@ const Ripples: React.FC<RipplesProps> = ({
             top: ripple.y - 5,
             backgroundColor: ripple.color,
           }}
-          animate={{
+          loop={{
             from: {
               transform: 'scale(1)',
               opacity: 0.8,
@@ -458,10 +458,10 @@ const Ripples: React.FC<RipplesProps> = ({
               transform: `scale(${maxSize / 40})`,
               opacity: 0,
             },
-            iterationCount: 'infinite',
-            timingFunction: 'ease-out',
-            duration: `${ripple.duration * 1.2}s`,
-            delay: `${ripple.delay + 0.5}s`,
+            iterations: 'infinite',
+            ease: 'ease-out',
+            duration: ripple.duration * 1.2 * 1000,
+            delay: (ripple.delay + 0.5) * 1000,
           }}
         />
       ))}

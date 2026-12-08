@@ -163,7 +163,6 @@ const AuroraBackground: React.FC<AuroraBackgroundProps> = ({
   views,
   themeMode: elementMode,
   type: _type,
-  animate: _animate,
   animationDuration: _animationDuration,
   ...props
 }) => {
@@ -264,7 +263,6 @@ const Meteors: React.FC<MeteorsProps> = ({
   number = 12,
   children,
   type: _type,
-  animate: _animate,
   animationDuration: _animationDuration,
   ...props
 }) => {
@@ -303,7 +301,6 @@ const Meteors: React.FC<MeteorsProps> = ({
 // --- Wall: static soft gradient (no motion on web either) ---
 const Wall: React.FC<WallProps> = ({
   type: _type,
-  animate: _animate,
   animationDuration: _animationDuration,
   ...props
 }) => {
@@ -380,7 +377,6 @@ const Particles: React.FC<ParticlesProps> = ({
   shapes = ['circle'],
   themeMode: elementMode,
   type: _type,
-  animate: _animate,
   animationDuration: _animationDuration,
   ...props
 }) => {
@@ -439,7 +435,6 @@ const Grid: React.FC<GridProps> = ({
   animationSpeed = 'medium',
   themeMode: elementMode,
   type: _type,
-  animate: _animate,
   animationDuration: _animationDuration,
   ...props
 }) => {
@@ -566,7 +561,6 @@ const Ripples: React.FC<RipplesProps> = ({
   frequency = 3,
   themeMode: elementMode,
   type: _type,
-  animate: _animate,
   animationDuration: _animationDuration,
   ...props
 }) => {

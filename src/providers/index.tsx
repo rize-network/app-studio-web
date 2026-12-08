@@ -58,14 +58,14 @@ const Wrapper: React.FC<WrapperProps> = ({ children, location }) => {
             <ResponsiveProvider
               breakpoints={{
                 xs: 0,
-                sm: 340,
-                md: 560,
-                lg: 1080,
-                xl: 1300,
+                sm: 640,
+                md: 768,
+                lg: 1024,
+                xl: 1280,
               }}
               devices={{
-                mobile: ['xs', 'sm'],
-                tablet: ['md', 'lg'],
+                mobile: ['xs'],
+                tablet: ['sm', 'md'],
                 desktop: ['lg', 'xl'],
               }}
             >

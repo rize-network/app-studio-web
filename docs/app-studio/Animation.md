@@ -1,241 +1,256 @@
-# Animation
+# Motion & Animation (v1.0)
 
-## 1. Introduction
+App Studio v1.0 provides a three-layer, GPU-first, accessible-by-default motion system that works across **Web** (pure CSS individual transforms, `@starting-style`, CSS `linear()` springs, WAAPI FLIP) and **React Native** (UI-thread `react-native-reanimated` worklets with zero `useSharedValue` overhead on static views).
 
-App-Studio provides a powerful animation system through the `Animation` object and the `Element` component. This system allows you to easily add dynamic and engaging animations, including:
+> Upgrading from 0.x? See [MIGRATION_v1.md](../MIGRATION_v1.md) and run `codemod/v1-motion.ts`.
 
-- **Standard CSS Animations**: Immediate animations on mount or loop.
-- **Scroll-Triggered Animations** (`view()`): Animations that play when elements enter the viewport.
-- **Scroll-Linked Animations** (`scroll()`): Animations driven by the scroll progress (e.g., parallax, reading progress).
-- **Interactive Animations**: Triggered by events like hover, click, or focus.
+---
 
-## 2. Basic Usage
+## Theme Tokens & Global Controls
 
-### Standard Animations
+Configure motion, fonts, and focus rings once on `<ThemeProvider>`:
 
-Use the `Animation` object to access standard animation presets.
+```tsx
+<ThemeProvider
+  motion={{
+    duration: { fast: 180, base: 280, slow: 420, scene: 800 },
+    ease: {
+      out: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      inOut: 'cubic-bezier(0.4, 0, 0.2, 1)',
+    },
+    stagger: { fine: 55, base: 80, card: 140 },
+    reducedMotion: 'user', // 'user' | 'always' | 'never'
+  }}
+  fonts={{
+    sans: 'Inter, system-ui, sans-serif',
+    mono: 'JetBrains Mono, monospace',
+  }}
+  focusRing={{ color: 'theme-secondary', width: 3, offset: 3 }}
+>
+  <App />
+</ThemeProvider>
+```
 
-```jsx
-import { View, Animation } from 'app-studio';
+Access or pause all motion globally from any component:
 
-// Simple animation running immediately on mount
-<View 
-  animate={Animation.fadeIn({
-    duration: '1s',
-    timingFunction: 'ease',
-    iterationCount: '1'
-  })}
+```tsx
+import { useMotion, useReducedMotion } from 'app-studio';
+
+const { reduced, paused, setPaused, tabVisible, tokens } = useMotion();
+```
+
+---
+
+## Layer 0 — Element Props (Zero Hooks on Web, 0 `useSharedValue` on Static RN Views)
+
+### Transitions & Individual GPU Transforms
+
+Individual transform props (`x`, `y`, `scale`, `scaleX`, `scaleY`, `rotate`) compile to CSS `translate`, `scale`, `rotate` (never overwriting each other) and work inside `_hover`, `_active`, and `media`. `transition` uses an explicit GPU-safe property list — never `transition: all`.
+
+```tsx
+<View
+  padding={20}
+  borderRadius={16}
+  transition="base" // true | 'fast' | 'base' | 'slow' | 'spring' | { duration, ease, delay, properties }
+  _hover={{ y: -3, scale: 1.01 }}
+  _active={{ scale: 0.98 }}
 />
 ```
 
-### Animation Properties
+### Tactile Micro-Interactions (`interactive`)
 
-Each animation function accepts an options object with these properties:
+```tsx
+<Button interactive="press">Continue</Button>
+<View interactive="lift" padding={20}>Hoverable card</View>
+<View interactive="subtle" onClick={open}>Toolbar icon</View>
+```
 
-```typescript
-type AnimationOptions = {
-  duration?: string;          // e.g., '1s', '500ms'
-  timingFunction?: string;    // e.g., 'ease', 'linear', 'cubic-bezier(...)'
-  iterationCount?: string | number; // e.g., '1', 'infinite'
-  delay?: string;             // e.g., '0.5s'
-  direction?: string;         // e.g., 'normal', 'reverse', 'alternate'
-  fillMode?: string;          // e.g., 'forwards', 'both'
-  playState?: string;         // e.g., 'running', 'paused'
+### Entry & Controlled Reveal (`enter` + `when`)
+
+- **Mount-only** (`when` omitted): compiles to zero-JS CSS `@starting-style`.
+- **Controlled** (`when={boolean}`): transitions smoothly between `from` and resting state while keeping the layout slot (`CLS = 0`).
+
+Presets: `'fade' | 'fadeUp' | 'fadeDown' | 'fadeLeft' | 'fadeRight' | 'pop' | 'scale' | 'blur' | 'reveal'`, or custom `{ from, duration?, ease?, delay? }`.
+
+```tsx
+<View enter="fadeUp" enterDelay={120} />
+<View enter="pop" when={isBadgeVisible} />
+```
+
+### Ambient Loops (`loop`)
+
+Presets: `'float' | 'pulse' | 'breathe' | 'spin' | 'shimmer'`, or custom `{ preset?, from?, to?, keyframes?, duration?, ease?, delay?, direction?, iterations?, paused? }`. Automatically pauses on `prefers-reduced-motion`, hidden browser tabs / backgrounded RN apps, and `useMotion().paused`.
+
+```tsx
+<View widthHeight={10} borderRadius={999} backgroundColor="theme-primary" loop="pulse" />
+<View loop={{ preset: 'float', delay: 400 }} />
+```
+
+### Scroll-Linked CSS (`scroll`)
+
+Wrapped in `@supports (animation-timeline: view())` and `@media (prefers-reduced-motion: no-preference)`:
+
+```tsx
+<View
+  scroll={{
+    from: { y: 40, opacity: 0.6 },
+    to: { y: 0, opacity: 1 },
+    timeline: 'view', // 'view' | 'scroll' | 'root' | '--named'
+    range: 'entry 0% cover 45%',
+  }}
+/>
+```
+
+### Custom Keyframes Escape Hatch (`keyframes`)
+
+Manager-scoped (SSR-safe), supports theme color tokens (`theme-primary`, `color-blue-500`) and individual transform shorthands (`x`, `y`, `scale`, `rotate`):
+
+```tsx
+<View
+  keyframes={{
+    from: { scale: 1, backgroundColor: 'theme-primary' },
+    '50%': { scale: 1.08, backgroundColor: 'theme-secondary' },
+    to: { scale: 1, backgroundColor: 'theme-primary' },
+    duration: 1400,
+    iterations: 'infinite',
+  }}
+/>
+```
+
+---
+
+## Layer 1 — Core Motion Components & Hooks (`app-studio`)
+
+### `<Reveal>` (SSR & LCP-Safe)
+
+Renders `opacity: 1` on SSR. Elements already in or above the viewport on mount stay visible with zero flash; only below-the-fold elements snap to `from` before paint and reveal via `IntersectionObserver`. Polymorphic (`as`, `gridColumn`, `flex`) + optional `asChild`.
+
+```tsx
+<Reveal enter="fadeUp" as="section" margin="0px 0px -8% 0px">
+  <FeatureSection />
+</Reveal>
+```
+
+### `<Presence>` (Mount / Unmount Transitions)
+
+Keeps children mounted through exit transitions before unmounting:
+
+```tsx
+<Presence show={isOpen} enter="pop" exit="fade" onExited={cleanup}>
+  <Dialog />
+</Presence>
+```
+
+### `<Stagger>` (Lists & Responsive Grids)
+
+Accepts polymorphic `as={Grid | Horizontal | Vertical}` and `perRow="auto" | number` (resets stagger index on every visual row via `ResizeObserver`):
+
+```tsx
+<Stagger
+  as={Grid}
+  columns={{ base: 1, md: 2, lg: 3 }}
+  gap={24}
+  trigger="view"
+  step="card"
+  perRow="auto"
+>
+  {cards.map((card) => (
+    <Card key={card.id} {...card} />
+  ))}
+</Stagger>
+```
+
+### `<Draw>` (SVG Stroke Drawing)
+
+```tsx
+<svg viewBox="0 0 120 40">
+  <Draw trigger="view" duration="scene">
+    <path d="M4 32 Q60 4 116 32" fill="none" stroke="currentColor" strokeWidth={3} />
+  </Draw>
+</svg>
+```
+
+### `<Text reveal>` & `<Typewriter>`
+
+```tsx
+<Text heading="h1" reveal="words" revealTrigger="mount">
+  Ship faster with declarative motion
+</Text>
+
+{/* Zero-CLS by default (reserveSpace={true}), deterministic `progress` or `<Scene>` `at` sync */}
+<Typewriter text="Building workspace..." reserveSpace typingSpeed={35} />
+```
+
+### Viewport & Scroll Hooks
+
+- `useInView({ ref?, once?, margin?, threshold? })` — unified viewport observer.
+- `useScrolled(threshold = 8)` — passive rAF scroll boolean (flips state only on threshold crossing).
+- `useScrollSpy(ids, { rootMargin?, threshold? })` — active section tracker.
+
+---
+
+## Layer 2 — Orchestrated Scenes (`app-studio/motion`)
+
+Tree-shaken subpath for multi-step product demos, spatial travels between anchors, and shared-element FLIP layouts (full Web + React Native parity):
+
+```tsx
+import {
+  useTimeline,
+  Scene,
+  Cue,
+  Stage,
+  Travel,
+  Actor,
+  SharedLayout,
+} from 'app-studio/motion';
+
+function ProductDemo() {
+  const tl = useTimeline({
+    steps: [
+      { id: 'prompt', duration: 900, announce: 'Prompt submitted' },
+      { id: 'route', duration: 700, offset: -150 },
+      { id: 'result', duration: 500, announce: 'Result ready' },
+    ],
+    hold: 2400,
+    reducedAt: 'result',
+  });
+
+  return (
+    <Scene timeline={tl} label="Workflow demo" transcript="Prompt routed to agent and completed.">
+      <Stage padding={24}>
+        <Horizontal justifyContent="space-between">
+          <View anchor="user" padding={12}>User</View>
+          <View anchor="agent" padding={12}>Agent</View>
+        </Horizontal>
+
+        <Travel from="user" to="agent" when={tl.reached('route')} duration={700}>
+          <View widthHeight={12} borderRadius={999} backgroundColor="theme-primary" />
+        </Travel>
+
+        <Cue at="result" enter="pop">
+          <Text>Done!</Text>
+        </Cue>
+      </Stage>
+    </Scene>
+  );
 }
 ```
 
-## 3. Element Props for Animation
+For a user-started scene on the web, keep `Travel` mounted when reduced motion is enabled. Use `when={started && tl.reached("route")}` with `stay`, and set the timeline’s `reducedAt` to `route` or a later step. After Play, the packet snaps to its destination and stays aligned as the layout changes. Use the cards’ `anchor` props for the route, and keep the visible stage at its initial step until Play.
 
-The `Element` component (and components extending it like `View`, `Text`, `Image`) supports several props to control animations:
+### Shared-Element FLIP (`<SharedLayout>` + `layoutId`)
 
-### `animate`
-The main property to apply animations. Accepts a single animation object or an array of animations.
-
-```jsx
-<View animate={Animation.bounce()} />
-<View animate={[Animation.fadeIn(), Animation.slideInUp()]} />
+```tsx
+<SharedLayout>
+  <Horizontal gap={8}>
+    {tabs.map((tab) => (
+      <Button key={tab} position="relative" onClick={() => setActive(tab)}>
+        {active === tab && (
+          <View layoutId="active-pill" position="absolute" inset={0} borderRadius={999} />
+        )}
+        <Text>{tab}</Text>
+      </Button>
+    ))}
+  </Horizontal>
+</SharedLayout>
 ```
-
-### `animateIn` & `animateOut`
-Useful for mounting and unmounting transitions, or conditional rendering effects.
-- `animateIn`: Applied when the component mounts or becomes visible (if `IntersectionObserver` is used internally).
-- `animateOut`: Applied during unmount cleanup (requires immediate re-render or external handling to be visible).
-
-### `animateOn`
-Controls *when* the animation defined in `animate` starts.
-
-- `'Mount'` (default): Animation starts immediately when the component is added to the DOM.
-- `'View'`: Animation is converted to a CSS `view()` timeline animation. It plays as the element enters the viewport. **No JavaScript required.**
-- `'Both'`: Technically same as Mount for most cases, ensuring visibility.
-
-```jsx
-// Trigger animation only when user scrolls it into view
-<View animate={Animation.slideInUp()} animateOn="View" />
-```
-
-## 4. Animation Presets
-
-App-Studio comes with a comprehensive library of ready-to-use animations available under the `Animation` namespace.
-
-### Fades
-- `Animation.fadeIn()`
-- `Animation.fadeOut()`
-- `Animation.fadeInDown()`
-- `Animation.fadeInUp()`
-- `Animation.fadeInScroll()` - Scroll-progress driven fade
-
-### Slides
-- `Animation.slideInLeft()`
-- `Animation.slideInRight()`
-- `Animation.slideInDown()`
-- `Animation.slideInUp()`
-- `Animation.slideOutLeft()`
-- `Animation.slideOutRight()`
-- `Animation.slideInLeftScroll()` - Scroll-progress driven slide
-
-### Zooms & Scales
-- `Animation.zoomIn()`
-- `Animation.zoomOut()`
-- `Animation.zoomInDown()`
-- `Animation.zoomOutUp()`
-- `Animation.scale()` - Pulse scale effect
-- `Animation.scaleDownScroll()`
-- `Animation.listItemScaleScroll()`
-
-### Bounces
-- `Animation.bounce()`
-- `Animation.bounceIn()`
-- `Animation.bounceOut()`
-
-### Flips & Rotations
-- `Animation.rotate()`
-- `Animation.flip()`
-- `Animation.flipInX()`
-- `Animation.flipInY()`
-- `Animation.rollIn()`
-- `Animation.rollOut()`
-- `Animation.swing()`
-
-### Attention Seekers & Effects
-- `Animation.pulse()`
-- `Animation.flash()`
-- `Animation.shake()`
-- `Animation.headShake()`
-- `Animation.rubberBand()`
-- `Animation.wobble()`
-- `Animation.heartBeat()`
-- `Animation.tada()`
-- `Animation.jello()`
-
-### Extrances & Exits
-- `Animation.lightSpeedIn()`
-- `Animation.lightSpeedOut()`
-- `Animation.jackInTheBox()`
-- `Animation.hinge()`
-- `Animation.backInDown()`
-- `Animation.backOutUp()`
-
-### Special / Scroll-Driven
-- `Animation.shimmer()` - Loading shimmer effect
-- `Animation.typewriter()` - Typing effect
-- `Animation.blinkCursor()`
-- `Animation.handWaveScroll()`
-- `Animation.ctaCollapseScroll()`
-- `Animation.fillTextScroll()`
-
-## 5. View Timeline Animations (Scroll-Driven)
-
-There are two ways to create animations that trigger on scroll into view:
-
-### 1. Using `animateOn="View"`
-This works with any standard animation.
-
-```jsx
-<View animate={Animation.fadeIn()} animateOn="View" />
-```
-
-### 2. Using `*OnView` Helper Functions
-These are performant, pure CSS animations explicitly designed for entry/exit effects. Imported directly from `app-studio`.
-
-```jsx
-import { 
-  fadeInOnView, 
-  slideUpOnView, 
-  scaleUpOnView,
-  blurInOnView,
-  rotateInOnView,
-  revealOnView,
-  flipXOnView,
-  flipYOnView
-} from 'app-studio';
-
-<View animate={fadeInOnView()} />
-<View animate={slideUpOnView({ distance: '50px' })} />
-<View animate={revealOnView()} /> // Clip-path reveal
-```
-
-## 6. Scroll Progress Animations
-
-These animations are linked to the scroll position associated with a timeline (usually the nearest scroller). As you scroll active range, the animation progresses.
-
-```jsx
-// Text that fills efficiently as you scroll (requires CSS variable support)
-<View animate={Animation.fillTextScroll()} />
-
-// Image that unclips/expands as you scroll
-<View animate={Animation.unclipScroll()} />
-
-// Item that fades in based on scroll progress
-<View animate={Animation.fadeInScroll()} />
-```
-
-## 7. Event-Based Animations
-
-You can trigger animations on interactions like hover, click, or focus using the `on` prop or underscore props (`_hover`, `_active`).
-
-```jsx
-<View
-  _hover={{
-    // Pulse animation while hovering
-    animate: Animation.pulse({ duration: '0.5s' }),
-    scale: 1.05
-  }}
-  
-  on={{
-    click: {
-      animate: Animation.flash()
-    }
-  }}
->
-  <Text>Hover or Click Me</Text>
-</View>
-```
-
-## 8. Custom Animation Sequences
-
-You can create complex animation sequences by configuring keyframes directly.
-
-```jsx
-const customTwist = {
-  from: { transform: 'rotate(0deg) scale(1)' },
-  '50%': { transform: 'rotate(180deg) scale(1.5)' },
-  to: { transform: 'rotate(360deg) scale(1)' },
-  duration: '2s',
-  iterationCount: 'infinite'
-};
-
-<View animate={customTwist} />
-```
-
-## 9. Best Practices
-
-1.  **Performance**: Prefer standard transforms (`translate`, `scale`, `rotate`) and `opacity`. Avoid animating layout properties like `width` or `margin`.
-2.  **Scroll Animations**: Use `animateOn="View"` or `*OnView` helpers for "reveal" effects, as they run on the compositor thread and don't require JavaScript listeners.
-3.  **Accessibility**: Respect user motion preferences.
-4.  **Composability**: You can mix standard styles with animations.
-    ```jsx
-    <View 
-      style={{ opacity: 0 }} // Initial state
-      animate={Animation.fadeIn({ delay: '0.5s', fillMode: 'forwards' })} 
-    />
-    ```

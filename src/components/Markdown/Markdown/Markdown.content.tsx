@@ -1,5 +1,5 @@
 import React, { useMemo, useRef } from 'react';
-import { Animation, Text, Vertical, View } from 'app-studio';
+import { Text, Vertical, View } from 'app-studio';
 import { BlockContent } from '../../BlockEditor/BlockEditor/BlockEditor.content';
 import {
   DisplayBlock,
@@ -94,10 +94,15 @@ export function MarkdownContent({
           {...(native
             ? { accessibilityElementsHidden: true }
             : { 'aria-hidden': true })}
-          animate={Animation.flash({
-            duration: '0.8s',
-            iterationCount: 'infinite',
-          })}
+          loop={{
+            keyframes: {
+              from: { opacity: 1 },
+              '50%': { opacity: 0 },
+              to: { opacity: 1 },
+            },
+            duration: 800,
+            iterations: 'infinite',
+          }}
         />
       )}
     </Vertical>

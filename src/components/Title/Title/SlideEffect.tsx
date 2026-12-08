@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
-import { Element, Text as DefaultText, Animation } from 'app-studio';
+import { Element, Text as DefaultText } from 'app-studio';
+import type { KeyframesConfig } from 'app-studio';
 // Defines the properties accepted by the SlideEffect component.
 interface SlideEffectProps {
   // The text content to be displayed and animated. This is a required prop.
@@ -179,41 +180,31 @@ export const SlideEffect: React.FC<SlideEffectProps> = ({
               const currentGlobalIndex = globalWordIndex++;
               const delay = getDelay(currentGlobalIndex);
               const isLastInLine = wordIndex === lineWords.length - 1;
-              let wordAnimation;
-              const durationStr = `${duration}ms`;
-              const delayStr = `${delay}ms`;
+              let wordKeyframes: KeyframesConfig | undefined;
               if (phase === 'entering') {
-                wordAnimation = isUp
-                  ? Animation.slideInUp({
-                      duration: durationStr,
-                      delay: delayStr,
-                      timingFunction: 'ease-out',
-                      fillMode: 'both',
-                    })
-                  : Animation.slideInDown({
-                      duration: durationStr,
-                      delay: delayStr,
-                      timingFunction: 'ease-out',
-                      fillMode: 'both',
-                    });
+                wordKeyframes = {
+                  from: {
+                    transform: isUp ? 'translateY(100%)' : 'translateY(-100%)',
+                    opacity: 0,
+                  },
+                  to: { transform: 'translateY(0)', opacity: 1 },
+                  duration,
+                  delay,
+                  ease: 'out',
+                  fill: 'both',
+                };
               } else if (phase === 'exiting') {
-                wordAnimation = isUp
-                  ? {
-                      from: { transform: 'translateY(0)', opacity: 1 },
-                      to: { transform: 'translateY(-100%)', opacity: 0 },
-                      duration: durationStr,
-                      delay: delayStr,
-                      timingFunction: 'ease-in',
-                      fillMode: 'both',
-                    }
-                  : {
-                      from: { transform: 'translateY(0)', opacity: 1 },
-                      to: { transform: 'translateY(100%)', opacity: 0 },
-                      duration: durationStr,
-                      delay: delayStr,
-                      timingFunction: 'ease-in',
-                      fillMode: 'both',
-                    };
+                wordKeyframes = {
+                  from: { transform: 'translateY(0)', opacity: 1 },
+                  to: {
+                    transform: isUp ? 'translateY(-100%)' : 'translateY(100%)',
+                    opacity: 0,
+                  },
+                  duration,
+                  delay,
+                  ease: 'in',
+                  fill: 'both',
+                };
               }
               const wordStyle: React.CSSProperties = {
                 ...customWordStyle,
@@ -226,7 +217,7 @@ export const SlideEffect: React.FC<SlideEffectProps> = ({
                 <TextComponent
                   key={`${animKey}-${lineIndex}-${wordIndex}`}
                   as="span"
-                  animate={wordAnimation}
+                  keyframes={wordKeyframes}
                   {...restWordProps}
                   {...wordStyle}
                 >

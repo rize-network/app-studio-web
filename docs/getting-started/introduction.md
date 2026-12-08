@@ -16,7 +16,7 @@ and a **React Native** build that share the same public API.
 - **Customizable**: CSS-in-props via `app-studio`, theme tokens
   (`theme-primary`, `color-gray-500`, …) work on both platforms
 - **Responsive**: Works across all device sizes
-- **Cross-platform animations** via `Animation.*` + `react-native-reanimated`
+- **Cross-platform motion** via `enter`, `loop`, `scroll`, and `keyframes` + `react-native-reanimated`
 - **Form Integration**: Seamless integration with Formik
 - **Modern Design**: Clean, consistent design following best practices
 

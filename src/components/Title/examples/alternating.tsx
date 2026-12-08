@@ -49,7 +49,7 @@ export const AlternatingTitle = () => {
         highlightStyle="gradient"
         highlightColor="theme-primary"
         highlightSecondaryColor="theme-secondary"
-        highlightAnimate={{
+        highlightKeyframes={{
           from: { opacity: 0 },
           to: { opacity: 1 },
           duration: '0.5s',

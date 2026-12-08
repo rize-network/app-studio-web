@@ -72,7 +72,6 @@ export const DesignSystemGradients = () => {
           </Horizontal>
         </Vertical>
       </View>
-
       {/* Gradient Directions */}
       <View>
         <Text marginBottom={8} fontWeight="600">
@@ -97,7 +96,6 @@ export const DesignSystemGradients = () => {
           )}
         </Horizontal>
       </View>
-
       {/* Multi-color Gradients */}
       <View>
         <Text marginBottom={8} fontWeight="600">
@@ -139,7 +137,6 @@ export const DesignSystemGradients = () => {
           </Vertical>
         </Vertical>
       </View>
-
       {/* Animated Gradients */}
       <View>
         <Text marginBottom={8} fontWeight="600">
@@ -194,7 +191,6 @@ export const DesignSystemGradients = () => {
           </Vertical>
         </Horizontal>
       </View>
-
       {/* Practical Applications */}
       <View>
         <Text marginBottom={8} fontWeight="600">

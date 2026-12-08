@@ -6,6 +6,7 @@
 
 import React, { useMemo } from 'react';
 import { Element, Horizontal, Vertical, View } from 'app-studio';
+import type { KeyframesConfig } from 'app-studio';
 import type { LinkProps } from '../../Link/Link/Link.props';
 import { Loader } from '../../Loader/Loader';
 import { ButtonProps } from './Button.props';
@@ -328,12 +329,12 @@ const StandardButton: React.FC<
   // --- Animation: Border Moving ---
   if (animation === 'borderMoving' && borderMovingGradientColors) {
     const borderWidth = 3;
-    const borderAnimation = {
+    const borderLoop = {
       from: { backgroundPosition: '0% 50%' },
       to: { backgroundPosition: '200% 50%' },
-      duration: `${borderMovingDuration}s`,
-      timingFunction: 'linear',
-      iterationCount: 'infinite',
+      duration: borderMovingDuration * 1000,
+      ease: 'linear',
+      iterations: 'infinite',
     };
 
     return (
@@ -352,7 +353,7 @@ const StandardButton: React.FC<
           borderMovingGradientColors[2]
         )}, ${cssVar(borderMovingGradientColors[0])})`}
         backgroundSize="200% 100%"
-        animate={borderAnimation}
+        loop={borderLoop}
         {...props}
       >
         <InnerButton
@@ -373,7 +374,7 @@ const StandardButton: React.FC<
     const resolvedAccentColor = cssVar(animatedStrokeAccentColor);
     const resolvedStrokeTextColor = cssVar(animatedStrokeTextColor);
     const strokePathLength = 1000;
-    const strokeAnimation = {
+    const strokeKeyframes = {
       from: {
         strokeWidth: '8px',
         strokeDasharray: `0 ${strokePathLength}`,
@@ -385,9 +386,9 @@ const StandardButton: React.FC<
         strokeDashoffset: 0,
       },
       duration: '0.9s',
-      timingFunction: 'ease-in',
-      fillMode: 'forwards',
-    };
+      ease: 'in',
+      fill: 'forwards',
+    } satisfies KeyframesConfig;
 
     const mergedClassName = [
       'group',
@@ -450,7 +451,7 @@ const StandardButton: React.FC<
             {...({ pathLength: strokePathLength } as any)}
             on={{
               groupHover: {
-                animate: strokeAnimation as any,
+                keyframes: strokeKeyframes,
               },
             }}
           />
