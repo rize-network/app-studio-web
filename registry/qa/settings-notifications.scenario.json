@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 3,
+  "kind": "scenario",
+  "id": "settings/notifications:best",
+  "feature": "settings/notifications",
+  "title": "Keep independent notification preferences across appearance and navigation",
+  "problem": {
+    "actor": "pilot user",
+    "situation": "Settings opens in Light with Notifications and Reminders both disabled.",
+    "trigger": "The user enables reminders independently, then changes appearance and leaves Settings.",
+    "observed": "Both switches start unchecked before the user changes either preference."
+  },
+  "solvedWhen": [
+    {
+      "id": "independent-settings",
+      "description": "Enabling Reminders leaves Notifications disabled until the user turns them on separately."
+    },
+    {
+      "id": "preferences-retained",
+      "description": "Both preferences and Dark appearance survive opening Sign in and returning to Settings."
+    }
+  ],
+  "start": {
+    "path": "/settings",
+    "seed": "settings:defaults",
+    "dataMode": "live"
+  },
+  "integrationSeam": "The installed settings panel updates the application-owned session preferences. The session survives real navigation to Sign in and back to the rendered Settings screen.",
+  "timeoutMs": 90000,
+  "flow": [
+    {
+      "id": "defaults",
+      "label": "Observe disabled Notifications and Reminders in Light",
+      "action": "expect",
+      "assertions": [
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "switch",
+            "name": "Notifications"
+          },
+          "expected": false
+        },
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "switch",
+            "name": "Reminders"
+          },
+          "expected": false
+        },
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "combobox",
+            "name": "Appearance"
+          },
+          "expected": "Light"
+        }
+      ],
+      "checkpoint": {
+        "phase": "problem"
+      }
+    },
+    {
+      "id": "enable-reminders",
+      "label": "Enable Reminders without changing Notifications",
+      "action": "click",
+      "target": {
+        "role": "switch",
+        "name": "Reminders"
+      },
+      "assertions": [
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "switch",
+            "name": "Notifications"
+          },
+          "expected": false
+        },
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "switch",
+            "name": "Reminders"
+          },
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "enable-notifications",
+      "label": "Enable Notifications with Reminders still on",
+      "action": "click",
+      "target": {
+        "role": "switch",
+        "name": "Notifications"
+      },
+      "assertions": [
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "switch",
+            "name": "Notifications"
+          },
+          "expected": true
+        },
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "switch",
+            "name": "Reminders"
+          },
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "open-appearance",
+      "label": "Open Appearance",
+      "action": "click",
+      "target": {
+        "role": "combobox",
+        "name": "Appearance"
+      }
+    },
+    {
+      "id": "choose-dark",
+      "label": "Choose Dark",
+      "action": "click",
+      "target": {
+        "role": "option",
+        "name": "Dark"
+      }
+    },
+    {
+      "id": "after-theme",
+      "label": "Verify Dark appearance and both preferences enabled",
+      "action": "expect",
+      "assertions": [
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "switch",
+            "name": "Notifications"
+          },
+          "expected": true
+        },
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "switch",
+            "name": "Reminders"
+          },
+          "expected": true
+        },
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "combobox",
+            "name": "Appearance"
+          },
+          "expected": "Dark"
+        }
+      ],
+      "checkpoint": {
+        "phase": "progress"
+      }
+    },
+    {
+      "id": "leave-settings",
+      "label": "Open Sign-in screen",
+      "action": "click",
+      "target": {
+        "role": "button",
+        "name": "Sign-in screen"
+      },
+      "assertions": [
+        {
+          "type": "visible",
+          "target": {
+            "role": "button",
+            "name": "Sign in"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-settings",
+      "label": "Return to Settings",
+      "action": "click",
+      "target": {
+        "role": "button",
+        "name": "Settings screen"
+      }
+    },
+    {
+      "id": "retained",
+      "label": "Verify both preferences and Dark appearance after returning to Settings",
+      "action": "expect",
+      "assertions": [
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "switch",
+            "name": "Notifications"
+          },
+          "expected": true
+        },
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "switch",
+            "name": "Reminders"
+          },
+          "expected": true
+        },
+        {
+          "type": "value-equals",
+          "target": {
+            "role": "combobox",
+            "name": "Appearance"
+          },
+          "expected": "Dark"
+        }
+      ],
+      "checkpoint": {
+        "phase": "solution",
+        "proves": ["independent-settings", "preferences-retained"]
+      }
+    }
+  ]
+}

@@ -61,6 +61,7 @@ test('settings exposes the current values and reports changes to the owner', asy
       onNotificationsChange={onNotificationsChange}
     />
   );
+  expect(screen.queryByRole('switch', { name: 'Reminders' })).toBeNull();
   await user.click(screen.getByRole('switch', { name: 'Notifications' }));
   expect(onNotificationsChange).toHaveBeenCalledExactlyOnceWith(true);
   await user.click(screen.getByRole('combobox', { name: 'Appearance' }));
