@@ -185,7 +185,9 @@ const ButtonView = React.memo(
       },
       ref
     ) => {
-      const baseColorKey = backgroundColor ?? color ?? 'theme-primary';
+      const baseColorKey = (backgroundColor ??
+        color ??
+        'theme-primary') as string;
       const mainColorKey = isDisabled
         ? 'theme-disabled'
         : isLoading

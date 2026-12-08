@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Animation } from 'app-studio';
+import { View } from 'app-studio';
 import { ProgressBar } from '../ProgressBar';
 
 export const AnimatedDemo = () => {

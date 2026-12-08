@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Vertical, Horizontal } from 'app-studio';
+import { View, Text, Vertical, Horizontal, ViewProps } from 'app-studio';
 import { HelperText } from '../../Input/HelperText/HelperText';
 import { SliderViewProps } from './Slider.props';
 import {
@@ -10,14 +10,17 @@ import {
   EnhancedSliderSizes,
 } from './Slider.style';
 
-const isRawCssColor = (value?: string) =>
+const isRawCssColor = (value?: unknown) =>
   typeof value === 'string' &&
   (/^(#|rgb\(|rgba\(|hsl\(|hsla\(|var\()/.test(value) ||
     ['black', 'currentColor', 'inherit', 'transparent', 'white'].includes(
       value
     ));
 
-const colorStyleProp = (property: string, value: string) =>
+const colorStyleProp = (
+  property: string,
+  value: ViewProps['backgroundColor']
+) =>
   isRawCssColor(value)
     ? { style: { [property]: value } }
     : { [property]: value };

@@ -159,7 +159,7 @@ export const CountryPickerView: React.FC<CountryPickerViewProps> = ({
             orientation={hide ? 'down' : 'up'}
             widthHeight={IconSizes[size]}
             color={iconColor}
-            style={views['icon']}
+            style={views['icon'] as React.CSSProperties}
           />
         </FieldIcons>
       </FieldContent>

@@ -5,8 +5,6 @@ import { ToggleShapes, getToggleVariants } from './Toggle.style';
 
 interface Props extends ToggleViewProps {
   views?: { container?: ViewProps };
-  backgroundColor?: string;
-  color?: string;
 }
 
 const ToggleView: React.FC<Props> = React.memo(
@@ -28,7 +26,9 @@ const ToggleView: React.FC<Props> = React.memo(
   }) => {
     const { getColor, themeMode } = useTheme();
     const mode = elementMode ?? themeMode;
-    const mainColorKey = backgroundColor ?? color ?? 'theme-primary';
+    const mainColorKey = (backgroundColor ??
+      color ??
+      'theme-primary') as string;
     const mainTone = getColor(isDisabled ? 'theme-disabled' : mainColorKey, {
       themeMode: mode,
     });

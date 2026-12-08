@@ -84,7 +84,7 @@ export const ContextMenuTrigger: React.FC<ContextMenuTriggerProps> = ({
     }
   };
   const triggerProps = {
-    ref: triggerRef as React.Ref<any>,
+    ref: triggerRef as any,
     onContextMenu: handleContextMenu,
     'aria-controls': contentId,
     'aria-haspopup': 'menu' as const,

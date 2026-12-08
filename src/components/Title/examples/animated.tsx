@@ -13,7 +13,7 @@ export const AnimatedTitle = () => {
           from: { opacity: 0 },
           to: { opacity: 1 },
           duration: '1.5s',
-          iterations: '1',
+          iterations: 1,
         }}
       >
         Fade In Animation
@@ -23,7 +23,7 @@ export const AnimatedTitle = () => {
           from: { transform: 'translateX(-100%)' },
           to: { transform: 'translateX(0)' },
           duration: '1s',
-          iterations: '1',
+          iterations: 1,
         }}
       >
         Slide In From Left
@@ -33,7 +33,7 @@ export const AnimatedTitle = () => {
           from: { transform: 'translateX(100%)' },
           to: { transform: 'translateX(0)' },
           duration: '1s',
-          iterations: '1',
+          iterations: 1,
         }}
       >
         Slide In From Right
@@ -43,7 +43,7 @@ export const AnimatedTitle = () => {
           from: { transform: 'translateY(-100%)' },
           to: { transform: 'translateY(0)' },
           duration: '1s',
-          iterations: '1',
+          iterations: 1,
         }}
       >
         Slide In From Top
@@ -53,7 +53,7 @@ export const AnimatedTitle = () => {
           from: { transform: 'translateY(100%)' },
           to: { transform: 'translateY(0)' },
           duration: '1s',
-          iterations: '1',
+          iterations: 1,
         }}
       >
         Slide In From Bottom
@@ -63,7 +63,7 @@ export const AnimatedTitle = () => {
           from: { clipPath: 'polygon(0 0, 0 0, 0 100%, 0% 100%)' },
           to: { clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' },
           duration: '1.5s',
-          iterations: '1',
+          iterations: 1,
         }}
       >
         Reveal Animation
@@ -77,7 +77,7 @@ export const AnimatedTitle = () => {
           '80%': { transform: 'translateY(0)' },
           to: { transform: 'translateY(0)' },
           duration: '1s',
-          iterations: '1',
+          iterations: 1,
         }}
       >
         Bounce Animation

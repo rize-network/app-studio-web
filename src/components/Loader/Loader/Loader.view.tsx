@@ -175,8 +175,12 @@ const LoaderView: React.FC<Props> = ({
   const { getColor } = useTheme();
   const resolveColor = (value?: string) =>
     isRawCssColor(value) ? value : getColor(value || 'theme-loading');
-  loaderColor = resolveColor(loaderColor || props.color || 'theme-loading');
-  textColor = resolveColor(textColor || props.color || 'theme-loading');
+  loaderColor = resolveColor(
+    loaderColor || (props.color as string) || 'theme-loading'
+  );
+  textColor = resolveColor(
+    textColor || (props.color as string) || 'theme-loading'
+  );
 
   const style = { size, speed, color: loaderColor };
 

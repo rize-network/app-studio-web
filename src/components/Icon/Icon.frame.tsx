@@ -10,11 +10,11 @@ export type IconName = keyof typeof dynamicIconImportsType;
 // them: `name` → `IconName` (icon-id union), `size` → number | string.
 export interface IconProps
   extends Omit<ViewProps, 'orientation' | 'name' | 'size'> {
-  color?: string;
+  color?: ViewProps['color'];
   filled?: boolean;
   orientation?: 'left' | 'right' | 'up' | 'down';
   name?: IconName;
-  strokeWidth?: number | string;
+  strokeWidth?: ViewProps['strokeWidth'];
   size?: number | string;
   fallback?: React.ReactNode;
 }

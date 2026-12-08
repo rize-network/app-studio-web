@@ -47,7 +47,7 @@ const AuroraBackground: React.FC<AuroraBackgroundProps> = ({
   ];
   // Calculates the CSS properties for the aurora gradient, combining repeating linear gradients and an optional radial mask.
   const gradientStyle: React.CSSProperties = {
-    ...AuroraStyles.gradient,
+    ...(AuroraStyles.gradient as React.CSSProperties),
     backgroundImage: `
       repeating-linear-gradient(100deg, ${auroraColors.join(', ')}),
       repeating-linear-gradient(100deg, ${gradientColors.white} 0%, ${
@@ -483,7 +483,7 @@ const BackgroundImage: React.FC<BackgroundImageProps> = ({
   ...props
 }) => {
   const imageStyle: React.CSSProperties = {
-    ...BackgroundImageStyles.image,
+    ...(BackgroundImageStyles.image as React.CSSProperties),
     backgroundImage: `url(${src})`,
     backgroundSize,
     backgroundPosition,
@@ -576,9 +576,9 @@ const BackgroundOverlay: React.FC<BackgroundOverlayProps> = ({
   backgroundColor = 'color-black-900',
   ...props
 }) => {
-  const isToken = OVERLAY_TOKEN_RE.test(backgroundColor);
+  const isToken = OVERLAY_TOKEN_RE.test(backgroundColor as string);
   const baseColor = isToken
-    ? stripAlphaSuffix(backgroundColor)
+    ? stripAlphaSuffix(backgroundColor as string)
     : backgroundColor;
   const getDefaultOverlay = () => {
     let ligthBackground = `${baseColor}-100`;

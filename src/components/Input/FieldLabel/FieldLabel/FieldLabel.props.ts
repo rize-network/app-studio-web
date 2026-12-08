@@ -20,7 +20,7 @@ export interface LabelProps extends Omit<ViewProps, 'size'> {
   /**
    * The color of the Label
    */
-  color?: string;
+  color?: ViewProps['color'];
   /**
    * CSS styles applied to the Label
    */

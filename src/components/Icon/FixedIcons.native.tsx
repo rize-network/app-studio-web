@@ -5,7 +5,6 @@ import Svg, { Path } from 'react-native-svg';
 type IconProps = Omit<ViewProps, 'size' | 'orientation'> & {
   size?: number | string;
   orientation?: 'up' | 'down' | 'left' | 'right';
-  strokeWidth?: number | string;
   filled?: boolean;
 };
 
@@ -54,7 +53,7 @@ function fixed(path: string, defaultStroke = 1) {
             originY={12}
             fill={filled ? stroke : 'none'}
             stroke={stroke}
-            strokeWidth={strokeWidth}
+            strokeWidth={strokeWidth as number | string}
             strokeLinecap="round"
             strokeLinejoin="round"
           />

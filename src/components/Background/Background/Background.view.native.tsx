@@ -288,7 +288,7 @@ const Meteors: React.FC<MeteorsProps> = ({
       minHeight={200}
       position="relative"
       views={EFFECT_GRADIENT_VIEWS}
-      {...props}
+      {...(props as Omit<typeof props, 'direction' | 'position'>)}
     >
       {meteors.map((m, i) => (
         <Meteor key={i} progress={progress} {...m} />
@@ -313,7 +313,7 @@ const Wall: React.FC<WallProps> = ({
       width="100%"
       minHeight={200}
       views={EFFECT_GRADIENT_VIEWS}
-      {...props}
+      {...(props as Omit<typeof props, 'direction' | 'position'>)}
     />
   );
 };
@@ -416,7 +416,7 @@ const Particles: React.FC<ParticlesProps> = ({
       minHeight={200}
       position="relative"
       views={EFFECT_GRADIENT_VIEWS}
-      {...props}
+      {...(props as Omit<typeof props, 'direction' | 'position'>)}
     >
       {particles.map((p, i) => (
         <Particle key={i} progress={progress} {...p} />
@@ -472,7 +472,7 @@ const Grid: React.FC<GridProps> = ({
       minHeight={200}
       position="relative"
       views={EFFECT_GRADIENT_VIEWS}
-      {...props}
+      {...(props as Omit<typeof props, 'direction' | 'position'>)}
     >
       {Array.from({ length: cols }).map((_, i) => (
         <View
@@ -592,7 +592,7 @@ const Ripples: React.FC<RipplesProps> = ({
       minHeight={200}
       position="relative"
       views={EFFECT_GRADIENT_VIEWS}
-      {...props}
+      {...(props as Omit<typeof props, 'direction' | 'position'>)}
     >
       {rings.map((ripple, i) => (
         <Ripple key={i} size={maxSize} progress={progress} {...ripple} />

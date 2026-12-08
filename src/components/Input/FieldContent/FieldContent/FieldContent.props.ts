@@ -1,6 +1,6 @@
 import React from 'react';
 import { Shape, Size, TextFieldStyles, Variant } from '../../Input.type';
-import { Shadow, ViewProps } from 'app-studio';
+import { ViewProps } from 'app-studio';
 import { Elevation } from '../../../../utils/elevation';
 
 export interface ContentProps extends Omit<ViewProps, 'size' | 'shadow'> {
@@ -10,11 +10,11 @@ export interface ContentProps extends Omit<ViewProps, 'size' | 'shadow'> {
    * (boolean / number / Shadow), the consumer's elevation token, or a raw
    * ViewProps-shaped style object used as a shadow descriptor.
    */
-  shadow?: boolean | number | Shadow | Elevation | ViewProps;
+  shadow?: ViewProps['shadow'] | Elevation | ViewProps;
   /**
    * The color of the Content component.
    */
-  color?: string;
+  color?: ViewProps['color'];
   /**
    * The content to be rendered inside the Content component.
    */

@@ -312,14 +312,14 @@ export const CountryPickerView: React.FC<CountryPickerViewProps> = ({
               orientation="down"
               widthHeight={IconSizes[size]}
               color={IconColor}
-              style={views['icon']}
+              style={views['icon'] as React.CSSProperties}
             />
           ) : (
             <ChevronIcon
               orientation="up"
               widthHeight={IconSizes[size]}
               color={IconColor}
-              style={views['icon']}
+              style={views['icon'] as React.CSSProperties}
             />
           )}
         </FieldIcons>

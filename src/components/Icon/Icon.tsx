@@ -57,11 +57,11 @@ export const Icon: React.FC<IconProps> = React.memo(
 
     // Memoize SVG props to avoid creating new objects on every render
     const svgProps = useMemo(() => {
-      const themeColor = getColor(color);
+      const themeColor = getColor(color as string);
       return {
         fill: filled ? themeColor : 'none',
         stroke: themeColor,
-        strokeWidth,
+        strokeWidth: strokeWidth as number | string,
         strokeLinecap: 'round' as const,
         strokeLinejoin: 'round' as const,
       };
@@ -87,7 +87,7 @@ export const Icon: React.FC<IconProps> = React.memo(
     return (
       <IconWrapper widthHeight={iconSize} color={color} {...props}>
         <Suspense fallback={fallback || null}>
-          <LucideIcon size={iconSize} {...svgProps} />
+          <LucideIcon size={iconSize as number | string} {...svgProps} />
         </Suspense>
       </IconWrapper>
     );

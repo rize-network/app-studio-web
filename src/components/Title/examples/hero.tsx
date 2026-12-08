@@ -21,7 +21,7 @@ export const HeroTitle = () => {
             from: { opacity: 0 },
             to: { opacity: 1 },
             duration: '1s',
-            iterations: '1',
+            iterations: 1,
           }}
           highlightText="Platform"
           highlightStyle="gradient"

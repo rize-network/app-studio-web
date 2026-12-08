@@ -746,7 +746,7 @@ const SelectView: React.FC<SelectViewProps> = ({
               <ChevronIcon
                 color="inherit"
                 widthHeight={IconSizes[size]}
-                style={views.icon}
+                style={views.icon as React.CSSProperties}
                 orientation="down"
               />
             </Element>

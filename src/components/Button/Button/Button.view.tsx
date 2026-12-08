@@ -400,7 +400,7 @@ const StandardButton: React.FC<
 
     return (
       <Element
-        ref={containerRef}
+        ref={containerRef as any}
         as={to ? 'div' : 'button'}
         type={to ? undefined : 'button'}
         disabled={Boolean(!to && (isDisabled || isLoading))}
@@ -508,7 +508,7 @@ const StandardButton: React.FC<
 
     return (
       <Element
-        ref={containerRef}
+        ref={containerRef as any}
         as="div"
         position="relative"
         display="inline-flex"
@@ -652,7 +652,9 @@ const ButtonView = React.memo(
        *   Priority: explicit backgroundColor → color → theme-primary.
        *   State overrides: disabled → theme-disabled, loading → theme-loading.
        *   Tokens are passed straight through to app-studio (no hex conversion). */
-      const baseColorKey = backgroundColor ?? color ?? 'theme-primary';
+      const baseColorKey = (backgroundColor ??
+        color ??
+        'theme-primary') as string;
       const mainColorKey = isDisabled
         ? 'theme-disabled'
         : isLoading

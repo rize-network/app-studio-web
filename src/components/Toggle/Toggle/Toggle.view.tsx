@@ -7,8 +7,6 @@ interface Props extends ToggleViewProps {
   views?: {
     container?: ViewProps;
   };
-  backgroundColor?: string; // primary candidate for main color
-  color?: string; // 2nd candidate for main color
 }
 
 const ToggleView: React.FC<Props> = React.memo(
@@ -33,7 +31,9 @@ const ToggleView: React.FC<Props> = React.memo(
     const mode = elementMode ?? themeMode;
 
     /* MAIN COLOR – determines the entire palette */
-    const mainColorKey = backgroundColor ?? color ?? 'theme-primary';
+    const mainColorKey = (backgroundColor ??
+      color ??
+      'theme-primary') as string;
     const mainTone = getColor(isDisabled ? 'theme-disabled' : mainColorKey, {
       themeMode: mode,
     });

@@ -24,15 +24,15 @@ function fixed(Glyph: LucideIcon, defaultStroke = 1) {
     ...props
   }: Omit<IconProps, 'name' | 'fallback'>) {
     const { getColor } = useTheme();
-    const stroke = getColor(color);
+    const stroke = getColor(color as string);
     const iconSize = size || widthHeight;
     return (
       <IconWrapper widthHeight={iconSize} color={color} {...props}>
         <Glyph
-          size={iconSize}
+          size={iconSize as number | string}
           color={stroke}
           fill={filled ? stroke : 'none'}
-          strokeWidth={strokeWidth}
+          strokeWidth={strokeWidth as number | string}
         />
       </IconWrapper>
     );
