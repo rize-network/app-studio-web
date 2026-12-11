@@ -149,12 +149,43 @@ export function BlockEditorView({
     label = s.labels.document,
     isDisabled,
     isReadOnly,
+    toolbarMode = 'always',
+    toolbarIconsOnly: _toolbarIconsOnly,
+    renderSelectionActions: _renderSelectionActions,
     labels: _labels,
     views = {},
     status,
     ...containerProps
   } = props;
   const host = useRef<HTMLDivElement>(null);
+  const [hasFocus, setHasFocus] = useState(false);
+  const focusedTarget = useRef<EventTarget | null>(null);
+  useEffect(() => {
+    const owner = host.current?.ownerDocument;
+    if (toolbarMode !== 'focus' || !owner) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const syncFocus = () => {
+      const active = owner.activeElement;
+      const isInside = !!active && active === focusedTarget.current;
+      if (!isInside) focusedTarget.current = null;
+      setHasFocus(isInside);
+    };
+    const scheduleFocusCheck = () => {
+      clearTimeout(timer);
+      timer = setTimeout(syncFocus, 0);
+    };
+    syncFocus();
+    owner.addEventListener('focusin', scheduleFocusCheck);
+    owner.addEventListener('focusout', scheduleFocusCheck);
+    // Dismissing a portaled panel can remove its focused field before blur.
+    owner.addEventListener('pointerdown', scheduleFocusCheck, true);
+    return () => {
+      clearTimeout(timer);
+      owner.removeEventListener('focusin', scheduleFocusCheck);
+      owner.removeEventListener('focusout', scheduleFocusCheck);
+      owner.removeEventListener('pointerdown', scheduleFocusCheck, true);
+    };
+  }, [toolbarMode]);
   const { themeMode } = useTheme();
   const [floating, setFloating] = useState<{
     top: number;
@@ -398,6 +429,13 @@ export function BlockEditorView({
       aria-disabled={isDisabled}
       {...containerProps}
       {...views.container}
+      onFocusCapture={(event: React.FocusEvent<HTMLDivElement>) => {
+        focusedTarget.current = event.target;
+        if (toolbarMode === 'focus') setHasFocus(true);
+        (views.container?.onFocusCapture ?? containerProps.onFocusCapture)?.(
+          event
+        );
+      }}
       onCopy={keyboard.onCopy}
       onCut={keyboard.onCut}
       onPaste={keyboard.onPaste}
@@ -459,32 +497,33 @@ export function BlockEditorView({
         keyboard.onKeyDown(event);
       }}
     >
-      {!isReadOnly && (
-        <Vertical
-          position="sticky"
-          top={0}
-          zIndex={10}
-          backgroundColor={
-            themeMode === 'dark' ? 'color-gray-900' : 'color-white'
-          }
-          borderWidth={1}
-          borderColor="color-gray-200"
-          borderStyle="solid"
-          borderRadius={8}
-          padding={8}
-          gap={4}
-        >
-          <BlockEditorControls state={s} props={props} preserve={preserve} />
-          {s.source && (
-            <BlockEditorControls
-              state={s}
-              props={props}
-              formatting
-              preserve={preserve}
-            />
-          )}
-        </Vertical>
-      )}
+      {!isReadOnly &&
+        (toolbarMode === 'always' || (toolbarMode === 'focus' && hasFocus)) && (
+          <Vertical
+            position="sticky"
+            top={0}
+            zIndex={10}
+            backgroundColor={
+              themeMode === 'dark' ? 'color-gray-900' : 'color-white'
+            }
+            borderWidth={1}
+            borderColor="color-gray-200"
+            borderStyle="solid"
+            borderRadius={8}
+            padding={8}
+            gap={4}
+          >
+            <BlockEditorControls state={s} props={props} preserve={preserve} />
+            {s.source && (
+              <BlockEditorControls
+                state={s}
+                props={props}
+                formatting
+                preserve={preserve}
+              />
+            )}
+          </Vertical>
+        )}
       {s.document.sourceMode && (
         <Text role="status" {...views.notice}>
           {s.labels.sourceFallback}

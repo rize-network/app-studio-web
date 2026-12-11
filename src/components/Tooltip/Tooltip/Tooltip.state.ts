@@ -63,7 +63,7 @@ export const useTooltipState = ({
   }, []);
   useEffect(() => {
     // Hermes/Expo defines a partial `document` without `addEventListener`.
-    if (typeof document === 'undefined') return;
+    if (typeof document === 'undefined' || !document.addEventListener) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && isOpen) {
         setIsOpen(false);
@@ -71,7 +71,7 @@ export const useTooltipState = ({
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener?.('keydown', handleKeyDown);
     };
   }, [isOpen]);
   return {

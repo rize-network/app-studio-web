@@ -11,6 +11,13 @@ export type NativeMediaDescriptor = {
 export type EditorMediaFile = File | NativeMediaDescriptor;
 export type EditorMediaResult = { url: string; type: 'image' | 'video' };
 
+export type BlockEditorSelectionContext = {
+  /** Offsets in the editor's Markdown value. */
+  start: number;
+  end: number;
+  markdown: string;
+};
+
 export interface BlockEditorProps
   extends Omit<ViewProps, 'onChange' | 'value' | 'defaultValue'> {
   value?: string;
@@ -19,6 +26,14 @@ export interface BlockEditorProps
   label?: string;
   isDisabled?: boolean;
   isReadOnly?: boolean;
+  /** Controls visibility of the top toolbar. Defaults to 'always'. */
+  toolbarMode?: 'always' | 'focus' | 'hidden';
+  /** Use icons with accessible labels and tooltips in the top toolbar. */
+  toolbarIconsOnly?: boolean;
+  /** Append application actions to the toolbar for a non-empty selection. */
+  renderSelectionActions?: (
+    selection: BlockEditorSelectionContext
+  ) => React.ReactNode;
   onSave?: () => void;
   /** Upload one user-selected file. The application owns storage and authorization. */
   uploadMedia?: (

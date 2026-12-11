@@ -121,6 +121,7 @@ export function BlockEditorSelection({
           state={state}
           props={props}
           formatting
+          selectionActions
           preserve={preserve}
         />
       )}

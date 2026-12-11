@@ -2,8 +2,9 @@ import React from 'react';
 import fs from 'fs';
 import path from 'path';
 import { fireEvent, render, screen } from '@testing-library/react';
-import DesignSystemPage from 'src/pages/designSystem.page';
+import DesignSystemPage, { DesignSystem } from 'src/pages/designSystem.page';
 import {
+  designSystemConfigs,
   designSystemConfigList,
   getDesignSystemComponentProps,
   mergeDesignSystemComponentProps,
@@ -161,9 +162,33 @@ describe('DesignSystemPage', () => {
     render(<DesignSystemPage />);
 
     expect(screen.getByText('Airbnb Design System')).toBeInTheDocument();
+    expect(screen.getByText('Airbnb in focus')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Stripe/ }));
 
     expect(screen.getByText('Stripe Design System')).toBeInTheDocument();
+    expect(screen.getByText('Stripe in focus')).toBeInTheDocument();
+    expect(screen.queryByText('Airbnb in focus')).toBeNull();
+  });
+
+  test('uses the supplied label throughout the catalog even for a renamed preset', () => {
+    const config = designSystemConfigs.spacex;
+    render(
+      <DesignSystem
+        config={{
+          ...config,
+          metadata: { ...config.metadata, label: 'Orbital Lab' },
+        }}
+      />
+    );
+
+    expect(screen.getByText('Orbital Lab in focus')).toBeInTheDocument();
+    expect(
+      screen.getByText('Orbital Lab · Foundations · Components')
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('Orbital Lab Product')).toHaveLength(3);
+    expect(
+      screen.queryByText(/making life multiplanetary|falcon 9|starship/i)
+    ).toBeNull();
   });
 });
