@@ -45,6 +45,10 @@ export interface MenubarContextType {
   variant: Variant;
   // A ref object to store references to the DOM elements of menubar item triggers.
   triggerRefs: React.MutableRefObject<Record<string, HTMLElement | null>>;
+  // Disables menubar animations when true.
+  disableMotion?: boolean;
+  // Shared layout identifier for the sliding active trigger highlight.
+  indicatorLayoutId?: string;
 }
 // Defines a set of optional styling props for various parts of the Menubar component.
 export interface MenubarStyles {

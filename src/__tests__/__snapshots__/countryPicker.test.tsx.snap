@@ -2,24 +2,32 @@
 
 exports[`CountryPicker component > CountryPicker to match snapshot 1`] = `
 <div
-  className="mtp-0px mbm-0px gp-4px pn-relative wh-100 bsgg-border-box mvl-0 dy-flex fdn-column cror-pointer"
+  className="mtp-0px mbm-0px gp-4px pn-relative wh-100 bsgg-border-box dy-flex fdn-column cror-pointer"
   onClick={[Function]}
-  ref={[Function]}
+  ref={null}
 >
   <div
-    className="gp-8px wh-100 bsgg-border-box dy-flex fwp-nowrap ais-center jct-flex-start bsee-solid bcrr-var--color-gray-200 bcr-transparent fse-20px cror-text oy-1 oe-2px-solid-var--theme-primary--focus-within oot-2px--focus-within tn-border-color-0p2s-ease-box-shadow-0p2s-ease-background-color-0p2s-ease mht-56px ptp-13px pbm-13px plt-16px prt-16px brs-9999px bwh-1px cr-var--theme-primary bcrr-var--theme-primary--focus oe-none--focus bsw-0-0-0-3px-var--theme-primary--focus bcrr-var--theme-primary--focus-visible oe-none--focus-visible bsw-0-0-0-3px-var--theme-primary--focus-visible fdn-row"
-    ref={[Function]}
+    className="gp-8px wh-100 bsgg-border-box dy-flex fwp-nowrap ais-center jct-flex-start bsee-solid bcrr-var--color-gray-200 bcr-transparent fse-20px cror-text oe-2px-solid-var--theme-primary--focus-within oot-2px--focus-within mht-56px ptp-13px pbm-13px plt-16px prt-16px brs-9999px bwh-1px cr-var--theme-primary bcrr-var--theme-primary--focus oe-none--focus bsw-0-0-0-3px-var--theme-primary--focus bcrr-var--theme-primary--focus-visible oe-none--focus-visible bsw-0-0-0-3px-var--theme-primary--focus-visible fdn-row"
+    data-as-motion=""
+    ref={null}
+    style={
+      {
+        "opacity": 1,
+        "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+      }
+    }
   >
     <div
       className="dy-flex fdn-column gp-4px fx-1 wh-100 mwhh-100 bsgg-border-box"
-      ref={[Function]}
+      ref={null}
     >
       <input
         aria-autocomplete="list"
         aria-expanded={false}
         aria-haspopup="listbox"
         autoFocus={true}
-        className="wh-100 ht-100 plt-0px prt-0px ptp-0px pbm-0px mn-0px pvl-0 phl-0 wh-100 ht-100 br-none oe-none--focus tn-all-0p2s-ease-in-out fse-20px bcr-transparent cr-var--color-gray-900 cror-pointer"
+        className="as-tr-1erp5eo plt-0px prt-0px ptp-0px pbm-0px wh-100 ht-100 mn-0px wh-100 ht-100 br-none oe-none--focus fse-20px bcr-transparent cr-var--color-gray-900 cror-pointer"
+        data-as-motion=""
         disabled={false}
         id="_r_0_"
         name="name"
@@ -29,7 +37,7 @@ exports[`CountryPicker component > CountryPicker to match snapshot 1`] = `
         onKeyDown={[Function]}
         placeholder="Name"
         readOnly={false}
-        ref={[Function]}
+        ref={null}
         role="combobox"
         type="text"
         value="Name"
@@ -37,11 +45,11 @@ exports[`CountryPicker component > CountryPicker to match snapshot 1`] = `
     </div>
     <div
       className="gp-10px rt-10px zix-500 fwp-nowrap ais-center jct-flex-end dy-flex fdn-row"
-      ref={[Function]}
+      ref={null}
     >
       <div
-        className="wh-16px ht-16px wht-16 cr-var--color-gray-500 dy-flex ais-center jct-center tm-rotate180deg"
-        ref={[Function]}
+        className="wh-16px ht-16px fsk-0 cr-var--color-gray-500 dy-flex ais-center jct-center tm-rotate180deg"
+        ref={null}
         style={
           {
             "width": 0.2,
@@ -70,8 +78,9 @@ exports[`CountryPicker component > CountryPicker to match snapshot 1`] = `
     </div>
   </div>
   <span
-    className="mlt-0px mrt-0px fsee-normal tdn-none fse-11px lht-16px mtp-0px mhl-0 fwt-500 cr-var--theme-error tn-color-0p2s-ease-opacity-0p2s-ease"
-    ref={[Function]}
+    className="as-tr-1amlazq as-enter-1g5bbck mlt-0px mrt-0px fsee-normal tdn-none fse-11px lht-16px mtp-0px fwt-500 cr-var--theme-error"
+    data-as-motion=""
+    ref={null}
     style={{}}
   />
 </div>

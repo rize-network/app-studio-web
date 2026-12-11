@@ -5,13 +5,7 @@ import React, {
   cloneElement,
   isValidElement,
 } from 'react';
-import {
-  View,
-  Horizontal,
-  Vertical,
-  ViewProps,
-  useReducedMotion,
-} from 'app-studio';
+import { View, Horizontal, Vertical, ViewProps } from 'app-studio';
 import { AccordionContextType } from './Accordion.type';
 import {
   AccordionTriggerProps,
@@ -23,6 +17,10 @@ import {
   deepMerge,
   useDesignSystemComponentProps,
 } from 'src/design-system/theme';
+import {
+  MOTION_EASE_OUT,
+  useComponentMotion,
+} from 'src/design-system/motion';
 // Initializes the Accordion context with default values, providing a centralized store for managing accordion state and functionality across all related components.
 const AccordionContext = createContext<AccordionContextType>({
   expandedItems: [],
@@ -119,8 +117,12 @@ export const AccordionTrigger: React.FC<
   iconVariant: iconVariantProp,
   ...props
 }) => {
-  const { toggleItem, iconVariant: contextIconVariant } = useAccordionContext();
-  const reducedMotion = useReducedMotion();
+  const {
+    toggleItem,
+    iconVariant: contextIconVariant,
+    disableMotion,
+  } = useAccordionContext();
+  const { reduced, tokens, transition } = useComponentMotion(disableMotion);
   const effectiveIconVariant =
     iconVariantProp ?? contextIconVariant ?? 'chevron';
   const designSystemAccordion = useDesignSystemComponentProps('accordion');
@@ -148,6 +150,7 @@ export const AccordionTrigger: React.FC<
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
+    transition: transition('fast'),
     style: { backgroundColor: 'transparent' },
     ...mergedViews?.container,
     ...props,
@@ -166,17 +169,17 @@ export const AccordionTrigger: React.FC<
         display="flex"
         alignItems="center"
         justifyContent="center"
-        transition={
-          reducedMotion
-            ? 'none'
-            : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)'
-        }
-        transform={
+        transition={transition({
+          duration: 'base',
+          ease: 'out',
+          properties: ['transform'],
+        })}
+        rotate={
           effectiveIconVariant === 'chevron'
             ? isExpanded
-              ? 'rotate(180deg)'
-              : 'rotate(0deg)'
-            : 'none'
+              ? 180
+              : 0
+            : undefined
         }
         {...mergedViews?.icon}
       >
@@ -212,9 +215,9 @@ export const AccordionTrigger: React.FC<
                   ? 'rotate(90deg) scaleY(0)'
                   : 'rotate(0deg) scaleY(1)',
                 opacity: isExpanded ? 0 : 1,
-                transition: reducedMotion
+                transition: reduced
                   ? 'none'
-                  : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease',
+                  : `transform ${tokens.duration.base}ms ${MOTION_EASE_OUT}, opacity ${tokens.duration.fast}ms ${MOTION_EASE_OUT}`,
               }}
             />
           </svg>
@@ -253,7 +256,8 @@ export const AccordionContent: React.FC<
   views,
   ...props
 }) => {
-  const reducedMotion = useReducedMotion();
+  const { disableMotion } = useAccordionContext();
+  const { transition } = useComponentMotion(disableMotion);
   const designSystemAccordion = useDesignSystemComponentProps('accordion');
   const mergedViews = deepMerge(
     {
@@ -271,11 +275,11 @@ export const AccordionContent: React.FC<
       display="grid"
       gridTemplateRows={open ? '1fr' : '0fr'}
       opacity={open ? 1 : 0}
-      transition={
-        reducedMotion
-          ? 'none'
-          : 'grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease'
-      }
+      transition={transition({
+        duration: 'base',
+        ease: 'out',
+        properties: ['grid-template-rows', 'opacity'],
+      })}
       data-state={open ? 'open' : 'closed'}
       data-disabled={isDisabled ? '' : undefined}
       style={{ backgroundColor: 'transparent' }}

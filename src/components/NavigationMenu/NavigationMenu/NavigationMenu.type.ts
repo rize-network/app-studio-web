@@ -43,6 +43,10 @@ export interface NavigationMenuContextType {
   variant: Variant;
   // A mutable ref object to store references to HTML div elements that act as triggers for menu items.
   triggerRefs: React.MutableRefObject<Record<string, HTMLDivElement>>;
+  // Disables menu animations when true.
+  disableMotion?: boolean;
+  // Shared layout identifier for the sliding active item indicator.
+  indicatorLayoutId?: string;
 }
 // Defines props for custom styling of various parts of the navigation menu.
 export interface NavigationMenuStyles {

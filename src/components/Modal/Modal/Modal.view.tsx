@@ -1,4 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+} from 'react';
 import {
   Element,
   View,
@@ -6,6 +13,7 @@ import {
   ViewProps,
   Vertical,
   Center,
+  Presence,
 } from 'app-studio';
 import { CloseIcon } from '../../Icon/FixedIcons';
 import { hideModal } from './Modal.store';
@@ -22,6 +30,34 @@ import {
   ModalTypography,
 } from '../Modal/Modal.style';
 import { Position } from './Modal.type';
+import {
+  MotionScope,
+  OVERLAY_MOTION,
+  useComponentMotion,
+} from 'src/design-system/motion';
+
+interface ModalMotionContextValue {
+  isOpen: boolean;
+  disableMotion?: boolean;
+}
+
+const ModalMotionContext = createContext<ModalMotionContextValue | null>(null);
+
+function getFocusableElements(node: HTMLElement) {
+  return Array.from(
+    node.querySelectorAll<HTMLElement>(
+      'a[href], button, input, select, textarea, [tabindex], [contenteditable=true]'
+    )
+  ).filter(
+    (element) =>
+      element.tabIndex >= 0 &&
+      !element.matches(':disabled, input[type=hidden]') &&
+      !element.closest('[hidden], [inert], [aria-hidden=true]') &&
+      element.ownerDocument.defaultView?.getComputedStyle(element)
+        .visibility !== 'hidden'
+  );
+}
+
 // Defines the properties available for configuring the ModalOverlay component, enabling customization of its appearance and behavior.
 export interface OverlayProps {
   // Specifies custom style properties for the modal's internal container and view elements, allowing for granular visual adjustments.
@@ -41,46 +77,59 @@ export interface OverlayProps {
   position?: Position;
   // The React nodes that will be rendered as the main content inside the modal overlay.
   children?: React.ReactNode;
+  /** Disable enter/exit motion animations for this modal overlay. */
+  disableMotion?: boolean;
 }
-// The ModalOverlay component serves as the backdrop and container for any modal content, managing its visibility and global positioning. It applies a customizable blur effect and handles close interactions.
-export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
-  ({
-    children,
-    blur,
-    isOpen = false,
-    isClosePrevented = false,
-    onClose = () => {},
-    position = 'center',
-    views,
-    ...props
-  }) => {
+
+interface ModalDialogSurfaceProps {
+  isOpen: boolean;
+  isClosePrevented: boolean;
+  onClose: () => void;
+  blur?: number;
+  position: Position;
+  views?: OverlayProps['views'];
+  children?: React.ReactNode;
+  dialogProps: Record<string, any>;
+  style?: React.CSSProperties;
+  'data-as-motion'?: string;
+}
+
+const ModalDialogSurface = React.forwardRef<
+  HTMLDivElement,
+  ModalDialogSurfaceProps
+>(
+  (
+    {
+      isOpen,
+      isClosePrevented,
+      onClose,
+      blur,
+      position,
+      views,
+      children,
+      dialogProps,
+      style,
+      'data-as-motion': dataAsMotion,
+    },
+    ref
+  ) => {
     const dialog = useRef<HTMLDivElement>(null);
-    const handleClick = useCallback(() => {
+    const triggerRef = useRef<HTMLElement | null>(null);
+
+    const handleClose = useCallback(() => {
       if (!isClosePrevented) onClose();
     }, [isClosePrevented, onClose]);
-
-    function focusable(node: HTMLElement) {
-      return Array.from(
-        node.querySelectorAll<HTMLElement>(
-          'a[href], button, input, select, textarea, [tabindex], [contenteditable=true]'
-        )
-      ).filter(
-        (element) =>
-          element.tabIndex >= 0 &&
-          !element.matches(':disabled, input[type=hidden]') &&
-          !element.closest('[hidden], [inert], [aria-hidden=true]') &&
-          element.ownerDocument.defaultView?.getComputedStyle(element)
-            .visibility !== 'hidden'
-      );
-    }
 
     useEffect(() => {
       const node = dialog.current;
       if (!isOpen || !node) return;
-      const trigger = node.ownerDocument.activeElement as HTMLElement | null;
-      (focusable(node)[0] ?? node).focus();
+      triggerRef.current = node.ownerDocument.activeElement as HTMLElement | null;
+      (getFocusableElements(node)[0] ?? node).focus();
       return () => {
-        if (trigger?.isConnected) trigger.focus();
+        if (triggerRef.current?.isConnected) {
+          triggerRef.current.focus();
+        }
+        triggerRef.current = null;
       };
     }, [isOpen]);
 
@@ -89,11 +138,11 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
       if (event.key === 'Escape' && !isClosePrevented) {
         event.preventDefault();
         event.stopPropagation();
-        handleClick();
+        handleClose();
       }
       if (event.key !== 'Tab') return;
       const node = event.currentTarget;
-      const elements = focusable(node);
+      const elements = getFocusableElements(node);
       const active = node.ownerDocument.activeElement;
       const atEdge =
         active === node ||
@@ -106,21 +155,18 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
 
     return (
       <Center
+        ref={ref}
         position="fixed"
         top={0}
         left={0}
         width="100%"
         height="100%"
         zIndex={1000}
-        onClick={handleClick}
-        visibility={isOpen ? 'visible' : 'hidden'}
-        opacity={isOpen ? 1 : 0}
+        onClick={handleClose}
         pointerEvents={isOpen ? 'auto' : 'none'}
-        transition={
-          isOpen
-            ? 'opacity 0.2s ease'
-            : 'opacity 0.2s ease, visibility 0s linear 0.2s'
-        }
+        data-state={isOpen ? 'open' : 'closed'}
+        data-as-motion={dataAsMotion}
+        style={style}
         {...views?.container}
       >
         <Element
@@ -131,6 +177,7 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
           aria-modal={isOpen || undefined}
           aria-hidden={!isOpen || undefined}
           aria-label="Dialog"
+          data-state={isOpen ? 'open' : 'closed'}
           onKeyDown={handleKeyDown}
           position="absolute"
           top={0}
@@ -141,14 +188,59 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
           display="flex"
           backgroundColor="color-dark-50-360"
           backdropFilter={blur ? `blur(${blur}px)` : undefined}
-          transition="background-color 0.2s ease, backdrop-filter 0.2s ease"
           {...OverlayAlignments[position]}
-          {...props}
+          {...dialogProps}
           {...views?.view}
         >
           {children}
         </Element>
       </Center>
+    );
+  }
+);
+ModalDialogSurface.displayName = 'ModalDialogSurface';
+
+// The ModalOverlay component serves as the backdrop and container for any modal content, managing its visibility and global positioning. It applies a customizable blur effect and handles close interactions.
+export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
+  ({
+    children,
+    blur,
+    isOpen = false,
+    isClosePrevented = false,
+    onClose = () => {},
+    position = 'center',
+    views,
+    disableMotion,
+    ...props
+  }) => {
+    const motionCtx = useMemo(
+      () => ({ isOpen, disableMotion }),
+      [isOpen, disableMotion]
+    );
+
+    return (
+      <MotionScope disableMotion={disableMotion}>
+        <ModalMotionContext.Provider value={motionCtx}>
+          <Presence
+            show={isOpen}
+            enter={OVERLAY_MOTION.backdropEnter}
+            exit={OVERLAY_MOTION.backdropExit}
+            unmountOnExit
+          >
+            <ModalDialogSurface
+              isOpen={isOpen}
+              isClosePrevented={isClosePrevented}
+              onClose={onClose}
+              blur={blur}
+              position={position}
+              views={views}
+              dialogProps={props}
+            >
+              {children}
+            </ModalDialogSurface>
+          </Presence>
+        </ModalMotionContext.Provider>
+      </MotionScope>
     );
   }
 );
@@ -162,40 +254,53 @@ export const ModalContainer: React.FC<ContainerProps> = React.memo(
     isFullScreen = false,
     shape = 'rounded',
     views,
-    isOpen = true,
+    isOpen,
+    disableMotion,
     // Strip ContainerProps's domain `position` (Modal-specific enum) so it
     // doesn't reach the underlying Vertical which expects CSS Property.Position.
     position: _position,
     ...props
   }) => {
+    const overlayMotion = useContext(ModalMotionContext);
+    const effectiveOpen = isOpen ?? overlayMotion?.isOpen ?? true;
+    const effectiveDisableMotion =
+      disableMotion ?? overlayMotion?.disableMotion;
     const defaultShadow = webShadow;
     const handleClick = useCallback((event: any) => {
       if (event && event.stopPropagation) event.stopPropagation();
     }, []);
     return (
-      <Vertical
-        cursor="default"
-        backgroundColor="color-white"
-        width={isFullScreen ? '100%' : 600}
-        height={isFullScreen ? '100%' : 'fit-content'}
-        onClick={handleClick}
-        transition="opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease"
-        opacity={isOpen ? 1 : 0}
-        transform={isOpen ? 'translateY(0)' : 'translateY(8px)'}
-        {...(shadow ? shadow : defaultShadow)}
-        {...ContainerShapes[shape]}
-        media={{
-          mobile: {
-            width: '90%',
-            maxWidth: '100%',
-            margin: '16px',
-          },
-        }}
-        {...props}
-        {...views?.container}
-      >
-        {children}
-      </Vertical>
+      <MotionScope disableMotion={effectiveDisableMotion}>
+        <Presence
+          show={effectiveOpen}
+          enter={OVERLAY_MOTION.modalEnter}
+          exit={OVERLAY_MOTION.modalExit}
+          unmountOnExit={false}
+          appear
+        >
+          <Vertical
+            cursor="default"
+            backgroundColor="color-white"
+            width={isFullScreen ? '100%' : 600}
+            height={isFullScreen ? '100%' : 'fit-content'}
+            onClick={handleClick}
+            data-state={effectiveOpen ? 'open' : 'closed'}
+            {...(shadow ? shadow : defaultShadow)}
+            {...ContainerShapes[shape]}
+            media={{
+              mobile: {
+                width: '90%',
+                maxWidth: '100%',
+                margin: '16px',
+              },
+            }}
+            {...props}
+            {...views?.container}
+          >
+            {children}
+          </Vertical>
+        </Presence>
+      </MotionScope>
     );
   }
 );
@@ -211,6 +316,7 @@ export const ModalHeader: React.FC<HeaderProps> = React.memo(
     onClose: onCloseProp,
     ...props
   }) => {
+    const { reduced } = useComponentMotion();
     const onClose = onCloseProp ? onCloseProp : hideModal;
     const buttonIcon = (
       <Element
@@ -222,7 +328,9 @@ export const ModalHeader: React.FC<HeaderProps> = React.memo(
         justifyContent="center"
         padding={4}
         border={0}
+        borderRadius={6}
         backgroundColor="transparent"
+        interactive={reduced ? undefined : 'subtle'}
         onClick={() => onClose()}
       >
         <CloseIcon

@@ -15,6 +15,7 @@ const DrawerComponent: React.FC<DrawerProps> = ({
   placement = 'right',
   size = 'md',
   isClosePrevented,
+  disableMotion,
   children,
   ...props
 }) => {
@@ -23,9 +24,15 @@ const DrawerComponent: React.FC<DrawerProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       isClosePrevented={isClosePrevented}
+      disableMotion={disableMotion}
       {...props}
     >
-      <DrawerContainer placement={placement} size={size} isOpen={isOpen}>
+      <DrawerContainer
+        placement={placement}
+        size={size}
+        isOpen={isOpen}
+        disableMotion={disableMotion}
+      >
         {children}
       </DrawerContainer>
     </DrawerOverlay>

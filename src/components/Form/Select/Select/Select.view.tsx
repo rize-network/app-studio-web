@@ -1,6 +1,6 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useMemo, useRef } from 'react';
 import { Portal } from '../../../Portal/Portal';
-import { Element, useElementPosition } from 'app-studio';
+import { Element, Presence, useElementPosition } from 'app-studio';
 import { Typography } from 'app-studio';
 import { Horizontal } from 'app-studio';
 import { Text } from 'app-studio';
@@ -21,13 +21,16 @@ import {
 import {
   IconSizes,
   dropdownStyles,
-  dropdownAnimation,
   optionStyles,
   optionStateStyles,
-  chevronAnimation,
   chipStyles,
   scrollbarStyles,
 } from './Select.style';
+import {
+  getPopoverMotion,
+  getPopoverTransformOrigin,
+  useComponentMotion,
+} from 'src/design-system/motion';
 
 const withoutFieldShellView = <T extends Record<string, any>>(views?: T): T => {
   if (!views) return {} as T;
@@ -179,7 +182,7 @@ const SelectBox: React.FC<SelectBoxProps> = ({
     cursor: isDisabled ? 'not-allowed' : 'pointer',
 
     // Animation
-    transition: 'all 0.2s ease-in-out',
+    transition: 'fast' as const,
 
     // A single-value trigger stays on one line and ellipsises, via `Text`'s own
     // `maxLines`. Without it a long option label wraps, which silently breaks
@@ -407,7 +410,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
         backgroundColor="transparent"
         color="color-gray-500"
         cursor="pointer"
-        transition="all 0.2s ease-in-out"
+        transition="fast"
         _hover={{
           color: 'color-gray-700',
         }}
@@ -486,10 +489,21 @@ const SelectView: React.FC<SelectViewProps> = ({
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Get optimal positioning style based on available space
+  const { transition } = useComponentMotion();
+  const isTopPlacement = relation?.space?.vertical === 'top';
+  const dropdownSide = isTopPlacement ? 'top' : 'bottom';
+  const popoverMotion = useMemo(
+    () => getPopoverMotion(dropdownSide, 5),
+    [dropdownSide]
+  );
+  const dropdownOrigin = useMemo(
+    () => getPopoverTransformOrigin(dropdownSide, 'center'),
+    [dropdownSide]
+  );
+
   // Get optimal positioning style based on available space
   const getDropdownStyle = () => {
-    if (!triggerRef.current) return {};
+    if (!triggerRef.current) return { transformOrigin: dropdownOrigin };
 
     const rect = triggerRef.current.getBoundingClientRect();
     const baseStyle: React.CSSProperties = {
@@ -497,12 +511,10 @@ const SelectView: React.FC<SelectViewProps> = ({
       left: rect.left,
       width: rect.width,
       zIndex: 10000,
+      transformOrigin: dropdownOrigin,
     };
 
-    // Use relation to determine vertical placement if available, otherwise default to bottom
-    const isTop = relation?.space?.vertical === 'top';
-
-    if (isTop) {
+    if (isTopPlacement) {
       return {
         ...baseStyle,
         bottom: window.innerHeight - rect.top + 8, // 8px gap
@@ -741,7 +753,8 @@ const SelectView: React.FC<SelectViewProps> = ({
               display="flex"
               alignItems="center"
               justifyContent="center"
-              style={hide ? chevronAnimation.closed : chevronAnimation.open}
+              rotate={hide ? 0 : 180}
+              transition={transition('fast')}
             >
               <ChevronIcon
                 color="inherit"
@@ -752,15 +765,20 @@ const SelectView: React.FC<SelectViewProps> = ({
             </Element>
           )}
         </FieldIcons>
-        {!hide && options.length > 0 && (
-          <Portal>
+        <Portal>
+          <Presence
+            show={!hide && options.length > 0}
+            enter={popoverMotion.enter}
+            exit={popoverMotion.exit}
+            unmountOnExit
+          >
             <Element
               ref={dropdownRef}
+              aria-hidden={hide || undefined}
+              data-state={!hide ? 'open' : 'closed'}
+              data-side={dropdownSide}
               onClick={(e: React.MouseEvent) => e.stopPropagation()}
-              style={{
-                ...getDropdownStyle(),
-                ...dropdownAnimation.enter,
-              }}
+              style={getDropdownStyle()}
             >
               <DropDown
                 size={size}
@@ -774,8 +792,8 @@ const SelectView: React.FC<SelectViewProps> = ({
                 getOptionId={getOptionId}
               />
             </Element>
-          </Portal>
-        )}
+          </Presence>
+        </Portal>
       </FieldContent>
     </FieldContainer>
   );

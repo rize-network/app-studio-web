@@ -1,21 +1,32 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react';
-import { Element, Text as DefaultText } from 'app-studio';
-import type { KeyframesConfig } from 'app-studio';
+import React, { useMemo } from 'react';
+import { Element, Text as DefaultText, TextRoller } from 'app-studio';
+import { MotionScope, useComponentMotion } from 'src/design-system/motion';
+
 // Defines the properties accepted by the SlideEffect component.
-interface SlideEffectProps {
-  // The text content to be displayed and animated. This is a required prop.
-  text: string;
-  // The duration of the slide animation for each word in milliseconds. Optional, defaults to 500ms.
+export interface SlideEffectProps {
+  // The text content (or array of rotating phrases) to be displayed and animated.
+  text?: string | string[];
+  // Optional array of rotating items rendered through `<TextRoller>`.
+  items?: React.ReactNode[];
+  // The duration of the slide animation in milliseconds. Optional, defaults to 500ms.
   duration?: number;
+  // Interval between items when rolling multiple items. Optional, defaults to 2400ms.
+  interval?: number;
   // The direction of the slide animation, either 'up' or 'down'. Optional, defaults to 'up'.
   direction?: 'up' | 'down';
   // The delay between each word's animation start, creating a staggered effect. Optional, defaults to 50ms.
   stagger?: number;
   // Determines if words animate sequentially (one after another) or in parallel with staggered delays. Optional, defaults to false.
   sequential?: boolean;
+  // Smoothly morph roller width to match the currently visible item (natural inline spacing). Defaults to true.
+  fitWidth?: boolean;
+  // Pause/resume rolling when multiple items are shown. Defaults to true.
+  active?: boolean;
+  // Disables slide/roll animation and renders final text immediately when true.
+  disableMotion?: boolean;
   // Custom CSS properties to apply to the overall text container. Optional.
   textStyle?: React.CSSProperties;
-  // The HTML element type to use for the main container. Optional, defaults to 'span' implicitly by Element component.
+  // The HTML element type to use for the main container. Optional, defaults to 'span'.
   as?: React.ElementType;
   // Additional props to pass to each individual word component. Optional.
   wordProps?: any;
@@ -26,209 +37,153 @@ interface SlideEffectProps {
   // Allows for any additional, unspecified properties to be passed down to the root element.
   [key: string]: any;
 }
-// Defines the possible animation phases: 'entering' (starting animation), 'visible' (animation complete), or 'exiting' (animation out).
-type AnimPhase = 'entering' | 'visible' | 'exiting';
-// The main SlideEffect functional component, designed to animate text words sliding in and out.
+
+const SLIDE_MASK_STYLE: React.CSSProperties = {
+  maskImage:
+    'linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%)',
+  WebkitMaskImage:
+    'linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%)',
+};
+
+// The main SlideEffect functional component — leverages `<TextRoller>` for rotating
+// lists and zero-timer GPU `enter` transitions for single-phrase reveals.
 export const SlideEffect: React.FC<SlideEffectProps> = ({
-  // The text content to be animated.
-  text,
-  // The duration of each word's animation, defaulting to 500ms.
+  text = '',
+  items,
   duration = 500,
-  // The animation direction, defaulting to 'up'.
+  interval = 2400,
   direction = 'up',
-  // The stagger delay between words, defaulting to 50ms.
   stagger = 50,
-  // Boolean indicating sequential animation, defaulting to false.
   sequential = false,
-  // Custom styles for the text container.
+  fitWidth = true,
+  active = true,
+  disableMotion = false,
   textStyle,
   as: _as,
-  // Additional props to apply to individual words.
   wordProps,
-  // The component used to render each word.
   textComponent,
-  // Captures any other remaining props to pass to the root element.
+  style,
   ...props
 }) => {
-  // Manages the text string that is currently being displayed and animated.
-  const [displayedText, setDisplayedText] = useState(text);
-  // Tracks the current phase of the animation ('entering', 'visible', 'exiting') to control word animations.
-  const [phase, setPhase] = useState<AnimPhase>('entering');
-  // A key incremented to force re-rendering of animations when text changes, ensuring re-triggering.
-  const [animKey, setAnimKey] = useState(0);
-  // Determines the component to render each word, using the provided `textComponent` or the `DefaultText` component.
+  const { reduced } = useComponentMotion(disableMotion);
   const TextComponent = textComponent || DefaultText;
-  // Holds the new text value that needs to be displayed after the current exiting animation finishes.
-  const pendingTextRef = useRef<string | null>(null);
-  // Stores the reference to any active timeout, allowing it to be cleared to prevent memory leaks or incorrect state updates.
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  // Manages transitions between animation phases based on changes in the input `text` prop.
-  useEffect(() => {
-    if (text === displayedText && phase === 'visible') {
-      return;
-    }
-    if (text !== displayedText) {
-      if (phase === 'entering' || phase === 'visible') {
-        pendingTextRef.current = text;
-        setPhase('exiting');
-      } else if (phase === 'exiting') {
-        pendingTextRef.current = text;
-      }
-    }
-  }, [text, displayedText, phase]);
-  // Memoizes the processing of the input `displayedText` into an array of words, split by lines, and calculates the total word count for animation timing. Optimizes performance for unchanged text.
-  const { lines, totalWordCount } = useMemo(() => {
-    const rawLines = displayedText.split('|');
-    const processedLines = rawLines.map((line) =>
+  const { style: customWordStyle, ...restWordProps } = wordProps || {};
+
+  // Multi-item rotation: delegate directly to `app-studio`'s GPU `<TextRoller>`
+  // with `fitWidth`, vertical feathering mask, and automatic reduced-motion / offscreen pause.
+  const rollerItems = useMemo(() => {
+    const source = items ?? (Array.isArray(text) ? text : null);
+    if (!source || source.length === 0) return null;
+    return source.map((entry, idx) => (
+      <TextComponent
+        key={idx}
+        as="span"
+        display="inline-block"
+        {...restWordProps}
+        style={customWordStyle}
+      >
+        {entry}
+      </TextComponent>
+    ));
+  }, [items, text, TextComponent, restWordProps, customWordStyle]);
+
+  const singleText = Array.isArray(text) ? text[0] ?? '' : text;
+
+  const lines = useMemo(() => {
+    const rawLines = String(singleText).split('|');
+    return rawLines.map((line) =>
       line
         .trim()
         .split(/\s+/)
         .filter((w) => w.length > 0)
     );
-    const count = processedLines.reduce((acc, line) => acc + line.length, 0);
-    return { lines: processedLines, totalWordCount: count };
-  }, [displayedText]);
-  // Calculates the total duration required for all words to complete their 'entering' animation, accounting for stagger and sequential options. Memoized for efficiency.
-  const totalEnterDuration = useMemo(() => {
-    if (sequential) {
-      return totalWordCount * (duration + stagger);
-    }
-    return (totalWordCount - 1) * stagger + duration;
-  }, [totalWordCount, duration, stagger, sequential]);
-  // Calculates the total duration required for all words to complete their 'exiting' animation, accounting for stagger and sequential options. Memoized for efficiency.
-  const totalExitDuration = useMemo(() => {
-    if (sequential) {
-      return totalWordCount * (duration + stagger);
-    }
-    return (totalWordCount - 1) * stagger + duration;
-  }, [totalWordCount, duration, stagger, sequential]);
-  // Manages the progression of animation phases by setting and clearing timeouts after `totalEnterDuration` or `totalExitDuration`.
-  useEffect(() => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
-    if (phase === 'entering') {
-      timeoutRef.current = setTimeout(() => {
-        setPhase('visible');
-      }, totalEnterDuration + 50);
-    } else if (phase === 'exiting') {
-      timeoutRef.current = setTimeout(() => {
-        if (pendingTextRef.current !== null) {
-          setDisplayedText(pendingTextRef.current);
-          pendingTextRef.current = null;
-        }
-        setAnimKey((k) => k + 1);
-        setPhase('entering');
-      }, totalExitDuration + 50);
-    }
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
-  }, [phase, totalEnterDuration, totalExitDuration]);
-  // Extracts custom styles and any other properties specifically intended for individual words from the `wordProps` object.
-  const { style: customWordStyle, ...restWordProps } = wordProps || {};
-  // A boolean flag indicating if the animation direction is 'up' for easier conditional logic.
+  }, [singleText]);
+
+  if (rollerItems && rollerItems.length > 1) {
+    return (
+      <MotionScope disableMotion={disableMotion}>
+        <TextRoller
+          items={rollerItems}
+          interval={interval}
+          duration={duration}
+          ease="out"
+          fitWidth={fitWidth}
+          active={active && !reduced}
+          style={{ ...textStyle, ...style }}
+          {...props}
+        />
+      </MotionScope>
+    );
+  }
+
   const isUp = direction === 'up';
-  // Calculates the animation delay for a given word based on its global index, staggering, and whether the animation is sequential.
-  const getDelay = (index: number) => {
-    if (sequential) {
-      return index * (duration + stagger);
-    }
-    return index * stagger;
+  const getDelay = (index: number) =>
+    sequential ? index * (duration + stagger) : index * stagger;
+
+  const containerStyle: React.CSSProperties = {
+    display: 'inline-block',
+    position: 'relative',
+    verticalAlign: 'bottom',
+    overflow: 'hidden',
+    whiteSpace: 'nowrap',
+    ...(reduced ? {} : SLIDE_MASK_STYLE),
+    ...textStyle,
+    ...style,
   };
-  // Memoized style object for the main container element, combining base styles with any `textStyle` prop, ensuring efficient rendering.
-  const containerStyle = useMemo<React.CSSProperties>(
-    () => ({
-      display: 'inline-block',
-      position: 'relative',
-      verticalAlign: 'bottom',
-      whiteSpace: 'nowrap',
-      ...textStyle,
-    }),
-    [textStyle]
-  );
-  // Memoized style object for the container holding all lines of text, configuring it for inline flex display.
-  const linesContainerStyle = useMemo<React.CSSProperties>(
-    () => ({
-      display: 'inline-flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-    }),
-    []
-  );
-  // Memoized style object for individual lines of text, ensuring they are block-level and do not wrap.
-  const lineStyle = useMemo<React.CSSProperties>(
-    () => ({
-      display: 'block',
-      whiteSpace: 'nowrap',
-    }),
-    []
-  );
-  // A boolean flag indicating whether the component is currently in an 'entering' or 'exiting' animation phase.
-  const isAnimating = phase === 'entering' || phase === 'exiting';
-  // A mutable index to track the global position of each word across all lines, used for calculating unique animation delays.
+
   let globalWordIndex = 0;
-  // Renders the animated text, iterating through lines and words to apply individual slide effects.
+
   return (
-    <Element as="span" style={containerStyle} {...props}>
-      <span style={linesContainerStyle}>
-        {lines.map((lineWords, lineIndex) => (
-          <span key={`line-${lineIndex}`} style={lineStyle}>
-            {lineWords.map((word, wordIndex) => {
-              const currentGlobalIndex = globalWordIndex++;
-              const delay = getDelay(currentGlobalIndex);
-              const isLastInLine = wordIndex === lineWords.length - 1;
-              let wordKeyframes: KeyframesConfig | undefined;
-              if (phase === 'entering') {
-                wordKeyframes = {
-                  from: {
-                    transform: isUp ? 'translateY(100%)' : 'translateY(-100%)',
-                    opacity: 0,
-                  },
-                  to: { transform: 'translateY(0)', opacity: 1 },
-                  duration,
-                  delay,
-                  ease: 'out',
-                  fill: 'both',
-                };
-              } else if (phase === 'exiting') {
-                wordKeyframes = {
-                  from: { transform: 'translateY(0)', opacity: 1 },
-                  to: {
-                    transform: isUp ? 'translateY(-100%)' : 'translateY(100%)',
-                    opacity: 0,
-                  },
-                  duration,
-                  delay,
-                  ease: 'in',
-                  fill: 'both',
-                };
-              }
-              const wordStyle: React.CSSProperties = {
-                ...customWordStyle,
-                display: 'inline-block',
-                marginRight: isLastInLine ? 0 : '0.25em',
-                transform: phase === 'visible' ? 'translateY(0)' : undefined,
-                opacity: phase === 'visible' ? 1 : undefined,
-              };
-              return (
-                <TextComponent
-                  key={`${animKey}-${lineIndex}-${wordIndex}`}
-                  as="span"
-                  keyframes={wordKeyframes}
-                  {...restWordProps}
-                  {...wordStyle}
-                >
-                  {word}
-                </TextComponent>
-              );
-            })}
-          </span>
-        ))}
-      </span>
-    </Element>
+    <MotionScope disableMotion={disableMotion}>
+      <Element as="span" style={containerStyle} {...props}>
+        <span
+          style={{
+            display: 'inline-flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+          }}
+        >
+          {lines.map((lineWords, lineIndex) => (
+            <span
+              key={`line-${lineIndex}`}
+              style={{ display: 'block', whiteSpace: 'nowrap' }}
+            >
+              {lineWords.map((word, wordIndex) => {
+                const currentGlobalIndex = globalWordIndex++;
+                const delay = getDelay(currentGlobalIndex);
+                const isLastInLine = wordIndex === lineWords.length - 1;
+                return (
+                  <TextComponent
+                    key={`${singleText}-${lineIndex}-${wordIndex}`}
+                    as="span"
+                    display="inline-block"
+                    marginRight={isLastInLine ? 0 : '0.25em'}
+                    enter={
+                      reduced
+                        ? undefined
+                        : {
+                            from: {
+                              opacity: 0,
+                              y: isUp ? '100%' : '-100%',
+                            },
+                            duration,
+                            delay,
+                            ease: 'out',
+                          }
+                    }
+                    {...restWordProps}
+                    style={customWordStyle}
+                  >
+                    {word}
+                  </TextComponent>
+                );
+              })}
+            </span>
+          ))}
+        </span>
+      </Element>
+    </MotionScope>
   );
 };
+
 export default SlideEffect;

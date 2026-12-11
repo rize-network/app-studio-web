@@ -35,6 +35,8 @@ export interface ActionSheetProps
   maxHeight?: number | string;
   animationType?: ActionSheetAnimation;
   views?: ActionSheetStyles;
+  /** Disable enter/exit slide and fade animations. */
+  disableMotion?: boolean;
 }
 
 export interface ActionSheetViewProps extends ActionSheetProps {

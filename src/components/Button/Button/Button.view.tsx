@@ -5,7 +5,7 @@
  */
 
 import React, { useMemo } from 'react';
-import { Element, Horizontal, Vertical, View } from 'app-studio';
+import { Element, Horizontal, Presence, Vertical, View } from 'app-studio';
 import type { KeyframesConfig } from 'app-studio';
 import type { LinkProps } from '../../Link/Link/Link.props';
 import { Loader } from '../../Loader/Loader';
@@ -23,10 +23,26 @@ import {
   deepMerge,
   mergeDesignSystemViews,
 } from 'src/design-system/theme';
+import {
+  MotionScope,
+  useComponentMotion,
+} from 'src/design-system/motion';
 import { Variant } from './Button.type';
 
+const LOADER_ENTER = {
+  from: { opacity: 0, scale: 0.78 },
+  duration: 'fast' as const,
+  ease: 'spring' as const,
+};
+
+const LOADER_EXIT = {
+  from: { opacity: 0, scale: 0.78 },
+  duration: 'fast' as const,
+  ease: 'out' as const,
+};
+
 // --- Helper: Button Content ---
-// Renders the inner content: Loader, Icon, and Children.
+// Renders the inner content: Loader, Icon, and Children without width jumps.
 const ButtonContent: React.FC<{
   children: React.ReactNode;
   icon?: React.ReactNode;
@@ -40,6 +56,7 @@ const ButtonContent: React.FC<{
   isIconRounded?: boolean;
   loaderProps?: LoaderProps;
   views?: any;
+  disableMotion?: boolean;
 }> = React.memo(
   ({
     children,
@@ -54,13 +71,73 @@ const ButtonContent: React.FC<{
     isIconRounded,
     loaderProps,
     views,
+    disableMotion = false,
   }) => {
+    const { transition } = useComponentMotion(disableMotion);
     const Wrapper = ['left', 'right'].includes(iconPosition)
       ? Horizontal
       : Vertical;
     const sizeStyles = ButtonSizes[size];
+    const loaderSize = size === 'xs' || size === 'sm' ? 'sm' : 'md';
+    const hasSwapIcon = Boolean(icon);
+    const isLeadingIcon = hasSwapIcon && ['left', 'top'].includes(iconPosition);
+    const isTrailingIcon =
+      hasSwapIcon && ['right', 'bottom'].includes(iconPosition);
 
-    return (
+    const renderLoaderNode = () => (
+      <Loader
+        size={loaderSize}
+        color={resolvedTextColor}
+        {...loaderProps}
+        {...views?.loader}
+      />
+    );
+
+    // When an `icon` prop is provided, swap the icon and loader in the exact
+    // same CSS grid cell so the label stays readable with zero width shift.
+    const renderIconOrLoaderSlot = () => (
+      <View
+        display="inline-grid"
+        alignItems="center"
+        justifyContent="center"
+        color={resolvedTextColor}
+        style={{ placeItems: 'center' }}
+        {...views?.icon}
+      >
+        <View
+          display="inline-flex"
+          alignItems="center"
+          justifyContent="center"
+          opacity={isLoading ? 0 : 1}
+          scale={isLoading ? 0.78 : 1}
+          transition={transition('fast')}
+          style={{ gridArea: '1 / 1' }}
+          aria-hidden={isLoading ? true : undefined}
+        >
+          {icon}
+        </View>
+        <Presence
+          show={Boolean(isLoading)}
+          enter={LOADER_ENTER}
+          exit={LOADER_EXIT}
+          unmountOnExit
+        >
+          <View
+            display="inline-flex"
+            alignItems="center"
+            justifyContent="center"
+            style={{ gridArea: '1 / 1' }}
+          >
+            {renderLoaderNode()}
+          </View>
+        </Presence>
+      </View>
+    );
+
+    const useOverlayLoader = !hasSwapIcon && loaderPosition !== undefined;
+    const overlayActive = Boolean(isLoading && useOverlayLoader);
+
+    const row = (
       <Wrapper
         gap={8}
         alignItems="center"
@@ -71,52 +148,62 @@ const ButtonContent: React.FC<{
         letterSpacing={sizeStyles.letterSpacing}
         whiteSpace="nowrap"
         color={resolvedTextColor}
+        opacity={overlayActive ? 0 : 1}
+        scale={overlayActive ? 0.96 : 1}
+        transition={transition('fast')}
+        style={useOverlayLoader ? { gridArea: '1 / 1' } : undefined}
         {...views?.content}
       >
-        {isLoading && loaderPosition === 'left' && (
-          <Loader
-            size={size === 'xs' || size === 'sm' ? 'sm' : 'md'}
-            color={resolvedTextColor}
-            {...loaderProps}
-            {...views?.loader}
-          />
-        )}
-
         {leftIcon && (
           <View color={resolvedTextColor} {...views?.icon}>
             {leftIcon}
           </View>
         )}
 
-        {icon && ['left', 'top'].includes(iconPosition) && !isLoading && (
-          <View color={resolvedTextColor} {...views?.icon}>
-            {icon}
-          </View>
-        )}
+        {isLeadingIcon && renderIconOrLoaderSlot()}
 
         {children}
 
-        {icon && ['right', 'bottom'].includes(iconPosition) && !isLoading && (
-          <View color={resolvedTextColor} {...views?.icon}>
-            {icon}
-          </View>
-        )}
+        {isTrailingIcon && renderIconOrLoaderSlot()}
 
         {rightIcon && (
           <View color={resolvedTextColor} {...views?.icon}>
             {rightIcon}
           </View>
         )}
-
-        {isLoading && loaderPosition === 'right' && (
-          <Loader
-            size={size === 'xs' || size === 'sm' ? 'sm' : 'md'}
-            color={resolvedTextColor}
-            {...loaderProps}
-            {...views?.loader}
-          />
-        )}
       </Wrapper>
+    );
+
+    if (!useOverlayLoader) {
+      return row;
+    }
+
+    // Without a swappable icon, stack the loader in the same CSS grid cell
+    // over the hidden label so toggling `isLoading` causes zero width jump.
+    return (
+      <View
+        display="inline-grid"
+        alignItems="center"
+        justifyContent="center"
+        style={{ placeItems: 'center' }}
+      >
+        {row}
+        <Presence
+          show={overlayActive}
+          enter={LOADER_ENTER}
+          exit={LOADER_EXIT}
+          unmountOnExit
+        >
+          <View
+            display="inline-flex"
+            alignItems="center"
+            justifyContent="center"
+            style={{ gridArea: '1 / 1' }}
+          >
+            {renderLoaderNode()}
+          </View>
+        </Presence>
+      </View>
     );
   }
 );
@@ -295,8 +382,18 @@ const StandardButton: React.FC<
   borderMovingGradientColors = ['#705CFF', '#FF5C97', '#FFC75C'],
   animatedStrokeAccentColor = '#705CFF',
   animatedStrokeTextColor = 'color-gray-900',
+  disableMotion = false,
+  interactive,
   ...props
 }) => {
+  const { reduced, transition } = useComponentMotion(disableMotion);
+  const resolvedInteractive =
+    interactive !== undefined
+      ? interactive
+      : !isDisabled && !isLoading && !reduced
+      ? 'press'
+      : undefined;
+  const resolvedTransition = transition('fast');
   // --- Common Helpers ---
   const numericBorderRadius = getNumericBorderRadius(shape);
 
@@ -347,13 +444,14 @@ const StandardButton: React.FC<
         isAuto={isAuto}
         isFilled={isFilled}
         views={views}
+        interactive={resolvedInteractive}
         background={`linear-gradient(90deg, ${cssVar(
           borderMovingGradientColors[0]
         )}, ${cssVar(borderMovingGradientColors[1])}, ${cssVar(
           borderMovingGradientColors[2]
         )}, ${cssVar(borderMovingGradientColors[0])})`}
         backgroundSize="200% 100%"
-        loop={borderLoop}
+        loop={reduced ? undefined : borderLoop}
         {...props}
       >
         <InnerButton
@@ -404,6 +502,8 @@ const StandardButton: React.FC<
         as={to ? 'div' : 'button'}
         type={to ? undefined : 'button'}
         disabled={Boolean(!to && (isDisabled || isLoading))}
+        aria-busy={isLoading ? true : undefined}
+        data-loading={isLoading ? '' : undefined}
         onClick={onClick}
         position="relative"
         display="inline-flex"
@@ -412,7 +512,8 @@ const StandardButton: React.FC<
         width={isFilled ? '100%' : isAuto ? 'fit-content' : undefined}
         borderRadius={ButtonShapes[shape as keyof typeof ButtonShapes]}
         boxShadow={shadow as any}
-        transition="background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease"
+        interactive={resolvedInteractive}
+        transition={resolvedTransition}
         cursor={isDisabled ? 'default' : 'pointer'}
         color={resolvedStrokeTextColor}
         backgroundColor="transparent"
@@ -449,11 +550,15 @@ const StandardButton: React.FC<
             strokeDasharray={`0 ${strokePathLength}`}
             strokeDashoffset={-Math.round(strokePathLength * 0.63)}
             {...({ pathLength: strokePathLength } as any)}
-            on={{
-              groupHover: {
-                keyframes: strokeKeyframes,
-              },
-            }}
+            on={
+              reduced
+                ? undefined
+                : {
+                    groupHover: {
+                      keyframes: strokeKeyframes,
+                    },
+                  }
+            }
           />
         </View>
 
@@ -516,6 +621,7 @@ const StandardButton: React.FC<
         justifyContent="center"
         borderRadius={ButtonShapes[shape]}
         cursor={isDisabled ? 'default' : 'pointer'}
+        interactive={resolvedInteractive}
         onClick={onClick}
         boxShadow={shadow as any}
         padding={borderWidth}
@@ -528,14 +634,14 @@ const StandardButton: React.FC<
         backgroundSize={`200% ${gradientSize}px, ${gradientSize}px 200%, 200% ${gradientSize}px, ${gradientSize}px 200%`}
         // Default State (Hidden)
         backgroundPosition={bgPosStart}
-        transitionProperty="background-position"
-        transitionDuration={`${sideDuration}s`}
+        transitionProperty={reduced ? 'none' : 'background-position'}
+        transitionDuration={reduced ? '0s' : `${sideDuration}s`}
         transitionTimingFunction="linear"
-        transitionDelay={delayExit}
+        transitionDelay={reduced ? '0s' : delayExit}
         // Hover State (Visible)
         _hover={{
           backgroundPosition: bgPosEnd,
-          transitionDelay: delayEnter,
+          transitionDelay: reduced ? '0s' : delayEnter,
         }}
         width={isFilled ? '100%' : isAuto ? 'fit-content' : undefined}
         {...views?.container}
@@ -571,6 +677,8 @@ const StandardButton: React.FC<
       as={variant === 'link' && to ? 'div' : 'button'}
       type={variant === 'link' && to ? undefined : 'button'}
       disabled={Boolean(isDisabled || isLoading)}
+      aria-busy={isLoading ? true : undefined}
+      data-loading={isLoading ? '' : undefined}
       /* sizing */
       {...sizeStyles}
       {...iconPad} // Apply icon padding if needed
@@ -581,10 +689,11 @@ const StandardButton: React.FC<
       /* visuals */
       borderRadius={ButtonShapes[shape]}
       boxShadow={shadow as any}
-      transition="background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease"
       cursor={isDisabled ? 'default' : 'pointer'}
       onClick={onClick}
       {...baseStyles}
+      interactive={resolvedInteractive}
+      transition={resolvedTransition}
       {...views?.container}
       {...props}
     >
@@ -639,6 +748,7 @@ const ButtonView = React.memo(
         loaderProps,
         config: buttonConfig,
         ariaLabel,
+        disableMotion = false,
         /* effect props */
         borderMovingDuration = 2,
         borderMovingGradientColors = ['#705CFF', '#FF5C97', '#FFC75C'],
@@ -730,6 +840,7 @@ const ButtonView = React.memo(
           isIconRounded={isIconRounded}
           loaderProps={loaderProps}
           views={views}
+          disableMotion={disableMotion}
         >
           {children}
         </ButtonContent>
@@ -742,35 +853,38 @@ const ButtonView = React.memo(
       const iconPad = isIconRounded || isIcon ? IconSizes[size] : {};
 
       return (
-        <StandardButton
-          variant={variant}
-          animation={animation}
-          to={to}
-          linkComponent={linkComponent}
-          isDisabled={isDisabled}
-          isLoading={isLoading}
-          isAuto={isAuto}
-          isFilled={isFilled}
-          isExternal={isExternal}
-          shape={shape}
-          shadow={shadow}
-          onClick={onClick}
-          views={views}
-          baseStyles={base}
-          sizeStyles={sizeStyles}
-          iconPad={iconPad}
-          resolvedTextColor={finalContentColor}
-          content={content as any}
-          size={size}
-          mainTone={mainColorKey}
-          borderMovingDuration={borderMovingDuration}
-          borderMovingGradientColors={borderMovingGradientColors}
-          animatedStrokeAccentColor={animatedStrokeAccentColor}
-          animatedStrokeTextColor={animatedStrokeTextColor}
-          containerRef={ref}
-          {...(ariaLabel !== undefined ? { 'aria-label': ariaLabel } : {})}
-          {...props}
-        />
+        <MotionScope disableMotion={disableMotion}>
+          <StandardButton
+            variant={variant}
+            animation={animation}
+            to={to}
+            linkComponent={linkComponent}
+            isDisabled={isDisabled}
+            isLoading={isLoading}
+            isAuto={isAuto}
+            isFilled={isFilled}
+            isExternal={isExternal}
+            shape={shape}
+            shadow={shadow}
+            onClick={onClick}
+            views={views}
+            baseStyles={base}
+            sizeStyles={sizeStyles}
+            iconPad={iconPad}
+            resolvedTextColor={finalContentColor}
+            content={content as any}
+            size={size}
+            mainTone={mainColorKey}
+            disableMotion={disableMotion}
+            borderMovingDuration={borderMovingDuration}
+            borderMovingGradientColors={borderMovingGradientColors}
+            animatedStrokeAccentColor={animatedStrokeAccentColor}
+            animatedStrokeTextColor={animatedStrokeTextColor}
+            containerRef={ref}
+            {...(ariaLabel !== undefined ? { 'aria-label': ariaLabel } : {})}
+            {...props}
+          />
+        </MotionScope>
       );
     }
   )

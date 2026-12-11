@@ -11,6 +11,7 @@ export interface CarouselStateProps {
   infinite?: boolean;
   totalSlides?: number;
   stepIndices?: number[];
+  motionActive?: boolean;
 }
 export const useCarouselState = ({
   defaultActiveIndex = 0,
@@ -22,6 +23,7 @@ export const useCarouselState = ({
   infinite = true,
   totalSlides: initialTotalSlides,
   stepIndices,
+  motionActive = true,
 }: CarouselStateProps) => {
   const slideCountRef = useRef<number>(initialTotalSlides || 0);
   const [totalSlides, setTotalSlides] = useState(initialTotalSlides || 0);
@@ -82,7 +84,7 @@ export const useCarouselState = ({
     goToSlide(activeIndex - 1);
   }, [activeIndex, goToSlide]);
   useEffect(() => {
-    if (autoPlay && !isHovered && !isDragging) {
+    if (autoPlay && motionActive && !isHovered && !isDragging && totalSlides > 1) {
       autoPlayTimerRef.current = setInterval(() => {
         nextSlide();
       }, autoPlayInterval);
@@ -94,11 +96,13 @@ export const useCarouselState = ({
     };
   }, [
     autoPlay,
+    motionActive,
     autoPlayInterval,
     isHovered,
     isDragging,
     nextSlide,
     pauseOnHover,
+    totalSlides,
   ]);
   const handleMouseEnter = useCallback(() => {
     if (pauseOnHover) {

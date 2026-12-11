@@ -4,10 +4,17 @@ import React, {
   useRef,
   useState,
   useEffect,
+  useLayoutEffect,
+  useMemo,
 } from 'react';
-import { View, ViewProps } from 'app-studio';
-import { Horizontal } from 'app-studio';
-import { Vertical } from 'app-studio';
+import {
+  View,
+  ViewProps,
+  Horizontal,
+  Vertical,
+  Presence,
+  SharedLayout,
+} from 'app-studio';
 import {
   MenubarContextType,
   MenubarItem as MenubarItemType,
@@ -29,6 +36,16 @@ import {
   MenubarOrientations,
   MenubarItemStates,
 } from './Menubar.style';
+import {
+  getPopoverMotion,
+  getPopoverTransformOrigin,
+  OverlaySide,
+  useComponentMotion,
+} from '../../../design-system/motion';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 // Initializes the MenubarContext with default values, providing a central place to manage the state and actions for menubar items.
 const MenubarContext = createContext<MenubarContextType>({
   activeMenuId: null,
@@ -41,6 +58,8 @@ const MenubarContext = createContext<MenubarContextType>({
   size: 'md',
   variant: 'default',
   triggerRefs: { current: {} },
+  disableMotion: false,
+  indicatorLayoutId: undefined,
 });
 // A custom hook to conveniently access the current context values from the MenubarContext, allowing components to interact with menubar state.
 export const useMenubarContext = () => useContext(MenubarContext);
@@ -62,19 +81,26 @@ export const MenubarRoot: React.FC<MenubarRootProps> = ({
   views,
   ...props
 }) => {
+  const { activeMenuId } = useMenubarContext();
   // Dynamically selects the layout container (Horizontal or Vertical) based on the menubar's specified orientation.
   const Container = orientation === 'horizontal' ? Horizontal : Vertical;
   return (
-    <Container
-      role="menubar"
-      aria-orientation={orientation}
-      {...MenubarOrientations[orientation]}
-      {...MenubarVariants[variant]}
-      {...views?.container}
-      {...props}
+    <SharedLayout
+      duration="fast"
+      ease="spring"
+      data-active-menu={activeMenuId ?? undefined}
     >
-      {children}
-    </Container>
+      <Container
+        role="menubar"
+        aria-orientation={orientation}
+        {...MenubarOrientations[orientation]}
+        {...MenubarVariants[variant]}
+        {...views?.container}
+        {...props}
+      >
+        {children}
+      </Container>
+    </SharedLayout>
   );
 };
 export const MenubarMenu: React.FC<MenubarMenuProps> = ({
@@ -118,10 +144,14 @@ export const MenubarTrigger: React.FC<MenubarTriggerProps> = ({
     isMenuOpen,
     size,
     triggerRefs,
+    disableMotion,
+    indicatorLayoutId,
   } = useMenubarContext();
+  const { transition } = useComponentMotion(disableMotion);
   const triggerRef = useRef<HTMLDivElement>(null);
   const isActive = activeMenuId === menuId;
   const isOpen = isMenuOpen(menuId);
+  const showSlidingIndicator = Boolean(isActive && indicatorLayoutId);
   useEffect(() => {
     if (triggerRef.current && menuId) {
       triggerRefs.current[menuId] = triggerRef.current;
@@ -144,18 +174,45 @@ export const MenubarTrigger: React.FC<MenubarTriggerProps> = ({
       role="menuitem"
       aria-haspopup="true"
       aria-expanded={isOpen}
+      data-state={isOpen ? 'open' : 'closed'}
+      position="relative"
+      borderRadius={6}
       userSelect="none"
       display="flex"
       alignItems="center"
       justifyContent="space-between"
+      transition={transition('fast')}
       {...MenubarSizes[size]}
-      {...(isActive ? MenubarItemStates.active : {})}
+      {...(isActive
+        ? showSlidingIndicator
+          ? { fontWeight: MenubarItemStates.active.fontWeight }
+          : MenubarItemStates.active
+        : {})}
       {...(disabled ? MenubarItemStates.disabled : {})}
+      cursor={disabled ? 'not-allowed' : 'pointer'}
       _hover={!disabled ? MenubarItemStates.hover : {}}
       onClick={handleClick}
       {...views?.trigger}
     >
-      {children}
+      {showSlidingIndicator && (
+        <View
+          layoutId={indicatorLayoutId}
+          aria-hidden="true"
+          data-menubar-indicator=""
+          position="absolute"
+          top={0}
+          right={0}
+          bottom={0}
+          left={0}
+          borderRadius={6}
+          backgroundColor="color-gray-200"
+          pointerEvents="none"
+          zIndex={0}
+        />
+      )}
+      <View position="relative" zIndex={1} display="flex" alignItems="center">
+        {children}
+      </View>
     </View>
   );
 };
@@ -172,12 +229,12 @@ export const MenubarContent: React.FC<MenubarContentProps> = ({
     placement: orientation === 'horizontal' ? 'bottom' : 'right',
   });
   const isOpen = isMenuOpen(menuId);
-  useEffect(() => {
-    if (isOpen && contentRef.current && menuId && triggerRefs.current[menuId]) {
-      const contentRect = contentRef.current.getBoundingClientRect();
+  useIsomorphicLayoutEffect(() => {
+    if (isOpen && menuId && triggerRefs.current[menuId]) {
+      const contentRect = contentRef.current?.getBoundingClientRect();
       const triggerRect = triggerRefs.current[menuId]!.getBoundingClientRect();
-      const contentWidth = Math.max(contentRect.width || 200, 200);
-      const contentHeight = Math.max(contentRect.height || 150, 150);
+      const contentWidth = Math.max(contentRect?.width || 200, 200);
+      const contentHeight = Math.max(contentRect?.height || 150, 150);
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
       const availableSpace = {
@@ -281,32 +338,48 @@ export const MenubarContent: React.FC<MenubarContentProps> = ({
       });
     }
   }, [isOpen, orientation, menuId, triggerRefs]);
-  if (!isOpen) {
-    return null;
-  }
+
+  const placementSide = (optimalPosition.placement || 'bottom') as OverlaySide;
+  const popoverMotion = useMemo(
+    () => getPopoverMotion(placementSide, 5),
+    [placementSide]
+  );
+  const transformOrigin = useMemo(
+    () => getPopoverTransformOrigin(placementSide, 'start'),
+    [placementSide]
+  );
   const positionStyles: React.CSSProperties = {
     position: 'fixed',
     left: optimalPosition.x,
     top: optimalPosition.y,
     zIndex: 1000,
+    transformOrigin,
   };
   return (
-    <View
-      ref={contentRef}
-      id="menubar-content"
-      role="menu"
-      minWidth="200px"
-      backgroundColor="color-white"
-      borderRadius={4}
-      boxShadow="0px 2px 8px rgba(0, 0, 0, 0.15)"
-      overflow="hidden"
-      style={positionStyles}
-      {...views?.content}
+    <Presence
+      show={isOpen}
+      enter={popoverMotion.enter}
+      exit={popoverMotion.exit}
+      unmountOnExit
     >
-      {children}
-      {}
-      {}
-    </View>
+      <View
+        ref={contentRef}
+        id="menubar-content"
+        role="menu"
+        aria-hidden={!isOpen || undefined}
+        data-state={isOpen ? 'open' : 'closed'}
+        data-side={placementSide}
+        minWidth="200px"
+        backgroundColor="color-white"
+        borderRadius={8}
+        boxShadow="0px 4px 16px rgba(0, 0, 0, 0.14)"
+        overflow="hidden"
+        style={positionStyles}
+        {...views?.content}
+      >
+        {children}
+      </View>
+    </Presence>
   );
 };
 export const MenubarItem: React.FC<MenubarItemProps> = ({
@@ -316,7 +389,8 @@ export const MenubarItem: React.FC<MenubarItemProps> = ({
   onClick,
   views,
 }) => {
-  const { size } = useMenubarContext();
+  const { size, disableMotion } = useMenubarContext();
+  const { transition } = useComponentMotion(disableMotion);
   const handleClick = () => {
     if (disabled || !onClick) return;
     onClick();
@@ -329,6 +403,7 @@ export const MenubarItem: React.FC<MenubarItemProps> = ({
       display="flex"
       alignItems="center"
       opacity={disabled ? 0.5 : 1}
+      transition={transition('fast')}
       {...MenubarSizes[size]}
       _hover={!disabled ? MenubarItemStates.hover : {}}
       onClick={handleClick}

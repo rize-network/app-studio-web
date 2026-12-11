@@ -2,6 +2,8 @@
 
 exports[`Carousel matches snapshot 1`] = `
 <div
+  aria-label="Carousel"
+  aria-roledescription="carousel"
   className="wh-100 ht-100 pn-relative wh-100 ht-100 ow-hidden"
   onMouseDown={[Function]}
   onMouseEnter={[Function]}
@@ -11,23 +13,41 @@ exports[`Carousel matches snapshot 1`] = `
   onTouchEnd={[Function]}
   onTouchMove={[Function]}
   onTouchStart={[Function]}
-  ref={[Function]}
+  ref={
+    {
+      "current": null,
+    }
+  }
+  role="region"
 >
   <div
-    className="wh-100 ht-100 wh-100 ht-100 pn-relative"
-    ref={[Function]}
+    className="as-tr-6qhm7k wh-100 ht-100 wh-100 ht-100 pn-relative dy-flex fdn-row"
+    data-as-motion=""
+    ref={null}
+    style={
+      {
+        "transform": "translate3d(-0%, 0, 0)",
+      }
+    }
   >
     <div
-      className="wh-100 ht-100 fsk-0 wh-100 ht-100 dy-block"
-      ref={[Function]}
+      aria-roledescription="slide"
+      className="wh-100 ht-100 fsk-0 wh-100 ht-100"
+      data-state="active"
+      ref={null}
+      role="group"
     >
       <div>
         Slide 1
       </div>
     </div>
     <div
-      className="wh-100 ht-100 fsk-0 wh-100 ht-100 dy-none"
-      ref={[Function]}
+      aria-hidden={true}
+      aria-roledescription="slide"
+      className="wh-100 ht-100 fsk-0 wh-100 ht-100"
+      data-state="inactive"
+      ref={null}
+      role="group"
     >
       <div>
         Slide 2
@@ -37,12 +57,14 @@ exports[`Carousel matches snapshot 1`] = `
   <div
     className="pn-absolute tp-50 tm-translateY-50 lt-10px cror-pointer oy-1"
     onClick={[Function]}
-    ref={[Function]}
+    ref={null}
   >
     <button
       aria-label="Previous slide"
-      className="wh-40px ht-40px wh-40px ht-40px brs-50 bcr-var--color-white cr-var--color-gray-800 dy-flex ais-center jct-center cror-pointer bsw-0-2px-5px-rgba0-0-0-0p1 zix-1 tn-background-color-0p3s-ease bcr-var--color-gray-100--hover"
-      ref={[Function]}
+      className="as-interactive-press as-tr-1amlazq wh-40px ht-40px wh-40px ht-40px brs-50 bcr-var--color-white cr-var--color-gray-800 dy-flex ais-center jct-center cror-pointer bsw-0-2px-5px-rgba0-0-0-0p1 zix-1 bcr-var--color-gray-100--hover"
+      data-as-motion=""
+      ref={null}
+      type="button"
     >
       ❮
     </button>
@@ -50,29 +72,35 @@ exports[`Carousel matches snapshot 1`] = `
   <div
     className="pn-absolute tp-50 tm-translateY-50 rt-10px cror-pointer oy-1"
     onClick={[Function]}
-    ref={[Function]}
+    ref={null}
   >
     <button
       aria-label="Next slide"
-      className="wh-40px ht-40px wh-40px ht-40px brs-50 bcr-var--color-white cr-var--color-gray-800 dy-flex ais-center jct-center cror-pointer bsw-0-2px-5px-rgba0-0-0-0p1 zix-1 tn-background-color-0p3s-ease bcr-var--color-gray-100--hover"
-      ref={[Function]}
+      className="as-interactive-press as-tr-1amlazq wh-40px ht-40px wh-40px ht-40px brs-50 bcr-var--color-white cr-var--color-gray-800 dy-flex ais-center jct-center cror-pointer bsw-0-2px-5px-rgba0-0-0-0p1 zix-1 bcr-var--color-gray-100--hover"
+      data-as-motion=""
+      ref={null}
+      type="button"
     >
       ❯
     </button>
   </div>
   <div
     className="pn-absolute lt-0 rt-0 jct-center bm-10px dy-flex fdn-row"
-    ref={[Function]}
+    ref={null}
   >
     <div
-      className="wh-10px ht-10px cror-pointer wh-10px ht-10px brs-50 bcr-var--theme-primary mn-0-4px tn-background-color-0p3s-ease"
+      className="as-tr-1amlazq wh-10px ht-10px cror-pointer wh-10px ht-10px brs-50 bcr-var--theme-primary mn-0-4px"
+      data-as-motion=""
+      data-state="active"
       onClick={[Function]}
-      ref={[Function]}
+      ref={null}
     />
     <div
-      className="wh-10px ht-10px cror-pointer wh-10px ht-10px brs-50 bcr-var--color-gray-300 mn-0-4px tn-background-color-0p3s-ease"
+      className="as-tr-1amlazq wh-10px ht-10px cror-pointer wh-10px ht-10px brs-50 bcr-var--color-gray-300 mn-0-4px"
+      data-as-motion=""
+      data-state="inactive"
       onClick={[Function]}
-      ref={[Function]}
+      ref={null}
     />
   </div>
 </div>

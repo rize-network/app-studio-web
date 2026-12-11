@@ -30,6 +30,8 @@ export interface RadioGroupProps
   isReadOnly?: boolean;
   // Optional styles object to customize the visual appearance of different parts of the RadioGroup.
   views?: RadioGroupStyles;
+  // Disables animations for child Radio controls and error feedback when true.
+  disableMotion?: boolean;
 }
 // Defines properties specifically for the view component of the RadioGroup, extending the base RadioGroupProps.
 export interface RadioGroupViewProps extends RadioGroupProps {

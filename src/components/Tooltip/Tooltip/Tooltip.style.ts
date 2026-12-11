@@ -27,7 +27,6 @@ export const getTooltip = (themeMode: string): Record<Variant, ViewProps> => {
       borderRadius: '8px',
       boxShadow:
         '0px 4px 6px rgba(0, 0, 0, 0.1), 0px 2px 4px rgba(0, 0, 0, 0.06)',
-      transition: 'opacity 0.15s ease',
     },
     light: {
       backgroundColor: 'color-white',
@@ -38,7 +37,6 @@ export const getTooltip = (themeMode: string): Record<Variant, ViewProps> => {
       borderRadius: '8px',
       boxShadow:
         '0px 4px 6px rgba(0, 0, 0, 0.08), 0px 2px 4px rgba(0, 0, 0, 0.04)',
-      transition: 'opacity 0.15s ease',
     },
     dark: {
       backgroundColor: 'color-gray-950',
@@ -46,7 +44,6 @@ export const getTooltip = (themeMode: string): Record<Variant, ViewProps> => {
       borderRadius: '8px',
       boxShadow:
         '0px 4px 6px rgba(0, 0, 0, 0.2), 0px 2px 4px rgba(0, 0, 0, 0.12)',
-      transition: 'opacity 0.15s ease',
     },
   };
 };

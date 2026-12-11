@@ -2,57 +2,85 @@
 
 exports[`ToggleGroup Component > ToggleGroup to match snapshot 1`] = `
 <div
-  className="dy-flex gp-8px fwp-wrap fdn-row"
+  className="dy-flex fdn-row gp-8px fwp-wrap"
   ref={[Function]}
   role="ToggleGroup"
 >
   <div
-    className="pg-8px wh-fit-content cror-pointer brs-8px bcr-transparent cr-var--theme-primary bwh-0px bsee-none bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active tn-background-color-0p2s-ease-color-0p2s-ease dy-flex jct-center ais-center"
-    onClick={[Function]}
-    onMouseEnter={[Function]}
-    onMouseLeave={[Function]}
-    ref={[Function]}
-    role="toggle-B"
+    className="pn-relative dy-inline-flex"
+    ref={null}
   >
-    <span
-      className="fsee-normal tdn-none"
-      ref={[Function]}
-      style={{}}
+    <div
+      className="as-interactive-press as-tr-1amlazq pn-relative pg-8px wh-fit-content cror-pointer brs-8px bcr-transparent cr-var--theme-primary bwh-0px bsee-none bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active zix-1 dy-flex jct-center ais-center"
+      data-as-motion=""
+      data-state="off"
+      onClick={[Function]}
+      onMouseEnter={[Function]}
+      onMouseLeave={[Function]}
+      ref={null}
+      role="toggle-B"
     >
-      B
-    </span>
+      <span
+        className="fsee-normal tdn-none"
+        ref={null}
+        style={{}}
+      >
+        B
+      </span>
+    </div>
   </div>
   <div
-    className="pg-8px wh-fit-content cror-pointer brs-8px bcr-var--color-blue-50 cr-var--theme-primary bwh-1px bsee-solid bcrr-var--color-blue-200 bcr-var--color-gray-50--hover bcr-var--color-gray-100--active tn-background-color-0p2s-ease-color-0p2s-ease dy-flex jct-center ais-center"
-    onClick={[Function]}
-    onMouseEnter={[Function]}
-    onMouseLeave={[Function]}
-    ref={[Function]}
-    role="toggle-C"
+    className="pn-relative dy-inline-flex"
+    ref={null}
   >
-    <span
-      className="fsee-normal tdn-none"
-      ref={[Function]}
-      style={{}}
+    <div
+      aria-hidden="true"
+      className="pn-absolute tp-0px rt-0px bm-0px lt-0px brs-8px bcr-var--color-blue-50 bwh-1px bsee-solid bcrr-var--color-blue-200 pes-none zix-0"
+      data-as-layout-id="toggle-group-indicator-_r_0_"
+      data-toggle-group-indicator=""
+      ref={null}
+    />
+    <div
+      className="as-interactive-press as-tr-1amlazq pn-relative pg-8px wh-fit-content cror-pointer brs-8px bcr-transparent cr-var--theme-primary bwh-1px bsee-solid bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active zix-1 dy-flex jct-center ais-center"
+      data-as-motion=""
+      data-state="on"
+      onClick={[Function]}
+      onMouseEnter={[Function]}
+      onMouseLeave={[Function]}
+      ref={null}
+      role="toggle-C"
     >
-      C
-    </span>
+      <span
+        className="fsee-normal tdn-none"
+        ref={null}
+        style={{}}
+      >
+        C
+      </span>
+    </div>
   </div>
   <div
-    className="pg-8px wh-fit-content cror-not-allowed brs-8px bcr-transparent cr-var--theme-disabled bwh-0px bsee-none bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active tn-background-color-0p2s-ease-color-0p2s-ease dy-flex jct-center ais-center"
-    onClick={[Function]}
-    onMouseEnter={[Function]}
-    onMouseLeave={[Function]}
-    ref={[Function]}
-    role="toggle-D"
+    className="pn-relative dy-inline-flex"
+    ref={null}
   >
-    <span
-      className="fsee-normal tdn-none"
-      ref={[Function]}
-      style={{}}
+    <div
+      className="as-tr-1amlazq pn-relative pg-8px wh-fit-content cror-not-allowed brs-8px bcr-transparent cr-var--theme-disabled bwh-0px bsee-none bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active zix-1 dy-flex jct-center ais-center"
+      data-as-motion=""
+      data-state="off"
+      onClick={[Function]}
+      onMouseEnter={[Function]}
+      onMouseLeave={[Function]}
+      ref={null}
+      role="toggle-D"
     >
-      D
-    </span>
+      <span
+        className="fsee-normal tdn-none"
+        ref={null}
+        style={{}}
+      >
+        D
+      </span>
+    </div>
   </div>
 </div>
 `;

@@ -58,4 +58,6 @@ export interface TitleProps extends ViewProps {
   alternateAnimation?: boolean;
   // Sets the duration (in milliseconds) for the alternate animation effect.
   alternateDuration?: number;
+  // Disables typewriter, slide, keyframe, and alternating text animations when true.
+  disableMotion?: boolean;
 }

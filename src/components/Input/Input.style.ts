@@ -55,8 +55,7 @@ export const InputVariants: Record<Variant, ViewProps> = {
     borderColor: 'color-gray-200',
     backgroundColor: 'transparent',
     color: 'inherit',
-    transition:
-      'border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease',
+    transition: 'fast',
     _hover: {
       borderColor: 'color-gray-300',
     },
@@ -78,8 +77,7 @@ export const InputVariants: Record<Variant, ViewProps> = {
     borderRadius: '8px',
     backgroundColor: 'transparent',
     color: 'inherit',
-    transition:
-      'border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease',
+    transition: 'fast',
     _hover: {
       borderColor: 'color-gray-300',
     },
@@ -98,7 +96,7 @@ export const InputVariants: Record<Variant, ViewProps> = {
     border: 'none',
     style: { backgroundColor: 'transparent' },
     color: 'inherit',
-    transition: 'background-color 0.2s ease',
+    transition: 'fast',
   },
 };
 

@@ -9,7 +9,7 @@ export const IndicatorStyles: Record<IndicatorVariant, ViewProps> = {
     backgroundColor: 'color-gray-300',
     margin: '0 4px',
     cursor: 'pointer',
-    transition: 'background-color 0.3s ease',
+    transition: 'fast',
   },
   line: {
     width: '20px',
@@ -18,7 +18,7 @@ export const IndicatorStyles: Record<IndicatorVariant, ViewProps> = {
     backgroundColor: 'color-gray-300',
     margin: '0 4px',
     cursor: 'pointer',
-    transition: 'background-color 0.3s ease',
+    transition: 'fast',
   },
   number: {
     minWidth: '24px',
@@ -31,7 +31,7 @@ export const IndicatorStyles: Record<IndicatorVariant, ViewProps> = {
     alignItems: 'center',
     justifyContent: 'center',
     fontSize: '12px',
-    transition: 'background-color 0.3s ease',
+    transition: 'fast',
   },
 };
 // Specifies the distinct styles applied to an active (currently selected) carousel indicator, varying by its visual type.
@@ -60,7 +60,7 @@ export const NavigationButtonStyles: ViewProps = {
   cursor: 'pointer',
   boxShadow: '0 2px 5px rgba(0, 0, 0, 0.1)',
   zIndex: 1,
-  transition: 'background-color 0.3s ease',
+  transition: 'fast',
   _hover: {
     backgroundColor: 'color-gray-100',
   },
@@ -78,9 +78,6 @@ export const getDefaultCarouselStyles = (): CarouselStyles => ({
   },
   innerContainer: {
     display: 'flex',
-    transitionProperty: 'transform',
-    transitionDuration: '300ms',
-    transitionTimingFunction: 'ease-in-out',
     height: '100%',
   },
   item: {

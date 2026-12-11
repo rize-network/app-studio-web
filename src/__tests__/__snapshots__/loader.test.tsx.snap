@@ -2,20 +2,28 @@
 
 exports[`Loader with an a size xl where width equals to 30px should match snapshot 1`] = `
 <div
+  aria-live="polite"
   className="gp-10px fdn-row dy-flex jct-center ais-center"
-  ref={[Function]}
+  ref={null}
+  role="status"
 >
   <svg
-    className="wh-30px ht-30px wh-30px ht-30px"
+    aria-hidden="true"
+    className="as-loop-1egdns9 wh-30px ht-30px wh-30px ht-30px"
+    data-as-loop=""
     fill="none"
-    ref={[Function]}
+    ref={
+      {
+        "current": null,
+      }
+    }
     stroke="var(--theme-loading)"
     strokeLinecap="round"
     strokeLinejoin="round"
     strokeWidth="1"
     style={
       {
-        "transform": "rotate(0deg)",
+        "animationPlayState": "paused",
       }
     }
     viewBox="0 0 24 24"
@@ -40,7 +48,7 @@ exports[`Loader with an a size xl where width equals to 30px should match snapsh
   </svg>
   <div
     className="cr-var--theme-loading"
-    ref={[Function]}
+    ref={null}
   >
     Delete
   </div>
@@ -49,20 +57,28 @@ exports[`Loader with an a size xl where width equals to 30px should match snapsh
 
 exports[`Loader with loader color equals to theme-primary should match snapshot 1`] = `
 <div
+  aria-live="polite"
   className="gp-10px fdn-row dy-flex jct-center ais-center"
-  ref={[Function]}
+  ref={null}
+  role="status"
 >
   <svg
-    className="wh-22px ht-22px wh-22px ht-22px"
+    aria-hidden="true"
+    className="as-loop-1egdns9 wh-22px ht-22px wh-22px ht-22px"
+    data-as-loop=""
     fill="none"
-    ref={[Function]}
+    ref={
+      {
+        "current": null,
+      }
+    }
     stroke="var(--theme-primary)"
     strokeLinecap="round"
     strokeLinejoin="round"
     strokeWidth="1"
     style={
       {
-        "transform": "rotate(0deg)",
+        "animationPlayState": "paused",
       }
     }
     viewBox="0 0 24 24"
@@ -87,7 +103,7 @@ exports[`Loader with loader color equals to theme-primary should match snapshot 
   </svg>
   <div
     className="cr-var--theme-loading"
-    ref={[Function]}
+    ref={null}
   >
     Loader
   </div>
@@ -96,20 +112,28 @@ exports[`Loader with loader color equals to theme-primary should match snapshot 
 
 exports[`Loader with text color equals to theme-primary(rgba(249, 115, 22, 1)) should match snapshot 1`] = `
 <div
+  aria-live="polite"
   className="gp-10px fdn-row dy-flex jct-center ais-center"
-  ref={[Function]}
+  ref={null}
+  role="status"
 >
   <svg
-    className="wh-22px ht-22px wh-22px ht-22px"
+    aria-hidden="true"
+    className="as-loop-1egdns9 wh-22px ht-22px wh-22px ht-22px"
+    data-as-loop=""
     fill="none"
-    ref={[Function]}
+    ref={
+      {
+        "current": null,
+      }
+    }
     stroke="var(--theme-loading)"
     strokeLinecap="round"
     strokeLinejoin="round"
     strokeWidth="1"
     style={
       {
-        "transform": "rotate(0deg)",
+        "animationPlayState": "paused",
       }
     }
     viewBox="0 0 24 24"
@@ -134,7 +158,7 @@ exports[`Loader with text color equals to theme-primary(rgba(249, 115, 22, 1)) s
   </svg>
   <div
     className="cr-var--theme-primary"
-    ref={[Function]}
+    ref={null}
   >
     Loader
   </div>
@@ -143,20 +167,28 @@ exports[`Loader with text color equals to theme-primary(rgba(249, 115, 22, 1)) s
 
 exports[`Loader with text position bottom should match snapshot 1`] = `
 <div
+  aria-live="polite"
   className="gp-10px fdn-column dy-flex jct-center ais-center"
-  ref={[Function]}
+  ref={null}
+  role="status"
 >
   <svg
-    className="wh-22px ht-22px wh-22px ht-22px"
+    aria-hidden="true"
+    className="as-loop-1egdns9 wh-22px ht-22px wh-22px ht-22px"
+    data-as-loop=""
     fill="none"
-    ref={[Function]}
+    ref={
+      {
+        "current": null,
+      }
+    }
     stroke="var(--theme-loading)"
     strokeLinecap="round"
     strokeLinejoin="round"
     strokeWidth="1"
     style={
       {
-        "transform": "rotate(0deg)",
+        "animationPlayState": "paused",
       }
     }
     viewBox="0 0 24 24"
@@ -181,7 +213,7 @@ exports[`Loader with text position bottom should match snapshot 1`] = `
   </svg>
   <div
     className="cr-var--theme-loading"
-    ref={[Function]}
+    ref={null}
   >
     Loader
   </div>

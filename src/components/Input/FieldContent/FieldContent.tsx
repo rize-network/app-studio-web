@@ -81,7 +81,7 @@ export const FieldContent: React.FC<ContentProps> = ({
       cursor={isDisabled ? 'not-allowed' : isReadOnly ? 'auto' : 'text'}
       opacity={isDisabled ? 0.7 : 1}
       _focusWithin={{ outline: '2px solid theme-primary', outlineOffset: 2 }}
-      transition="border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease"
+      transition="fast"
       // Sizing belongs to the shell, not to each field: without it every field
       // rendered at roughly `md` height whatever size was asked for. Placed
       // before `views`/`props` so a caller can still override.

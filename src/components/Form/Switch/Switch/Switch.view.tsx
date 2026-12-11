@@ -6,11 +6,8 @@
  */
 
 import React from 'react';
-import { Input } from 'app-studio';
+import { Input, View, Text, Vertical } from 'app-studio';
 import { Label } from '../../../Form/Label/Label';
-import { View } from 'app-studio';
-import { Text } from 'app-studio';
-import { Vertical } from 'app-studio';
 import { SwitchViewProps } from './Switch.props';
 import {
   KnobSizes,
@@ -21,7 +18,19 @@ import {
   ColorSchemes,
   TransitionStyles,
 } from './Switch.style';
+import { useComponentMotion } from '../../../../design-system/motion';
+
 const SwitchContent = (props: any) => <Input type="checkbox" {...props} />;
+
+const parsePx = (value: unknown, fallback: number): number => {
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value === 'string') {
+    const parsed = parseFloat(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return fallback;
+};
+
 const SwitchView: React.FC<SwitchViewProps> = ({
   id,
   name,
@@ -43,24 +52,35 @@ const SwitchView: React.FC<SwitchViewProps> = ({
   setIsHovered = () => {},
   helperText,
   description,
+  disableMotion = false,
   views = { slider: {}, circle: {}, label: {} },
   ...props
 }) => {
   const generatedId = React.useId();
   const switchId = id ?? generatedId;
   const [isFocused, setIsFocused] = React.useState(false);
+  const [isPressed, setIsPressed] = React.useState(false);
+  const { reduced, transition } = useComponentMotion(disableMotion);
   const checked = typeof isChecked === 'boolean' ? isChecked : value;
   const hasContent = Boolean(activeChild || inActiveChild);
   const sliderDimensions = hasContent
     ? ContentSliderSizes[size]
     : SliderSizes[size];
-  const knobOffset = `${SliderPadding[size].paddingHorizontal}px`;
-  const contentSpace = `${SliderPadding[size].paddingHorizontal + 2}px`;
-  const contentInset = `calc(${KnobSizes[size].width} + ${SliderPadding[size].paddingHorizontal}px + 4px)`;
+  const padX = SliderPadding[size].paddingHorizontal;
+  const knobOffset = `${padX}px`;
+  const trackWidthPx = parsePx(
+    views.slider?.width ?? sliderDimensions.width,
+    48
+  );
+  const knobWidthPx = parsePx(views.circle?.width ?? KnobSizes[size].width, 14);
+  const knobTravelPx = Math.max(0, trackWidthPx - knobWidthPx - padX * 2);
+  const contentSpace = `${padX + 2}px`;
+  const contentInset = `calc(${KnobSizes[size].width} + ${padX}px + 4px)`;
   const contentFontSize = ContentFontSizes[size];
+  const canInteract = !isDisabled && !isReadOnly;
 
   const handleToggle = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (!isReadOnly && !isDisabled) {
+    if (canInteract) {
       const newValue = event.target.checked;
       setValue(newValue);
       setOn(newValue);
@@ -68,7 +88,14 @@ const SwitchView: React.FC<SwitchViewProps> = ({
     }
   };
   const handleMouseEnter = () => setIsHovered(true);
-  const handleMouseLeave = () => setIsHovered(false);
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    setIsPressed(false);
+  };
+  const handlePointerDown = () => {
+    if (canInteract && !reduced) setIsPressed(true);
+  };
+  const handlePointerUp = () => setIsPressed(false);
   const handleFocus = (event: React.FocusEvent<HTMLInputElement>) => {
     let visible = true;
     try {
@@ -80,6 +107,13 @@ const SwitchView: React.FC<SwitchViewProps> = ({
   };
   const handleBlur = () => setIsFocused(false);
   const descriptionId = `${switchId}-description`;
+
+  const knobScaleX = isPressed && !reduced ? 1.12 : 1;
+  const knobScale = isHovered && canInteract && !reduced ? 1.04 : 1;
+  const knobTransform = `translate3d(${
+    checked ? knobTravelPx : 0
+  }px, -50%, 0) scaleX(${knobScaleX}) scale(${knobScale})`;
+
   /**
    * Styles for the switch component
    */
@@ -92,14 +126,12 @@ const SwitchView: React.FC<SwitchViewProps> = ({
       width: 'fit-content',
       alignItems: 'center',
 
-      // Typography properties
-
       // State properties
       cursor: isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer',
       opacity: isDisabled ? 0.6 : 1,
 
       // Animation
-      transition: 'all 0.2s ease-in-out',
+      transition: transition('fast'),
 
       // Apply custom styles
       ...views.label,
@@ -112,6 +144,9 @@ const SwitchView: React.FC<SwitchViewProps> = ({
       htmlFor={switchId}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
       {...switchStyle.container}
     >
       {/* Label on the left side */}
@@ -119,7 +154,7 @@ const SwitchView: React.FC<SwitchViewProps> = ({
         <Text
           fontWeight="500" // Medium weight for better readability
           color={isDisabled ? 'color-gray-400' : 'inherit'}
-          transition="color 0.2s ease, opacity 0.2s ease"
+          transition={transition('fast')}
         >
           {label}
         </Text>
@@ -133,6 +168,7 @@ const SwitchView: React.FC<SwitchViewProps> = ({
         justifyContent="center"
         position="relative"
         marginBottom={4} // 1 × 4px grid
+        data-state={checked ? 'checked' : 'unchecked'}
         // Visual properties
         borderRadius="9999px" // Full rounded for pill shape
         backgroundColor={
@@ -152,9 +188,9 @@ const SwitchView: React.FC<SwitchViewProps> = ({
             : 1
         }
         // State properties
-        cursor="pointer"
+        cursor={isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer'}
         // Animation
-        {...TransitionStyles.slider}
+        transition={reduced ? false : TransitionStyles.slider.transition}
         // Apply styles
         {...shadow}
         {...SliderPadding[size]}
@@ -194,7 +230,7 @@ const SwitchView: React.FC<SwitchViewProps> = ({
           <View
             marginLeft={contentSpace}
             marginRight={contentInset}
-            transition="all 0.2s ease-in-out"
+            transition={transition('fast')}
             display="flex"
             alignItems="center"
             justifyContent="center"
@@ -209,23 +245,21 @@ const SwitchView: React.FC<SwitchViewProps> = ({
           </View>
         )}
 
-        {/* Knob */}
+        {/* Knob — GPU translate3d glide with subtle spring overshoot + tap stretch */}
         <View
+          data-switch-thumb=""
+          data-state={checked ? 'checked' : 'unchecked'}
           position="absolute"
           top="50%"
-          left={checked ? undefined : knobOffset}
-          right={checked ? knobOffset : undefined}
+          left={knobOffset}
           borderRadius="50%"
           backgroundColor={ColorSchemes.default.knob}
-          boxShadow={
-            isHovered
-              ? '0 4px 10px rgba(15, 23, 42, 0.18)'
-              : '0 1px 3px rgba(15, 23, 42, 0.18)'
-          }
-          transform={`translateY(-50%) ${
-            isHovered ? 'scale(1.05)' : 'scale(1)'
-          }`}
-          {...TransitionStyles.knob}
+          boxShadow="0 1px 3px rgba(15, 23, 42, 0.2)"
+          transition={reduced ? false : TransitionStyles.knob.transition}
+          style={{
+            transform: knobTransform,
+            transformOrigin: checked ? 'right center' : 'left center',
+          }}
           zIndex={1} // Ensure knob is above content
           {...KnobSizes[size]}
           {...views['circle']}
@@ -236,7 +270,7 @@ const SwitchView: React.FC<SwitchViewProps> = ({
           <View
             marginLeft={contentInset}
             marginRight={contentSpace}
-            transition="all 0.2s ease-in-out"
+            transition={transition('fast')}
             display="flex"
             alignItems="center"
             justifyContent="center"
@@ -257,7 +291,7 @@ const SwitchView: React.FC<SwitchViewProps> = ({
         <Text
           fontWeight="500" // Medium weight for better readability
           color={isDisabled ? 'color-gray-400' : 'inherit'}
-          transition="all 0.2s ease-in-out"
+          transition={transition('fast')}
         >
           {label}
         </Text>

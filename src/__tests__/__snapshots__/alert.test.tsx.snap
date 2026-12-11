@@ -2,17 +2,19 @@
 
 exports[`Alert with error variant matches snapshot 1`] = `
 <div
-  className="gp-12px pg-12px-16px fwp-nowrap ais-flex-start brs-8px bwh-1px bsee-solid bcrr-var--color-red-200 bcr-var--color-red-50 bsw-0-1px-2px-rgba239-68-68-0p05 tn-background-color-0p2s-ease-border-color-0p2s-ease-box-shadow-0p2s-ease dy-flex fdn-row"
-  ref={[Function]}
+  className="as-tr-1amlazq as-enter-1g5bbck gp-12px pg-12px-16px fwp-nowrap ais-flex-start brs-8px bwh-1px bsee-solid bcrr-var--color-red-200 bcr-var--color-red-50 bsw-0-1px-2px-rgba239-68-68-0p05 dy-flex fdn-row"
+  data-as-motion=""
+  ref={null}
   role="alert"
 >
   <div
-    className="asf-flex-start mtp-2px cr-var--color-red-600"
-    ref={[Function]}
+    className="as-enter-d86wih asf-flex-start mtp-2px cr-var--color-red-600"
+    data-as-motion=""
+    ref={null}
   >
     <div
-      className="wh-20px ht-20px wht-20 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
-      ref={[Function]}
+      className="wh-20px ht-20px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
+      ref={null}
     >
       <svg
         aria-hidden="true"
@@ -50,18 +52,18 @@ exports[`Alert with error variant matches snapshot 1`] = `
   </div>
   <div
     className="gp-4px dy-flex fdn-column"
-    ref={[Function]}
+    ref={null}
   >
     <span
       className="fsee-normal tdn-none fse-14px fwt-600 lht-20px cr-var--color-red-700"
-      ref={[Function]}
+      ref={null}
       style={{}}
     >
       Error
     </span>
     <span
       className="fsee-normal tdn-none fse-12px fwt-400 lht-16px cr-var--color-red-700"
-      ref={[Function]}
+      ref={null}
       style={{}}
     >
       This is an error
@@ -72,17 +74,19 @@ exports[`Alert with error variant matches snapshot 1`] = `
 
 exports[`Alert with info variant matches snapshot 1`] = `
 <div
-  className="gp-12px pg-12px-16px fwp-nowrap ais-flex-start brs-8px bwh-1px bsee-solid bcrr-var--color-blue-200 bcr-var--color-blue-50 bsw-0-1px-2px-rgba59-130-246-0p05 tn-background-color-0p2s-ease-border-color-0p2s-ease-box-shadow-0p2s-ease dy-flex fdn-row"
-  ref={[Function]}
+  className="as-tr-1amlazq as-enter-1g5bbck gp-12px pg-12px-16px fwp-nowrap ais-flex-start brs-8px bwh-1px bsee-solid bcrr-var--color-blue-200 bcr-var--color-blue-50 bsw-0-1px-2px-rgba59-130-246-0p05 dy-flex fdn-row"
+  data-as-motion=""
+  ref={null}
   role="status"
 >
   <div
-    className="asf-flex-start mtp-2px cr-var--color-blue-600"
-    ref={[Function]}
+    className="as-enter-d86wih asf-flex-start mtp-2px cr-var--color-blue-600"
+    data-as-motion=""
+    ref={null}
   >
     <div
-      className="wh-20px ht-20px wht-20 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
-      ref={[Function]}
+      className="wh-20px ht-20px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
+      ref={null}
     >
       <svg
         aria-hidden="true"
@@ -114,18 +118,18 @@ exports[`Alert with info variant matches snapshot 1`] = `
   </div>
   <div
     className="gp-4px dy-flex fdn-column"
-    ref={[Function]}
+    ref={null}
   >
     <span
       className="fsee-normal tdn-none fse-14px fwt-600 lht-20px cr-var--color-blue-700"
-      ref={[Function]}
+      ref={null}
       style={{}}
     >
       Info
     </span>
     <span
       className="fsee-normal tdn-none fse-12px fwt-400 lht-16px cr-var--color-blue-700"
-      ref={[Function]}
+      ref={null}
       style={{}}
     >
       This is info
@@ -136,17 +140,19 @@ exports[`Alert with info variant matches snapshot 1`] = `
 
 exports[`Alert with success variant matches snapshot 1`] = `
 <div
-  className="gp-12px pg-12px-16px fwp-nowrap ais-flex-start brs-8px bwh-1px bsee-solid bcrr-var--color-green-200 bcr-var--color-green-50 bsw-0-1px-2px-rgba34-197-94-0p05 tn-background-color-0p2s-ease-border-color-0p2s-ease-box-shadow-0p2s-ease dy-flex fdn-row"
-  ref={[Function]}
+  className="as-tr-1amlazq as-enter-1g5bbck gp-12px pg-12px-16px fwp-nowrap ais-flex-start brs-8px bwh-1px bsee-solid bcrr-var--color-green-200 bcr-var--color-green-50 bsw-0-1px-2px-rgba34-197-94-0p05 dy-flex fdn-row"
+  data-as-motion=""
+  ref={null}
   role="status"
 >
   <div
-    className="asf-flex-start mtp-2px cr-var--color-green-600"
-    ref={[Function]}
+    className="as-enter-d86wih asf-flex-start mtp-2px cr-var--color-green-600"
+    data-as-motion=""
+    ref={null}
   >
     <div
-      className="wh-20px ht-20px wht-20 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
-      ref={[Function]}
+      className="wh-20px ht-20px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
+      ref={null}
     >
       <svg
         aria-hidden="true"
@@ -175,18 +181,18 @@ exports[`Alert with success variant matches snapshot 1`] = `
   </div>
   <div
     className="gp-4px dy-flex fdn-column"
-    ref={[Function]}
+    ref={null}
   >
     <span
       className="fsee-normal tdn-none fse-14px fwt-600 lht-20px cr-var--color-green-700"
-      ref={[Function]}
+      ref={null}
       style={{}}
     >
       Success
     </span>
     <span
       className="fsee-normal tdn-none fse-12px fwt-400 lht-16px cr-var--color-green-700"
-      ref={[Function]}
+      ref={null}
       style={{}}
     >
       This is success
@@ -197,17 +203,19 @@ exports[`Alert with success variant matches snapshot 1`] = `
 
 exports[`Alert with warning variant matches snapshot 1`] = `
 <div
-  className="gp-12px pg-12px-16px fwp-nowrap ais-flex-start brs-8px bwh-1px bsee-solid bcrr-var--color-orange-200 bcr-var--color-orange-50 bsw-0-1px-2px-rgba249-115-22-0p05 tn-background-color-0p2s-ease-border-color-0p2s-ease-box-shadow-0p2s-ease dy-flex fdn-row"
-  ref={[Function]}
+  className="as-tr-1amlazq as-enter-1g5bbck gp-12px pg-12px-16px fwp-nowrap ais-flex-start brs-8px bwh-1px bsee-solid bcrr-var--color-orange-200 bcr-var--color-orange-50 bsw-0-1px-2px-rgba249-115-22-0p05 dy-flex fdn-row"
+  data-as-motion=""
+  ref={null}
   role="alert"
 >
   <div
-    className="asf-flex-start mtp-2px cr-var--color-orange-600"
-    ref={[Function]}
+    className="as-enter-d86wih asf-flex-start mtp-2px cr-var--color-orange-600"
+    data-as-motion=""
+    ref={null}
   >
     <div
-      className="wh-20px ht-20px wht-20 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
-      ref={[Function]}
+      className="wh-20px ht-20px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
+      ref={null}
     >
       <svg
         aria-hidden="true"
@@ -237,18 +245,18 @@ exports[`Alert with warning variant matches snapshot 1`] = `
   </div>
   <div
     className="gp-4px dy-flex fdn-column"
-    ref={[Function]}
+    ref={null}
   >
     <span
       className="fsee-normal tdn-none fse-14px fwt-600 lht-20px cr-var--color-orange-700"
-      ref={[Function]}
+      ref={null}
       style={{}}
     >
       Warning
     </span>
     <span
       className="fsee-normal tdn-none fse-12px fwt-400 lht-16px cr-var--color-orange-700"
-      ref={[Function]}
+      ref={null}
       style={{}}
     >
       This is a warning

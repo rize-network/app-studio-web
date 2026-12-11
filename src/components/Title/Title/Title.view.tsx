@@ -10,6 +10,7 @@ import {
 } from './Title.style';
 import TypewriterEffect from './TypewriterEffect';
 import SlideEffect from './SlideEffect';
+import { MotionScope, useComponentMotion } from 'src/design-system/motion';
 // Defines a utility function to escape special characters in a string, ensuring it can be safely used within a regular expression without unintended behavior.
 function escapeRegExp(string: string): string {
   // Replaces all special regex characters (e.g., '.', '*', '+', '?') with their escaped versions using a global regular expression.
@@ -59,11 +60,13 @@ const TitleView: React.FC<TitleProps> = ({
   alternateHighlightText: _alternateHighlightText,
   alternateAnimation: _alternateAnimation,
   alternateDuration: _alternateDuration,
+  disableMotion = false,
   _isInView,
   ...props
 }) => {
   // Initializes `useInView` hook to detect whether the `Element` component is currently visible in the viewport, providing a `ref` for observation and an `inView` boolean state.
   const { ref, inView } = useInView();
+  const { reduced, active: motionActive } = useComponentMotion(disableMotion);
   // Destructures various state variables from the `useTitleState` hook, managing the dynamic text, active highlight targets, and animation flags (typewriter, slide effects) based on props and internal logic.
   const {
     finalDisplayedText,
@@ -73,6 +76,7 @@ const TitleView: React.FC<TitleProps> = ({
     highlightSlideDuration: stateHighlightSlideDuration,
     highlightSlideStagger: stateHighlightSlideStagger,
     highlightSlideSequential: stateHighlightSlideSequential,
+    useTextRollerForAlternate,
   } = useTitleState({
     children,
     highlightText,
@@ -86,6 +90,7 @@ const TitleView: React.FC<TitleProps> = ({
     alternateHighlightText: _alternateHighlightText,
     alternateAnimation: _alternateAnimation,
     alternateDuration: _alternateDuration,
+    disableMotion,
     ...props,
   });
   // Determines the appropriate font size for the title by mapping the `size` prop (e.g., 'lg', 'xl') to predefined values from `TitleSizes`.
@@ -108,8 +113,12 @@ const TitleView: React.FC<TitleProps> = ({
   ): KeyframesConfig | undefined =>
     config ? { ...config, iterations: loopControl } : config;
 
-  const controlledKeyframes = applyAnimationLoop(keyframes, animationLoop);
-  const controlledHighlightKeyframes = Array.isArray(highlightKeyframes)
+  const controlledKeyframes = reduced
+    ? undefined
+    : applyAnimationLoop(keyframes, animationLoop);
+  const controlledHighlightKeyframes = reduced
+    ? undefined
+    : Array.isArray(highlightKeyframes)
     ? highlightKeyframes.map((config) =>
         applyAnimationLoop(config, highlightAnimationLoop)
       )
@@ -137,7 +146,7 @@ const TitleView: React.FC<TitleProps> = ({
   // Aggregates all properties for the main container `Element`, including the `ref` for `useInView`, animation controls, semantic HTML tag (`as`), font sizing, responsive typography, and base text styles.
   const containerProps = {
     ref,
-    keyframes: inView ? controlledKeyframes : undefined,
+    keyframes: inView && !reduced ? controlledKeyframes : undefined,
     as: `h${level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6',
     fontSize,
     ...(centered ? { textAlign: 'center' as const } : {}),
@@ -146,33 +155,47 @@ const TitleView: React.FC<TitleProps> = ({
   };
   // A function that conditionally renders the content with a specific highlight effect (Typewriter or Slide) if active, or falls back to regular rendering with line breaks.
   const renderHighlightedContent = (content: string) => {
-    // If the component is not in view and either typewriter or slide animation is enabled for highlight, it renders the content with zero opacity to prevent premature animation visibility.
-    if (!inView && (highlightTypewriter || highlightSlide)) {
+    // Under reduced motion, never hide text at opacity 0 — render final content immediately.
+    if (!inView && !reduced && (highlightTypewriter || highlightSlide)) {
       return <span style={{ opacity: 0 }}>{content}</span>;
     }
-    // Renders the content using the `TypewriterEffect` component, passing the text, calculated typing speed, cursor color, and highlight-specific props.
+    // Renders the content using the `TypewriterEffect` component backed by `app-studio`'s `<Typewriter>`.
     if (highlightTypewriter) {
+      const { loop: _highlightLoop, ...typewriterHighlightProps } =
+        highlightProps;
       return (
         <TypewriterEffect
           text={content}
           typingSpeed={Math.max(
             30,
-            highlightTypewriterDuration / (content.length * 10)
+            highlightTypewriterDuration / Math.max(1, content.length * 10)
           )}
           cursorColor="currentColor"
-          {...highlightProps}
+          reserveSpace={true}
+          active={inView && motionActive}
+          disableMotion={disableMotion}
+          {...typewriterHighlightProps}
         />
       );
     }
-    // Renders the content using the `SlideEffect` component, configured with text, duration, stagger, sequential behavior, animation direction, font size, and highlight-specific word properties.
+    // Renders the content using the `SlideEffect` component backed by `app-studio`'s `<TextRoller>` / GPU transitions.
     if (highlightSlide) {
       return (
         <SlideEffect
           text={content}
+          items={
+            useTextRollerForAlternate && _alternateHighlightText
+              ? _alternateHighlightText
+              : undefined
+          }
+          interval={_alternateDuration ?? 3000}
           duration={stateHighlightSlideDuration}
           stagger={stateHighlightSlideStagger}
           sequential={stateHighlightSlideSequential}
           direction="up"
+          fitWidth={true}
+          active={inView && motionActive}
+          disableMotion={disableMotion}
           wordProps={highlightProps}
         />
       );
@@ -210,57 +233,69 @@ const TitleView: React.FC<TitleProps> = ({
     // After the loop, if any text remains after the last match, it is added as a final plain text segment to the `parts` array.
     if (lastIndex < text.length) parts.push(text.substring(lastIndex));
     return (
-      <Element {...containerProps} {...views?.container} {...props}>
-        {parts.map((part, idx) =>
-          typeof part === 'string' ? (
-            <DefaultText
-              key={`text-${idx}`}
-              as="span"
-              display="inline"
-              {...views?.text}
-            >
-              {renderWithLineBreaks(part)}
-            </DefaultText>
-          ) : (
-            <DefaultText
-              key={`highlight-${idx}`}
-              as="span"
-              display="inline"
-              keyframes={inView ? getHighlightKeyframes(part.text) : undefined}
-              {...(!highlightSlide ? highlightProps : {})}
-              {...views?.highlight}
-            >
-              {renderHighlightedContent(part.text)}
-            </DefaultText>
-          )
-        )}
-      </Element>
+      <MotionScope disableMotion={disableMotion}>
+        <Element {...containerProps} {...views?.container} {...props}>
+          {parts.map((part, idx) =>
+            typeof part === 'string' ? (
+              <DefaultText
+                key={`text-${idx}`}
+                as="span"
+                display="inline"
+                {...views?.text}
+              >
+                {renderWithLineBreaks(part)}
+              </DefaultText>
+            ) : (
+              <DefaultText
+                key={`highlight-${idx}`}
+                as="span"
+                display="inline"
+                keyframes={
+                  inView && !reduced
+                    ? getHighlightKeyframes(part.text)
+                    : undefined
+                }
+                {...(!highlightSlide ? highlightProps : {})}
+                {...views?.highlight}
+              >
+                {renderHighlightedContent(part.text)}
+              </DefaultText>
+            )
+          )}
+        </Element>
+      </MotionScope>
     );
   }
   if (highlightStyle && !activeHighlightTarget) {
     return (
-      <Element {...containerProps} {...props} {...views?.container}>
-        <DefaultText
-          as="span"
-          display="inline"
-          keyframes={inView ? getHighlightKeyframes(text) : undefined}
-          {...(!highlightSlide ? highlightProps : {})}
-          {...views?.highlight}
-        >
-          {renderHighlightedContent(text)}
-        </DefaultText>
-      </Element>
+      <MotionScope disableMotion={disableMotion}>
+        <Element {...containerProps} {...props} {...views?.container}>
+          <DefaultText
+            as="span"
+            display="inline"
+            keyframes={
+              inView && !reduced ? getHighlightKeyframes(text) : undefined
+            }
+            {...(!highlightSlide ? highlightProps : {})}
+            {...views?.highlight}
+          >
+            {renderHighlightedContent(text)}
+          </DefaultText>
+        </Element>
+      </MotionScope>
     );
   }
   return (
-    <DefaultText
-      {...containerProps}
-      {...props}
-      {...views?.container}
-      {...views?.text}
-    >
-      {renderWithLineBreaks(text)}
-    </DefaultText>
+    <MotionScope disableMotion={disableMotion}>
+      <DefaultText
+        {...containerProps}
+        {...props}
+        {...views?.container}
+        {...views?.text}
+      >
+        {renderWithLineBreaks(text)}
+      </DefaultText>
+    </MotionScope>
   );
 };
 export default TitleView;

@@ -16,6 +16,8 @@ export interface DrawerProps extends ViewProps {
   isClosePrevented?: boolean;
   // The content to be rendered inside the drawer.
   children?: React.ReactNode;
+  /** Disable enter/exit slide and fade animations. */
+  disableMotion?: boolean;
 }
 export interface DrawerLayoutProps extends ViewProps {
   // A map of drawer components, keyed by their names, to be managed by the layout.
@@ -50,6 +52,8 @@ export interface DrawerOverlayProps extends ViewProps {
   blur?: number;
   // Content to be rendered within the overlay (if any).
   children?: React.ReactNode;
+  /** Disable enter/exit fade animations for this overlay. */
+  disableMotion?: boolean;
 }
 export interface DrawerContainerProps extends ViewProps {
   // Defines the position where the drawer container will appear.
@@ -60,6 +64,8 @@ export interface DrawerContainerProps extends ViewProps {
   isOpen?: boolean;
   // The content to be rendered inside the drawer container.
   children?: React.ReactNode;
+  /** Disable enter/exit slide animations for this container. */
+  disableMotion?: boolean;
 }
 export interface DrawerHeaderProps extends ViewProps {
   // Callback function to trigger closing the drawer from within the header.

@@ -2,15 +2,33 @@
 
 exports[`Switch to match snapshot 1`] = `
 <label
-  className="wh-fit-content ht-fit-content wh-fit-content fse-sm fsee-normal fwt-400 tdn-none gp-12px dy-flex ht-fit-content ais-center cror-default oy-1 tn-all-0p2s-ease-in-out"
+  className="wh-fit-content ht-fit-content wh-fit-content fse-sm fsee-normal fwt-400 tdn-none gp-12px dy-flex ht-fit-content ais-center cror-default"
+  data-as-motion=""
   htmlFor="_r_0_"
   onMouseEnter={[Function]}
   onMouseLeave={[Function]}
-  ref={[Function]}
+  onPointerCancel={[Function]}
+  onPointerDown={[Function]}
+  onPointerUp={[Function]}
+  ref={null}
+  style={
+    {
+      "opacity": 1,
+      "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+    }
+  }
 >
   <div
-    className="plt-5px prt-5px ptp-5px pbm-5px dy-flex ais-center jct-center pn-relative mbm-4px brs-9999px bcr-red oy-1 cror-pointer tn-all-0p2s-ease-in-out bsw-rgb249-115-22-0px-4px-14px-0px pvl-5 phl-5 ht-36px wh-72px"
-    ref={[Function]}
+    className="plt-5px prt-5px ptp-5px pbm-5px dy-flex ais-center jct-center pn-relative mbm-4px brs-9999px bcr-red cror-default bsw-rgb249-115-22-0px-4px-14px-0px ht-36px wh-72px"
+    data-as-motion=""
+    data-state="unchecked"
+    ref={null}
+    style={
+      {
+        "opacity": 1,
+        "transition": "background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+      }
+    }
   >
     <input
       aria-checked={false}
@@ -23,13 +41,22 @@ exports[`Switch to match snapshot 1`] = `
       onChange={[Function]}
       onFocus={[Function]}
       readOnly={true}
-      ref={[Function]}
+      ref={null}
       role="switch"
       type="checkbox"
     />
     <div
-      className="wh-26px ht-26px pn-absolute tp-50 lt-5px brs-50 bcr-blue bsw-0-1px-3px-rgba15-23-42-0p18 tm-translateY-50-scale1 tn-all-0p2s-ease-in-out zix-1 ht-26px wh-26px"
-      ref={[Function]}
+      className="as-tr-aljnph wh-26px ht-26px pn-absolute tp-50 lt-5px brs-50 bcr-blue bsw-0-1px-3px-rgba15-23-42-0p2 zix-1 ht-26px wh-26px"
+      data-as-motion=""
+      data-state="unchecked"
+      data-switch-thumb=""
+      ref={null}
+      style={
+        {
+          "transform": "translate3d(0px, -50%, 0) scaleX(1) scale(1)",
+          "transformOrigin": "left center",
+        }
+      }
     />
   </div>
 </label>

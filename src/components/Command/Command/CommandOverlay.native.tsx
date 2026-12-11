@@ -8,11 +8,19 @@ import { ActionSheet } from '../../ActionSheet/ActionSheet';
  * palette is open, so the sheet is always visible; `onClose` dismisses it.
  */
 export const CommandOverlay: React.FC<{
+  open?: boolean;
+  disableMotion?: boolean;
   onClose?: () => void;
   children: React.ReactNode;
   [key: string]: any;
-}> = ({ onClose, children }) => (
-  <ActionSheet isOpen onClose={onClose} showHandle maxHeight="80%">
+}> = ({ open = true, disableMotion, onClose, children }) => (
+  <ActionSheet
+    isOpen={open}
+    disableMotion={disableMotion}
+    onClose={onClose}
+    showHandle
+    maxHeight="80%"
+  >
     {children}
   </ActionSheet>
 );

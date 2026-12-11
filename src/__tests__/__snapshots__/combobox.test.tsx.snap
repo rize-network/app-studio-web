@@ -4,11 +4,11 @@ exports[`Checkbox to match snapshot 1`] = `
 <div
   className="fwp-nowrap gp-15px ais-center wh-100 dy-flex fdn-row"
   id="combo"
-  ref={[Function]}
+  ref={null}
 >
   <div
     className="pn-relative wh-100"
-    ref={[Function]}
+    ref={null}
   >
     <div
       aria-expanded={false}
@@ -29,18 +29,25 @@ exports[`Checkbox to match snapshot 1`] = `
       tabIndex={0}
     >
       <div
-        className="gp-8px wh-100 bsgg-border-box dy-flex fwp-nowrap ais-center jct-flex-start bsee-solid bcrr-var--color-gray-200 bcr-transparent fse-14px cror-pointer oy-1 oe-2px-solid-var--theme-primary--focus-within oot-2px--focus-within tn-border-color-0p2s-ease-box-shadow-0p2s-ease-background-color-0p2s-ease mht-40px ptp-9px pbm-9px plt-12px prt-12px brs-8px bwh-1px cr-inherit bcrr-var--color-gray-300--hover bcrr-var--theme-primary--focus oe-none--focus bsw-0-0-0-3px-var--theme-primary--focus bcrr-var--theme-primary--focus-visible oe-none--focus-visible bsw-0-0-0-3px-var--theme-primary--focus-visible fdn-row"
+        className="gp-8px wh-100 bsgg-border-box dy-flex fwp-nowrap ais-center jct-flex-start bsee-solid bcrr-var--color-gray-200 bcr-transparent fse-14px cror-pointer oe-2px-solid-var--theme-primary--focus-within oot-2px--focus-within mht-40px ptp-9px pbm-9px plt-12px prt-12px brs-8px bwh-1px cr-inherit bcrr-var--color-gray-300--hover bcrr-var--theme-primary--focus oe-none--focus bsw-0-0-0-3px-var--theme-primary--focus bcrr-var--theme-primary--focus-visible oe-none--focus-visible bsw-0-0-0-3px-var--theme-primary--focus-visible fdn-row"
+        data-as-motion=""
         onMouseEnter={[Function]}
         onMouseLeave={[Function]}
-        ref={[Function]}
+        ref={null}
+        style={
+          {
+            "opacity": 1,
+            "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+          }
+        }
       >
         <div
           className="gp-10px ais-center fx-1 mwh-0px fwp-nowrap dy-flex fdn-row"
-          ref={[Function]}
+          ref={null}
         >
           <span
             className="fsee-normal tdn-none fwt-500 fgw-1 cr-var--color-gray-800"
-            ref={[Function]}
+            ref={null}
             style={
               {
                 "overflow": "hidden",
@@ -54,20 +61,22 @@ exports[`Checkbox to match snapshot 1`] = `
         </div>
         <div
           className="gp-8px ais-center fsk-0 dy-flex fdn-row"
-          ref={[Function]}
+          ref={null}
         >
           <div
-            ref={[Function]}
+            className="dy-flex ais-center jct-center"
+            data-as-motion=""
+            ref={null}
             style={
               {
-                "transform": "rotate(0deg)",
-                "transition": "all 0.2s ease-in-out",
+                "rotate": "0deg",
+                "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
               }
             }
           >
             <div
-              className="wh-16px ht-16px wht-16 cr-var--color-gray-400 dy-flex ais-center jct-center tm-rotate180deg"
-              ref={[Function]}
+              className="wh-16px ht-16px fsk-0 cr-var--color-gray-400 dy-flex ais-center jct-center tm-rotate180deg"
+              ref={null}
             >
               <svg
                 aria-hidden="true"

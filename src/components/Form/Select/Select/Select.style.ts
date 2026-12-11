@@ -53,24 +53,12 @@ export const dropdownStyles: ViewProps = {
   boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
 };
 
+import { getPopoverMotion } from 'src/design-system/motion';
+
 /**
- * Dropdown animation keyframes
+ * Dropdown animation presets backed by app-studio motion tokens
  */
-export const dropdownAnimation = {
-  enter: {
-    opacity: 1,
-    transform: 'translateY(0) scale(1)',
-    transition: 'all 0.2s ease-in-out',
-  },
-  exit: {
-    opacity: 0,
-    transform: 'translateY(-4px) scale(0.98)',
-  },
-  initial: {
-    opacity: 0,
-    transform: 'translateY(-8px) scale(0.96)',
-  },
-};
+export const dropdownAnimation = getPopoverMotion('bottom', 5);
 
 /**
  * Option item styles with improved touch targets
@@ -80,7 +68,7 @@ export const optionStyles: ViewProps = {
   cursor: 'pointer',
   borderRadius: 8, // radius-md
   margin: '2px 4px',
-  transition: 'all 0.15s ease-in-out',
+  transition: 'fast',
 };
 
 /**
@@ -103,16 +91,16 @@ export const optionStateStyles = {
 };
 
 /**
- * Chevron icon animation
+ * Chevron icon animation (GPU-only rotate token)
  */
 export const chevronAnimation = {
   open: {
-    transform: 'rotate(180deg)',
-    transition: 'all 0.2s ease-in-out',
+    rotate: 180,
+    transition: 'fast' as const,
   },
   closed: {
-    transform: 'rotate(0deg)',
-    transition: 'all 0.2s ease-in-out',
+    rotate: 0,
+    transition: 'fast' as const,
   },
 };
 
@@ -126,7 +114,7 @@ export const chipStyles: ViewProps = {
   fontSize: '12px',
   fontWeight: '500',
   color: 'color-gray-700',
-  transition: 'all 0.15s ease-in-out',
+  transition: 'fast',
 };
 
 /**

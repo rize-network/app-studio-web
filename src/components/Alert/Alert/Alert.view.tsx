@@ -5,10 +5,7 @@
  */
 
 import React, { useMemo } from 'react';
-import { View, useTheme } from 'app-studio';
-import { Text } from 'app-studio';
-import { Vertical } from 'app-studio';
-import { Horizontal } from 'app-studio';
+import { View, useTheme, Text, Vertical, Horizontal } from 'app-studio';
 import {
   WarningIcon,
   InfoIcon,
@@ -19,6 +16,10 @@ import { AlertProps } from './Alert.props';
 import { getThemes } from './Alert.style';
 import { Variant } from './Alert.type';
 import { mergeDesignSystemViews } from 'src/design-system/theme';
+import {
+  OVERLAY_MOTION,
+  useComponentMotion,
+} from 'src/design-system/motion';
 
 const defaultRoles: Record<Variant, AlertProps['role']> = {
   default: 'alert',
@@ -26,6 +27,12 @@ const defaultRoles: Record<Variant, AlertProps['role']> = {
   success: 'status',
   error: 'alert',
   warning: 'alert',
+};
+
+const ALERT_ICON_ENTER = {
+  from: { opacity: 0, scale: 0.84 },
+  duration: 'fast' as const,
+  ease: 'spring' as const,
 };
 
 /**
@@ -40,10 +47,13 @@ export const AlertView = React.memo(
     description = '',
     variant = 'default',
     themeMode: elementMode,
+    animated = true,
+    disableMotion = false,
     children,
     ...props
   }: AlertProps & { themeViews?: AlertProps['views'] }) => {
     const { themeMode } = useTheme();
+    const { reduced, transition } = useComponentMotion(disableMotion);
     const currentThemeMode = elementMode || themeMode;
     const themes = useMemo(
       () => getThemes(currentThemeMode),
@@ -88,6 +98,8 @@ export const AlertView = React.memo(
       }
     };
 
+    const shouldAnimate = animated && !reduced;
+
     return (
       <Horizontal
         role={defaultRoles[variant]}
@@ -104,7 +116,8 @@ export const AlertView = React.memo(
         backgroundColor={palette.container.backgroundColor}
         boxShadow={palette.container.boxShadow}
         // Animation
-        transition="background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease"
+        enter={shouldAnimate ? OVERLAY_MOTION.feedbackEnter : undefined}
+        transition={transition('fast')}
         // Apply custom container styles and any other props
         {...views?.container}
         {...props}
@@ -114,6 +127,7 @@ export const AlertView = React.memo(
           alignSelf="flex-start"
           marginTop="2px"
           color={iconColor}
+          enter={shouldAnimate ? ALERT_ICON_ENTER : undefined}
           {...views?.icon}
         >
           {getIcon()}

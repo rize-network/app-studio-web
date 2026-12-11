@@ -22,6 +22,9 @@ import {
   deepMerge,
   useDesignSystemComponentProps,
 } from 'src/design-system/theme';
+import { useComponentMotion } from 'src/design-system/motion';
+
+const ACCORDION_NATIVE_EASING = Easing.bezier(0.22, 1, 0.36, 1);
 
 const AccordionContext = createContext<AccordionContextType>({
   expandedItems: [],
@@ -115,9 +118,17 @@ export const AccordionTrigger: React.FC<
   contentId,
   views,
   asChild = false,
+  iconVariant: iconVariantProp,
   ...props
 }) => {
-  const { toggleItem } = useAccordionContext();
+  const {
+    toggleItem,
+    iconVariant: contextIconVariant,
+    disableMotion,
+  } = useAccordionContext();
+  const { reduced, tokens } = useComponentMotion(disableMotion);
+  const effectiveIconVariant =
+    iconVariantProp ?? contextIconVariant ?? 'chevron';
   const designSystemAccordion = useDesignSystemComponentProps('accordion');
   const iconProgress = useRef(new Animated.Value(isExpanded ? 1 : 0)).current;
   const mergedViews = deepMerge(
@@ -128,13 +139,22 @@ export const AccordionTrigger: React.FC<
   );
 
   useEffect(() => {
-    Animated.timing(iconProgress, {
-      toValue: isExpanded ? 1 : 0,
-      duration: 220,
-      easing: Easing.out(Easing.cubic),
+    const target = isExpanded ? 1 : 0;
+    if (reduced) {
+      iconProgress.setValue(target);
+      return;
+    }
+    const animation = Animated.timing(iconProgress, {
+      toValue: target,
+      duration: tokens.duration.base,
+      easing: ACCORDION_NATIVE_EASING,
       useNativeDriver: true,
-    }).start();
-  }, [iconProgress, isExpanded]);
+    });
+    animation.start();
+    return () => {
+      animation.stop();
+    };
+  }, [iconProgress, isExpanded, reduced, tokens.duration.base]);
 
   const handlePress = () => {
     if (value && !isDisabled) {
@@ -158,28 +178,73 @@ export const AccordionTrigger: React.FC<
   return (
     <Horizontal {...triggerProps}>
       {children}
-      <Animated.View
-        style={{
-          transform: [
-            {
-              rotate: iconProgress.interpolate({
-                inputRange: [0, 1],
-                outputRange: ['0deg', '180deg'],
-              }),
-            },
-          ],
-        }}
-      >
+      {effectiveIconVariant === 'plusMinus' ? (
         <View
           width={24}
           height={24}
           alignItems="center"
           justifyContent="center"
+          position="relative"
           {...mergedViews?.icon}
         >
-          <ChevronIcon widthHeight={16} orientation="down" />
+          <View
+            width={10}
+            height={1.6}
+            borderRadius={1}
+            backgroundColor="color-gray-700"
+          />
+          <Animated.View
+            style={{
+              position: 'absolute',
+              width: 1.6,
+              height: 10,
+              borderRadius: 1,
+              backgroundColor: '#374151',
+              opacity: iconProgress.interpolate({
+                inputRange: [0, 1],
+                outputRange: [1, 0],
+              }),
+              transform: [
+                {
+                  rotate: iconProgress.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: ['0deg', '90deg'],
+                  }),
+                },
+                {
+                  scaleY: iconProgress.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [1, 0],
+                  }),
+                },
+              ],
+            }}
+          />
         </View>
-      </Animated.View>
+      ) : (
+        <Animated.View
+          style={{
+            transform: [
+              {
+                rotate: iconProgress.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: ['0deg', '180deg'],
+                }),
+              },
+            ],
+          }}
+        >
+          <View
+            width={24}
+            height={24}
+            alignItems="center"
+            justifyContent="center"
+            {...mergedViews?.icon}
+          >
+            <ChevronIcon widthHeight={16} orientation="down" />
+          </View>
+        </Animated.View>
+      )}
     </Horizontal>
   );
 };
@@ -200,6 +265,8 @@ export const AccordionContent: React.FC<
   views,
   ...props
 }) => {
+  const { disableMotion } = useAccordionContext();
+  const { reduced, tokens } = useComponentMotion(disableMotion);
   const designSystemAccordion = useDesignSystemComponentProps('accordion');
   const mergedViews = deepMerge(
     {
@@ -208,7 +275,7 @@ export const AccordionContent: React.FC<
     views
   );
 
-  const transitionMs = 260;
+  const transitionMs = tokens.duration.base;
   const contentProgress = useRef(
     new Animated.Value(isExpanded ? 1 : 0)
   ).current;
@@ -216,13 +283,18 @@ export const AccordionContent: React.FC<
   const [contentHeight, setContentHeight] = useState(0);
 
   useEffect(() => {
+    if (reduced) {
+      contentProgress.setValue(isExpanded ? 1 : 0);
+      setShouldRender(Boolean(isExpanded));
+      return;
+    }
     if (isExpanded) {
       setShouldRender(true);
     }
-  }, [isExpanded]);
+  }, [contentProgress, isExpanded, reduced]);
 
   useEffect(() => {
-    if (!shouldRender) return;
+    if (reduced || !shouldRender) return;
 
     const isOpeningWithoutMeasurement = isExpanded && contentHeight === 0;
     if (isOpeningWithoutMeasurement) return;
@@ -230,7 +302,7 @@ export const AccordionContent: React.FC<
     const animation = Animated.timing(contentProgress, {
       toValue: isExpanded ? 1 : 0,
       duration: transitionMs,
-      easing: Easing.out(Easing.cubic),
+      easing: ACCORDION_NATIVE_EASING,
       useNativeDriver: false,
     });
 
@@ -243,7 +315,14 @@ export const AccordionContent: React.FC<
     return () => {
       animation.stop();
     };
-  }, [contentHeight, contentProgress, isExpanded, shouldRender]);
+  }, [
+    contentHeight,
+    contentProgress,
+    isExpanded,
+    reduced,
+    shouldRender,
+    transitionMs,
+  ]);
 
   if (!shouldRender) {
     return null;
@@ -251,14 +330,18 @@ export const AccordionContent: React.FC<
 
   return (
     <Animated.View
-      style={{
-        height: contentProgress.interpolate({
-          inputRange: [0, 1],
-          outputRange: [0, contentHeight],
-        }),
-        opacity: contentProgress,
-        overflow: 'hidden',
-      }}
+      style={
+        reduced
+          ? { overflow: 'hidden', opacity: isExpanded ? 1 : 0 }
+          : {
+              height: contentProgress.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, contentHeight],
+              }),
+              opacity: contentProgress,
+              overflow: 'hidden',
+            }
+      }
     >
       <View overflow="hidden" {...mergedViews?.container} {...props}>
         <View

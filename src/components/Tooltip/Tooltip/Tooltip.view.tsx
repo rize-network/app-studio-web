@@ -5,8 +5,15 @@ import React, {
   useMemo,
   useState,
   useEffect,
+  useLayoutEffect,
 } from 'react';
-import { View, Text, ViewProps, useElementPosition } from 'app-studio';
+import {
+  Presence,
+  View,
+  Text,
+  ViewProps,
+  useElementPosition,
+} from 'app-studio';
 import {
   TooltipContextType,
   Position,
@@ -15,6 +22,16 @@ import {
 } from './Tooltip.type';
 import { TooltipTriggerProps, TooltipContentProps } from './Tooltip.props';
 import { TooltipSizes, TooltipVariants, getArrowStyles } from './Tooltip.style';
+import {
+  getPopoverMotion,
+  getPopoverTransformOrigin,
+  OverlayAlign,
+  OverlaySide,
+} from 'src/design-system/motion';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 // Initializes the React Context for the Tooltip, providing a way to share the tooltip's state and functions (open/close, refs, IDs) across its child components.
 const TooltipContext = createContext<TooltipContextType>({
   isOpen: false,
@@ -74,20 +91,26 @@ export const TooltipTrigger: React.FC<TooltipTriggerProps> = React.memo(
 export const TooltipContent: React.FC<TooltipContentProps> = React.memo(
   ({ children, views, ...props }) => {
     const { isOpen, contentRef, contentId, triggerId } = useTooltipContext();
-    if (!isOpen) {
-      return null;
-    }
+    const popoverMotion = useMemo(() => getPopoverMotion('top', 4), []);
     return (
-      <View
-        ref={contentRef}
-        id={contentId}
-        role="tooltip"
-        aria-labelledby={triggerId}
-        {...views?.container}
-        {...props}
+      <Presence
+        show={isOpen}
+        enter={popoverMotion.enter}
+        exit={popoverMotion.exit}
+        unmountOnExit
       >
-        {children}
-      </View>
+        <View
+          ref={contentRef}
+          id={contentId}
+          role="tooltip"
+          aria-labelledby={triggerId}
+          data-state={isOpen ? 'open' : 'closed'}
+          {...views?.container}
+          {...props}
+        >
+          {children}
+        </View>
+      </Presence>
     );
   }
 );
@@ -132,8 +155,8 @@ export const TooltipView: React.FC<
       (positionRef as any).current = triggerRef.current;
     }
   }, [triggerRef, positionRef, isOpen]);
-  useEffect(() => {
-    if (isOpen && contentRef?.current && triggerRef?.current) {
+  useIsomorphicLayoutEffect(() => {
+    if (isOpen && triggerRef?.current) {
       const triggerRect = triggerRef.current.getBoundingClientRect();
       let placement = position;
       if (relation) {
@@ -196,6 +219,15 @@ export const TooltipView: React.FC<
       setOptimalPosition({ x, y, placement });
     }
   }, [isOpen, position, align, triggerRef, contentRef, relation]);
+  const placementSide = (optimalPosition.placement || position) as OverlaySide;
+  const popoverMotion = useMemo(
+    () => getPopoverMotion(placementSide, 4),
+    [placementSide]
+  );
+  const transformOrigin = useMemo(
+    () => getPopoverTransformOrigin(placementSide, align as OverlayAlign),
+    [placementSide, align]
+  );
   const arrowStyles = useMemo(
     () =>
       showArrow ? getArrowStyles(optimalPosition.placement as Position) : {},
@@ -207,6 +239,7 @@ export const TooltipView: React.FC<
       left: optimalPosition.x,
       top: optimalPosition.y,
       zIndex: 1000,
+      transformOrigin,
     };
     switch (optimalPosition.placement) {
       case 'top':
@@ -218,7 +251,12 @@ export const TooltipView: React.FC<
       default:
         return baseStyles;
     }
-  }, [optimalPosition.x, optimalPosition.y, optimalPosition.placement]);
+  }, [
+    optimalPosition.x,
+    optimalPosition.y,
+    optimalPosition.placement,
+    transformOrigin,
+  ]);
   return (
     <View
       position="relative"
@@ -226,17 +264,23 @@ export const TooltipView: React.FC<
       {...views?.container}
       {...props}
     >
-      {}
       <TooltipTrigger>{children}</TooltipTrigger>
-      {}
-      {isOpen && (
+      <Presence
+        show={isOpen}
+        enter={popoverMotion.enter}
+        exit={popoverMotion.exit}
+        unmountOnExit
+      >
         <View
           ref={contentRef}
           id={contentId}
           role="tooltip"
+          aria-hidden={!isOpen || undefined}
           aria-labelledby={triggerId}
-          borderRadius={4}
-          boxShadow="0px 2px 8px rgba(0, 0, 0, 0.15)"
+          data-state={isOpen ? 'open' : 'closed'}
+          data-side={placementSide}
+          borderRadius={8}
+          boxShadow="0px 4px 12px rgba(0, 0, 0, 0.14)"
           style={positionStyles}
           {...TooltipSizes[size as keyof typeof TooltipSizes]}
           {...TooltipVariants[variant as keyof typeof TooltipVariants]}
@@ -247,10 +291,9 @@ export const TooltipView: React.FC<
           ) : (
             content
           )}
-          {}
           {showArrow && <View {...arrowStyles} {...views?.arrow} />}
         </View>
-      )}
+      </Presence>
     </View>
   );
 };

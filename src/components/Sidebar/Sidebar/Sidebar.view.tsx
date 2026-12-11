@@ -1,8 +1,12 @@
 import React, { createContext, useContext } from 'react';
-import { View } from 'app-studio';
-import { Vertical } from 'app-studio';
-import { Horizontal } from 'app-studio';
-import { Text } from 'app-studio';
+import {
+  View,
+  Vertical,
+  Horizontal,
+  Text,
+  Presence,
+  SharedLayout,
+} from 'app-studio';
 import { ChevronIcon } from '../../Icon/Icon';
 import {
   SidebarProps,
@@ -19,6 +23,10 @@ import {
 } from './Sidebar.style';
 import { SidebarContextType } from './Sidebar.type';
 import { Badge } from '../../Badge/Badge';
+import {
+  OVERLAY_MOTION,
+  useComponentMotion,
+} from '../../../design-system/motion';
 // Initializes the React context for the Sidebar component, providing a way to share the sidebar's state and functions throughout the component tree with default values.
 const SidebarContext = createContext<SidebarContextType>({
   isExpanded: true,
@@ -28,6 +36,8 @@ const SidebarContext = createContext<SidebarContextType>({
   position: 'left',
   size: 'md',
   variant: 'default',
+  disableMotion: false,
+  indicatorLayoutId: undefined,
 });
 // Custom hook that allows components to easily consume the `SidebarContext` and access its shared values like `isExpanded` and `toggleExpanded`.
 export const useSidebarContext = () => useContext(SidebarContext);
@@ -48,7 +58,11 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
   ...props
 }) => {
   // Retrieves the current expansion state, toggle function, and position from the `SidebarContext` to control the header's appearance and behavior.
-  const { isExpanded, toggleExpanded, position } = useSidebarContext();
+  const { isExpanded, toggleExpanded, position, disableMotion } =
+    useSidebarContext();
+  const { reduced, transition } = useComponentMotion(disableMotion);
+  const chevronRotate =
+    position === 'left' ? (isExpanded ? 0 : 180) : isExpanded ? 180 : 0;
   return (
     <Horizontal
       width="100%"
@@ -57,77 +71,46 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
       borderBottomStyle="solid"
       borderBottomColor="color-gray-200"
       alignItems="center"
-      justifyContent="space-between"
+      justifyContent={isExpanded ? 'space-between' : 'center'}
       {...views?.header}
       {...props}
     >
-      {isExpanded ? (
-        <Horizontal
-          width="100%"
-          alignItems="center"
-          justifyContent="space-between"
-        >
-          {children}
-          {showToggleButton && (
-            <View
-              as="button"
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              width="32px"
-              height="32px"
-              borderWidth="1px"
-              borderStyle="solid"
-              borderColor="color-gray-200"
-              borderRadius="4px"
-              backgroundColor="transparent"
-              cursor="pointer"
-              _hover={{ backgroundColor: 'color-gray-100' }}
-              onClick={toggleExpanded}
-              aria-label={isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
-              {...views?.toggleButton}
-            >
-              <ChevronIcon
-                orientation={position === 'left' ? 'left' : 'right'}
-                widthHeight={16}
-                {...views?.toggleButtonIcon}
-              />
-            </View>
-          )}
-        </Horizontal>
-      ) : (
+      {isExpanded && children}
+      {showToggleButton && (
         <View
-          width="100%"
+          as="button"
           display="flex"
           alignItems="center"
           justifyContent="center"
+          width="32px"
+          height="32px"
+          borderWidth="1px"
+          borderStyle="solid"
+          borderColor="color-gray-200"
+          borderRadius="4px"
+          backgroundColor="transparent"
+          cursor="pointer"
+          interactive={reduced ? undefined : 'subtle'}
+          transition={transition('fast')}
+          _hover={{ backgroundColor: 'color-gray-100' }}
+          onClick={toggleExpanded}
+          aria-expanded={isExpanded}
+          aria-label={isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
+          {...views?.toggleButton}
         >
-          {showToggleButton && (
-            <View
-              as="button"
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              width="32px"
-              height="32px"
-              borderWidth="1px"
-              borderStyle="solid"
-              borderColor="color-gray-200"
-              borderRadius="4px"
-              backgroundColor="transparent"
-              cursor="pointer"
-              _hover={{ backgroundColor: 'color-gray-100' }}
-              onClick={toggleExpanded}
-              aria-label={isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
-              {...views?.toggleButton}
-            >
-              <ChevronIcon
-                orientation={position === 'left' ? 'right' : 'left'}
-                widthHeight={16}
-                {...views?.toggleButtonIcon}
-              />
-            </View>
-          )}
+          <View
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            transition={transition('fast')}
+            rotate={chevronRotate}
+          >
+            <ChevronIcon
+              orientation="left"
+              widthHeight={16}
+              {...views?.toggleButtonIcon}
+            />
+          </View>
         </View>
       )}
     </Horizontal>
@@ -140,17 +123,19 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({
 }) => {
   const { isExpanded } = useSidebarContext();
   return (
-    <View
-      flex="1"
-      width="100%"
-      overflowY="auto"
-      overflowX="hidden"
-      padding={isExpanded ? '16px' : '8px'}
-      {...views?.content}
-      {...props}
-    >
-      {children}
-    </View>
+    <SharedLayout duration="base" ease="spring">
+      <View
+        flex="1"
+        width="100%"
+        overflowY="auto"
+        overflowX="hidden"
+        padding={isExpanded ? '16px' : '8px'}
+        {...views?.content}
+        {...props}
+      >
+        {children}
+      </View>
+    </SharedLayout>
   );
 };
 export const SidebarFooter: React.FC<SidebarFooterProps> = ({
@@ -206,9 +191,11 @@ export const SidebarView: React.FC<SidebarProps> = ({
   isMobile,
   collapse,
   views,
+  disableMotion = false,
   themeMode: elementMode,
   ...props
 }) => {
+  const { reduced } = useComponentMotion(disableMotion);
   const sizeConfig = SidebarSizes[size];
   const width = isExpanded
     ? expandedWidth || sizeConfig.expandedWidth
@@ -220,10 +207,17 @@ export const SidebarView: React.FC<SidebarProps> = ({
       : 'relative';
   const showBackdrop =
     hasBackdrop && isMobile && isExpanded && breakpointBehavior === 'overlay';
+  const resolvedTransition = reduced
+    ? false
+    : SidebarTransitions[transitionPreset];
   return (
     <>
-      {}
-      {showBackdrop && (
+      <Presence
+        show={showBackdrop}
+        enter={OVERLAY_MOTION.backdropEnter}
+        exit={OVERLAY_MOTION.backdropExit}
+        unmountOnExit
+      >
         <View
           position="fixed"
           top={0}
@@ -232,11 +226,11 @@ export const SidebarView: React.FC<SidebarProps> = ({
           height="100vh"
           backgroundColor="color-dark-50-360"
           zIndex={998}
+          data-state={showBackdrop ? 'open' : 'closed'}
           onClick={collapse}
           {...views?.backdrop}
         />
-      )}
-      {}
+      </Presence>
       {isVisible && (
         <Vertical
           position={position_type}
@@ -244,7 +238,7 @@ export const SidebarView: React.FC<SidebarProps> = ({
           height="100vh"
           width={width}
           zIndex={999}
-          transition={SidebarTransitions[transitionPreset]}
+          data-state={isExpanded ? 'expanded' : 'collapsed'}
           transform={
             isMobile && breakpointBehavior === 'overlay' && !isExpanded
               ? `translateX(${position === 'left' ? '-100%' : '100%'})`
@@ -255,6 +249,7 @@ export const SidebarView: React.FC<SidebarProps> = ({
           {...SidebarVariants[variant]}
           {...SidebarPositions[position]}
           {...SidebarElevations[elevation]}
+          transition={resolvedTransition}
           {...views?.container}
           {...props}
         >
@@ -283,15 +278,20 @@ export const SideBarNavItem = ({
   ariaLabel,
   ...props
 }: SideBarNavItemProps & any) => {
-  const { isExpanded } = useSidebarContext();
+  const { isExpanded, disableMotion, indicatorLayoutId } = useSidebarContext();
+  const { reduced, transition } = useComponentMotion(disableMotion);
+  const showSlidingIndicator = Boolean(isActive && indicatorLayoutId);
   return (
     <Horizontal
+      position="relative"
       alignItems="center"
       justifyContent={!isExpanded ? 'center' : undefined}
       gap={12}
       padding="8px 12px"
-      borderRadius="4px"
-      backgroundColor={isActive ? 'color-blue-50' : 'transparent'}
+      borderRadius="6px"
+      backgroundColor={
+        isActive && !showSlidingIndicator ? 'color-blue-50' : 'transparent'
+      }
       color={
         isDisabled
           ? 'color-gray-400'
@@ -302,8 +302,12 @@ export const SideBarNavItem = ({
       fontWeight={isActive ? 'bold' : 'normal'}
       cursor={isDisabled ? 'not-allowed' : 'pointer'}
       opacity={isDisabled ? 0.6 : 1}
+      data-state={isActive ? 'active' : 'inactive'}
       aria-label={ariaLabel}
       aria-disabled={isDisabled || undefined}
+      aria-current={isActive ? 'page' : undefined}
+      interactive={isDisabled || reduced ? undefined : 'subtle'}
+      transition={transition('fast')}
       on={{
         hover: isDisabled
           ? {}
@@ -313,9 +317,35 @@ export const SideBarNavItem = ({
       }}
       {...props}
     >
-      {icon}
-      {isExpanded && <Text>{label}</Text>}
-      {isExpanded && badge && <Badge {...views?.navItemBagde}>{badge}</Badge>}
+      {showSlidingIndicator && (
+        <View
+          layoutId={indicatorLayoutId}
+          aria-hidden="true"
+          data-sidebar-indicator=""
+          position="absolute"
+          top={0}
+          right={0}
+          bottom={0}
+          left={0}
+          borderRadius="6px"
+          backgroundColor="color-blue-50"
+          pointerEvents="none"
+          zIndex={0}
+        />
+      )}
+      <View position="relative" zIndex={1} display="flex" alignItems="center">
+        {icon}
+      </View>
+      {isExpanded && (
+        <Text position="relative" zIndex={1}>
+          {label}
+        </Text>
+      )}
+      {isExpanded && badge && (
+        <View position="relative" zIndex={1}>
+          <Badge {...views?.navItemBagde}>{badge}</Badge>
+        </View>
+      )}
     </Horizontal>
   );
 };

@@ -8,17 +8,14 @@
  */
 
 import React from 'react';
-import { Typography } from 'app-studio';
-import { Center } from 'app-studio';
+import { Typography, Center, Text, Horizontal, Vertical } from 'app-studio';
 import { TickIcon, MinusIcon } from '../../../Icon/FixedIcons';
 
 import { CheckboxViewProps } from './Checkbox.props';
 import { IconSizes, Sizes, VariantStyles, StateStyles } from './Checkbox.style';
-import { Text } from 'app-studio';
-import { Horizontal } from 'app-studio';
-import { Vertical } from 'app-studio';
 import { getCheckboxSelection } from './Checkbox.state';
 import { mergeDesignSystemViews } from 'src/design-system/theme';
+import { useComponentMotion } from 'src/design-system/motion';
 
 const CheckboxView: React.FC<CheckboxViewProps> = ({
   id,
@@ -44,8 +41,10 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
   themeViews,
   infoText,
   helperText,
+  disableMotion = false,
   ...props
 }) => {
+  const { reduced } = useComponentMotion(disableMotion);
   const { checked, toggle } = getCheckboxSelection({
     isChecked,
     isSelected,
@@ -91,15 +90,18 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
     ...views['checkbox'],
   };
 
+  const canInteract = !isDisabled && !isReadOnly;
+
   return (
     <Vertical {...containerStyle}>
       <Horizontal
         gap={12}
         fontSize={Typography.fontSizes[size]}
         alignItems="center"
+        interactive={canInteract && !reduced ? 'press' : undefined}
         {...props}
         nativeID={id ?? props.nativeID}
-        onPress={isDisabled || isReadOnly ? undefined : toggle}
+        onPress={canInteract ? toggle : undefined}
         accessible
         accessibilityRole="checkbox"
         accessibilityLabel={
@@ -118,12 +120,37 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
         )}
         <Center {...checkboxStyle}>
           {isIndeterminate ? (
-            <MinusIcon widthHeight={IconSizes[size]} color="color-white" />
+            <Center
+              enter={
+                reduced
+                  ? undefined
+                  : {
+                      from: { opacity: 0, scale: 0.72 },
+                      duration: 'fast',
+                      ease: 'spring',
+                    }
+              }
+            >
+              <MinusIcon widthHeight={IconSizes[size]} color="color-white" />
+            </Center>
           ) : (
-            checked &&
-            (icon ?? (
-              <TickIcon widthHeight={IconSizes[size]} color="color-white" />
-            ))
+            checked && (
+              <Center
+                enter={
+                  reduced
+                    ? undefined
+                    : {
+                        from: { opacity: 0, scale: 0.72 },
+                        duration: 'fast',
+                        ease: 'spring',
+                      }
+                }
+              >
+                {icon ?? (
+                  <TickIcon widthHeight={IconSizes[size]} color="color-white" />
+                )}
+              </Center>
+            )
           )}
         </Center>
         {labelPosition === 'right' && label && (

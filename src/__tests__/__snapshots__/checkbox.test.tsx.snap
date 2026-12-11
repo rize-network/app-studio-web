@@ -2,24 +2,33 @@
 
 exports[`Checkbox to match snapshot 1`] = `
 <div
-  className="wh-fit-content ht-fit-content gp-8px dy-flex ht-fit-content fdn-column wh-fit-content cr-blue cror-default oy-1 tn-all-0p2s-ease-in-out"
-  ref={[Function]}
+  className="wh-fit-content ht-fit-content gp-8px dy-flex ht-fit-content fdn-column wh-fit-content cr-blue cror-default"
+  data-as-motion=""
+  ref={null}
+  style={
+    {
+      "opacity": 1,
+      "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+    }
+  }
 >
   <label
     className="wh-100 fse-20px fsee-normal fwt-400 tdn-none cror-inherit"
     htmlFor="_r_0_"
     onMouseEnter={[Function]}
     onMouseLeave={[Function]}
-    ref={[Function]}
+    ref={null}
   >
     <div
       className="gp-12px ais-center dy-flex fdn-row"
-      ref={[Function]}
+      ref={null}
     >
-       
       <div
-        className="wh-28px ht-28px pn-relative bcr-red bwh-2px bsee-solid bcrr-var--color-red-500 cr-inherit tn-all-0p2s-ease-in-out brs-6px ht-28px wh-28px bsw-rgb249-115-22-0px-4px-14px-0px dy-flex jct-center ais-center"
-        ref={[Function]}
+        className="as-tr-lrikrq wh-28px ht-28px pn-relative bcr-red bwh-2px bsee-solid bcrr-var--color-red-500 cr-inherit brs-6px ht-28px wh-28px bsw-rgb249-115-22-0px-4px-14px-0px dy-flex jct-center ais-center"
+        data-as-motion=""
+        data-checkbox-box=""
+        data-state="unchecked"
+        ref={null}
       >
         <input
           aria-describedby="_r_0_-error"
@@ -31,16 +40,21 @@ exports[`Checkbox to match snapshot 1`] = `
           onChange={[Function]}
           onFocus={[Function]}
           readOnly={true}
-          ref={[Function]}
+          ref={
+            {
+              "current": null,
+            }
+          }
           type="checkbox"
         />
       </div>
     </div>
   </label>
   <span
-    className="mlt-0px mrt-0px fsee-normal tdn-none fse-10px mtp-4px mhl-0 cr-var--theme-error fwt-500 tn-all-0p2s-ease-in-out"
+    className="as-tr-1amlazq as-enter-1g5bbck mlt-0px mrt-0px fsee-normal tdn-none fse-10px mtp-4px cr-var--theme-error fwt-500"
+    data-as-motion=""
     id="_r_0_-error"
-    ref={[Function]}
+    ref={null}
     style={{}}
   />
 </div>

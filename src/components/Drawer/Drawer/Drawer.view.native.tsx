@@ -17,15 +17,18 @@ import {
   DrawerBodyProps,
   DrawerFooterProps,
 } from './Drawer.props';
-import { DrawerPlacements, DrawerSizes } from './Drawer.style';
+import { DrawerSizes } from './Drawer.style';
+import { useComponentMotion } from 'src/design-system/motion';
 
 export const DrawerOverlay: React.FC<DrawerOverlayProps> = ({
   isOpen,
   onClose,
   isClosePrevented,
+  disableMotion,
   children,
   ...props
 }) => {
+  const { reduced } = useComponentMotion(disableMotion);
   const handleClose = () => {
     if (!isClosePrevented) onClose?.();
   };
@@ -34,7 +37,7 @@ export const DrawerOverlay: React.FC<DrawerOverlayProps> = ({
     <RNModal
       visible={!!isOpen}
       transparent
-      animationType="fade"
+      animationType={reduced ? 'none' : 'fade'}
       onRequestClose={handleClose}
     >
       <View
@@ -53,9 +56,11 @@ export const DrawerContainer: React.FC<DrawerContainerProps> = ({
   placement = 'right',
   size = 'md',
   isOpen = true,
+  disableMotion,
   children,
   ...props
 }) => {
+  const { reduced, tokens } = useComponentMotion(disableMotion);
   const isVertical = placement === 'top' || placement === 'bottom';
   const dims = Dimensions.get('window');
 
@@ -98,15 +103,19 @@ export const DrawerContainer: React.FC<DrawerContainerProps> = ({
   // independent of react-native-reanimated. 1 = off-screen, 0 = in place.
   const offset = isVertical ? dims.height : dims.width;
   const sign = placement === 'left' || placement === 'top' ? -1 : 1;
-  const slide = useRef(new Animated.Value(1)).current;
+  const slide = useRef(new Animated.Value(reduced ? (isOpen ? 0 : 1) : 1)).current;
   useEffect(() => {
+    if (reduced) {
+      slide.setValue(isOpen ? 0 : 1);
+      return;
+    }
     Animated.timing(slide, {
       toValue: isOpen ? 0 : 1,
-      duration: 280,
-      easing: Easing.out(Easing.cubic),
+      duration: isOpen ? tokens.duration.slow : tokens.duration.base,
+      easing: Easing.bezier(0.22, 1, 0.36, 1),
       useNativeDriver: true,
     }).start();
-  }, [isOpen, slide]);
+  }, [isOpen, slide, reduced, tokens.duration.base, tokens.duration.slow]);
   const translate = slide.interpolate({
     inputRange: [0, 1],
     outputRange: [0, sign * offset],

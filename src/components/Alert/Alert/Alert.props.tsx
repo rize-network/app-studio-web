@@ -21,6 +21,10 @@ export interface AlertProps extends ViewProps {
   onClose?: () => void;
   // Optional styles property to apply custom styles to the alert component
   views?: AlertStyles;
+  // Enables a subtle entrance animation when the alert mounts (defaults to true).
+  animated?: boolean;
+  // Disables alert entrance and transition animations when true.
+  disableMotion?: boolean;
   /**
    * Optional theme mode override ('light' or 'dark')
    * If not provided, the component will use the theme mode from context

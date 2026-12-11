@@ -26,16 +26,15 @@ describe('Drawer Component', () => {
       </Drawer>
     );
     const overlay = screen.getByTestId('drawer-overlay');
-    expect(overlay).toHaveStyle('visibility: visible');
+    expect(overlay).toHaveAttribute('data-state', 'open');
   });
-  test('overlay is hidden when isOpen is false', () => {
+  test('overlay is unmounted when isOpen is false', () => {
     render(
       <Drawer {...defaultProps} isOpen={false}>
         <div>Drawer Content</div>
       </Drawer>
     );
-    const overlay = screen.getByTestId('drawer-overlay');
-    expect(overlay).toHaveStyle('visibility: hidden');
+    expect(screen.queryByTestId('drawer-overlay')).not.toBeInTheDocument();
   });
   test('calls onClose when overlay is clicked', () => {
     const onClose = vi.fn();

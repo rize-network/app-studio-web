@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   Text,
   Center,
   Vertical,
   Horizontal,
+  Presence,
   ViewProps,
 } from 'app-studio';
 import { HelperText } from '../../Input/HelperText/HelperText';
@@ -17,6 +18,11 @@ import {
   EnhancedSliderSizes,
   OrientationStyles,
 } from './Slider.style';
+import {
+  getPopoverMotion,
+  MotionScope,
+  useComponentMotion,
+} from 'src/design-system/motion';
 
 const isRawCssColor = (value?: unknown) =>
   typeof value === 'string' &&
@@ -63,6 +69,7 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
     handleKeyDown,
     thumbPositionPercent,
     ariaLabel = 'Slider',
+    disableMotion = false,
     views = {
       container: {},
       track: {},
@@ -80,6 +87,8 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
     defaultValue,
     ...props
   }) => {
+    const [isFocused, setIsFocused] = useState(false);
+    const { reduced } = useComponentMotion(disableMotion);
     // Assigns the `backgroundColor` prop to `themeColor` for consistent styling across different parts of the slider.
     const themeColor = backgroundColor;
     // Defines a standard color to be used when the slider is in a disabled state.
@@ -95,6 +104,40 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
       trackCrossAxisSize: SliderSizes[size].height as number,
       thumbSize: (ThumbSizes[size].width as number) || 16,
     };
+
+    const fillFraction = Math.min(1, Math.max(0, thumbPositionPercent / 100));
+    const fillTransition =
+      isDragging || reduced
+        ? false
+        : ({
+            duration: 'fast' as const,
+            ease: 'out' as const,
+            properties: ['transform'],
+          });
+    const thumbScale =
+      isDisabled || reduced
+        ? 1
+        : isDragging
+        ? 1.14
+        : isHovered || isFocused
+        ? 1.08
+        : 1;
+    const thumbTransition =
+      isDragging || reduced
+        ? false
+        : ({
+            duration: 'fast' as const,
+            ease: 'spring' as const,
+            properties: ['transform', 'opacity'],
+          });
+    const tooltipMotion = useMemo(
+      () => getPopoverMotion(isVertical ? 'right' : 'top', 4),
+      [isVertical]
+    );
+    const tooltipVisible = Boolean(
+      showTooltip && (isHovered || isDragging || isFocused)
+    );
+
     // Defines the JSX structure for a 'legacy' slider view, typically used for horizontal sliders without advanced tooltip functionality.
     const legacyView = (
       <Vertical width="100%" gap={8} {...views.container} {...props}>
@@ -125,7 +168,6 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
           {...shadow}
           {...views.track}
         >
-          {}
           {stepValues && stepValues.length > 0 && (
             <>
               {stepValues.map((stepValue) => {
@@ -148,20 +190,23 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
               })}
             </>
           )}
-          {}
           <View
             position="absolute"
             top={0}
             left={0}
+            width="100%"
             height="100%"
-            width={`${thumbPositionPercent}%`}
             borderRadius={SliderShapes[shape]}
-            transition="width 0.1s ease-in-out"
+            transition={fillTransition}
             {...colorStyleProp('backgroundColor', activeTrackColor)}
+            style={{
+              ...colorStyleProp('backgroundColor', activeTrackColor).style,
+              transformOrigin: 'left center',
+              transform: `scaleX(${fillFraction})`,
+            }}
             {...views.progress}
             {...views.filledTrack}
           />
-          {}
           <View
             ref={thumbRef}
             role="slider"
@@ -172,30 +217,37 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
             aria-orientation={orientation}
             aria-disabled={isDisabled}
             aria-label={ariaLabel}
+            data-dragging={isDragging ? '' : undefined}
             position="absolute"
             top="50%"
             left={`${thumbPositionPercent}%`}
             borderRadius="50%"
             backgroundColor="color-white"
-            boxShadow="0 2px 4px rgba(0, 0, 0, 0.2)"
+            boxShadow={
+              isFocused
+                ? '0 0 0 2px #ffffff, 0 0 0 4px rgba(59, 130, 246, 0.45)'
+                : '0 2px 4px rgba(0, 0, 0, 0.2)'
+            }
             borderWidth={2}
             borderStyle="solid"
-            transition={isDragging ? 'none' : 'transform 0.1s ease-in-out'}
+            transition={thumbTransition}
             {...colorStyleProp('borderColor', activeTrackColor)}
-            transform={
-              isHovered
-                ? 'translate(-50%, -50%) scale(1.1)'
-                : 'translate(-50%, -50%)'
-            }
+            transform={`translate(-50%, -50%) scale(${thumbScale})`}
             zIndex={2}
             onMouseDown={handleThumbMouseDown}
             onTouchStart={handleThumbMouseDown}
             onKeyDown={handleKeyDown}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             {...ThumbSizes[size]}
             {...views.thumb}
           >
-            {}
-            {showTooltip && (isHovered || isDragging) && (
+            <Presence
+              show={tooltipVisible}
+              enter={tooltipMotion.enter}
+              exit={tooltipMotion.exit}
+              unmountOnExit
+            >
               <View
                 position="absolute"
                 bottom="100%"
@@ -209,13 +261,14 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
                 fontSize={12}
                 whiteSpace="nowrap"
                 zIndex={3}
+                aria-hidden={!tooltipVisible || undefined}
                 {...views.tooltip}
               >
                 <Text {...views.tooltip?.text}>
                   {currentValue?.toFixed(step < 1 ? 1 : 0)}
                 </Text>
               </View>
-            )}
+            </Presence>
           </View>
         </View>
         {helperText && <HelperText>{helperText}</HelperText>}
@@ -259,7 +312,6 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
           onTouchStart={handleTrackMouseDown}
           {...views?.track}
         >
-          {}
           {stepValues && stepValues.length > 0 && (
             <>
               {stepValues.map((stepValue) => {
@@ -292,21 +344,20 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
           )}
           <View
             position="absolute"
+            top={0}
+            left={0}
+            width="100%"
+            height="100%"
             borderRadius={trackCrossAxisSize / 2}
-            {...(isVertical
-              ? {
-                  bottom: 0,
-                  left: 0,
-                  width: '100%',
-                  height: `${thumbPositionPercent}%`,
-                }
-              : {
-                  top: 0,
-                  left: 0,
-                  height: '100%',
-                  width: `${thumbPositionPercent}%`,
-                })}
+            transition={fillTransition}
             {...colorStyleProp('backgroundColor', activeTrackColor)}
+            style={{
+              ...colorStyleProp('backgroundColor', activeTrackColor).style,
+              transformOrigin: isVertical ? 'bottom center' : 'left center',
+              transform: isVertical
+                ? `scaleY(${fillFraction})`
+                : `scaleX(${fillFraction})`,
+            }}
             {...views?.filledTrack}
             {...views?.progress}
           />
@@ -320,6 +371,7 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
             aria-orientation={orientation}
             aria-disabled={isDisabled}
             aria-label={ariaLabel}
+            data-dragging={isDragging ? '' : undefined}
             position="absolute"
             width={`${thumbSize}px`}
             height={`${thumbSize}px`}
@@ -327,11 +379,19 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
             borderWidth={2}
             borderStyle="solid"
             borderColor="color-white"
-            boxShadow="0 1px 3px rgba(0, 0, 0, 0.2)"
-            cursor={isDisabled ? 'not-allowed' : 'grab'}
-            transform={isVertical ? 'translateX(-50%)' : 'translateY(-50%)'}
+            boxShadow={
+              isFocused
+                ? '0 0 0 2px #ffffff, 0 0 0 4px rgba(59, 130, 246, 0.45)'
+                : '0 1px 3px rgba(0, 0, 0, 0.2)'
+            }
+            cursor={isDisabled ? 'not-allowed' : isDragging ? 'grabbing' : 'grab'}
+            transform={
+              isVertical
+                ? `translateX(-50%) scale(${thumbScale})`
+                : `translateY(-50%) scale(${thumbScale})`
+            }
             zIndex={2}
-            transition={isDragging ? 'none' : 'left 0.1s, bottom 0.1s'}
+            transition={thumbTransition}
             {...colorStyleProp('backgroundColor', activeTrackColor)}
             {...(isVertical
               ? {
@@ -345,9 +405,16 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
             onMouseDown={handleThumbMouseDown}
             onTouchStart={handleThumbMouseDown}
             onKeyDown={handleKeyDown}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             {...views?.thumb}
           >
-            {showTooltip && (isHovered || isDragging) && (
+            <Presence
+              show={tooltipVisible}
+              enter={tooltipMotion.enter}
+              exit={tooltipMotion.exit}
+              unmountOnExit
+            >
               <View
                 position="absolute"
                 padding="4px 8px"
@@ -356,6 +423,7 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
                 borderRadius="4px"
                 whiteSpace="nowrap"
                 zIndex={3}
+                aria-hidden={!tooltipVisible || undefined}
                 {...(isVertical
                   ? {
                       left: '100%',
@@ -375,12 +443,16 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
                   {currentValue?.toFixed(step < 1 ? 1 : 0)}
                 </Text>
               </View>
-            )}
+            </Presence>
           </View>
         </View>
         {helperText && <HelperText marginTop={8}>{helperText}</HelperText>}
       </Center>
     );
-    return isVertical || showTooltip ? enhancedView : legacyView;
+    return (
+      <MotionScope disableMotion={disableMotion}>
+        {isVertical || showTooltip ? enhancedView : legacyView}
+      </MotionScope>
+    );
   }
 );

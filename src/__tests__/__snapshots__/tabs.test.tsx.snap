@@ -3,10 +3,10 @@
 exports[`Tabs matches snapshot 1`] = `
 <div
   className="wh-100 ht-100 wh-100 ht-100 dy-flex fdn-column"
-  ref={[Function]}
+  ref={null}
 >
   <div
-    className="ais-center wh-100 gp-20px bbm-none dy-flex fdn-row"
+    className="dy-flex fdn-row ais-center wh-100 gp-20px bbm-none"
     onKeyDown={[Function]}
     ref={[Function]}
     role="tablist"
@@ -14,11 +14,12 @@ exports[`Tabs matches snapshot 1`] = `
     <div
       aria-controls="_r_0_-panel-0"
       aria-selected={true}
-      className="dy-flex ais-center jct-center cror-pointer tn-background-color-0p2s-ease-color-0p2s-ease-border-color-0p2s-ease-box-shadow-0p2s-ease-opacity-0p2s-ease mht-44px pg-0-4px brs-0px cr-var--theme-primary bbm-3px-solid bcrr-var--theme-primary fdn-row gp-8px"
+      className="as-tr-1amlazq pn-relative dy-flex ais-center jct-center cror-pointer mht-44px pg-0-4px brs-0px cr-var--theme-primary bbm-3px-solid-transparent fdn-row gp-8px"
+      data-as-motion=""
       data-state="active"
       id="_r_0_-tab-0"
       onClick={[Function]}
-      ref={[Function]}
+      ref={null}
       role="tab"
       style={
         {
@@ -28,20 +29,27 @@ exports[`Tabs matches snapshot 1`] = `
       tabIndex={0}
     >
       <div
-        className="dy-grid ais-center jct-center"
-        ref={[Function]}
+        aria-hidden="true"
+        className="pn-absolute lt-0px rt-0px bm-0px ht-3px brs-999px bcr-var--theme-primary pes-none zix-0"
+        data-as-layout-id="tabs-indicator-_r_0_"
+        data-tabs-indicator="underline"
+        ref={null}
+      />
+      <div
+        className="pn-relative zix-1 dy-grid ais-center jct-center"
+        ref={null}
       >
         <span
           aria-hidden="true"
           className="fsee-normal tdn-none fse-14px lht-20px lsg--0p01em cr-inherit fwt-600 vy-hidden gcn-1 grw-1"
-          ref={[Function]}
+          ref={null}
           style={{}}
         >
           Tab 1
         </span>
         <span
           className="fsee-normal tdn-none fse-14px lht-20px lsg--0p01em cr-inherit fwt-600 gcn-1 grw-1"
-          ref={[Function]}
+          ref={null}
           style={{}}
         >
           Tab 1
@@ -51,12 +59,14 @@ exports[`Tabs matches snapshot 1`] = `
   </div>
   <div
     className="wh-100 ht-100 ht-100 wh-100 ptp-12px"
-    ref={[Function]}
+    ref={null}
   >
     <div
       aria-labelledby="_r_0_-tab-0"
+      className="as-enter-17w2edu"
+      data-as-motion=""
       id="_r_0_-panel-0"
-      ref={[Function]}
+      ref={null}
       role="tabpanel"
       tabIndex={0}
     >

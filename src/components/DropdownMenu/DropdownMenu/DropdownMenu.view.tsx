@@ -4,8 +4,10 @@ import React, {
   useRef,
   useState,
   useEffect,
+  useLayoutEffect,
+  useMemo,
 } from 'react';
-import { View, ViewProps, useElementPosition } from 'app-studio';
+import { Presence, View, ViewProps, useElementPosition } from 'app-studio';
 import {
   DropdownMenuContextType,
   DropdownMenuItem as DropdownMenuItemType,
@@ -24,6 +26,17 @@ import {
   DropdownMenuItemStates,
 } from './DropdownMenu.style';
 import { ChevronIcon } from '../../Icon/Icon';
+import {
+  getPopoverMotion,
+  getPopoverTransformOrigin,
+  OverlayAlign,
+  OverlaySide,
+  useComponentMotion,
+} from 'src/design-system/motion';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 // Initializes the React Context for managing the dropdown menu's state, providing default values for properties like `isOpen`, `activeSubmenuId`, `size`, `variant`, and a reference to the trigger element.
 const DropdownMenuContext = createContext<DropdownMenuContextType>({
   isOpen: false,
@@ -68,6 +81,8 @@ export const DropdownMenuTrigger: React.FC<DropdownMenuTriggerProps> = ({
     <View
       ref={triggerRef}
       id="dropdown-trigger"
+      aria-expanded={isOpen}
+      data-state={isOpen ? 'open' : 'closed'}
       onClick={handleClick}
       cursor="pointer"
       position="relative"
@@ -98,14 +113,15 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
     x: 0,
     y: 0,
     placement: side,
+    positioned: false,
   });
   useEffect(() => {
     if (triggerRef.current && positionRef) {
       (positionRef as any).current = triggerRef.current;
     }
   }, [triggerRef, positionRef, isOpen]);
-  useEffect(() => {
-    if (isOpen && contentRef.current && triggerRef.current) {
+  useIsomorphicLayoutEffect(() => {
+    if (isOpen && triggerRef.current) {
       const triggerRect = triggerRef.current.getBoundingClientRect();
       let placement = side;
       if (relation) {
@@ -159,18 +175,27 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
               : triggerRect.top + triggerRect.height / 2 - 50;
           break;
       }
-      setOptimalPosition({ x, y, placement });
+      setOptimalPosition({ x, y, placement, positioned: true });
     }
   }, [isOpen, side, align, triggerRef, relation]);
-  if (!isOpen) {
-    return null;
-  }
+
+  const placementSide = (optimalPosition.placement || side) as OverlaySide;
+  const popoverMotion = useMemo(
+    () => getPopoverMotion(placementSide, 5),
+    [placementSide]
+  );
+  const transformOrigin = useMemo(
+    () => getPopoverTransformOrigin(placementSide, align as OverlayAlign),
+    [placementSide, align]
+  );
+
   const getPositionStyles = (): React.CSSProperties => {
     const baseStyles: React.CSSProperties = {
       position: 'fixed',
       left: optimalPosition.x,
       top: optimalPosition.y,
       zIndex: 1000,
+      transformOrigin,
     };
     switch (optimalPosition.placement) {
       case 'top':
@@ -185,24 +210,35 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
   };
   const positionStyles = getPositionStyles();
   return (
-    <View
-      ref={contentRef}
-      id="dropdown-menu"
-      borderRadius={4}
-      boxShadow="0px 2px 8px rgba(0, 0, 0, 0.15)"
-      overflow="hidden"
-      style={positionStyles}
-      {...DropdownMenuVariants[variant]}
-      {...views?.menu}
-      {...props}
+    <Presence
+      show={isOpen}
+      enter={popoverMotion.enter}
+      exit={popoverMotion.exit}
+      unmountOnExit
     >
-      {items.map((item, index) => {
-        if (item.divider) {
-          return <DropdownMenuDivider key={`divider-${index}`} views={views} />;
-        }
-        return <DropdownMenuItem key={item.id} item={item} views={views} />;
-      })}
-    </View>
+      <View
+        ref={contentRef}
+        id="dropdown-menu"
+        role="menu"
+        aria-hidden={!isOpen || undefined}
+        data-state={isOpen ? 'open' : 'closed'}
+        data-side={placementSide}
+        borderRadius={8}
+        boxShadow="0px 4px 16px rgba(0, 0, 0, 0.14)"
+        overflow="hidden"
+        style={positionStyles}
+        {...DropdownMenuVariants[variant]}
+        {...views?.menu}
+        {...props}
+      >
+        {items.map((item, index) => {
+          if (item.divider) {
+            return <DropdownMenuDivider key={`divider-${index}`} views={views} />;
+          }
+          return <DropdownMenuItem key={item.id} item={item} views={views} />;
+        })}
+      </View>
+    </Presence>
   );
 };
 export const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
@@ -212,6 +248,7 @@ export const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
 }) => {
   const { activeSubmenuId, setActiveSubmenuId, size } =
     useDropdownMenuContext();
+  const { transition } = useComponentMotion();
   const [isHovered, setIsHovered] = useState(false);
   const hasSubmenu = item.items && item.items.length > 0;
   const isSubmenuActive = activeSubmenuId === item.id;
@@ -235,11 +272,13 @@ export const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
   return (
     <View
       ref={itemRef}
+      role={views?.item?.as === 'button' ? undefined : 'menuitem'}
       display="flex"
       alignItems="center"
       cursor={item.disabled ? 'not-allowed' : 'pointer'}
       opacity={item.disabled ? 0.5 : 1}
       position="relative"
+      transition={transition('fast')}
       {...DropdownMenuSizes[size]}
       _hover={!item.disabled ? DropdownMenuItemStates.hover : {}}
       backgroundColor={

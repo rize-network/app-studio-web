@@ -1,6 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Portal } from '../../../Portal/Portal';
-import { View, Horizontal, Vertical, useElementPosition } from 'app-studio';
+import {
+  Presence,
+  View,
+  Horizontal,
+  Vertical,
+  useElementPosition,
+} from 'app-studio';
 import { ComboBoxItem, ComboBoxViewProps } from './ComboBox.props';
 import { Text } from 'app-studio';
 import TextField from '../../../Form/TextField/TextField/TextField.view';
@@ -13,14 +19,17 @@ import {
 import { FieldContent } from '../../../Input/FieldContent/FieldContent';
 import {
   dropdownStyles,
-  dropdownAnimation,
   searchContainerStyles,
   optionStyles,
   emptyStateStyles,
-  chevronAnimation,
   chipStyles,
   IconSizes,
 } from './ComboBox.style';
+import {
+  getPopoverMotion,
+  getPopoverTransformOrigin,
+  useComponentMotion,
+} from 'src/design-system/motion';
 
 // Defines the functional component 'ComboBoxView' with destructured props.
 const ComboBoxView: React.FC<ComboBoxViewProps> = ({
@@ -51,6 +60,7 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
   // Collects all further props not destructured explicitly.
   ...props
 }) => {
+  const { transition } = useComponentMotion();
   const generatedId = React.useId();
   const comboId = (props as { id?: string }).id ?? generatedId;
   const dropdownId = `${comboId}-dropdown`;
@@ -65,16 +75,20 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
-  const [isAnimating, setIsAnimating] = useState(false);
+  const isTopPlacement = relation?.space?.vertical === 'top';
+  const dropdownSide = isTopPlacement ? 'top' : 'bottom';
+  const popoverMotion = useMemo(
+    () => getPopoverMotion(dropdownSide, 5),
+    [dropdownSide]
+  );
+  const dropdownOrigin = useMemo(
+    () => getPopoverTransformOrigin(dropdownSide, 'center'),
+    [dropdownSide]
+  );
 
-  // Get optimal positioning style based on available space
   // Get optimal positioning style based on available space
   const getDropdownStyle = () => {
-    const animationStyle = isAnimating
-      ? dropdownAnimation.enter
-      : dropdownAnimation.initial;
-
-    if (!triggerRef.current) return {};
+    if (!triggerRef.current) return { transformOrigin: dropdownOrigin };
 
     const rect = triggerRef.current.getBoundingClientRect();
     const baseStyle: React.CSSProperties = {
@@ -82,13 +96,10 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
       left: rect.left,
       width: rect.width,
       zIndex: 10000,
-      ...animationStyle,
+      transformOrigin: dropdownOrigin,
     };
 
-    // Use relation to determine vertical placement if available, otherwise default to bottom
-    const isTop = relation?.space?.vertical === 'top';
-
-    if (isTop) {
+    if (isTopPlacement) {
       return {
         ...baseStyle,
         bottom: window.innerHeight - rect.top + 6, // 6px gap
@@ -100,17 +111,6 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
       };
     }
   };
-
-  // Trigger animation when dropdown opens
-  useEffect(() => {
-    if (isDropdownVisible) {
-      // Small delay to allow initial render before animation
-      const timer = setTimeout(() => setIsAnimating(true), 10);
-      return () => clearTimeout(timer);
-    }
-    setIsAnimating(false);
-    return undefined;
-  }, [isDropdownVisible]);
 
   // Sets up an effect to handle clicking outside the dropdown to close it.
   useEffect(() => {
@@ -323,11 +323,11 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
             <Horizontal gap={8} alignItems="center" flexShrink={0}>
               {right}
               <View
-                style={
-                  isDropdownVisible
-                    ? chevronAnimation.open
-                    : chevronAnimation.closed
-                }
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                rotate={isDropdownVisible ? 180 : 0}
+                transition={transition('fast')}
               >
                 <ChevronIcon
                   widthHeight={IconSizes[size]}
@@ -340,13 +340,21 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
             </Horizontal>
           </FieldContent>
         </div>
-        {isDropdownVisible && (
-          <Portal>
+        <Portal>
+          <Presence
+            show={isDropdownVisible}
+            enter={popoverMotion.enter}
+            exit={popoverMotion.exit}
+            unmountOnExit
+          >
             <View
               ref={dropdownRef}
               id={dropdownId}
               role="listbox"
+              aria-hidden={!isDropdownVisible || undefined}
               aria-labelledby={label ? labelId : undefined}
+              data-state={isDropdownVisible ? 'open' : 'closed'}
+              data-side={dropdownSide}
               {...dropdownStyles}
               style={getDropdownStyle()}
               {...views?.dropdown}
@@ -445,8 +453,8 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
                 </Vertical>
               )}
             </View>
-          </Portal>
-        )}
+          </Presence>
+        </Portal>
       </View>
     </Horizontal>
   );

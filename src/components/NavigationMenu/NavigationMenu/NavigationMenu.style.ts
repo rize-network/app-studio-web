@@ -45,15 +45,13 @@ export const NavigationMenuVariants: Record<Variant, ViewProps> = {
   default: {
     color: 'color-gray-800',
     style: { backgroundColor: 'transparent' },
-    transition:
-      'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+    transition: 'fast',
   },
   // Specifies styling for a 'filled' variant of the navigation menu, often with a subtle background color.
   filled: {
     backgroundColor: 'color-gray-100',
     color: 'color-gray-800',
-    transition:
-      'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+    transition: 'fast',
   },
   // Specifies styling for an 'outline' variant of the navigation menu, featuring a border around the component.
   outline: {
@@ -62,8 +60,7 @@ export const NavigationMenuVariants: Record<Variant, ViewProps> = {
     borderColor: 'color-gray-200',
     color: 'color-gray-800',
     style: { backgroundColor: 'transparent' },
-    transition:
-      'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+    transition: 'fast',
   },
 };
 // Defines a map of styling properties for different orientation layouts of the NavigationMenu component.
@@ -98,7 +95,6 @@ export const NavigationMenuItemStates = {
   // Specifies styling for a navigation menu item when it is being hovered over by the user.
   hover: {
     backgroundColor: 'color-gray-100',
-    transition: 'background-color 0.2s ease',
   },
   // Specifies styling for a disabled navigation menu item, making it visually inactive and non-interactive.
   disabled: {
@@ -111,11 +107,11 @@ export const NavigationMenuIconStyles = {
   // Specifies the default styling for icons within the navigation menu.
   default: {
     color: 'color-gray-500',
-    transition: 'color 0.2s ease',
+    transition: 'fast' as const,
   },
   // Specifies styling for icons when their corresponding navigation menu item is active.
   active: {
     color: 'color-blue-600',
-    transition: 'color 0.2s ease',
+    transition: 'fast' as const,
   },
 };

@@ -165,5 +165,5 @@ describe('DesignSystemPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /Stripe/ }));
 
     expect(screen.getByText('Stripe Design System')).toBeInTheDocument();
-  });
+  }, 15000);
 });

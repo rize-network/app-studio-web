@@ -3,13 +3,13 @@
 exports[`should render a subscript text to match snapshot 1`] = `
 <span
   className="fsee-normal tdn-none"
-  ref={[Function]}
+  ref={null}
   style={{}}
 >
   H
   <sub
     className="fsee-normal tdn-none dy-inline fse-75 lht-0 pn-relative bm--0p25em"
-    ref={[Function]}
+    ref={null}
     style={{}}
   >
     2
@@ -21,13 +21,13 @@ exports[`should render a subscript text to match snapshot 1`] = `
 exports[`should render a superscript text to match snapshot 1`] = `
 <span
   className="fsee-normal tdn-none"
-  ref={[Function]}
+  ref={null}
   style={{}}
 >
   H
   <sup
     className="fsee-normal tdn-none dy-inline fse-75 lht-0 pn-relative tp--0p5em"
-    ref={[Function]}
+    ref={null}
     style={{}}
   >
     2
@@ -39,7 +39,7 @@ exports[`should render a superscript text to match snapshot 1`] = `
 exports[`should render one truncated text line to match snapshot 1`] = `
 <span
   className="fsee-normal tdn-underline"
-  ref={[Function]}
+  ref={null}
   style={
     {
       "WebkitBoxOrient": "vertical",
@@ -56,7 +56,7 @@ exports[`should render one truncated text line to match snapshot 1`] = `
 exports[`text to match snapshot 1`] = `
 <h1
   className="fsee-normal tdn-line-through fse-36px fwt-700 lht-1p2"
-  ref={[Function]}
+  ref={null}
   style={{}}
 >
   Some text here

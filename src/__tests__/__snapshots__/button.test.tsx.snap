@@ -2,39 +2,87 @@
 
 exports[`Button will a pill shape to match snapshot 1`] = `
 <button
-  className="plt-20px prt-20px ptp-9px pbm-9px mht-40px phl-20 pvl-9 fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-999px tn-background-color-0p2s-ease-border-color-0p2s-ease-opacity-0p2s-ease cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
+  className="as-interactive-press as-tr-1amlazq plt-20px prt-20px ptp-9px pbm-9px mht-40px fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-999px cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
+  data-as-motion=""
   disabled={false}
   ref={[Function]}
   type="button"
 >
   <div
-    className="gp-8px ais-center jct-center fse-14px fwt-500 lht-20px lsg--0p01em wse-nowrap cr-var--color-white dy-flex fdn-row"
-    ref={[Function]}
+    className="dy-inline-grid ais-center jct-center"
+    ref={null}
+    style={
+      {
+        "placeItems": "center",
+      }
+    }
   >
-    Pill Shape
+    <div
+      className="gp-8px ais-center jct-center fse-14px fwt-500 lht-20px lsg--0p01em wse-nowrap cr-var--color-white dy-flex fdn-row"
+      data-as-motion=""
+      ref={null}
+      style={
+        {
+          "gridArea": "1 / 1",
+          "opacity": 1,
+          "scale": "1",
+          "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+        }
+      }
+    >
+      Pill Shape
+    </div>
   </div>
 </button>
 `;
 
 exports[`Button with an icon on the left to match snapshot 1`] = `
 <button
-  className="plt-20px prt-20px ptp-9px pbm-9px mht-40px phl-20 pvl-9 fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-999px tn-background-color-0p2s-ease-border-color-0p2s-ease-opacity-0p2s-ease cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
+  className="as-interactive-press as-tr-1amlazq plt-20px prt-20px ptp-9px pbm-9px mht-40px fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-999px cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
+  data-as-motion=""
   disabled={false}
   ref={[Function]}
   type="button"
 >
   <div
     className="gp-8px ais-center jct-center fse-14px fwt-500 lht-20px lsg--0p01em wse-nowrap cr-var--color-white dy-flex fdn-row"
-    ref={[Function]}
+    data-as-motion=""
+    ref={null}
+    style={
+      {
+        "opacity": 1,
+        "scale": "1",
+        "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+      }
+    }
   >
     <div
-      className="cr-var--color-white"
-      ref={[Function]}
+      className="dy-inline-grid ais-center jct-center cr-var--color-white"
+      ref={null}
+      style={
+        {
+          "placeItems": "center",
+        }
+      }
     >
       <div
-        className="wh-24px ht-24px wht-24 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
-        ref={[Function]}
-      />
+        className="dy-inline-flex ais-center jct-center"
+        data-as-motion=""
+        ref={null}
+        style={
+          {
+            "gridArea": "1 / 1",
+            "opacity": 1,
+            "scale": "1",
+            "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+          }
+        }
+      >
+        <div
+          className="wh-24px ht-24px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
+          ref={null}
+        />
+      </div>
     </div>
     Delete
   </div>
@@ -43,24 +91,52 @@ exports[`Button with an icon on the left to match snapshot 1`] = `
 
 exports[`Button with an icon on the right to match snapshot 1`] = `
 <button
-  className="plt-20px prt-20px ptp-9px pbm-9px mht-40px phl-20 pvl-9 fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-999px tn-background-color-0p2s-ease-border-color-0p2s-ease-opacity-0p2s-ease cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
+  className="as-interactive-press as-tr-1amlazq plt-20px prt-20px ptp-9px pbm-9px mht-40px fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-999px cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
+  data-as-motion=""
   disabled={false}
   ref={[Function]}
   type="button"
 >
   <div
     className="gp-8px ais-center jct-center fse-14px fwt-500 lht-20px lsg--0p01em wse-nowrap cr-var--color-white dy-flex fdn-row"
-    ref={[Function]}
+    data-as-motion=""
+    ref={null}
+    style={
+      {
+        "opacity": 1,
+        "scale": "1",
+        "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+      }
+    }
   >
     Delete
     <div
-      className="cr-var--color-white"
-      ref={[Function]}
+      className="dy-inline-grid ais-center jct-center cr-var--color-white"
+      ref={null}
+      style={
+        {
+          "placeItems": "center",
+        }
+      }
     >
       <div
-        className="wh-24px ht-24px wht-24 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
-        ref={[Function]}
-      />
+        className="dy-inline-flex ais-center jct-center"
+        data-as-motion=""
+        ref={null}
+        style={
+          {
+            "gridArea": "1 / 1",
+            "opacity": 1,
+            "scale": "1",
+            "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+          }
+        }
+      >
+        <div
+          className="wh-24px ht-24px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
+          ref={null}
+        />
+      </div>
     </div>
   </div>
 </button>

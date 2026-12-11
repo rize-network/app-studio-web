@@ -1,8 +1,5 @@
 import React, { createContext, useContext, useRef } from 'react';
-import { View } from 'app-studio';
-import { Text } from 'app-studio';
-import { Vertical } from 'app-studio';
-import { Horizontal } from 'app-studio';
+import { Presence, View, Text, Vertical, Horizontal } from 'app-studio';
 import { SearchIcon } from '../../Icon/Icon';
 import { CommandOverlay } from './CommandOverlay';
 import { CommandTextInput } from './CommandTextInput';
@@ -33,6 +30,7 @@ import {
   CommandFooterStyles,
 } from './Command.style';
 import { CommandItem as CommandItemInterface } from './Command.type';
+import { OVERLAY_MOTION, useComponentMotion } from 'src/design-system/motion';
 // Defines the shape of the context object, specifying the types for search state, selected index, filtered commands, and the item selection handler.
 interface CommandContextType {
   search: string;
@@ -129,6 +127,7 @@ export const CommandItem: React.FC<CommandItemProps> = ({
   views,
   ...props
 }) => {
+  const { transition } = useComponentMotion();
   const handleClick = () => {
     if (!item.disabled && onSelect) {
       onSelect();
@@ -139,6 +138,7 @@ export const CommandItem: React.FC<CommandItemProps> = ({
       {...CommandItemStyles}
       {...(selected ? CommandItemSelectedStyles : {})}
       {...(item.disabled ? CommandItemDisabledStyles : {})}
+      transition={transition('fast')}
       onPress={handleClick}
       onClick={handleClick}
       {...views?.container}
@@ -209,7 +209,6 @@ export const CommandView: React.FC<
   filter,
   ...props
 }) => {
-  if (!open) return null;
   const handleItemSelect = React.useCallback(
     (item: CommandItemInterface) => {
       if (item.disabled) return;
@@ -218,11 +217,6 @@ export const CommandView: React.FC<
       setSearch('');
     },
     [onOpenChange, setSearch]
-  );
-  const handleBackdropClick = React.useCallback(
-    (e: React.MouseEvent) =>
-      e.target === e.currentTarget && onOpenChange(false),
-    [onOpenChange]
   );
   const contextValue = React.useMemo(
     () => ({
@@ -245,24 +239,32 @@ export const CommandView: React.FC<
   const hasGroups = groups.length > 0;
   const isEmpty = filteredCommands.length === 0;
   return (
-    <CommandOverlay onClose={() => onOpenChange(false)} {...props}>
+    <CommandOverlay open={open} onClose={() => onOpenChange(false)} {...props}>
       <CommandProvider value={contextValue}>
-        <View
-          borderRadius="8px"
-          overflow="hidden"
-          display="flex"
-          flexDirection="column"
-          {...CommandSizes[size]}
-          {...CommandVariants[variant]}
-          {...views?.container}
-          onClick={(e: React.MouseEvent) => e.stopPropagation()}
+        <Presence
+          show={open}
+          enter={OVERLAY_MOTION.modalEnter}
+          exit={OVERLAY_MOTION.modalExit}
+          unmountOnExit={false}
+          appear
         >
-          <CommandInput
-            value={search}
-            onValueChange={setSearch}
-            placeholder={placeholder}
-            views={views?.searchInput}
-          />
+          <View
+            borderRadius="12px"
+            overflow="hidden"
+            display="flex"
+            flexDirection="column"
+            data-state={open ? 'open' : 'closed'}
+            {...CommandSizes[size]}
+            {...CommandVariants[variant]}
+            {...views?.container}
+            onClick={(e: React.MouseEvent) => e.stopPropagation()}
+          >
+            <CommandInput
+              value={search}
+              onValueChange={setSearch}
+              placeholder={placeholder}
+              views={views?.searchInput}
+            />
           <View ref={listRef} flex={1} overflow="auto" {...views?.list}>
             {isEmpty ? (
               emptyState ? (
@@ -326,7 +328,8 @@ export const CommandView: React.FC<
               {footer}
             </View>
           )}
-        </View>
+          </View>
+        </Presence>
       </CommandProvider>
     </CommandOverlay>
   );

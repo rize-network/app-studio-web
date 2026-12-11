@@ -6,19 +6,26 @@
  */
 
 import React from 'react';
-import { Typography } from 'app-studio';
-
-import { Center, Input } from 'app-studio';
+import {
+  Center,
+  Draw,
+  Horizontal,
+  Input,
+  Text,
+  Typography,
+  Vertical,
+  View,
+} from 'app-studio';
 import { Label } from '../../../Form/Label/Label';
-import { TickIcon, MinusIcon } from '../../../Icon/FixedIcons';
-
 import { CheckboxViewProps } from './Checkbox.props';
 import { IconSizes, Sizes, VariantStyles, StateStyles } from './Checkbox.style';
-import { Text } from 'app-studio';
-import { Horizontal } from 'app-studio';
-import { Vertical } from 'app-studio';
 import { getCheckboxSelection } from './Checkbox.state';
 import { mergeDesignSystemViews } from 'src/design-system/theme';
+import {
+  MotionScope,
+  OVERLAY_MOTION,
+  useComponentMotion,
+} from 'src/design-system/motion';
 
 const CheckboxView: React.FC<CheckboxViewProps> = ({
   id,
@@ -44,12 +51,14 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
   themeViews,
   infoText,
   helperText,
+  disableMotion = false,
   ...props
 }) => {
   const generatedId = React.useId();
   const checkboxId = id ?? generatedId;
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [isFocused, setIsFocused] = React.useState(false);
+  const { reduced, transition } = useComponentMotion(disableMotion);
   const { checked, toggle } = getCheckboxSelection({
     isChecked,
     isSelected,
@@ -66,6 +75,13 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
   }, [isIndeterminate]);
 
   const handleHover = () => setIsHovered(!isHovered);
+  const canInteract = !isDisabled && !isReadOnly;
+  const isActive = isIndeterminate || checked;
+  const dataState = isIndeterminate
+    ? 'indeterminate'
+    : checked
+    ? 'checked'
+    : 'unchecked';
 
   /**
    * Determine the variant based on component state
@@ -106,8 +122,6 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
       flexDirection: 'column' as const,
       width: 'fit-content',
 
-      // Typography properties
-
       // Visual properties — inherit so the brand/page ink shows on every surface
       color: error ? 'theme-error' : isDisabled ? 'color-gray-400' : 'inherit',
 
@@ -116,7 +130,7 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
       opacity: isDisabled ? 0.6 : 1,
 
       // Animation
-      transition: 'all 0.2s ease-in-out',
+      transition: transition('fast'),
 
       // Apply custom styles
       ...views['label'],
@@ -135,7 +149,7 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
       ...Sizes[size],
 
       // Animation
-      transition: 'all 0.2s ease-in-out',
+      transition: reduced ? false : ('spring' as const),
 
       // Apply shadow and custom styles
       ...shadow,
@@ -149,125 +163,217 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
     [infoText ? infoTextId : '', error ? errorId : '']
       .filter(Boolean)
       .join(' ') || undefined;
+  const glyphSize = IconSizes[size];
 
   return (
-    <Vertical {...checkboxStyle.container}>
-      <Label
-        htmlFor={checkboxId}
-        onMouseEnter={handleHover}
-        onMouseLeave={handleHover}
-        size={Typography.fontSizes[size]}
-        cursor="inherit"
-      >
-        <Horizontal gap={12} alignItems="center">
-          {' '}
-          {/* 3 × 4px grid */}
-          {/* Label on the left side */}
-          {labelPosition === 'left' && label && (
-            <Text
-              size={size}
-              fontWeight="500" // Medium weight for better readability
-              {...views?.label}
-            >
-              {label}
-            </Text>
-          )}
-          {/* Checkbox */}
-          <Center
-            position="relative"
-            {...checkboxStyle.checkbox}
-            {...(isFocused ? StateStyles.focus : {})}
-          >
-            {/* Real control: a transparent input covering the visible box, so
-                the element found by role/name is the one that receives clicks */}
-            <Input
-              ref={inputRef}
-              type="checkbox"
-              id={checkboxId}
-              name={name}
-              checked={checked}
-              aria-checked={isIndeterminate ? 'mixed' : undefined}
-              onChange={toggle}
-              onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
-              disabled={isDisabled}
-              readOnly={isReadOnly}
-              position="absolute"
-              top={0}
-              left={0}
-              width="100%"
-              height="100%"
-              margin={0}
-              opacity={0}
-              zIndex={1}
-              cursor={
-                isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer'
-              }
-              aria-describedby={describedBy}
-              // Consumer rest props (aria-*, role, data-*) belong on the real
-              // control, not the wrapping label.
-              {...props}
-            />
-            {isIndeterminate ? (
-              <MinusIcon
-                widthHeight={IconSizes[size]}
-                color="color-white"
-                transition="opacity 0.2s ease"
-              />
-            ) : (
-              checked &&
-              (icon ?? (
-                <TickIcon
-                  widthHeight={IconSizes[size]}
-                  color="color-white"
-                  transition="opacity 0.2s ease"
-                />
-              ))
+    <MotionScope disableMotion={disableMotion}>
+      <Vertical {...checkboxStyle.container}>
+        <Label
+          htmlFor={checkboxId}
+          onMouseEnter={handleHover}
+          onMouseLeave={handleHover}
+          size={Typography.fontSizes[size]}
+          cursor="inherit"
+        >
+          <Horizontal gap={12} alignItems="center">
+            {/* Label on the left side */}
+            {labelPosition === 'left' && label && (
+              <Text
+                size={size}
+                fontWeight="500" // Medium weight for better readability
+                {...views?.label}
+              >
+                {label}
+              </Text>
             )}
-          </Center>
-          {/* Label on the right side */}
-          {labelPosition === 'right' && label && (
-            <Text
-              size={size}
-              fontWeight="500" // Medium weight for better readability
-              {...views?.label}
+            {/* Checkbox */}
+            <Center
+              position="relative"
+              data-checkbox-box=""
+              data-state={dataState}
+              interactive={canInteract && !reduced ? 'press' : undefined}
+              {...checkboxStyle.checkbox}
+              {...(isFocused ? StateStyles.focus : {})}
             >
-              {label}
-            </Text>
-          )}
-        </Horizontal>
-      </Label>
-      {/* Info text — outside the <label> so it describes the input through
-          `aria-describedby` instead of polluting its accessible name */}
-      {infoText && (
-        <Text
-          id={infoTextId}
-          marginLeft={labelPosition === 'left' ? 0 : 36} // 9 × 4px grid
-          color="color-gray-500"
-          size="sm"
-          fontWeight="400" // Regular weight
-          lineHeight="20px"
-          {...views?.infoText}
-        >
-          {infoText}
-        </Text>
-      )}
+              {/* Real control: a transparent input covering the visible box, so
+                  the element found by role/name is the one that receives clicks */}
+              <Input
+                ref={inputRef}
+                type="checkbox"
+                id={checkboxId}
+                name={name}
+                checked={checked}
+                aria-checked={isIndeterminate ? 'mixed' : undefined}
+                onChange={toggle}
+                onFocus={() => setIsFocused(true)}
+                onBlur={() => setIsFocused(false)}
+                disabled={isDisabled}
+                readOnly={isReadOnly}
+                position="absolute"
+                top={0}
+                left={0}
+                width="100%"
+                height="100%"
+                margin={0}
+                opacity={0}
+                zIndex={1}
+                cursor={
+                  isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer'
+                }
+                aria-describedby={describedBy}
+                // Consumer rest props (aria-*, role, data-*) belong on the real
+                // control, not the wrapping label.
+                {...props}
+              />
+              {isIndeterminate ? (
+                <View
+                  display="inline-flex"
+                  alignItems="center"
+                  justifyContent="center"
+                  color="color-white"
+                  enter={
+                    reduced
+                      ? undefined
+                      : {
+                          from: { opacity: 0, scale: 0.72 },
+                          duration: 'fast',
+                          ease: 'spring',
+                        }
+                  }
+                  pointerEvents="none"
+                >
+                  <svg
+                    width={glyphSize}
+                    height={glyphSize}
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <Draw
+                      when={isIndeterminate}
+                      duration="fast"
+                      ease="out"
+                      disableTransition={reduced}
+                    >
+                      <path
+                        d="M3.5 8H12.5"
+                        stroke="currentColor"
+                        strokeWidth={2.2}
+                        strokeLinecap="round"
+                      />
+                    </Draw>
+                  </svg>
+                </View>
+              ) : (
+                checked &&
+                (icon ? (
+                  <View
+                    display="inline-flex"
+                    alignItems="center"
+                    justifyContent="center"
+                    color="color-white"
+                    enter={
+                      reduced
+                        ? undefined
+                        : {
+                            from: { opacity: 0, scale: 0.72 },
+                            duration: 'fast',
+                            ease: 'spring',
+                          }
+                    }
+                    pointerEvents="none"
+                  >
+                    {icon}
+                  </View>
+                ) : (
+                  <View
+                    display="inline-flex"
+                    alignItems="center"
+                    justifyContent="center"
+                    color="color-white"
+                    enter={
+                      reduced
+                        ? undefined
+                        : {
+                            from: { opacity: 0, scale: 0.72 },
+                            duration: 'fast',
+                            ease: 'spring',
+                          }
+                    }
+                    pointerEvents="none"
+                  >
+                    <svg
+                      width={glyphSize}
+                      height={glyphSize}
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                      data-checkbox-check=""
+                    >
+                      <Draw
+                        when={isActive}
+                        duration="fast"
+                        ease="out"
+                        disableTransition={reduced}
+                      >
+                        <path
+                          d="M3.25 8.25L6.5 11.5L12.75 4.75"
+                          stroke="currentColor"
+                          strokeWidth={2.2}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </Draw>
+                    </svg>
+                  </View>
+                ))
+              )}
+            </Center>
+            {/* Label on the right side */}
+            {labelPosition === 'right' && label && (
+              <Text
+                size={size}
+                fontWeight="500" // Medium weight for better readability
+                {...views?.label}
+              >
+                {label}
+              </Text>
+            )}
+          </Horizontal>
+        </Label>
+        {/* Info text — outside the <label> so it describes the input through
+            `aria-describedby` instead of polluting its accessible name */}
+        {infoText && (
+          <Text
+            id={infoTextId}
+            marginLeft={labelPosition === 'left' ? 0 : 36} // 9 × 4px grid
+            color="color-gray-500"
+            size="sm"
+            fontWeight="400" // Regular weight
+            lineHeight="20px"
+            {...views?.infoText}
+          >
+            {infoText}
+          </Text>
+        )}
 
-      {/* Error message — outside the <label> for the same reason */}
-      {error && (
-        <Text
-          id={errorId}
-          size="xs"
-          marginTop={4} // 1 × 4px grid
-          marginHorizontal={0}
-          color="theme-error"
-          fontWeight="500" // Medium weight for better readability
-          transition="all 0.2s ease-in-out"
-        >
-          {error}
-        </Text>
-      )}
-    </Vertical>
+        {/* Error message — outside the <label> for the same reason */}
+        {error && (
+          <Text
+            id={errorId}
+            size="xs"
+            marginTop={4} // 1 × 4px grid
+            marginHorizontal={0}
+            color="theme-error"
+            fontWeight="500" // Medium weight for better readability
+            enter={reduced ? undefined : OVERLAY_MOTION.feedbackEnter}
+            transition={transition('fast')}
+          >
+            {error}
+          </Text>
+        )}
+      </Vertical>
+    </MotionScope>
   );
 };
 

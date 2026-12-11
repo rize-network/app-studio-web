@@ -25,6 +25,8 @@ export interface NavigationMenuProps {
   onItemActivate?: (itemId: string) => void;
   // An optional object used to apply custom styling to different parts of the navigation menu component.
   views?: NavigationMenuStyles;
+  // Disables navigation menu animations when true.
+  disableMotion?: boolean;
   // Allows for additional, arbitrary props to be passed to the component, providing extensibility.
   [key: string]: any;
 }

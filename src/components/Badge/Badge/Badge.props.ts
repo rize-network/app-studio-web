@@ -24,4 +24,8 @@ export interface BadgeProps extends Omit<ViewProps, 'content' | 'position'> {
   // Per-instance design-system config override; consumed by
   // `useMergedDesignSystemComponentProps('badge', …)` before rendering.
   config?: Record<string, unknown>;
+  // Enables a subtle pop-in entrance animation when mounted.
+  animated?: boolean;
+  // Disables badge animations when true.
+  disableMotion?: boolean;
 }

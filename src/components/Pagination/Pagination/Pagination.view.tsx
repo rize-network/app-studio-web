@@ -1,7 +1,5 @@
-import React from 'react';
-import { View } from 'app-studio';
-import { Horizontal } from 'app-studio';
-import { Text } from 'app-studio';
+import React, { useId } from 'react';
+import { View, Horizontal, Text, SharedLayout } from 'app-studio';
 import { ChevronIcon } from '../../Icon/Icon';
 import { PaginationProps } from './Pagination.props';
 import {
@@ -11,6 +9,7 @@ import {
   ActivePageButtonStyles,
   DisabledButtonStyles,
 } from './Pagination.style';
+import { MotionScope, useComponentMotion } from '../../../design-system/motion';
 // Defines the PaginationView functional component, which is responsible for rendering the visual structure and interactive elements of the pagination UI. It accepts various props to configure its behavior and appearance.
 export const PaginationView: React.FC<PaginationProps> = ({
   currentPage,
@@ -33,8 +32,14 @@ export const PaginationView: React.FC<PaginationProps> = ({
   shape = 'rounded',
   visiblePageNumbers = [],
   views,
+  disableMotion = false,
   ...props
 }) => {
+  const paginationId = useId();
+  const indicatorLayoutId = `pagination-active-${paginationId}`;
+  const { reduced, transition } = useComponentMotion(disableMotion);
+  const hasCustomActiveBg = Boolean(views?.activePageButton?.backgroundColor);
+
   // Handles the event when a page number is clicked. It validates if the requested page is within the valid range (1 to totalPages) and not the current active page. If valid, it invokes the 'onPageChange' callback to update the current page.
   const handlePageChange = (page: number) => {
     if (page < 1 || page > totalPages || page === currentPage) {
@@ -65,140 +70,194 @@ export const PaginationView: React.FC<PaginationProps> = ({
       );
     }
     const isCurrentPage = pageNumber === currentPage;
+    const showSlidingIndicator = isCurrentPage && !hasCustomActiveBg;
     return (
       <View
         key={`page-${pageNumber}`}
         as="button"
+        position="relative"
         display="flex"
         alignItems="center"
         justifyContent="center"
         cursor={isCurrentPage ? 'default' : 'pointer'}
+        interactive={!isCurrentPage && !reduced ? 'press' : undefined}
         {...PaginationSizes[size]}
         {...PaginationVariants[variant]}
         {...PaginationShapes[shape]}
-        {...(isCurrentPage ? ActivePageButtonStyles : {})}
+        {...(isCurrentPage
+          ? showSlidingIndicator
+            ? {
+                color: ActivePageButtonStyles.color,
+                backgroundColor: 'transparent',
+                _hover: { backgroundColor: 'transparent', opacity: 0.92 },
+              }
+            : ActivePageButtonStyles
+          : {})}
+        transition={transition('fast')}
         onClick={() => handlePageChange(pageNumber as number)}
         aria-label={`Page ${pageNumber}`}
         aria-current={isCurrentPage ? 'page' : undefined}
+        data-state={isCurrentPage ? 'active' : 'inactive'}
         {...(isCurrentPage ? views?.activePageButton : views?.pageButton)}
       >
-        {pageNumber}
+        {showSlidingIndicator && (
+          <View
+            layoutId={indicatorLayoutId}
+            aria-hidden="true"
+            data-pagination-indicator=""
+            position="absolute"
+            top={0}
+            right={0}
+            bottom={0}
+            left={0}
+            backgroundColor="theme-primary"
+            pointerEvents="none"
+            zIndex={0}
+            {...PaginationShapes[shape]}
+          />
+        )}
+        <View position="relative" zIndex={1}>
+          {pageNumber}
+        </View>
       </View>
     );
   };
+  const isAtFirst = currentPage === 1;
+  const isAtLast = currentPage === totalPages;
   return (
-    <Horizontal alignItems="center" gap={8} {...views?.container} {...props}>
-      {}
-      {showFirstLastButtons && (
+    <MotionScope disableMotion={disableMotion}>
+      <Horizontal alignItems="center" gap={8} {...views?.container} {...props}>
+        {showFirstLastButtons && (
+          <View
+            as="button"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            cursor={isAtFirst ? 'not-allowed' : 'pointer'}
+            interactive={!isAtFirst && !reduced ? 'press' : undefined}
+            {...PaginationSizes[size]}
+            {...PaginationVariants[variant]}
+            {...PaginationShapes[shape]}
+            {...(isAtFirst ? DisabledButtonStyles : {})}
+            transition={transition('fast')}
+            onClick={() => handlePageChange(1)}
+            aria-label="First page"
+            disabled={isAtFirst}
+            {...views?.navigationButton}
+          >
+            <ChevronIcon orientation="left" widthHeight={16} />
+            <ChevronIcon
+              orientation="left"
+              widthHeight={16}
+              marginLeft="-8px"
+            />
+          </View>
+        )}
         <View
           as="button"
           display="flex"
           alignItems="center"
           justifyContent="center"
-          cursor={currentPage === 1 ? 'not-allowed' : 'pointer'}
+          cursor={isAtFirst ? 'not-allowed' : 'pointer'}
+          interactive={!isAtFirst && !reduced ? 'press' : undefined}
           {...PaginationSizes[size]}
           {...PaginationVariants[variant]}
           {...PaginationShapes[shape]}
-          {...(currentPage === 1 ? DisabledButtonStyles : {})}
-          onClick={() => handlePageChange(1)}
-          aria-label="First page"
-          disabled={currentPage === 1}
+          {...(isAtFirst ? DisabledButtonStyles : {})}
+          transition={transition('fast')}
+          onClick={() => handlePageChange(currentPage - 1)}
+          aria-label="Previous page"
+          disabled={isAtFirst}
           {...views?.navigationButton}
         >
           <ChevronIcon orientation="left" widthHeight={16} />
-          <ChevronIcon orientation="left" widthHeight={16} marginLeft="-8px" />
         </View>
-      )}
-      {}
-      <View
-        as="button"
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
-        cursor={currentPage === 1 ? 'not-allowed' : 'pointer'}
-        {...PaginationSizes[size]}
-        {...PaginationVariants[variant]}
-        {...PaginationShapes[shape]}
-        {...(currentPage === 1 ? DisabledButtonStyles : {})}
-        onClick={() => handlePageChange(currentPage - 1)}
-        aria-label="Previous page"
-        disabled={currentPage === 1}
-        {...views?.navigationButton}
-      >
-        <ChevronIcon orientation="left" widthHeight={16} />
-      </View>
-      {}
-      {visiblePageNumbers.map((pageNumber: string | number, index: number) =>
-        renderPageButton(pageNumber as number, index)
-      )}
-      {}
-      <View
-        as="button"
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
-        cursor={currentPage === totalPages ? 'not-allowed' : 'pointer'}
-        {...PaginationSizes[size]}
-        {...PaginationVariants[variant]}
-        {...PaginationShapes[shape]}
-        {...(currentPage === totalPages ? DisabledButtonStyles : {})}
-        onClick={() => handlePageChange(currentPage + 1)}
-        aria-label="Next page"
-        disabled={currentPage === totalPages}
-        {...views?.navigationButton}
-      >
-        <ChevronIcon orientation="right" widthHeight={16} />
-      </View>
-      {}
-      {showFirstLastButtons && (
+        <SharedLayout
+          duration="fast"
+          ease="spring"
+          display="flex"
+          flexDirection="row"
+          alignItems="center"
+          gap={8}
+          data-current-page={currentPage}
+        >
+          {visiblePageNumbers.map((pageNumber: string | number, index: number) =>
+            renderPageButton(pageNumber as number, index)
+          )}
+        </SharedLayout>
         <View
           as="button"
           display="flex"
           alignItems="center"
           justifyContent="center"
-          cursor={currentPage === totalPages ? 'not-allowed' : 'pointer'}
+          cursor={isAtLast ? 'not-allowed' : 'pointer'}
+          interactive={!isAtLast && !reduced ? 'press' : undefined}
           {...PaginationSizes[size]}
           {...PaginationVariants[variant]}
           {...PaginationShapes[shape]}
-          {...(currentPage === totalPages ? DisabledButtonStyles : {})}
-          onClick={() => handlePageChange(totalPages)}
-          aria-label="Last page"
-          disabled={currentPage === totalPages}
+          {...(isAtLast ? DisabledButtonStyles : {})}
+          transition={transition('fast')}
+          onClick={() => handlePageChange(currentPage + 1)}
+          aria-label="Next page"
+          disabled={isAtLast}
           {...views?.navigationButton}
         >
           <ChevronIcon orientation="right" widthHeight={16} />
-          <ChevronIcon orientation="right" widthHeight={16} marginLeft="-8px" />
         </View>
-      )}
-      {}
-      {showPageInfo && (
-        <Text marginLeft={16} color="color-gray-600" {...views?.pageInfo}>
-          Page {currentPage} of {totalPages}
-        </Text>
-      )}
-      {}
-      {showPageSizeSelector && onPageSizeChange && (
-        <View
-          as="select"
-          marginLeft={16}
-          padding="4px 8px"
-          borderRadius="4px"
-          borderWidth="1px"
-          borderStyle="solid"
-          borderColor="color-gray-200"
-          backgroundColor="color-white"
-          cursor="pointer"
-          value={pageSize}
-          onChange={handlePageSizeChange}
-          {...views?.pageSizeSelector}
-        >
-          {pageSizeOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </View>
-      )}
-    </Horizontal>
+        {showFirstLastButtons && (
+          <View
+            as="button"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            cursor={isAtLast ? 'not-allowed' : 'pointer'}
+            interactive={!isAtLast && !reduced ? 'press' : undefined}
+            {...PaginationSizes[size]}
+            {...PaginationVariants[variant]}
+            {...PaginationShapes[shape]}
+            {...(isAtLast ? DisabledButtonStyles : {})}
+            transition={transition('fast')}
+            onClick={() => handlePageChange(totalPages)}
+            aria-label="Last page"
+            disabled={isAtLast}
+            {...views?.navigationButton}
+          >
+            <ChevronIcon orientation="right" widthHeight={16} />
+            <ChevronIcon
+              orientation="right"
+              widthHeight={16}
+              marginLeft="-8px"
+            />
+          </View>
+        )}
+        {showPageInfo && (
+          <Text marginLeft={16} color="color-gray-600" {...views?.pageInfo}>
+            Page {currentPage} of {totalPages}
+          </Text>
+        )}
+        {showPageSizeSelector && onPageSizeChange && (
+          <View
+            as="select"
+            marginLeft={16}
+            padding="4px 8px"
+            borderRadius="4px"
+            borderWidth="1px"
+            borderStyle="solid"
+            borderColor="color-gray-200"
+            backgroundColor="color-white"
+            cursor="pointer"
+            value={pageSize}
+            onChange={handlePageSizeChange}
+            {...views?.pageSizeSelector}
+          >
+            {pageSizeOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </View>
+        )}
+      </Horizontal>
+    </MotionScope>
   );
 };

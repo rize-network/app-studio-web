@@ -105,4 +105,6 @@ export interface ButtonProps
   startIcon?: React.ReactNode;
   // Alternate spelling of rightIcon for compatibility with form libraries.
   endIcon?: React.ReactNode;
+  // Disables press micro-interaction and loader transitions when true.
+  disableMotion?: boolean;
 }

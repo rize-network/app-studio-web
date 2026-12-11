@@ -20,6 +20,10 @@ export interface CardProps extends ViewProps {
   // Per-instance design-system config override; consumed by
   // `useMergedDesignSystemComponentProps('card', …)` before rendering.
   config?: any;
+  // Opts a card into clickable lift micro-interaction even without an inline onClick prop.
+  isClickable?: boolean;
+  // Disables card hover lift and transition animations when true.
+  disableMotion?: boolean;
 }
 export interface CardHeaderProps extends ViewProps {
   // Content to be rendered inside the card's header.

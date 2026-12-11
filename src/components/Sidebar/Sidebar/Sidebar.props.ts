@@ -47,6 +47,8 @@ export interface SidebarProps {
   ariaLabel?: string;
   // Allows for custom styling or overriding default styles for various parts of the sidebar.
   views?: SidebarStyles;
+  // Disables sidebar animations when true.
+  disableMotion?: boolean;
   // Allows for additional, arbitrary props to be passed to the sidebar component.
   [key: string]: any;
 }

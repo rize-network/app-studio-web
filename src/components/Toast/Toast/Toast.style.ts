@@ -51,19 +51,10 @@ export const Themes: ThemesType = {
     },
   },
 };
-// Specifies the entry and exit animations for the Toast component, controlling how it appears and disappears from the screen with properties like opacity and transform.
-export const ToastAnimations = {
-  enter: {
-    opacity: [0, 1],
-    transform: ['translateY(8px)', 'translateY(0)'],
-    transition: 'opacity 0.2s ease-out, transform 0.2s ease-out',
-  },
-  exit: {
-    opacity: [1, 0],
-    transform: ['translateY(0)', 'translateY(8px)'],
-    transition: 'opacity 0.15s ease-in, transform 0.15s ease-in',
-  },
-};
+import { getToastMotion } from 'src/design-system/motion';
+
+// Specifies the entry and exit animations for the Toast component, backed by app-studio motion presets.
+export const ToastAnimations = getToastMotion('bottom-right');
 // Establishes the foundational styling properties for the Toast container, such as border-radius, border, padding, and box-shadow, applied universally to all toasts.
 export const BaseContainerStyles: ViewProps = {
   borderRadius: '8px',
@@ -71,7 +62,7 @@ export const BaseContainerStyles: ViewProps = {
   borderStyle: 'solid',
   padding: '12px 16px',
   boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.05), 0px 2px 4px rgba(0, 0, 0, 0.03)',
-  transition: 'box-shadow 0.2s ease, background-color 0.2s ease',
+  transition: 'fast',
 };
 // Maps predefined positions (e.g., top, bottom-right) to specific CSS-in-JS styling rules, determining where the Toast component will render on the screen.
 export const ToastPositions: Record<ToastPosition, ViewProps> = {

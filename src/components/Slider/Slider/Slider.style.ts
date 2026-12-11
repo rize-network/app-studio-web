@@ -54,17 +54,18 @@ export const SliderShapes: Record<Shape, number | string> = {
 };
 // A factory function that returns a set of slider styles based on the provided theme mode and variant, supporting 'default' and 'outline' appearances.
 export const getSlider = (themeMode: string): Record<Variant, ViewProps> => {
+  void themeMode;
   return {
     default: {
       backgroundColor: 'color-gray-200',
-      transition: 'background-color 0.15s ease',
+      transition: 'fast',
     },
     outline: {
       borderWidth: 1,
       borderStyle: 'solid',
       borderColor: 'color-gray-300',
       style: { backgroundColor: 'transparent' },
-      transition: 'border-color 0.15s ease',
+      transition: 'fast',
     },
   };
 };
@@ -78,11 +79,7 @@ export const ThumbStyles: ViewProps = {
   borderColor: 'theme-primary',
   borderRadius: '50%',
   boxShadow: '0px 1px 3px rgba(0, 0, 0, 0.1), 0px 1px 2px rgba(0, 0, 0, 0.06)',
-  transition: 'box-shadow 0.15s ease, transform 0.15s ease',
-  _hover: {
-    boxShadow:
-      '0px 2px 4px rgba(0, 0, 0, 0.15), 0px 1px 3px rgba(0, 0, 0, 0.08)',
-  },
+  transition: 'fast',
   _focus: {
     outline: 'none',
     boxShadow:
@@ -96,12 +93,12 @@ export const ThumbStyles: ViewProps = {
 export const TrackStyles: ViewProps = {
   backgroundColor: 'color-gray-200',
   overflow: 'hidden',
-  transition: 'background-color 0.15s ease',
+  transition: 'fast',
 };
 // Defines the styles for the active range of the slider, representing the filled portion of the track that indicates the current value.
 export const RangeStyles: ViewProps = {
   backgroundColor: 'theme-primary',
-  transition: 'width 0.15s ease, height 0.15s ease',
+  transition: 'fast',
 };
 // Provides a comprehensive mapping of slider sizes to their corresponding track cross-axis dimensions and thumb sizes, useful for responsive styling.
 export const EnhancedSliderSizes: Record<

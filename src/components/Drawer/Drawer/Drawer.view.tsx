@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Horizontal, Vertical } from 'app-studio';
+import React, { createContext, useContext, useMemo } from 'react';
+import { Element, View, Horizontal, Vertical, Presence } from 'app-studio';
 import { CloseIcon } from '../../Icon/Icon';
 import {
   DrawerOverlayProps,
@@ -9,6 +9,22 @@ import {
   DrawerFooterProps,
 } from './Drawer.props';
 import { DrawerPlacements, DrawerSizes } from './Drawer.style';
+import {
+  getDrawerMotion,
+  MotionScope,
+  OVERLAY_MOTION,
+  useComponentMotion,
+} from 'src/design-system/motion';
+
+interface DrawerMotionContextValue {
+  isOpen: boolean;
+  disableMotion?: boolean;
+}
+
+const DrawerMotionContext = createContext<DrawerMotionContextValue | null>(
+  null
+);
+
 // Renders a semi-transparent overlay that covers the screen when the drawer is open, handling background interaction and closing behavior.
 export const DrawerOverlay: React.FC<DrawerOverlayProps> = ({
   // Indicates whether the drawer overlay is currently visible.
@@ -19,10 +35,17 @@ export const DrawerOverlay: React.FC<DrawerOverlayProps> = ({
   isClosePrevented,
   // Applies a CSS blur effect to the background content behind the overlay.
   blur,
+  // Optional opt-out for motion transitions.
+  disableMotion,
   // The content to be rendered within the DrawerOverlay, typically the DrawerContainer itself.
   children,
   ...props
 }) => {
+  const motionCtx = useMemo(
+    () => ({ isOpen, disableMotion }),
+    [isOpen, disableMotion]
+  );
+
   // Handles clicks on the overlay to close the drawer, unless closing is explicitly prevented.
   const handleClick = () => {
     if (!isClosePrevented) onClose();
@@ -42,37 +65,53 @@ export const DrawerOverlay: React.FC<DrawerOverlayProps> = ({
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, isClosePrevented, onClose]);
+
   return (
-    <View
-      data-testid="drawer-overlay"
-      role="dialog"
-      aria-modal="true"
-      position="fixed"
-      top={0}
-      left={0}
-      right={0}
-      bottom={0}
-      zIndex={1000}
-      visibility={isOpen ? 'visible' : 'hidden'}
-      onClick={handleClick}
-      opacity={isOpen ? 1 : 0}
-      transition="opacity 0.2s ease, visibility 0.2s ease, background-color 0.2s ease"
-      backgroundColor={isOpen ? 'color-dark-50-360' : 'transparent'}
-      backdropFilter={blur ? `blur(${blur}px)` : undefined}
-      pointerEvents={isOpen ? 'auto' : 'none'}
-      {...props}
-    >
-      {children}
-    </View>
+    <MotionScope disableMotion={disableMotion}>
+      <DrawerMotionContext.Provider value={motionCtx}>
+        <Presence
+          show={isOpen}
+          enter={OVERLAY_MOTION.backdropEnter}
+          exit={OVERLAY_MOTION.backdropExit}
+          unmountOnExit
+        >
+          <View
+            data-testid="drawer-overlay"
+            data-state={isOpen ? 'open' : 'closed'}
+            role="dialog"
+            aria-modal="true"
+            position="fixed"
+            top={0}
+            left={0}
+            right={0}
+            bottom={0}
+            zIndex={1000}
+            onClick={handleClick}
+            backgroundColor="color-dark-50-360"
+            backdropFilter={blur ? `blur(${blur}px)` : undefined}
+            pointerEvents={isOpen ? 'auto' : 'none'}
+            {...props}
+          >
+            {children}
+          </View>
+        </Presence>
+      </DrawerMotionContext.Provider>
+    </MotionScope>
   );
 };
 export const DrawerContainer: React.FC<DrawerContainerProps> = ({
   placement = 'right',
   size = 'md',
-  isOpen = false,
+  isOpen,
+  disableMotion,
   children,
   ...props
 }) => {
+  const overlayMotion = useContext(DrawerMotionContext);
+  const effectiveOpen = isOpen ?? overlayMotion?.isOpen ?? false;
+  const effectiveDisableMotion = disableMotion ?? overlayMotion?.disableMotion;
+  const drawerMotion = useMemo(() => getDrawerMotion(placement), [placement]);
+
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
   };
@@ -94,31 +133,32 @@ export const DrawerContainer: React.FC<DrawerContainerProps> = ({
       : placement === 'top'
       ? '0 0 12px 12px'
       : '12px 12px 0 0';
-  const transform = isOpen
-    ? 'translate3d(0, 0, 0)'
-    : placement === 'left'
-    ? 'translate3d(-100%, 0, 0)'
-    : placement === 'right'
-    ? 'translate3d(100%, 0, 0)'
-    : placement === 'top'
-    ? 'translate3d(0, -100%, 0)'
-    : 'translate3d(0, 100%, 0)';
+
   return (
-    <Vertical
-      position="absolute"
-      backgroundColor="color-white"
-      borderRadius={borderRadius}
-      {...DrawerPlacements[placement]}
-      {...dimensionProps}
-      onClick={handleClick}
-      transform={transform}
-      willChange="transform"
-      transition="transform 0.24s ease, box-shadow 0.2s ease"
-      boxShadow="0 12px 32px rgba(15, 23, 42, 0.12)"
-      {...props}
-    >
-      {children}
-    </Vertical>
+    <MotionScope disableMotion={effectiveDisableMotion}>
+      <Presence
+        show={effectiveOpen}
+        enter={drawerMotion.enter}
+        exit={drawerMotion.exit}
+        unmountOnExit={false}
+        appear
+      >
+        <Vertical
+          position="absolute"
+          backgroundColor="color-white"
+          borderRadius={borderRadius}
+          data-state={effectiveOpen ? 'open' : 'closed'}
+          data-placement={placement}
+          {...DrawerPlacements[placement]}
+          {...dimensionProps}
+          onClick={handleClick}
+          boxShadow="0 12px 32px rgba(15, 23, 42, 0.12)"
+          {...props}
+        >
+          {children}
+        </Vertical>
+      </Presence>
+    </MotionScope>
   );
 };
 export const DrawerHeader: React.FC<DrawerHeaderProps> = ({
@@ -127,10 +167,24 @@ export const DrawerHeader: React.FC<DrawerHeaderProps> = ({
   buttonPosition = 'right',
   ...props
 }) => {
+  const { reduced } = useComponentMotion();
   const closeButton = onClose && (
-    <View onClick={onClose} cursor="pointer" padding={8}>
+    <Element
+      as="button"
+      type="button"
+      aria-label="Close drawer"
+      display="inline-flex"
+      alignItems="center"
+      justifyContent="center"
+      backgroundColor="transparent"
+      border={0}
+      borderRadius={6}
+      onClick={onClose}
+      padding={8}
+      interactive={reduced ? undefined : 'subtle'}
+    >
       <CloseIcon widthHeight={20} color="color-gray-500" />
-    </View>
+    </Element>
   );
   return (
     <Horizontal

@@ -27,6 +27,8 @@ export interface CheckboxProps
   size?: Size;
   shadow?: Shadow | Elevation | ViewProps;
   infoText?: string;
+  // Disables checkmark draw and micro-bounce animations when true.
+  disableMotion?: boolean;
 }
 export interface CheckboxViewProps extends CheckboxProps {
   themeViews?: CheckboxStyles;

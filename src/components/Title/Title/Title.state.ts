@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { TitleProps } from './Title.props';
+import { useComponentMotion } from 'src/design-system/motion';
 // This file defines the `useTitleState` hook, which manages the dynamic state for the Title component, including text content, active highlight targets, and animation logic for alternating and highlighting text based on component props.
 export const useTitleState = (props: TitleProps) => {
   const {
@@ -15,12 +16,30 @@ export const useTitleState = (props: TitleProps) => {
     highlightSlideDuration = 500,
     highlightSlideStagger = 50,
     highlightSlideSequential = true,
+    disableMotion = false,
   } = props;
+  const { active: motionActive, reduced } = useComponentMotion(disableMotion);
   const [finalDisplayedText, setFinalDisplayedText] =
     useState<React.ReactNode>(children);
   const [activeHighlightTarget, setActiveHighlightTarget] = useState<
     string | string[] | undefined
   >(initialHighlightText);
+
+  const validAlternatePlaceholder =
+    typeof children === 'string' &&
+    typeof initialHighlightText === 'string' &&
+    initialHighlightText.length > 0 &&
+    children.toLowerCase().includes(initialHighlightText.toLowerCase());
+
+  // When rotating with `highlightSlide`, `SlideEffect` delegates directly to
+  // `app-studio`'s GPU `<TextRoller>` so no interval timer is needed here.
+  const useTextRollerForAlternate = Boolean(
+    highlightSlide &&
+      alternateAnimation &&
+      alternateHighlightText.length > 1 &&
+      validAlternatePlaceholder
+  );
+
   // Dev-only: a highlight target that never occurs in the sentence highlights
   // nothing, with no error anywhere. This covers the STATIC case — the
   // rotation path below re-checks the placeholder separately because there it
@@ -45,11 +64,11 @@ export const useTitleState = (props: TitleProps) => {
       }
     }
   }, [children, initialHighlightText]);
+
   useEffect(() => {
     if (
       !alternateAnimation ||
       alternateHighlightText.length === 0 ||
-      !_isInView ||
       typeof children !== 'string' ||
       typeof initialHighlightText !== 'string'
     ) {
@@ -88,18 +107,33 @@ export const useTitleState = (props: TitleProps) => {
       setActiveHighlightTarget(initialHighlightText);
       return () => {};
     }
-    let currentIndex = 0;
+
+    // TextRoller handles inline slot rotation directly without mutating the sentence.
+    if (useTextRollerForAlternate) {
+      setFinalDisplayedText(children);
+      setActiveHighlightTarget(initialHighlightText);
+      return () => {};
+    }
+
+    const escapedPlaceholder = placeholder.replace(
+      /[.*+?^${}()|[\]\\]/g,
+      '\\$&'
+    );
     const updateAlternatingState = (index: number) => {
       const currentWordToHighlight = alternateHighlightText[index];
-      const escapedPlaceholder = placeholder.replace(
-        /[.*+?^${}()|[\]\\]/g,
-        '\\$&'
-      );
       const regex = new RegExp(escapedPlaceholder, 'gi');
       const newContent = baseText.replace(regex, currentWordToHighlight);
       setFinalDisplayedText(newContent);
       setActiveHighlightTarget(currentWordToHighlight);
     };
+
+    // Under reduced motion / paused / offscreen: settle immediately on the first word with zero timers.
+    if (reduced || !motionActive || !_isInView) {
+      updateAlternatingState(0);
+      return () => {};
+    }
+
+    let currentIndex = 0;
     updateAlternatingState(currentIndex);
     const interval = setInterval(() => {
       currentIndex = (currentIndex + 1) % alternateHighlightText.length;
@@ -113,6 +147,9 @@ export const useTitleState = (props: TitleProps) => {
     initialHighlightText,
     children,
     _isInView,
+    reduced,
+    motionActive,
+    useTextRollerForAlternate,
   ]);
   return {
     finalDisplayedText,
@@ -122,5 +159,6 @@ export const useTitleState = (props: TitleProps) => {
     highlightSlideDuration,
     highlightSlideStagger,
     highlightSlideSequential,
+    useTextRollerForAlternate,
   };
 };

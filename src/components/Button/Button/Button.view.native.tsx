@@ -23,6 +23,7 @@ import {
   deepMerge,
   mergeDesignSystemViews,
 } from 'src/design-system/theme';
+import { useComponentMotion } from 'src/design-system/motion';
 import { Shape, Size, Variant } from './Button.type';
 
 // --- Helper: Button Content ---
@@ -181,10 +182,13 @@ const ButtonView = React.memo(
         views: instanceViews = {},
         themeViews,
         config: buttonConfig,
+        disableMotion = false,
+        interactive,
         ...props
       },
       ref
     ) => {
+      const { reduced } = useComponentMotion(disableMotion);
       const baseColorKey = (backgroundColor ??
         color ??
         'theme-primary') as string;
@@ -271,6 +275,12 @@ const ButtonView = React.memo(
         isDisabled || isLoading || disabled || accessibilityState?.disabled
       );
       const activate = pressDisabled ? undefined : onClick;
+      const resolvedInteractive =
+        interactive !== undefined
+          ? interactive
+          : !pressDisabled && !reduced
+          ? 'press'
+          : undefined;
 
       return (
         <Element
@@ -297,6 +307,7 @@ const ButtonView = React.memo(
                 }
           }
           {...base}
+          interactive={resolvedInteractive}
           {...views?.container}
           {...props}
         >

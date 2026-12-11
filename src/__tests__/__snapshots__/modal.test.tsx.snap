@@ -2,41 +2,65 @@
 
 exports[`Modal to match snapshot 1`] = `
 <div
-  className="wh-100 ht-100 pn-fixed tp-0px lt-0px wh-100 ht-100 zix-1000 vy-visible oy-1 pes-auto tn-opacity-0p2s-ease dy-flex jct-center ais-center cror-pointer"
+  className="wh-100 ht-100 pn-fixed tp-0px lt-0px wh-100 ht-100 zix-1000 pes-auto dy-flex jct-center ais-center cror-pointer"
+  data-as-motion=""
+  data-state="open"
   onClick={[Function]}
   ref={[Function]}
+  style={
+    {
+      "opacity": 0,
+      "transition": "none",
+    }
+  }
 >
   <div
     aria-label="Dialog"
     aria-modal={true}
-    className="pn-absolute tp-0px lt-0px zix-1000 wh-100vw ht-100vh dy-flex bcr-color-mixin-srgb-var--color-dark-50-36-transparent bfr-blur10px tn-background-color-0p2s-ease-backdrop-filter-0p2s-ease jct-flex-start ais-center"
+    className="pn-absolute tp-0px lt-0px zix-1000 wh-100vw ht-100vh dy-flex bcr-color-mixin-srgb-var--color-dark-50-36-transparent bfr-blur10px jct-flex-start ais-center"
+    data-state="open"
     isFullScreen={true}
     onKeyDown={[Function]}
-    ref={[Function]}
+    ref={
+      {
+        "current": null,
+      }
+    }
     role="dialog"
     tabIndex={-1}
   >
     <div
-      className="cror-default bcr-var--color-white wh-600px ht-fit-content tn-opacity-0p2s-ease-transform-0p2s-ease-box-shadow-0p2s-ease oy-1 tm-translateY0 bsw-none brs-8px mobile--wh-90 mobile--mwhh-100 mobile--mn-16px dy-flex fdn-column"
+      className="cror-default bcr-var--color-white wh-600px ht-fit-content bsw-none brs-8px mobile--wh-90 mobile--mwhh-100 mobile--mn-16px dy-flex fdn-column"
+      data-as-motion=""
+      data-state="open"
       isClosePrevented={true}
       onClick={[Function]}
       ref={[Function]}
+      style={
+        {
+          "opacity": 0,
+          "scale": "0.96",
+          "transition": "none",
+          "translate": "0px 6px",
+        }
+      }
       variant="square"
     >
       <div
-        className="plt-24px prt-24px ptp-16px pbm-16px jct-space-between ais-center pvl-16 phl-24 bbwh-1px bbse-solid bbcr-var--color-gray-200 mobile--plt-16px mobile--prt-16px mobile--ptp-12px mobile--pbm-12px dy-flex fdn-row"
-        ref={[Function]}
+        className="plt-24px prt-24px ptp-16px pbm-16px jct-space-between ais-center bbwh-1px bbse-solid bbcr-var--color-gray-200 mobile--ptp-12px mobile--pbm-12px mobile--plt-16px mobile--prt-16px dy-flex fdn-row"
+        ref={null}
       >
         <button
           aria-label="Close dialog"
-          className="dy-inline-flex ais-center jct-center pg-4px br-0 bcr-transparent cror-pointer"
+          className="as-interactive-subtle dy-inline-flex ais-center jct-center pg-4px br-0 brs-6px bcr-transparent cror-pointer"
+          data-as-motion=""
           onClick={[Function]}
-          ref={[Function]}
+          ref={null}
           type="button"
         >
           <div
-            className="wh-28px ht-28px wht-28 cr-var--theme-primary dy-flex ais-center jct-center tm-rotate0deg"
-            ref={[Function]}
+            className="wh-28px ht-28px fsk-0 cr-var--theme-primary dy-flex ais-center jct-center tm-rotate0deg"
+            ref={null}
           >
             <svg
               aria-hidden="true"
@@ -64,26 +88,46 @@ exports[`Modal to match snapshot 1`] = `
         Modal Container
       </div>
       <div
-        className="plt-24px prt-24px ptp-16px pbm-16px pvl-16 phl-24 fse-16px fwt-400 cr-var--color-gray-700 mobile--fse-14px mobile--plt-16px mobile--prt-16px mobile--ptp-12px mobile--pbm-12px ht-200px"
-        ref={[Function]}
+        className="plt-24px prt-24px ptp-16px pbm-16px fse-16px fwt-400 cr-var--color-gray-700 mobile--ptp-12px mobile--pbm-12px mobile--plt-16px mobile--prt-16px mobile--fse-14px ht-200px"
+        ref={null}
       >
         Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum. Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.Cras mattis consectetur purus sit amet fermentum.
       </div>
       <div
-        className="plt-24px prt-24px ptp-16px pbm-16px mtp-auto ais-center jct-flex-end pvl-16 phl-24 btwh-1px btse-solid btcr-var--color-gray-200 gp-12px mobile--gp-8px mobile--plt-16px mobile--prt-16px mobile--ptp-12px mobile--pbm-12px dy-flex fdn-row"
-        ref={[Function]}
+        className="plt-24px prt-24px ptp-16px pbm-16px mtp-auto ais-center jct-flex-end btwh-1px btse-solid btcr-var--color-gray-200 gp-12px mobile--ptp-12px mobile--pbm-12px mobile--plt-16px mobile--prt-16px mobile--gp-8px dy-flex fdn-row"
+        ref={null}
       >
         <button
-          className="plt-20px prt-20px ptp-9px pbm-9px mht-40px phl-20 pvl-9 fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-8px tn-background-color-0p2s-ease-border-color-0p2s-ease-opacity-0p2s-ease cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
+          className="as-interactive-press as-tr-1amlazq plt-20px prt-20px ptp-9px pbm-9px mht-40px fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-8px cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
+          data-as-motion=""
           disabled={false}
           ref={[Function]}
           type="button"
         >
           <div
-            className="gp-8px ais-center jct-center fse-14px fwt-500 lht-20px lsg--0p01em wse-nowrap cr-var--color-white dy-flex fdn-row"
-            ref={[Function]}
+            className="dy-inline-grid ais-center jct-center"
+            ref={null}
+            style={
+              {
+                "placeItems": "center",
+              }
+            }
           >
-            Cancel
+            <div
+              className="gp-8px ais-center jct-center fse-14px fwt-500 lht-20px lsg--0p01em wse-nowrap cr-var--color-white dy-flex fdn-row"
+              data-as-motion=""
+              ref={null}
+              style={
+                {
+                  "gridArea": "1 / 1",
+                  "opacity": 1,
+                  "scale": "1",
+                  "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
+                }
+              }
+            >
+              Cancel
+            </div>
           </div>
         </button>
       </div>

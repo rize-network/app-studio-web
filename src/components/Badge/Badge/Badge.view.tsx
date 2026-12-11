@@ -16,11 +16,16 @@ import {
   getBadgeAnnouncementVariant,
   getBadgeVariants,
 } from './Badge.style';
-import { Center, useTheme, View } from 'app-studio';
-import { Text } from 'app-studio';
+import { Center, useTheme, View, Text } from 'app-studio';
 import { getThemes } from '../../StatusIndicator/StatusIndicator/StatusIndicator.style';
+import { useComponentMotion } from 'src/design-system/motion';
 
-// No need to import ViewProps as it's not used directly
+const BADGE_ENTER = {
+  from: { opacity: 0, scale: 0.9 },
+  duration: 'fast' as const,
+  ease: 'spring' as const,
+};
+
 /**
  * Badge View Component
  */
@@ -37,6 +42,8 @@ const BadgeView: React.FC<BadgeProps> = React.memo(
     variant = 'filled',
     size = 'md',
     isAuto = false,
+    animated = false,
+    disableMotion = false,
     views,
     themeMode: elementMode,
     // Extraits plutôt que laissés dans `...props` : la variante décide du fond,
@@ -50,6 +57,7 @@ const BadgeView: React.FC<BadgeProps> = React.memo(
     ...props
   }) => {
     const { themeMode } = useTheme();
+    const { reduced, transition } = useComponentMotion(disableMotion);
     const currentThemeMode = elementMode || themeMode;
     const variantStyles = useMemo(
       () => getBadgeVariants(currentThemeMode)[variant],
@@ -70,6 +78,7 @@ const BadgeView: React.FC<BadgeProps> = React.memo(
     const contentNode =
       children !== undefined && children !== null ? children : content;
     const hasContent = contentNode !== undefined && contentNode !== null;
+    const isInteractive = hasAction || props.onClick !== undefined;
 
     // Combine styles for the badge (memoized to avoid recreation on every render)
     // For non-filled variants (outline/ghost/link), reapply the variant's color
@@ -134,7 +143,6 @@ const BadgeView: React.FC<BadgeProps> = React.memo(
       // Elle pèse davantage depuis qu'un appelant peut colorer la pastille par
       // son sens : la réaction se pose sur ce qui vient de devenir le plus
       // attirant de la ligne.
-      const isInteractive = hasAction || props.onClick !== undefined;
       if (!isInteractive) {
         delete (base as any)._hover;
         delete (base as any)._active;
@@ -157,10 +165,10 @@ const BadgeView: React.FC<BadgeProps> = React.memo(
         (base as any).borderColor = autoColorToken;
         (base as any).color = 'color-white';
       }
+      (base as any).transition = transition('fast');
       return base;
     }, [
-      hasAction,
-      props.onClick,
+      isInteractive,
       backgroundColor,
       color,
       borderColor,
@@ -173,6 +181,7 @@ const BadgeView: React.FC<BadgeProps> = React.memo(
       position,
       autoColorToken,
       views?.container,
+      transition,
     ]);
 
     // Determine pastil color
@@ -190,7 +199,13 @@ const BadgeView: React.FC<BadgeProps> = React.memo(
     }
 
     return (
-      <Center data-role="badge" {...combinedStyles} {...props}>
+      <Center
+        data-role="badge"
+        enter={animated && !reduced ? BADGE_ENTER : undefined}
+        interactive={isInteractive && !reduced ? 'subtle' : undefined}
+        {...combinedStyles}
+        {...props}
+      >
         {icon && (
           <View data-role="badge-icon" {...views?.icon}>
             {icon}

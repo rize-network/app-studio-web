@@ -25,6 +25,7 @@ import {
 } from './Title.style';
 import TypewriterEffect from './TypewriterEffect';
 import SlideEffect from './SlideEffect';
+import { MotionScope, useComponentMotion } from 'src/design-system/motion';
 
 function escapeRegExp(string: string): string {
   return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -62,10 +63,12 @@ const TitleView: React.FC<TitleProps> = ({
   alternateHighlightText: _alternateHighlightText,
   alternateAnimation: _alternateAnimation,
   alternateDuration: _alternateDuration,
+  disableMotion = false,
   _isInView,
   ...props
 }) => {
   const { ref, inView } = useInView();
+  const { reduced, active: motionActive } = useComponentMotion(disableMotion);
   const {
     finalDisplayedText,
     activeHighlightTarget,
@@ -74,6 +77,7 @@ const TitleView: React.FC<TitleProps> = ({
     highlightSlideDuration: stateHighlightSlideDuration,
     highlightSlideStagger: stateHighlightSlideStagger,
     highlightSlideSequential: stateHighlightSlideSequential,
+    useTextRollerForAlternate,
   } = useTitleState({
     children,
     highlightText,
@@ -87,6 +91,7 @@ const TitleView: React.FC<TitleProps> = ({
     alternateHighlightText: _alternateHighlightText,
     alternateAnimation: _alternateAnimation,
     alternateDuration: _alternateDuration,
+    disableMotion,
     ...props,
   });
 
@@ -105,8 +110,12 @@ const TitleView: React.FC<TitleProps> = ({
   ): KeyframesConfig | undefined =>
     config ? { ...config, iterations: loopControl } : config;
 
-  const controlledKeyframes = applyAnimationLoop(keyframes, animationLoop);
-  const controlledHighlightKeyframes = Array.isArray(highlightKeyframes)
+  const controlledKeyframes = reduced
+    ? undefined
+    : applyAnimationLoop(keyframes, animationLoop);
+  const controlledHighlightKeyframes = reduced
+    ? undefined
+    : Array.isArray(highlightKeyframes)
     ? highlightKeyframes.map((config) =>
         applyAnimationLoop(config, highlightAnimationLoop)
       )
@@ -134,7 +143,7 @@ const TitleView: React.FC<TitleProps> = ({
 
   const containerProps = {
     ref,
-    keyframes: inView ? controlledKeyframes : undefined,
+    keyframes: inView && !reduced ? controlledKeyframes : undefined,
     fontSize,
     ...(centered ? { textAlign: 'center' as const } : {}),
     ...(_responsive ? ResponsiveTypography[size] : {}),
@@ -142,19 +151,24 @@ const TitleView: React.FC<TitleProps> = ({
   };
 
   const renderHighlightedContent = (content: string): React.ReactNode => {
-    if (!inView && (highlightTypewriter || highlightSlide)) {
+    if (!inView && !reduced && (highlightTypewriter || highlightSlide)) {
       return <DefaultText opacity={0}>{content}</DefaultText>;
     }
     if (highlightTypewriter) {
+      const { loop: _highlightLoop, ...typewriterHighlightProps } =
+        highlightProps;
       return (
         <TypewriterEffect
           text={content}
           typingSpeed={Math.max(
             30,
-            highlightTypewriterDuration / (content.length * 10)
+            highlightTypewriterDuration / Math.max(1, content.length * 10)
           )}
           cursorColor="currentColor"
-          {...highlightProps}
+          reserveSpace={true}
+          active={inView && motionActive}
+          disableMotion={disableMotion}
+          {...typewriterHighlightProps}
         />
       );
     }
@@ -162,10 +176,19 @@ const TitleView: React.FC<TitleProps> = ({
       return (
         <SlideEffect
           text={content}
+          items={
+            useTextRollerForAlternate && _alternateHighlightText
+              ? _alternateHighlightText
+              : undefined
+          }
+          interval={_alternateDuration ?? 3000}
           duration={stateHighlightSlideDuration}
           stagger={stateHighlightSlideStagger}
           sequential={stateHighlightSlideSequential}
           direction="up"
+          fitWidth={true}
+          active={inView && motionActive}
+          disableMotion={disableMotion}
           wordProps={highlightProps}
         />
       );
@@ -196,68 +219,80 @@ const TitleView: React.FC<TitleProps> = ({
     if (lastIndex < text.length) parts.push(text.substring(lastIndex));
 
     return (
-      <Element
-        flexDirection="row"
-        flexWrap="wrap"
-        alignItems="baseline"
-        {...containerProps}
-        {...views?.container}
-        {...(props as any)}
-      >
-        {parts.map((part, idx) =>
-          typeof part === 'string' ? (
-            <DefaultText
-              key={`text-${idx}`}
-              fontSize={fontSize}
-              {...baseTextStyles}
-              {...views?.text}
-            >
-              {renderWithLineBreaks(part)}
-            </DefaultText>
-          ) : (
-            <DefaultText
-              key={`highlight-${idx}`}
-              fontSize={fontSize}
-              keyframes={inView ? getHighlightKeyframes(part.text) : undefined}
-              {...baseTextStyles}
-              {...(!highlightSlide ? highlightProps : {})}
-              {...views?.highlight}
-            >
-              {renderHighlightedContent(part.text)}
-            </DefaultText>
-          )
-        )}
-      </Element>
+      <MotionScope disableMotion={disableMotion}>
+        <Element
+          flexDirection="row"
+          flexWrap="wrap"
+          alignItems="baseline"
+          {...containerProps}
+          {...views?.container}
+          {...(props as any)}
+        >
+          {parts.map((part, idx) =>
+            typeof part === 'string' ? (
+              <DefaultText
+                key={`text-${idx}`}
+                fontSize={fontSize}
+                {...baseTextStyles}
+                {...views?.text}
+              >
+                {renderWithLineBreaks(part)}
+              </DefaultText>
+            ) : (
+              <DefaultText
+                key={`highlight-${idx}`}
+                fontSize={fontSize}
+                keyframes={
+                  inView && !reduced
+                    ? getHighlightKeyframes(part.text)
+                    : undefined
+                }
+                {...baseTextStyles}
+                {...(!highlightSlide ? highlightProps : {})}
+                {...views?.highlight}
+              >
+                {renderHighlightedContent(part.text)}
+              </DefaultText>
+            )
+          )}
+        </Element>
+      </MotionScope>
     );
   }
 
   // --- Branch 2: no target but a highlight style → wrap whole text ---
   if (highlightStyle && !activeHighlightTarget) {
     return (
-      <Element {...containerProps} {...(props as any)} {...views?.container}>
-        <DefaultText
-          fontSize={fontSize}
-          keyframes={inView ? getHighlightKeyframes(text) : undefined}
-          {...baseTextStyles}
-          {...(!highlightSlide ? highlightProps : {})}
-          {...views?.highlight}
-        >
-          {renderHighlightedContent(text)}
-        </DefaultText>
-      </Element>
+      <MotionScope disableMotion={disableMotion}>
+        <Element {...containerProps} {...(props as any)} {...views?.container}>
+          <DefaultText
+            fontSize={fontSize}
+            keyframes={
+              inView && !reduced ? getHighlightKeyframes(text) : undefined
+            }
+            {...baseTextStyles}
+            {...(!highlightSlide ? highlightProps : {})}
+            {...views?.highlight}
+          >
+            {renderHighlightedContent(text)}
+          </DefaultText>
+        </Element>
+      </MotionScope>
     );
   }
 
   // --- Branch 3: plain title ---
   return (
-    <DefaultText
-      {...containerProps}
-      {...(props as any)}
-      {...views?.container}
-      {...views?.text}
-    >
-      {renderWithLineBreaks(text)}
-    </DefaultText>
+    <MotionScope disableMotion={disableMotion}>
+      <DefaultText
+        {...containerProps}
+        {...(props as any)}
+        {...views?.container}
+        {...views?.text}
+      >
+        {renderWithLineBreaks(text)}
+      </DefaultText>
+    </MotionScope>
   );
 };
 

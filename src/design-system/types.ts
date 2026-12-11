@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { MotionTokens } from 'app-studio';
 
 export type DesignSystemAppearance = 'light' | 'dark';
 export type DesignSystemStylePrecedence = 'standard' | 'legacy';
@@ -114,6 +115,7 @@ export interface DesignSystemTokens {
   spacing: string[];
   radii: string[];
   shadows: string[];
+  motion?: MotionTokens;
 }
 
 export interface DesignSystemComponentConfig extends Record<string, any> {
@@ -161,6 +163,7 @@ export interface DesignSystemConfig {
   metadata: DesignSystemMetadata;
   theme: DesignSystemTheme;
   tokens: DesignSystemTokens;
+  motion?: MotionTokens;
   components: {
     [Name in DesignSystemComponentName]?: DesignSystemComponentConfigFor<Name>;
   };

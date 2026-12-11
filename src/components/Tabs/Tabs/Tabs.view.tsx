@@ -1,5 +1,11 @@
 import React, { createContext, useCallback, useContext } from 'react';
-import { View, Horizontal, Vertical, useTheme, ViewProps } from 'app-studio';
+import {
+  View,
+  Vertical,
+  SharedLayout,
+  useTheme,
+  ViewProps,
+} from 'app-studio';
 import {
   TabsViewProps,
   TabsListProps,
@@ -14,6 +20,11 @@ import {
   useDesignSystemComponentProps,
   mergeDesignSystemViews,
 } from 'src/design-system/theme';
+import {
+  MotionScope,
+  OVERLAY_MOTION,
+  useComponentMotion,
+} from 'src/design-system/motion';
 import { resolveTabStyles } from './Tabs.styles';
 
 function getIds(scope: string, value: string | number) {
@@ -22,6 +33,82 @@ function getIds(scope: string, value: string | number) {
     trigger: `${scope}-tab-${suffix}`,
     panel: `${scope}-panel-${suffix}`,
   };
+}
+
+function isOpaqueBg(value: unknown): boolean {
+  return (
+    typeof value === 'string' &&
+    value.trim() !== '' &&
+    value.trim().toLowerCase() !== 'transparent'
+  );
+}
+
+function renderSlidingIndicator(
+  variant: TabsVariant,
+  layoutId: string,
+  themeMode: string
+) {
+  const isDark = themeMode === 'dark';
+
+  if (variant === 'segmented') {
+    return (
+      <View
+        layoutId={layoutId}
+        aria-hidden="true"
+        data-tabs-indicator="segmented"
+        position="absolute"
+        top={0}
+        right={0}
+        bottom={0}
+        left={0}
+        borderRadius={12}
+        backgroundColor="color-white"
+        boxShadow={
+          isDark
+            ? '0 1px 3px rgba(0, 0, 0, 0.35)'
+            : '0 1px 2px rgba(0, 0, 0, 0.06)'
+        }
+        pointerEvents="none"
+        zIndex={0}
+      />
+    );
+  }
+
+  if (variant === 'pill') {
+    return (
+      <View
+        layoutId={layoutId}
+        aria-hidden="true"
+        data-tabs-indicator="pill"
+        position="absolute"
+        top={0}
+        right={0}
+        bottom={0}
+        left={0}
+        borderRadius="999px"
+        backgroundColor="theme-primary"
+        pointerEvents="none"
+        zIndex={0}
+      />
+    );
+  }
+
+  return (
+    <View
+      layoutId={layoutId}
+      aria-hidden="true"
+      data-tabs-indicator="underline"
+      position="absolute"
+      left={0}
+      right={0}
+      bottom={0}
+      height={3}
+      borderRadius={999}
+      backgroundColor="theme-primary"
+      pointerEvents="none"
+      zIndex={0}
+    />
+  );
 }
 
 function handleListKeyDown(event: React.KeyboardEvent<HTMLElement>) {
@@ -89,7 +176,6 @@ const getTabsVariantStyles = (
   activeText: ViewProps;
   content: ViewProps;
 } => {
-  const isDark = themeMode === 'dark';
   const transparent = standardPrecedence
     ? { backgroundColor: 'transparent' }
     : { style: { backgroundColor: 'transparent' } };
@@ -111,15 +197,11 @@ const getTabsVariantStyles = (
         color: 'color-gray-600',
         borderWidth: 1,
         borderStyle: 'solid',
-        borderColor: 'color-gray-100',
+        borderColor: 'transparent',
         ...transparent,
       },
       activeTab: {
-        backgroundColor: 'color-white',
         color: 'color-gray-900',
-        boxShadow: isDark
-          ? '0 1px 3px rgba(0, 0, 0, 0.35)'
-          : '0 1px 2px rgba(0, 0, 0, 0.06)',
       },
       text: {
         fontSize: 14,
@@ -151,7 +233,6 @@ const getTabsVariantStyles = (
         borderColor: 'color-gray-200',
       },
       activeTab: {
-        backgroundColor: 'theme-primary',
         color: 'color-white',
         borderColor: 'theme-primary',
       },
@@ -181,13 +262,11 @@ const getTabsVariantStyles = (
       padding: '0 4px',
       borderRadius: 0,
       color: 'color-gray-500',
-      borderBottom: '3px solid',
-      borderColor: 'color-white',
+      borderBottom: '3px solid transparent',
       ...transparent,
     },
     activeTab: {
       color: 'theme-primary',
-      borderColor: 'theme-primary',
     },
     text: {
       fontSize: 14,
@@ -222,8 +301,10 @@ export const TabsView: React.FC<TabsViewProps> = ({
   variant = 'underline',
   iconPosition = 'left', // Default to left
   keepMounted = false,
+  disableMotion,
 }) => {
   const { themeMode } = useTheme();
+  const { reduced } = useComponentMotion(disableMotion);
   const variantStyles = getTabsVariantStyles(
     variant,
     themeMode,
@@ -239,116 +320,148 @@ export const TabsView: React.FC<TabsViewProps> = ({
 
   // If there's no active tab (e.g., tabs array is empty), render nothing or a placeholder
   if (!activeTab) {
-    // Optionally render a placeholder when no tabs are active/available
-    // return <View {...views.container}><Text>No tabs available.</Text></View>;
-    return null; // Or simply render nothing
+    return null;
   }
   const activeIndex = tabs.indexOf(activeTab);
   const activeIds = getIds(id, activeIndex);
   const keepPanelsMounted = keepMounted && !renderContent;
+  const indicatorLayoutId = `tabs-indicator-${id}`;
 
   return (
-    // Use Vertical layout for overall structure (tabs header above content)
-    <Vertical width="100%" height={'100%'} {...views.container}>
-      {/* Horizontal layout for the tab headers/buttons */}
-      <Horizontal
-        alignItems="center"
-        {...variantStyles.header}
-        {...views.headerTabs}
-        role="tablist"
-        aria-label={label ?? views.headerTabs?.['aria-label']}
-        aria-labelledby={labelledBy ?? views.headerTabs?.['aria-labelledby']}
-        onKeyDown={(event: React.KeyboardEvent<HTMLElement>) => {
-          views.headerTabs?.onKeyDown?.(event);
-          handleListKeyDown(event);
-        }}
-      >
-        {tabs.map((tab, index) => {
-          const isActive = index === activeIndex;
-          const ids = getIds(id, index);
-          // Prepare the onClick handler for this specific tab
-          const onClick = () => handleTabClick(tab);
-
-          // Use the custom renderTab function if provided
-          if (renderTab) {
-            return renderTab(tab, isActive, onClick);
-          }
-          const style =
-            themeViews &&
-            resolveTabStyles(
-              variantStyles,
-              isActive,
-              instanceViews,
-              themeViews
-            );
-
-          // Default rendering for a tab using our custom TabHeader component
-          return (
-            <TabHeader
-              key={getTabId(tab) ?? index}
-              id={ids.trigger}
-              controls={isActive || keepPanelsMounted ? ids.panel : undefined}
-              tab={tab}
-              isActive={isActive}
-              onClick={onClick}
-              iconPosition={iconPosition}
-              tabStyles={
-                style
-                  ? style.tab
-                  : {
-                      ...variantStyles.tab,
-                      ...views.tab,
-                      ...(isActive ? variantStyles.activeTab : {}),
-                      ...(isActive ? views.activeTab : {}),
-                    }
-              }
-              textStyles={
-                style
-                  ? style.title
-                  : {
-                      ...variantStyles.text,
-                      ...views.title,
-                      ...(isActive ? variantStyles.activeText : {}),
-                      ...(isActive ? views.activeText : {}),
-                    }
-              }
-            />
-          );
-        })}
-      </Horizontal>
-
-      {/* Content area */}
-      <View height="100%" {...variantStyles.content} {...views.content}>
-        {/* Use the custom renderContent function if provided */}
-        {keepPanelsMounted ? (
-          tabs.map((tab, index) => {
-            const ids = getIds(id, index);
+    <MotionScope disableMotion={disableMotion}>
+      {/* Use Vertical layout for overall structure (tabs header above content) */}
+      <Vertical width="100%" height={'100%'} {...views.container}>
+        {/* SharedLayout tracks the sliding active indicator across tabs via FLIP */}
+        <SharedLayout
+          duration="base"
+          ease="spring"
+          display="flex"
+          flexDirection="row"
+          alignItems="center"
+          {...variantStyles.header}
+          {...views.headerTabs}
+          role="tablist"
+          aria-label={label ?? views.headerTabs?.['aria-label']}
+          aria-labelledby={labelledBy ?? views.headerTabs?.['aria-labelledby']}
+          onKeyDown={(event: React.KeyboardEvent<HTMLElement>) => {
+            views.headerTabs?.onKeyDown?.(event);
+            handleListKeyDown(event);
+          }}
+        >
+          {tabs.map((tab, index) => {
             const isActive = index === activeIndex;
-            return (
-              <View
-                key={getTabId(tab) ?? index}
-                id={ids.panel}
-                role="tabpanel"
-                aria-labelledby={renderTab ? undefined : ids.trigger}
-                display={isActive ? undefined : 'none'}
-                tabIndex={isActive ? 0 : -1}
-              >
-                {tab.content}
-              </View>
+            const ids = getIds(id, index);
+            // Prepare the onClick handler for this specific tab
+            const onClick = () => handleTabClick(tab);
+
+            // Use the custom renderTab function if provided
+            if (renderTab) {
+              return renderTab(tab, isActive, onClick);
+            }
+            const style =
+              themeViews &&
+              resolveTabStyles(
+                variantStyles,
+                isActive,
+                instanceViews,
+                themeViews
+              );
+
+            const resolvedTabStyles = style
+              ? style.tab
+              : {
+                  ...variantStyles.tab,
+                  ...views.tab,
+                  ...(isActive ? variantStyles.activeTab : {}),
+                  ...(isActive ? views.activeTab : {}),
+                };
+
+            const hasExplicitBgOverride = Boolean(
+              variant !== 'underline' &&
+                (isOpaqueBg(instanceViews?.tab?.backgroundColor) ||
+                  isOpaqueBg(instanceViews?.activeTab?.backgroundColor) ||
+                  isOpaqueBg((instanceViews?.tab?.style as any)?.backgroundColor) ||
+                  isOpaqueBg(
+                    (instanceViews?.activeTab?.style as any)?.backgroundColor
+                  ))
             );
-          })
-        ) : (
-          <View
-            id={activeIds.panel}
-            role="tabpanel"
-            aria-labelledby={renderTab ? undefined : activeIds.trigger}
-            tabIndex={0}
-          >
-            {renderContent ? renderContent(activeTab) : activeTab.content}
-          </View>
-        )}
-      </View>
-    </Vertical>
+
+            // Default rendering for a tab using our custom TabHeader component
+            return (
+              <TabHeader
+                key={getTabId(tab) ?? index}
+                id={ids.trigger}
+                controls={isActive || keepPanelsMounted ? ids.panel : undefined}
+                tab={tab}
+                isActive={isActive}
+                onClick={onClick}
+                iconPosition={iconPosition}
+                disableMotion={disableMotion}
+                indicator={
+                  isActive && !hasExplicitBgOverride
+                    ? renderSlidingIndicator(
+                        variant,
+                        indicatorLayoutId,
+                        themeMode
+                      )
+                    : undefined
+                }
+                tabStyles={resolvedTabStyles}
+                textStyles={
+                  style
+                    ? style.title
+                    : {
+                        ...variantStyles.text,
+                        ...views.title,
+                        ...(isActive ? variantStyles.activeText : {}),
+                        ...(isActive ? views.activeText : {}),
+                      }
+                }
+              />
+            );
+          })}
+        </SharedLayout>
+
+        {/* Content area */}
+        <View height="100%" {...variantStyles.content} {...views.content}>
+          {/* Use the custom renderContent function if provided */}
+          {keepPanelsMounted ? (
+            tabs.map((tab, index) => {
+              const ids = getIds(id, index);
+              const isActive = index === activeIndex;
+              return (
+                <View
+                  key={getTabId(tab) ?? index}
+                  id={ids.panel}
+                  role="tabpanel"
+                  aria-labelledby={renderTab ? undefined : ids.trigger}
+                  display={isActive ? undefined : 'none'}
+                  tabIndex={isActive ? 0 : -1}
+                  enter={
+                    reduced || !isActive
+                      ? undefined
+                      : OVERLAY_MOTION.tabContentEnter
+                  }
+                >
+                  {tab.content}
+                </View>
+              );
+            })
+          ) : (
+            <View
+              key={getTabId(activeTab) ?? activeIndex}
+              id={activeIds.panel}
+              role="tabpanel"
+              aria-labelledby={renderTab ? undefined : activeIds.trigger}
+              tabIndex={0}
+              enter={reduced ? undefined : OVERLAY_MOTION.tabContentEnter}
+            >
+              {renderContent ? renderContent(activeTab) : activeTab.content}
+            </View>
+          )}
+        </View>
+      </Vertical>
+    </MotionScope>
   );
 };
 
@@ -369,9 +482,11 @@ export const TabsList: React.FC<TabsListProps> = React.memo(
   ({ children, views, 'aria-label': label, 'aria-labelledby': labelledBy }) => {
     const { themeMode } = useTheme();
     const {
+      activeValue: _activeValue,
       variant = 'underline',
       views: rootViews,
       themeViews,
+      disableMotion,
     } = useTabsContext();
     const variantStyles = getTabsVariantStyles(
       variant,
@@ -394,22 +509,28 @@ export const TabsList: React.FC<TabsListProps> = React.memo(
         );
 
     return (
-      <Horizontal
-        alignItems="center"
-        {...variantStyles.header}
-        {...mergedViews?.container}
-        role="tablist"
-        aria-label={label ?? mergedViews?.container?.['aria-label']}
-        aria-labelledby={
-          labelledBy ?? mergedViews?.container?.['aria-labelledby']
-        }
-        onKeyDown={(event: React.KeyboardEvent<HTMLElement>) => {
-          mergedViews?.container?.onKeyDown?.(event);
-          handleListKeyDown(event);
-        }}
-      >
-        {children}
-      </Horizontal>
+      <MotionScope disableMotion={disableMotion}>
+        <SharedLayout
+          duration="base"
+          ease="spring"
+          display="flex"
+          flexDirection="row"
+          alignItems="center"
+          {...variantStyles.header}
+          {...mergedViews?.container}
+          role="tablist"
+          aria-label={label ?? mergedViews?.container?.['aria-label']}
+          aria-labelledby={
+            labelledBy ?? mergedViews?.container?.['aria-labelledby']
+          }
+          onKeyDown={(event: React.KeyboardEvent<HTMLElement>) => {
+            mergedViews?.container?.onKeyDown?.(event);
+            handleListKeyDown(event);
+          }}
+        >
+          {children}
+        </SharedLayout>
+      </MotionScope>
     );
   }
 );
@@ -425,9 +546,12 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
       variant = 'underline',
       views: rootViews,
       themeViews,
+      disableMotion,
     } = useTabsContext();
+    const { transition } = useComponentMotion(disableMotion);
     const isActive = activeValue === value;
     const ids = getIds(id, value);
+    const indicatorLayoutId = `tabs-indicator-${id}`;
     const variantStyles = getTabsVariantStyles(
       variant,
       themeMode,
@@ -458,6 +582,16 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
         themeViews
       );
 
+    const hasExplicitBgOverride = Boolean(
+      variant !== 'underline' &&
+        (isOpaqueBg(rootViews?.tab?.backgroundColor) ||
+          isOpaqueBg(rootViews?.activeTab?.backgroundColor) ||
+          isOpaqueBg(views?.trigger?.backgroundColor) ||
+          isOpaqueBg(views?.activeState?.backgroundColor) ||
+          isOpaqueBg((rootViews?.tab?.style as any)?.backgroundColor) ||
+          isOpaqueBg((rootViews?.activeTab?.style as any)?.backgroundColor))
+    );
+
     const handleClick = useCallback(() => {
       if (!disabled) {
         setActiveValue(value);
@@ -466,12 +600,13 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
 
     return (
       <View
+        position="relative"
         cursor={disabled ? 'not-allowed' : 'pointer'}
         opacity={disabled ? 0.6 : 1}
         display="flex"
         alignItems="center"
         justifyContent="center"
-        transition="all 0.2s ease-in-out"
+        transition={transition('fast')}
         onClick={handleClick}
         {...(standardStyles
           ? standardStyles.tab
@@ -484,12 +619,18 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
             })}
         id={ids.trigger}
         role="tab"
+        data-state={isActive ? 'active' : 'inactive'}
         aria-selected={isActive}
         aria-disabled={disabled || undefined}
         aria-controls={isActive ? ids.panel : undefined}
         tabIndex={!disabled && (isActive || activeValue === null) ? 0 : -1}
       >
+        {isActive &&
+          !hasExplicitBgOverride &&
+          renderSlidingIndicator(variant, indicatorLayoutId, themeMode)}
         <View
+          position="relative"
+          zIndex={1}
           {...(standardStyles
             ? standardStyles.title
             : {
@@ -507,7 +648,14 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
 // TabsContent compound component
 export const TabsContent: React.FC<TabsContentProps> = React.memo(
   ({ value, children, views }) => {
-    const { id, activeValue, views: rootViews, themeViews } = useTabsContext();
+    const {
+      id,
+      activeValue,
+      views: rootViews,
+      themeViews,
+      disableMotion,
+    } = useTabsContext();
+    const { reduced } = useComponentMotion(disableMotion);
 
     if (activeValue !== value) {
       return null;
@@ -516,8 +664,10 @@ export const TabsContent: React.FC<TabsContentProps> = React.memo(
     const ids = getIds(id, value);
     return (
       <View
+        key={value}
         width="100%"
         padding="24px"
+        enter={reduced ? undefined : OVERLAY_MOTION.tabContentEnter}
         {...(themeViews
           ? mergeDesignSystemViews(
               { content: themeViews.content },
@@ -527,6 +677,7 @@ export const TabsContent: React.FC<TabsContentProps> = React.memo(
           : views?.content)}
         id={ids.panel}
         role="tabpanel"
+        data-state="active"
         aria-labelledby={ids.trigger}
         tabIndex={0}
       >

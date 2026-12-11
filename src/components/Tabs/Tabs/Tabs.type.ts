@@ -37,6 +37,8 @@ export interface TabsContextType {
   defaultValue?: string | number;
   /** Callback when tab changes */
   onValueChange?: (value: string | number) => void;
+  /** Disable sliding indicator and panel transitions */
+  disableMotion?: boolean;
 }
 
 /**

@@ -3,10 +3,11 @@
 exports[`DragAndDrop matches snapshot 1`] = `
 <div
   className="ow-hidden pn-relative"
-  ref={[Function]}
+  ref={null}
 >
   <div
-    className="pn-relative cror-grab tn-transform-0p2s"
+    className="as-tr-1ymwmk6 pn-relative cror-grab"
+    data-as-motion=""
     onMouseDown={[Function]}
     onTouchStart={[Function]}
     ref={[Function]}
@@ -16,7 +17,8 @@ exports[`DragAndDrop matches snapshot 1`] = `
     </div>
   </div>
   <div
-    className="pn-relative cror-grab tn-transform-0p2s"
+    className="as-tr-1ymwmk6 pn-relative cror-grab"
+    data-as-motion=""
     onMouseDown={[Function]}
     onTouchStart={[Function]}
     ref={[Function]}

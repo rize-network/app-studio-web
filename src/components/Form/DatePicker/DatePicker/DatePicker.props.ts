@@ -8,6 +8,8 @@ import { DatePickerStyles, Shape, Size, Variant } from './DatePicker.type';
 export interface DatePickerProps
   extends Omit<ViewProps, 'size' | 'shadow' | 'onChange'> {
   id?: string;
+  value?: string | number | readonly string[];
+  defaultValue?: string | number | readonly string[];
   /**
    * Indicates whether the DatePicker has an error.
    */

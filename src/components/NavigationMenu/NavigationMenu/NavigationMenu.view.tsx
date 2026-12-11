@@ -4,8 +4,17 @@ import React, {
   useRef,
   useState,
   useEffect,
+  useLayoutEffect,
+  useMemo,
 } from 'react';
-import { View, Horizontal, Vertical, ViewProps } from 'app-studio';
+import {
+  View,
+  Horizontal,
+  Vertical,
+  ViewProps,
+  Presence,
+  SharedLayout,
+} from 'app-studio';
 import {
   NavigationMenuContextType,
   NavigationItem,
@@ -26,6 +35,16 @@ import {
   NavigationMenuItemStates,
 } from './NavigationMenu.style';
 import { ChevronIcon } from '../../Icon/Icon';
+import {
+  getPopoverMotion,
+  getPopoverTransformOrigin,
+  OverlaySide,
+  useComponentMotion,
+} from '../../../design-system/motion';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 // Initializes the NavigationMenuContext, providing a mechanism to share active item state, expanded item IDs, orientation, size, variant, and trigger refs across all navigation components. It sets default values for the context's state and functions.
 const NavigationMenuContext = createContext<NavigationMenuContextType>({
   activeItemId: null,
@@ -37,6 +56,8 @@ const NavigationMenuContext = createContext<NavigationMenuContextType>({
   size: 'md',
   variant: 'default',
   triggerRefs: { current: {} },
+  disableMotion: false,
+  indicatorLayoutId: undefined,
 });
 // The NavigationMenuProvider component makes the context value available to all its child components. This is crucial for maintaining a centralized state for the navigation menu, allowing any descendant to access or modify shared properties.
 export const NavigationMenuProvider: React.FC<{
@@ -62,18 +83,26 @@ export const NavigationMenuList: React.FC<NavigationMenuListProps> = ({
   children,
   views,
 }) => {
-  const { orientation } = useNavigationMenuContext();
+  const { orientation, activeItemId, disableMotion } =
+    useNavigationMenuContext();
+  const { transition } = useComponentMotion(disableMotion);
   const Container = orientation === 'horizontal' ? Horizontal : Vertical;
   return (
-    <Container
-      width="100%"
-      {...NavigationMenuOrientations[orientation]}
-      transition="background-color 0.2s ease, border-color 0.2s ease"
-      borderRadius="8px"
-      {...views?.container}
+    <SharedLayout
+      duration="base"
+      ease="spring"
+      data-active-item={activeItemId ?? undefined}
     >
-      {children}
-    </Container>
+      <Container
+        width="100%"
+        {...NavigationMenuOrientations[orientation]}
+        transition={transition('fast')}
+        borderRadius="8px"
+        {...views?.container}
+      >
+        {children}
+      </Container>
+    </SharedLayout>
   );
 };
 const NavigationMenuItemContext = createContext<{
@@ -103,11 +132,15 @@ export const NavigationMenuItem: React.FC<NavigationMenuItemProps> = ({
     size,
     variant,
     onItemActivate,
+    disableMotion,
+    indicatorLayoutId,
   } = useNavigationMenuContext();
+  const { transition } = useComponentMotion(disableMotion);
   const itemId = item?.id || value;
   const isActive = activeItemId === itemId;
   const hasSubItems = item?.items && item.items.length > 0;
   const disabled = item?.disabled || isDisabled;
+  const showSlidingIndicator = Boolean(isActive && indicatorLayoutId);
   const handleClick = () => {
     if (disabled) return;
     if (itemId) {
@@ -117,6 +150,33 @@ export const NavigationMenuItem: React.FC<NavigationMenuItemProps> = ({
       }
     }
   };
+  const activeIndicatorNode = showSlidingIndicator ? (
+    <View
+      layoutId={indicatorLayoutId}
+      aria-hidden="true"
+      data-navigation-indicator=""
+      position="absolute"
+      top={0}
+      right={0}
+      bottom={0}
+      left={0}
+      borderRadius="8px"
+      backgroundColor="color-blue-50"
+      borderLeft={orientation === 'vertical' ? '3px solid' : undefined}
+      borderBottom={orientation === 'horizontal' ? '2px solid' : undefined}
+      borderColor="color-blue-600"
+      pointerEvents="none"
+      zIndex={0}
+    />
+  ) : null;
+  const activeStateProps = isActive
+    ? showSlidingIndicator
+      ? {
+          color: NavigationMenuItemStates.active.color,
+          fontWeight: NavigationMenuItemStates.active.fontWeight,
+        }
+      : NavigationMenuItemStates.active
+    : {};
   const Container = orientation === 'horizontal' ? Horizontal : Vertical;
   if (children) {
     return (
@@ -124,18 +184,23 @@ export const NavigationMenuItem: React.FC<NavigationMenuItemProps> = ({
         value={{ itemValue: itemId || null, isDisabled: disabled }}
       >
         <View
+          position="relative"
           width="100%"
           cursor={disabled ? 'not-allowed' : 'pointer'}
           opacity={disabled ? 0.6 : 1}
           borderRadius="8px"
-          transition="background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease"
+          data-state={isActive ? 'active' : 'inactive'}
           {...NavigationMenuSizes[size]}
           {...NavigationMenuVariants[variant]}
-          {...(isActive ? NavigationMenuItemStates.active : {})}
+          transition={transition('fast')}
+          {...activeStateProps}
           _hover={!disabled ? NavigationMenuItemStates.hover : {}}
           {...views?.item}
         >
-          {children}
+          {activeIndicatorNode}
+          <View position="relative" zIndex={1} width="100%">
+            {children}
+          </View>
         </View>
       </NavigationMenuItemContext.Provider>
     );
@@ -176,26 +241,31 @@ export const NavigationMenuItem: React.FC<NavigationMenuItemProps> = ({
         as={item.href ? 'a' : 'div'}
         href={item.href}
         onClick={handleClick}
+        position="relative"
         cursor={item.disabled ? 'not-allowed' : 'pointer'}
         opacity={item.disabled ? 0.6 : 1}
         width="100%"
         display="flex"
         alignItems="center"
         borderRadius="8px"
-        transition="background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease"
         gap="8px"
+        data-state={isActive ? 'active' : 'inactive'}
         {...NavigationMenuSizes[size]}
         {...NavigationMenuVariants[variant]}
-        {...(isActive ? NavigationMenuItemStates.active : {})}
+        transition={transition('fast')}
+        {...activeStateProps}
         _hover={!item.disabled ? NavigationMenuItemStates.hover : {}}
         {...views?.item}
       >
+        {activeIndicatorNode}
         {item.icon && (
-          <View marginRight={8} {...views?.icon}>
+          <View position="relative" zIndex={1} marginRight={8} {...views?.icon}>
             {item.icon}
           </View>
         )}
-        {item.label}
+        <View position="relative" zIndex={1}>
+          {item.label}
+        </View>
       </View>
     );
   }
@@ -214,7 +284,9 @@ export const NavigationMenuTrigger: React.FC<NavigationMenuTriggerProps> = ({
     size,
     variant,
     triggerRefs,
+    disableMotion,
   } = useNavigationMenuContext();
+  const { transition } = useComponentMotion(disableMotion);
   const triggerRef = useRef<HTMLDivElement>(null);
   const isActive = activeItemId === itemId;
   const isExpanded = isItemExpanded(itemId);
@@ -237,6 +309,8 @@ export const NavigationMenuTrigger: React.FC<NavigationMenuTriggerProps> = ({
     <View
       ref={triggerRef}
       onClick={handleClick}
+      aria-expanded={isExpanded}
+      data-state={isExpanded ? 'open' : 'closed'}
       cursor={disabled ? 'not-allowed' : 'pointer'}
       opacity={disabled ? 0.5 : 1}
       width="100%"
@@ -244,9 +318,9 @@ export const NavigationMenuTrigger: React.FC<NavigationMenuTriggerProps> = ({
       alignItems="center"
       justifyContent="space-between"
       borderRadius={8}
-      transition="background-color 0.2s ease"
       {...NavigationMenuSizes[size]}
       {...NavigationMenuVariants[variant]}
+      transition={transition('fast')}
       {...(isActive ? NavigationMenuItemStates.active : {})}
       _hover={!disabled ? NavigationMenuItemStates.hover : {}}
       {...views?.trigger}
@@ -255,8 +329,11 @@ export const NavigationMenuTrigger: React.FC<NavigationMenuTriggerProps> = ({
         {children}
       </View>
       <View
-        transition="transform 0.2s ease"
-        transform={isExpanded ? 'rotate(180deg)' : 'rotate(0deg)'}
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        transition={transition('fast')}
+        rotate={isExpanded ? 180 : 0}
         {...views?.indicator}
       >
         <ChevronIcon
@@ -274,8 +351,9 @@ export const NavigationMenuContent: React.FC<NavigationMenuContentProps> = ({
   itemId,
   views,
 }) => {
-  const { isItemExpanded, orientation, triggerRefs } =
+  const { isItemExpanded, orientation, triggerRefs, disableMotion } =
     useNavigationMenuContext();
+  const { reduced } = useComponentMotion(disableMotion);
   const contentRef = useRef<HTMLDivElement>(null);
   const [optimalPosition, setOptimalPosition] = useState({
     x: 0,
@@ -283,18 +361,17 @@ export const NavigationMenuContent: React.FC<NavigationMenuContentProps> = ({
     placement: orientation === 'horizontal' ? 'bottom' : 'right',
   });
   const isExpanded = isItemExpanded(itemId);
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (
       isExpanded &&
-      contentRef.current &&
       itemId &&
       triggerRefs.current[itemId] &&
       orientation === 'horizontal'
     ) {
-      const contentRect = contentRef.current.getBoundingClientRect();
+      const contentRect = contentRef.current?.getBoundingClientRect();
       const triggerRect = triggerRefs.current[itemId]!.getBoundingClientRect();
-      const contentWidth = Math.max(contentRect.width || 200, 200);
-      const contentHeight = Math.max(contentRect.height || 150, 150);
+      const contentWidth = Math.max(contentRect?.width || 200, 200);
+      const contentHeight = Math.max(contentRect?.height || 150, 150);
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
       const availableSpace = {
@@ -303,68 +380,36 @@ export const NavigationMenuContent: React.FC<NavigationMenuContentProps> = ({
         bottom: viewportHeight - triggerRect.bottom,
         left: triggerRect.left,
       };
-      const placements =
-        orientation === 'horizontal'
-          ? [
-              {
-                placement: 'bottom' as const,
-                space: availableSpace.bottom,
-                fits: availableSpace.bottom >= contentHeight + 8,
-                x: triggerRect.left,
-                y: triggerRect.bottom + 8,
-              },
-              {
-                placement: 'top' as const,
-                space: availableSpace.top,
-                fits: availableSpace.top >= contentHeight + 8,
-                x: triggerRect.left,
-                y: triggerRect.top - contentHeight - 8,
-              },
-              {
-                placement: 'right' as const,
-                space: availableSpace.right,
-                fits: availableSpace.right >= contentWidth + 8,
-                x: triggerRect.right + 8,
-                y: triggerRect.top,
-              },
-              {
-                placement: 'left' as const,
-                space: availableSpace.left,
-                fits: availableSpace.left >= contentWidth + 8,
-                x: triggerRect.left - contentWidth - 8,
-                y: triggerRect.top,
-              },
-            ]
-          : [
-              {
-                placement: 'right' as const,
-                space: availableSpace.right,
-                fits: availableSpace.right >= contentWidth + 8,
-                x: triggerRect.right + 8,
-                y: triggerRect.top,
-              },
-              {
-                placement: 'left' as const,
-                space: availableSpace.left,
-                fits: availableSpace.left >= contentWidth + 8,
-                x: triggerRect.left - contentWidth - 8,
-                y: triggerRect.top,
-              },
-              {
-                placement: 'bottom' as const,
-                space: availableSpace.bottom,
-                fits: availableSpace.bottom >= contentHeight + 8,
-                x: triggerRect.left,
-                y: triggerRect.bottom + 8,
-              },
-              {
-                placement: 'top' as const,
-                space: availableSpace.top,
-                fits: availableSpace.top >= contentHeight + 8,
-                x: triggerRect.left,
-                y: triggerRect.top - contentHeight - 8,
-              },
-            ];
+      const placements = [
+        {
+          placement: 'bottom' as const,
+          space: availableSpace.bottom,
+          fits: availableSpace.bottom >= contentHeight + 8,
+          x: triggerRect.left,
+          y: triggerRect.bottom + 8,
+        },
+        {
+          placement: 'top' as const,
+          space: availableSpace.top,
+          fits: availableSpace.top >= contentHeight + 8,
+          x: triggerRect.left,
+          y: triggerRect.top - contentHeight - 8,
+        },
+        {
+          placement: 'right' as const,
+          space: availableSpace.right,
+          fits: availableSpace.right >= contentWidth + 8,
+          x: triggerRect.right + 8,
+          y: triggerRect.top,
+        },
+        {
+          placement: 'left' as const,
+          space: availableSpace.left,
+          fits: availableSpace.left >= contentWidth + 8,
+          x: triggerRect.left - contentWidth - 8,
+          y: triggerRect.top,
+        },
+      ];
       const fittingPlacement = placements.find((p) => p.fits);
       if (fittingPlacement) {
         setOptimalPosition({
@@ -398,19 +443,50 @@ export const NavigationMenuContent: React.FC<NavigationMenuContentProps> = ({
       });
     }
   }, [isExpanded, orientation, itemId, triggerRefs]);
-  if (!isExpanded) {
-    return null;
-  }
+
+  const placementSide = (optimalPosition.placement || 'bottom') as OverlaySide;
+  const popoverMotion = useMemo(
+    () => getPopoverMotion(placementSide, 5),
+    [placementSide]
+  );
+  const transformOrigin = useMemo(
+    () => getPopoverTransformOrigin(placementSide, 'start'),
+    [placementSide]
+  );
+
   if (orientation === 'vertical') {
     return (
       <View
-        paddingLeft={16}
+        data-state={isExpanded ? 'open' : 'closed'}
+        aria-hidden={!isExpanded || undefined}
+        display="grid"
         width="100%"
-        position="relative"
-        backgroundColor="transparent"
-        {...views?.container}
+        opacity={isExpanded ? 1 : 0}
+        pointerEvents={isExpanded ? 'auto' : 'none'}
+        transition={
+          reduced
+            ? false
+            : {
+                duration: 'base',
+                ease: 'out',
+                properties: ['grid-template-rows', 'opacity'],
+              }
+        }
+        style={{
+          gridTemplateRows: isExpanded ? '1fr' : '0fr',
+        }}
       >
-        {children}
+        <View overflow="hidden" minHeight={0}>
+          <View
+            paddingLeft={16}
+            width="100%"
+            position="relative"
+            backgroundColor="transparent"
+            {...views?.container}
+          >
+            {children}
+          </View>
+        </View>
       </View>
     );
   }
@@ -419,21 +495,32 @@ export const NavigationMenuContent: React.FC<NavigationMenuContentProps> = ({
     left: optimalPosition.x,
     top: optimalPosition.y,
     zIndex: 1000,
+    transformOrigin,
   };
   return (
-    <View
-      ref={contentRef}
-      role="menu"
-      minWidth="200px"
-      backgroundColor="color-white"
-      borderRadius={4}
-      boxShadow="0px 2px 8px rgba(0, 0, 0, 0.15)"
-      overflow="hidden"
-      style={positionStyles}
-      {...views?.container}
+    <Presence
+      show={isExpanded}
+      enter={popoverMotion.enter}
+      exit={popoverMotion.exit}
+      unmountOnExit
     >
-      {children}
-    </View>
+      <View
+        ref={contentRef}
+        role="menu"
+        aria-hidden={!isExpanded || undefined}
+        data-state={isExpanded ? 'open' : 'closed'}
+        data-side={placementSide}
+        minWidth="200px"
+        backgroundColor="color-white"
+        borderRadius={8}
+        boxShadow="0px 4px 16px rgba(0, 0, 0, 0.14)"
+        overflow="hidden"
+        style={positionStyles}
+        {...views?.container}
+      >
+        {children}
+      </View>
+    </Presence>
   );
 };
 import { NavigationMenuLinkProps } from './NavigationMenu.props';

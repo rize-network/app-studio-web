@@ -2,9 +2,10 @@
 
 exports[`Accordion matches snapshot 1`] = `
 <div
-  className="wh-100 brs-8px bwh-0px tn-background-color-0p15s-ease dy-flex fdn-column"
+  className="as-tr-1amlazq wh-100 brs-8px bwh-0px dy-flex fdn-column"
+  data-as-motion=""
   data-orientation="vertical"
-  ref={[Function]}
+  ref={null}
   style={
     {
       "backgroundColor": "transparent",

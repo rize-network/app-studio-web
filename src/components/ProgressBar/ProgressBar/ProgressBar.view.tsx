@@ -1,6 +1,10 @@
 import React, { useMemo } from 'react';
 import { View, Text, useTheme } from 'app-studio';
 import { ProgressBarProps } from './ProgressBar.props';
+import {
+  MOTION_EASE_OUT,
+  useComponentMotion,
+} from 'src/design-system/motion';
 
 const isRawCssColor = (value?: string) =>
   typeof value === 'string' &&
@@ -8,6 +12,22 @@ const isRawCssColor = (value?: string) =>
     ['black', 'currentColor', 'inherit', 'transparent', 'white'].includes(
       value
     ));
+
+const parseDurationMs = (value?: string | number): number | undefined => {
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (!value) return undefined;
+  const trimmed = String(value).trim();
+  if (trimmed.endsWith('ms')) {
+    const n = parseFloat(trimmed);
+    return Number.isFinite(n) ? n : undefined;
+  }
+  if (trimmed.endsWith('s')) {
+    const n = parseFloat(trimmed);
+    return Number.isFinite(n) ? Math.round(n * 1000) : undefined;
+  }
+  const n = parseFloat(trimmed);
+  return Number.isFinite(n) ? n : undefined;
+};
 
 // Defines the ProgressBarView functional component, wrapped in React.memo for performance optimization, ensuring it only re-renders when its props change. It receives props defined by ProgressBarProps.
 const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
@@ -36,8 +56,10 @@ const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
     labelColor = 'color-black-primary',
     // Enables or disables animation for progress transitions, defaulting to true.
     animated = true,
-    // Sets the duration of the animation for progress transitions, defaulting to '0.5s'.
-    animationDuration = '0.5s',
+    // Sets the duration of the animation for progress transitions.
+    animationDuration,
+    // Disables fill/stroke motion when true.
+    disableMotion = false,
     // Allows overriding default styles for specific internal view components.
     views,
     // Overrides the theme mode for this specific component instance.
@@ -47,16 +69,18 @@ const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
   }) => {
     // Utilizes the useTheme hook to access theme-related utilities like getColor for resolving theme-aware colors and the current global themeMode.
     const { getColor, themeMode } = useTheme();
+    const { reduced } = useComponentMotion(disableMotion);
     // Determines the active theme mode for the component, prioritizing a specific elementMode prop if provided, otherwise falling back to the global themeMode.
     const currentMode = elementMode ? elementMode : themeMode;
     // Calculates a validated progress value, ensuring it stays within the acceptable range of 0 to max to prevent invalid display states.
     const validValue = Math.min(max, Math.max(0, value));
+    const fraction = max > 0 ? validValue / max : 0;
     // Calculates the progress as a percentage based on the validated value and the maximum value.
-    const percentage = (validValue / max) * 100;
-    const resolveColor = (value: string) =>
-      isRawCssColor(value)
-        ? value
-        : getColor(value, { themeMode: currentMode });
+    const percentage = fraction * 100;
+    const shouldAnimate = animated && !reduced;
+    const resolvedDuration = parseDurationMs(animationDuration) ?? 'slow';
+    const resolveColor = (val: string) =>
+      isRawCssColor(val) ? val : getColor(val, { themeMode: currentMode });
     // Memoizes the calculation of the track's background color, resolving it using the theme's getColor utility and the current theme mode. This prevents unnecessary recalculations on re-renders.
     const trackColor = useMemo(
       () => resolveColor(backgroundColor),
@@ -76,9 +100,17 @@ const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
       // Calculates the circumference of the circle, which is essential for managing the strokeDasharray and strokeDashoffset properties to display progress.
       const circumference = 2 * Math.PI * radiusCalc;
       // Calculates the strokeDashoffset value, which determines how much of the circular progress bar is filled based on the current percentage.
-      const offset = circumference - (percentage / 100) * circumference;
+      const offset = circumference - fraction * circumference;
+      const circleDurationCss =
+        typeof resolvedDuration === 'number'
+          ? `${resolvedDuration}ms`
+          : 'var(--motion-duration-slow, 360ms)';
       return (
         <View
+          role="progressbar"
+          aria-valuenow={validValue}
+          aria-valuemin={0}
+          aria-valuemax={max}
           width={circleSize}
           height={circleSize}
           position="relative"
@@ -94,7 +126,6 @@ const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
             viewBox={`0 0 ${circleSize} ${circleSize}`}
             style={{ transform: 'rotate(-90deg)' }}
           >
-            {}
             <circle
               cx={circleSize / 2}
               cy={circleSize / 2}
@@ -104,7 +135,6 @@ const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
               fill="transparent"
               {...views?.track}
             />
-            {}
             <circle
               cx={circleSize / 2}
               cy={circleSize / 2}
@@ -116,8 +146,8 @@ const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
               strokeLinecap="round"
               fill="transparent"
               style={{
-                transition: animated
-                  ? `stroke-dashoffset ${animationDuration} ease-in-out`
+                transition: shouldAnimate
+                  ? `stroke-dashoffset ${circleDurationCss} ${MOTION_EASE_OUT}`
                   : 'none',
               }}
               {...views?.indicator}
@@ -158,7 +188,7 @@ const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
     return (
       <View
         role="progressbar"
-        aria-valuenow={value}
+        aria-valuenow={validValue}
         aria-valuemin={0}
         aria-valuemax={max}
         width="100%"
@@ -173,21 +203,31 @@ const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
         {...props}
         style={containerStyle}
       >
-        <div
+        <View
+          data-progress-fill=""
+          position="absolute"
+          top={0}
+          left={0}
+          bottom={0}
+          width="100%"
+          height="100%"
+          borderRadius={radius}
+          transition={
+            shouldAnimate
+              ? {
+                  duration: resolvedDuration,
+                  ease: 'out',
+                  properties: ['transform'],
+                }
+              : false
+          }
           style={{
-            height: '100%',
             backgroundColor: barColor,
-            borderRadius: typeof radius === 'number' ? `${radius}px` : radius,
-            position: 'absolute',
-            left: 0,
-            top: 0,
-            bottom: 0,
-            width: `${percentage}%`,
-            transition: animated
-              ? `width ${animationDuration} ease-in-out`
-              : 'none',
-            ...(views?.bar as any),
+            transformOrigin: 'left center',
+            transform: `scaleX(${fraction})`,
+            ...(views?.bar as any)?.style,
           }}
+          {...(views?.bar as any)}
         />
         {showLabel && (
           <Text

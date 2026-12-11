@@ -2,11 +2,13 @@
 
 exports[`Toggle to match snapshot 1`] = `
 <div
-  className="pg-8px wh-fit-content cror-pointer brs-8px bcr-transparent cr-var--theme-primary bwh-0px bsee-none bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active tn-background-color-0p2s-ease-color-0p2s-ease dy-flex jct-center ais-center"
+  className="as-interactive-press as-tr-1amlazq pn-relative pg-8px wh-fit-content cror-pointer brs-8px bcr-transparent cr-var--theme-primary bwh-0px bsee-none bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active dy-flex jct-center ais-center"
+  data-as-motion=""
+  data-state="off"
   onClick={[Function]}
   onMouseEnter={[Function]}
   onMouseLeave={[Function]}
-  ref={[Function]}
+  ref={null}
   role="Toggle"
 >
   Default

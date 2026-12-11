@@ -15,6 +15,7 @@ import {
 } from './Card.style';
 import { CardContext, useCardContext } from './Card.context';
 import { mergeDesignSystemViews } from 'src/design-system/theme';
+import { useComponentMotion } from 'src/design-system/motion';
 // Defines the `CardHeader` functional component, responsible for rendering the header section of the Card.
 export const CardHeader: React.FC<CardHeaderProps> = ({
   children,
@@ -114,6 +115,9 @@ export const CardView: React.FC<
   header,
   footer,
   isFullWidth = false,
+  isClickable,
+  disableMotion = false,
+  interactive,
   views,
   themeViews,
   style,
@@ -122,11 +126,23 @@ export const CardView: React.FC<
   ...props
 }) => {
   const theme = useTheme();
+  const { reduced, transition } = useComponentMotion(disableMotion);
   const defaultStyles = getDefaultCardStyles(theme);
   const variantStyles = getCardVariants(elementMode || theme.themeMode)[
     variant
   ];
   const sizePadding = CardSizes[size]?.padding || '16px';
+  const clickable = Boolean(
+    isClickable || props.onClick !== undefined || (props as any).onPress !== undefined
+  );
+  const resolvedInteractive =
+    interactive !== undefined
+      ? reduced
+        ? undefined
+        : interactive
+      : clickable && !reduced
+      ? 'lift'
+      : undefined;
   const contextValue = useMemo(() => {
     const base = {
       container: {
@@ -165,8 +181,13 @@ export const CardView: React.FC<
   const mergedRootProps = {
     width: isFullWidth ? '100%' : 'auto',
     overflow: 'hidden',
+    ...(clickable ? { cursor: 'pointer' as const } : {}),
     ...(!themeViews && variantStyles),
     ...contextValue.styles.container,
+    transition: transition('fast'),
+    ...(resolvedInteractive !== undefined
+      ? { interactive: resolvedInteractive }
+      : {}),
     ...props,
     style: { ...contextValue.styles.container?.style, ...style },
   };

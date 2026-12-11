@@ -9,7 +9,8 @@
  * - Transitions: Subtle animations
  */
 
-import { ViewProps } from 'app-studio';
+import { TransitionProp, ViewProps } from 'app-studio';
+import { MOTION_EASE_SWITCH } from '../../../../design-system/motion';
 import { Size } from './Switch.type';
 /**
  * Knob (circle) sizes for the Switch component
@@ -130,11 +131,22 @@ export const ColorSchemes = {
 /**
  * Transition styles for the Switch component
  */
-export const TransitionStyles = {
+export const TransitionStyles: {
+  slider: { transition: TransitionProp };
+  knob: { transition: TransitionProp };
+} = {
   slider: {
-    transition: 'all 0.2s ease-in-out',
+    transition: {
+      duration: 'fast',
+      ease: 'out',
+      properties: ['background-color', 'opacity', 'border-color'],
+    },
   },
   knob: {
-    transition: 'all 0.2s ease-in-out',
+    transition: {
+      duration: 'base',
+      ease: MOTION_EASE_SWITCH,
+      properties: ['transform'],
+    },
   },
 };

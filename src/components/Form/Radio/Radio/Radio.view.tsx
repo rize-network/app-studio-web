@@ -1,6 +1,14 @@
 import React from 'react';
-import { Typography } from 'app-studio';
-import { Center, Input } from 'app-studio';
+import {
+  Center,
+  Horizontal,
+  Input,
+  Presence,
+  Text,
+  Typography,
+  Vertical,
+  View,
+} from 'app-studio';
 import { Label } from '../../../Form/Label/Label';
 import { RadioViewProps } from './Radio.props';
 import {
@@ -11,10 +19,24 @@ import {
   DotStyles,
   DotStateStyles,
 } from './Radio.style';
-import { Text } from 'app-studio';
-import { Horizontal } from 'app-studio';
-import { Vertical } from 'app-studio';
-import { View } from 'app-studio';
+import {
+  MotionScope,
+  OVERLAY_MOTION,
+  useComponentMotion,
+} from '../../../../design-system/motion';
+
+const RADIO_DOT_ENTER = {
+  from: { opacity: 0, scale: 0.2 },
+  duration: 'fast' as const,
+  ease: 'spring' as const,
+};
+
+const RADIO_DOT_EXIT = {
+  from: { opacity: 0, scale: 0.2 },
+  duration: 'fast' as const,
+  ease: 'out' as const,
+};
+
 // Defines the `RadioView` functional React component, responsible for rendering the visual representation of a radio button. It accepts various props to control its appearance, behavior, and state.
 //
 // **Parameters:**
@@ -64,16 +86,19 @@ const RadioView: React.FC<RadioViewProps> = ({
   views = { radio: {}, label: {} },
   infoText,
   helperText,
+  disableMotion = false,
   ...props
 }) => {
   const generatedId = React.useId();
   const radioId = id ?? generatedId;
   const [isFocused, setIsFocused] = React.useState(false);
+  const { reduced, transition } = useComponentMotion(disableMotion);
   // Handles the hover event for the radio button. This function toggles the `isHovered` state, which can be used to apply hover-specific styles.
   const handleHover = () => setIsHovered(!isHovered);
+  const canInteract = !isReadOnly && !isDisabled;
   // Manages the click/change event for the radio button. If the radio is not disabled or read-only, it updates the internal selected state and triggers the provided `onChange` or `onValueChange` callbacks with the radio's current `value`.
   const handleChange = () => {
-    if (!isReadOnly && !isDisabled) {
+    if (canInteract) {
       if (setIsSelected) setIsSelected(true);
       // `value` is optional on RadioProps; a radio without one reports ''
       // rather than handing callers an `undefined` they have to narrow.
@@ -81,8 +106,9 @@ const RadioView: React.FC<RadioViewProps> = ({
       if (onValueChange) onValueChange(value ?? '');
     }
   };
+  const checked = Boolean(isChecked || isSelected);
   // Determines the visual variant of the radio button based on whether it is `isChecked` (controlled) or `isSelected` (internal state). This variant ('selected' or 'unselected') is then used to apply distinct base styles.
-  const variant = isChecked || isSelected ? 'selected' : 'unselected';
+  const variant = checked ? 'selected' : 'unselected';
   // Calculates the dynamic styles for the radio button's container based on its current state (error, disabled, hovered) and the determined `variant`. This allows for visual feedback specific to the interaction state.
   const stateStyle = error
     ? StateStyles.error[variant]
@@ -113,7 +139,7 @@ const RadioView: React.FC<RadioViewProps> = ({
       color: error ? 'theme-error' : isDisabled ? 'color-gray-400' : 'inherit',
       cursor: isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer',
       opacity: isDisabled ? 0.6 : 1,
-      transition: 'all 0.2s ease-in-out',
+      transition: transition('fast'),
       ...views['label'],
     },
     radio: {
@@ -125,7 +151,7 @@ const RadioView: React.FC<RadioViewProps> = ({
       },
       backgroundColor: 'color-white',
       ...Sizes[size],
-      transition: 'all 0.2s ease-in-out',
+      transition: transition('fast'),
       ...shadow,
       ...views['radio'],
     },
@@ -134,7 +160,7 @@ const RadioView: React.FC<RadioViewProps> = ({
       ...dotStateStyle,
       borderRadius: '50%',
       ...DotSizes[size],
-      transition: 'all 0.2s ease-in-out',
+      transition: transition('spring'),
     },
   };
   const infoTextId = `${radioId}-info`;
@@ -145,104 +171,116 @@ const RadioView: React.FC<RadioViewProps> = ({
       .join(' ') || undefined;
 
   return (
-    <Vertical {...radioStyle.container}>
-      <Label
-        htmlFor={radioId}
-        onMouseEnter={handleHover}
-        onMouseLeave={handleHover}
-        size={Typography.fontSizes[size]}
-        cursor="inherit"
-      >
-        <Horizontal gap={12} alignItems="center">
-          {' '}
-          {}
-          {}
-          {labelPosition === 'left' && label && (
-            <Text size={size} fontWeight="500" {...views?.label}>
-              {label}
-            </Text>
-          )}
-          {}
-          <Center
-            position="relative"
-            {...radioStyle.radio}
-            {...(isFocused
-              ? {
-                  outline: 'none',
-                  boxShadow: '0 0 0 2px white, 0 0 0 4px theme-primary',
+    <MotionScope disableMotion={disableMotion}>
+      <Vertical {...radioStyle.container}>
+        <Label
+          htmlFor={radioId}
+          onMouseEnter={handleHover}
+          onMouseLeave={handleHover}
+          size={Typography.fontSizes[size]}
+          cursor="inherit"
+        >
+          <Horizontal gap={12} alignItems="center">
+            {labelPosition === 'left' && label && (
+              <Text size={size} fontWeight="500" {...views?.label}>
+                {label}
+              </Text>
+            )}
+            <Center
+              position="relative"
+              data-radio-ring=""
+              data-state={checked ? 'checked' : 'unchecked'}
+              interactive={canInteract && !reduced ? 'press' : undefined}
+              {...radioStyle.radio}
+              {...(isFocused
+                ? {
+                    outline: 'none',
+                    boxShadow: '0 0 0 2px white, 0 0 0 4px theme-primary',
+                  }
+                : {})}
+            >
+              {/* Real control: a transparent input covering the visible circle,
+                  so the element found by role/name is the one that receives
+                  clicks — and `name` gives native radio-group arrow-key moves */}
+              <Input
+                type="radio"
+                id={radioId}
+                name={name}
+                value={value ?? ''}
+                checked={checked}
+                onChange={handleChange}
+                onFocus={() => setIsFocused(true)}
+                onBlur={() => setIsFocused(false)}
+                disabled={isDisabled}
+                readOnly={isReadOnly}
+                position="absolute"
+                top={0}
+                left={0}
+                width="100%"
+                height="100%"
+                margin={0}
+                opacity={0}
+                zIndex={1}
+                cursor={
+                  isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer'
                 }
-              : {})}
+                aria-describedby={describedBy}
+                // Consumer rest props (aria-*, role, data-*) belong on the real
+                // control, not the wrapping label.
+                {...props}
+              />
+              <Presence
+                show={checked}
+                enter={RADIO_DOT_ENTER}
+                exit={RADIO_DOT_EXIT}
+                unmountOnExit
+              >
+                <View
+                  data-radio-dot=""
+                  pointerEvents="none"
+                  {...radioStyle.dot}
+                />
+              </Presence>
+            </Center>
+            {labelPosition === 'right' && label && (
+              <Text size={size} fontWeight="500" {...views?.label}>
+                {label}
+              </Text>
+            )}
+          </Horizontal>
+        </Label>
+        {/* Info text — outside the <label> so it describes the input through
+            `aria-describedby` instead of polluting its accessible name */}
+        {infoText && (
+          <Text
+            id={infoTextId}
+            marginLeft={labelPosition === 'left' ? 0 : 36}
+            color="color-gray-500"
+            size="sm"
+            fontWeight="400"
+            lineHeight="20px"
+            {...views?.infoText}
           >
-            {/* Real control: a transparent input covering the visible circle,
-                so the element found by role/name is the one that receives
-                clicks — and `name` gives native radio-group arrow-key moves */}
-            <Input
-              type="radio"
-              id={radioId}
-              name={name}
-              value={value ?? ''}
-              checked={Boolean(isChecked || isSelected)}
-              onChange={handleChange}
-              onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
-              disabled={isDisabled}
-              readOnly={isReadOnly}
-              position="absolute"
-              top={0}
-              left={0}
-              width="100%"
-              height="100%"
-              margin={0}
-              opacity={0}
-              zIndex={1}
-              cursor={
-                isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer'
-              }
-              aria-describedby={describedBy}
-              // Consumer rest props (aria-*, role, data-*) belong on the real
-              // control, not the wrapping label.
-              {...props}
-            />
-            {(isChecked || isSelected) && <View {...radioStyle.dot} />}
-          </Center>
-          {}
-          {labelPosition === 'right' && label && (
-            <Text size={size} fontWeight="500" {...views?.label}>
-              {label}
-            </Text>
-          )}
-        </Horizontal>
-      </Label>
-      {/* Info text — outside the <label> so it describes the input through
-          `aria-describedby` instead of polluting its accessible name */}
-      {infoText && (
-        <Text
-          id={infoTextId}
-          marginLeft={labelPosition === 'left' ? 0 : 36}
-          color="color-gray-500"
-          size="sm"
-          fontWeight="400"
-          lineHeight="20px"
-          {...views?.infoText}
-        >
-          {infoText}
-        </Text>
-      )}
-      {/* Error message — outside the <label> for the same reason */}
-      {error && (
-        <Text
-          id={errorId}
-          size="xs"
-          marginTop={4}
-          marginHorizontal={0}
-          color="theme-error"
-          fontWeight="500"
-          transition="color 0.2s ease, opacity 0.2s ease"
-        >
-          {error}
-        </Text>
-      )}
-    </Vertical>
+            {infoText}
+          </Text>
+        )}
+        {/* Error message — outside the <label> for the same reason */}
+        {error && (
+          <Text
+            id={errorId}
+            size="xs"
+            marginTop={4}
+            marginHorizontal={0}
+            color="theme-error"
+            fontWeight="500"
+            enter={reduced ? undefined : OVERLAY_MOTION.feedbackEnter}
+            transition={transition('fast')}
+          >
+            {error}
+          </Text>
+        )}
+      </Vertical>
+    </MotionScope>
   );
 };
 export default RadioView;
