@@ -13,24 +13,58 @@ const files = ts.sys.readDirectory(
 const extraFiles = ts.sys.readDirectory('src/pages/docs/examples', ['.tsx']);
 const program = ts.createProgram([...files, ...extraFiles], parsed.options);
 const checker = program.getTypeChecker();
-const relative = (file) => path.relative(root, file).replaceAll(path.sep, '/');
+// The output is committed and verified with --check on other machines, so it
+// must not depend on where the repo is checked out or how pnpm lays out
+// node_modules. pnpm keeps packages under
+// node_modules/.pnpm/<name>@<version>_<peer hash>/node_modules/<name>; collapse
+// that to node_modules/<name>.
+const relative = (file) =>
+  path
+    .relative(root, file)
+    .replaceAll(path.sep, '/')
+    .replace(
+      /(^|\/)node_modules\/\.pnpm\/[^/]+\/node_modules\//g,
+      '$1node_modules/'
+    );
+// typeToString prints types that are not in scope as
+// import("<absolute path>").Name. Keep the name and drop the machine-specific
+// qualifier.
+const printType = (type, node) =>
+  checker
+    .typeToString(
+      type,
+      node,
+      ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias
+    )
+    .replace(/import\("[^"]*"\)\./g, '')
+    .replace(/ \| undefined$/, '');
 const canonical = (name) => name.replace(/[^a-z0-9]/gi, '').toLowerCase();
 const actual = (symbol) =>
   symbol &&
   (symbol.flags & ts.SymbolFlags.Alias
     ? checker.getAliasedSymbol(symbol)
     : symbol);
+// `app-studio` is linked as `file:../app-studio`, so its types only exist once
+// that package has been built (dist/ is gitignored) and re-copied by pnpm.
+// Without declarations TypeScript resolves nothing, or falls back to the .js
+// file (allowJs) and crashes later with an unhelpful error.
+const appStudio = ts.resolveModuleName(
+  'app-studio',
+  path.join(root, 'src/index.tsx'),
+  parsed.options,
+  ts.sys
+).resolvedModule;
+if (appStudio?.extension !== ts.Extension.Dts)
+  throw new Error(
+    `Cannot find TypeScript declarations for "app-studio" (resolved: ${
+      appStudio?.resolvedFileName ?? 'nothing'
+    }).\n` +
+      'Build the linked package (pnpm install && pnpm build in ../app-studio), ' +
+      'then run "pnpm install" here to copy its dist/ into node_modules.'
+  );
 const modules = [
   ['@app-studio/components', 'src/components/index.tsx'],
-  [
-    'app-studio',
-    ts.resolveModuleName(
-      'app-studio',
-      path.join(root, 'src/index.tsx'),
-      parsed.options,
-      ts.sys
-    ).resolvedModule.resolvedFileName,
-  ],
+  ['app-studio', appStudio.resolvedFileName],
 ];
 const publicSymbols = modules.flatMap(([packageName, file]) =>
   checker
@@ -245,13 +279,7 @@ function propsFor(symbol, packageName, source) {
     if (!own && !file.includes('app-studio/dist/')) continue;
     if (!own && !sharedProps.has(prop.name)) continue;
     const propType = checker.getTypeOfSymbolAtLocation(prop, node);
-    const typeText = checker
-      .typeToString(
-        propType,
-        node,
-        ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias
-      )
-      .replace(/ \| undefined$/, '');
+    const typeText = printType(propType, node);
     const values =
       propType.isUnion() &&
       propType.types.every(
@@ -592,13 +620,10 @@ for (const target of targets) {
           const node = prop.valueDeclaration || prop.declarations[0];
           return {
             name: prop.name,
-            type: checker
-              .typeToString(
-                checker.getTypeOfSymbolAtLocation(prop, node),
-                node,
-                ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias
-              )
-              .replace(/ \| undefined$/, ''),
+            type: printType(
+              checker.getTypeOfSymbolAtLocation(prop, node),
+              node
+            ),
             required: !(prop.flags & ts.SymbolFlags.Optional),
             description:
               ts.displayPartsToString(prop.getDocumentationComment(checker)) ||
