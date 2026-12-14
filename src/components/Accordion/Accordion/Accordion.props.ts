@@ -30,6 +30,8 @@ export interface AccordionProps
   iconVariant?: AccordionIconVariant;
   // Customizes the styling properties for various sub-parts of the Accordion component.
   views?: AccordionStyles;
+  // Disables Accordion expand/collapse and indicator animations when true.
+  disableMotion?: boolean;
 }
 // Defines the properties for an individual Accordion item component.
 export interface AccordionItemProps extends Omit<ViewProps, 'value'> {

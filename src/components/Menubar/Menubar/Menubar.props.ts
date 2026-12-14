@@ -21,6 +21,8 @@ export interface MenubarProps {
   defaultOpenMenuId?: string | null;
   // Provides custom styling for various parts of the menubar, allowing for granular visual customization.
   views?: MenubarStyles;
+  // Disables menubar animations when true.
+  disableMotion?: boolean;
   // Allows for additional arbitrary properties to be passed to the menubar component.
   [key: string]: any;
 }

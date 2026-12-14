@@ -3,25 +3,29 @@
 exports[`Title Component > Title with animation loop should match snapshot 1`] = `
 <h1
   className="fse-96px ffy-Mulish-Inter-Geist-system-ui-sans-serif fwt-600 lsg--0p01em"
-  ref={[Function]}
+  ref={
+    {
+      "current": null,
+    }
+  }
 >
   <span
     className="fsee-normal tdn-none dy-inline"
-    ref={[Function]}
+    ref={null}
     style={{}}
   >
     Animation 
   </span>
   <span
     className="fsee-normal tdn-none dy-inline cr-var--theme-primary"
-    ref={[Function]}
+    ref={null}
     style={{}}
   >
     Loop
   </span>
   <span
     className="fsee-normal tdn-none dy-inline"
-    ref={[Function]}
+    ref={null}
     style={{}}
   >
      Test
@@ -32,11 +36,15 @@ exports[`Title Component > Title with animation loop should match snapshot 1`] =
 exports[`Title Component > Title with manual media queries should match snapshot 1`] = `
 <h1
   className="fse-96px ffy-Mulish-Inter-Geist-system-ui-sans-serif fwt-600 lsg--0p01em mobile--fse-24px tablet--fse-32px desktop--fse-40px"
-  ref={[Function]}
+  ref={
+    {
+      "current": null,
+    }
+  }
 >
   <span
     className="fsee-normal tdn-none dy-inline cr-var--theme-primary"
-    ref={[Function]}
+    ref={null}
     style={{}}
   >
     Manual Media Title
@@ -47,18 +55,22 @@ exports[`Title Component > Title with manual media queries should match snapshot
 exports[`Title Component > Title with responsive prop should match snapshot 1`] = `
 <h1
   className="fse-96px mobile--fse-48px tablet--fse-48px desktop--fse-70px ffy-Mulish-Inter-Geist-system-ui-sans-serif fwt-600 lsg--0p01em"
-  ref={[Function]}
+  ref={
+    {
+      "current": null,
+    }
+  }
 >
   <span
     className="fsee-normal tdn-none dy-inline cr-var--theme-primary"
-    ref={[Function]}
+    ref={null}
     style={{}}
   >
     Responsive
   </span>
   <span
     className="fsee-normal tdn-none dy-inline"
-    ref={[Function]}
+    ref={null}
     style={{}}
   >
      Title Test

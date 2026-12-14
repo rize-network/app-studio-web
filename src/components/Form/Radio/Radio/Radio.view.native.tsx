@@ -7,8 +7,15 @@
  */
 
 import React from 'react';
-import { Typography } from 'app-studio';
-import { Center } from 'app-studio';
+import {
+  Center,
+  Horizontal,
+  Presence,
+  Text,
+  Typography,
+  Vertical,
+  View,
+} from 'app-studio';
 import { RadioViewProps } from './Radio.props';
 import {
   Sizes,
@@ -18,10 +25,19 @@ import {
   DotStyles,
   DotStateStyles,
 } from './Radio.style';
-import { Text } from 'app-studio';
-import { Horizontal } from 'app-studio';
-import { Vertical } from 'app-studio';
-import { View } from 'app-studio';
+import { MotionScope, useComponentMotion } from '../../../../design-system/motion';
+
+const RADIO_DOT_ENTER = {
+  from: { opacity: 0, scale: 0.2 },
+  duration: 'fast' as const,
+  ease: 'spring' as const,
+};
+
+const RADIO_DOT_EXIT = {
+  from: { opacity: 0, scale: 0.2 },
+  duration: 'fast' as const,
+  ease: 'out' as const,
+};
 
 const RadioView: React.FC<RadioViewProps> = ({
   id,
@@ -46,10 +62,13 @@ const RadioView: React.FC<RadioViewProps> = ({
   views = { radio: {}, label: {} },
   infoText,
   helperText,
+  disableMotion = false,
   ...props
 }) => {
+  const { reduced } = useComponentMotion(disableMotion);
+  const canInteract = !isReadOnly && !isDisabled;
   const handleChange = () => {
-    if (!isReadOnly && !isDisabled) {
+    if (canInteract) {
       if (setIsSelected) setIsSelected(true);
       // `value` is optional on RadioProps; a radio without one reports ''
       // rather than handing callers an `undefined` they have to narrow.
@@ -58,7 +77,8 @@ const RadioView: React.FC<RadioViewProps> = ({
     }
   };
 
-  const variant = isChecked || isSelected ? 'selected' : 'unselected';
+  const checked = Boolean(isChecked || isSelected);
+  const variant = checked ? 'selected' : 'unselected';
 
   const stateStyle = error
     ? StateStyles.error[variant]
@@ -97,53 +117,63 @@ const RadioView: React.FC<RadioViewProps> = ({
   };
 
   return (
-    <View
-      onPress={handleChange}
-      fontSize={Typography.fontSizes[size]}
-      {...containerStyle}
-      {...props}
-    >
-      <Vertical gap={8}>
-        <Horizontal gap={12} alignItems="center">
-          {labelPosition === 'left' && label && (
-            <Text size={size} fontWeight="500" {...views?.label}>
-              {label}
+    <MotionScope disableMotion={disableMotion}>
+      <View
+        onPress={canInteract ? handleChange : undefined}
+        interactive={canInteract && !reduced ? 'press' : undefined}
+        fontSize={Typography.fontSizes[size]}
+        {...containerStyle}
+        {...props}
+      >
+        <Vertical gap={8}>
+          <Horizontal gap={12} alignItems="center">
+            {labelPosition === 'left' && label && (
+              <Text size={size} fontWeight="500" {...views?.label}>
+                {label}
+              </Text>
+            )}
+            <Center {...radioStyle}>
+              <Presence
+                show={checked}
+                enter={RADIO_DOT_ENTER}
+                exit={RADIO_DOT_EXIT}
+                unmountOnExit
+              >
+                <View {...dotStyle} />
+              </Presence>
+            </Center>
+            {labelPosition === 'right' && label && (
+              <Text size={size} fontWeight="500" {...views?.label}>
+                {label}
+              </Text>
+            )}
+          </Horizontal>
+          {infoText && (
+            <Text
+              marginLeft={labelPosition === 'left' ? 0 : 36}
+              color="color-gray-500"
+              size="sm"
+              fontWeight="400"
+              lineHeight={20}
+              {...views?.infoText}
+            >
+              {infoText}
             </Text>
           )}
-          <Center {...radioStyle}>
-            {(isChecked || isSelected) && <View {...dotStyle} />}
-          </Center>
-          {labelPosition === 'right' && label && (
-            <Text size={size} fontWeight="500" {...views?.label}>
-              {label}
-            </Text>
-          )}
-        </Horizontal>
-        {infoText && (
+        </Vertical>
+        {error && (
           <Text
-            marginLeft={labelPosition === 'left' ? 0 : 36}
-            color="color-gray-500"
-            size="sm"
-            fontWeight="400"
-            lineHeight={20}
-            {...views?.infoText}
+            size="xs"
+            marginTop={4}
+            marginHorizontal={0}
+            color="theme-error"
+            fontWeight="500"
           >
-            {infoText}
+            {error}
           </Text>
         )}
-      </Vertical>
-      {error && (
-        <Text
-          size="xs"
-          marginTop={4}
-          marginHorizontal={0}
-          color="theme-error"
-          fontWeight="500"
-        >
-          {error}
-        </Text>
-      )}
-    </View>
+      </View>
+    </MotionScope>
   );
 };
 

@@ -40,4 +40,6 @@ export interface ProgressBarProps extends ViewProps {
   animationDuration?: string;
   // Provides custom style overrides for different sub-components of the progress bar.
   views?: ProgressBarStyles;
+  // Disables fill and stroke progress transitions when true.
+  disableMotion?: boolean;
 }

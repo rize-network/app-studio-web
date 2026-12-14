@@ -23,6 +23,8 @@ export interface AccordionContextType {
   baseId: string;
   // Indicator style for trigger icons (`'chevron'` default or `'plusMinus'`).
   iconVariant?: AccordionIconVariant;
+  // Disables Accordion animations across trigger and content when true.
+  disableMotion?: boolean;
 }
 // Defines the styling properties for various parts of the Accordion component, allowing for custom visual presentation.
 export interface AccordionStyles {

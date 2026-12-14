@@ -3,7 +3,7 @@ import renderer from './actRenderer.test-utils';
 import { Modal } from 'src/components/Modal/Modal';
 
 import userEvent from '@testing-library/user-event';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 
 afterEach(() => {
   cleanup();
@@ -77,7 +77,9 @@ test('focus enters the dialog, cycles within it and returns to the opener', asyn
   }
   render(<Example />);
   await user.click(screen.getByRole('button', { name: 'Open' }));
-  expect(screen.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+  await waitFor(() =>
+    expect(screen.getByRole('dialog', { name: 'Settings' })).toBeVisible()
+  );
   expect(screen.getByRole('button', { name: 'First' })).toHaveFocus();
   await user.tab({ shift: true });
   expect(screen.getByRole('button', { name: 'Last' })).toHaveFocus();

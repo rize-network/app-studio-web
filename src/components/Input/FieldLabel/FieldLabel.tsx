@@ -32,7 +32,7 @@ export const FieldLabel: React.FC<LabelProps> = ({
     // screen. De-emphasis, where a design wants it, belongs to a color token
     // that still clears the ratio — not to an opacity filter.
     color={error ? 'theme-error' : 'inherit'}
-    transition="color 0.2s ease"
+    transition="fast"
     {...views['label']}
     {...props}
   >

@@ -3,8 +3,8 @@
 exports[`Modal body to match snapshot 1`] = `
 <div
   buttonColor="black"
-  className="plt-24px prt-24px ptp-16px pbm-16px pvl-16 phl-24 fse-16px fwt-400 cr-var--color-gray-700 mobile--fse-14px mobile--plt-16px mobile--prt-16px mobile--ptp-12px mobile--pbm-12px"
-  ref={[Function]}
+  className="plt-24px prt-24px ptp-16px pbm-16px fse-16px fwt-400 cr-var--color-gray-700 mobile--ptp-12px mobile--pbm-12px mobile--plt-16px mobile--prt-16px mobile--fse-14px"
+  ref={null}
 >
   Modal Content
 </div>

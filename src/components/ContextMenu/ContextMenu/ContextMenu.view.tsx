@@ -3,9 +3,11 @@ import React, {
   useContext,
   useRef,
   useEffect,
+  useLayoutEffect,
+  useMemo,
   useState,
 } from 'react';
-import { View, ViewProps, useElementPosition } from 'app-studio';
+import { Presence, View, ViewProps, useElementPosition } from 'app-studio';
 import {
   ContextMenuContextType,
   Size,
@@ -25,6 +27,17 @@ import {
   ContextMenuItemStates,
 } from './ContextMenu.style';
 import { ChevronIcon } from '../../Icon/Icon';
+import {
+  getPopoverMotion,
+  getPopoverTransformOrigin,
+  OverlayAlign,
+  OverlaySide,
+  useComponentMotion,
+} from 'src/design-system/motion';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 // Initializes the React Context for the Context Menu, providing default values for its state and functions. This context enables descendant components to access and update the menu's open/close state, position, active submenu, and other shared properties.
 const ContextMenuContext = createContext<ContextMenuContextType>({
   isOpen: false,
@@ -69,7 +82,8 @@ export const ContextMenuTrigger: React.FC<ContextMenuTriggerProps> = ({
   views,
   ...props
 }) => {
-  const { triggerRef, contentId, openMenu } = useContextMenuContext();
+  const { triggerRef, contentId, openMenu, setIsOpen, setPosition } =
+    useContextMenuContext();
   const handleContextMenu = (e: React.MouseEvent) => {
     if (isDisabled) return;
     if (disableNativeContextMenu) {
@@ -78,7 +92,6 @@ export const ContextMenuTrigger: React.FC<ContextMenuTriggerProps> = ({
     if (openMenu) {
       openMenu(e);
     } else {
-      const { setIsOpen, setPosition } = useContextMenuContext();
       setPosition({ x: e.clientX, y: e.clientY });
       setIsOpen(true);
     }
@@ -105,7 +118,7 @@ export const ContextMenuContent: React.FC<ContextMenuContentProps> = ({
   items,
   children,
   position,
-  side = 'right',
+  side = 'bottom',
   align = 'start',
   views,
   style,
@@ -120,80 +133,97 @@ export const ContextMenuContent: React.FC<ContextMenuContentProps> = ({
   } = useContextMenuContext();
   const menuRef = useRef<HTMLDivElement>(null);
   const ref = contentRef || menuRef;
-  const { ref: positionRef, relation } = useElementPosition({});
-  const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
-  useEffect(() => {
-    if (isOpen && ref.current) {
-      const pos = position || contextPosition;
-      const menuWidth = ref.current.offsetWidth;
-      const menuHeight = ref.current.offsetHeight;
-      const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
-      let finalX = pos.x;
-      let finalY = pos.y;
-      if (relation) {
-        if (relation.space.horizontal === 'left') {
-          finalX = pos.x - menuWidth;
-        } else {
-          finalX = pos.x;
-        }
-        if (relation.space.vertical === 'top') {
-          finalY = pos.y - menuHeight;
-        } else {
-          finalY = pos.y;
-        }
+  const { relation } = useElementPosition({});
+  const targetPos = position || contextPosition;
+  const [menuPosition, setMenuPosition] = useState(targetPos);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!isOpen) return;
+    const pos = position || contextPosition;
+    const menuWidth = ref.current?.offsetWidth ?? 0;
+    const menuHeight = ref.current?.offsetHeight ?? 0;
+    const viewportWidth =
+      typeof window !== 'undefined' ? window.innerWidth : 1024;
+    const viewportHeight =
+      typeof window !== 'undefined' ? window.innerHeight : 768;
+    let finalX = pos.x;
+    let finalY = pos.y;
+    if (relation) {
+      if (relation.space.horizontal === 'left' && menuWidth > 0) {
+        finalX = pos.x - menuWidth;
       }
-      if (finalX + menuWidth > viewportWidth) {
-        finalX = viewportWidth - menuWidth - 8;
+      if (relation.space.vertical === 'top' && menuHeight > 0) {
+        finalY = pos.y - menuHeight;
       }
-      if (finalX < 8) {
-        finalX = 8;
-      }
-      if (finalY + menuHeight > viewportHeight) {
-        finalY = viewportHeight - menuHeight - 8;
-      }
-      if (finalY < 8) {
-        finalY = 8;
-      }
-      setMenuPosition({ x: finalX, y: finalY });
     }
+    if (menuWidth > 0 && finalX + menuWidth > viewportWidth) {
+      finalX = viewportWidth - menuWidth - 8;
+    }
+    if (finalX < 8 && pos.x > 0) {
+      finalX = 8;
+    }
+    if (menuHeight > 0 && finalY + menuHeight > viewportHeight) {
+      finalY = viewportHeight - menuHeight - 8;
+    }
+    if (finalY < 8 && pos.y > 0) {
+      finalY = 8;
+    }
+    setMenuPosition({ x: finalX, y: finalY });
   }, [isOpen, contextPosition, position, side, align, ref, relation]);
-  if (!isOpen) {
-    return null;
-  }
+
+  const placementSide = side as OverlaySide;
+  const popoverMotion = useMemo(
+    () => getPopoverMotion(placementSide, 4),
+    [placementSide]
+  );
+  const transformOrigin = useMemo(
+    () => getPopoverTransformOrigin(placementSide, align as OverlayAlign),
+    [placementSide, align]
+  );
+
   const positionStyles: React.CSSProperties = {
     position: 'fixed',
     top: `${menuPosition.y}px`,
     left: `${menuPosition.x}px`,
     zIndex: 1000,
-    transformOrigin: 'top left',
+    transformOrigin,
   };
   return (
-    <View
-      id={contentId || 'context-menu'}
-      ref={ref}
-      role="menu"
-      tabIndex={-1}
-      borderRadius={4}
-      boxShadow="0px 2px 8px rgba(0, 0, 0, 0.15)"
-      overflow="hidden"
-      style={{ ...positionStyles, ...style }}
-      {...ContextMenuVariants[variant]}
-      {...views?.menu}
-      {...views?.content}
-      {...props}
+    <Presence
+      show={isOpen}
+      enter={popoverMotion.enter}
+      exit={popoverMotion.exit}
+      unmountOnExit
     >
-      {items &&
-        items.map((item, index) => {
-          if (item.divider) {
-            return (
-              <ContextMenuDivider key={`divider-${index}`} views={views} />
-            );
-          }
-          return <ContextMenuItem key={item.id} item={item} views={views} />;
-        })}
-      {children}
-    </View>
+      <View
+        id={contentId || 'context-menu'}
+        ref={ref}
+        role="menu"
+        aria-hidden={!isOpen || undefined}
+        data-state={isOpen ? 'open' : 'closed'}
+        data-side={placementSide}
+        tabIndex={-1}
+        borderRadius={8}
+        boxShadow="0px 4px 16px rgba(0, 0, 0, 0.14)"
+        overflow="hidden"
+        style={{ ...positionStyles, ...style }}
+        {...ContextMenuVariants[variant]}
+        {...views?.menu}
+        {...views?.content}
+        {...props}
+      >
+        {items &&
+          items.map((item, index) => {
+            if (item.divider) {
+              return (
+                <ContextMenuDivider key={`divider-${index}`} views={views} />
+              );
+            }
+            return <ContextMenuItem key={item.id} item={item} views={views} />;
+          })}
+        {children}
+      </View>
+    </Presence>
   );
 };
 export const ContextMenuItem: React.FC<ContextMenuItemProps> = ({

@@ -19,6 +19,7 @@ import {
   ActionSheetItemSizes,
   ActionSheetTextSizes,
 } from './ActionSheet.style';
+import { useComponentMotion } from 'src/design-system/motion';
 
 const modalAccessibility: AccessibilityProps = {
   accessibilityViewIsModal: true,
@@ -84,8 +85,10 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
   maxHeight,
   animationType = 'slide',
   views,
+  disableMotion,
   ...props
 }) => {
+  const { reduced } = useComponentMotion(disableMotion);
   const { height: windowHeight } = useWindowDimensions();
   const [keyboardHeight, setKeyboardHeight] = React.useState(0);
 
@@ -179,7 +182,7 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
     <RNModal
       visible={isSheetOpen}
       transparent
-      animationType={animationType}
+      animationType={reduced ? 'none' : animationType}
       onRequestClose={handleClose}
     >
       <TouchableWithoutFeedback

@@ -5,9 +5,11 @@ import React, {
   useContext,
   useMemo,
 } from 'react';
-import { ThemeProvider, useTheme } from 'app-studio';
+import * as AppStudio from 'app-studio';
+import type { MotionTokens } from 'app-studio';
 import defaultConfig from './configs/default.json';
 import { DesignSystemScope } from './DesignSystemScope';
+import { DESIGN_SYSTEM_MOTION_TOKENS } from './motion';
 import {
   DesignSystemAppearance,
   DesignSystemComponentConfigFor,
@@ -67,6 +69,8 @@ export interface DesignSystemProviderProps {
   inheritTheme?: boolean;
   /** Standard precedence applies theme defaults, then variant styles, then instance overrides. */
   stylePrecedence?: DesignSystemStylePrecedence;
+  /** Motion token overrides forwarded to app-studio's MotionProvider via ThemeProvider. */
+  motion?: MotionTokens;
 }
 
 export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
@@ -76,6 +80,7 @@ export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
   targetWindow,
   inheritTheme = false,
   stylePrecedence = 'standard',
+  motion,
 }) => {
   const resolvedConfig = config ?? (defaultConfig as DesignSystemConfig);
 
@@ -83,17 +88,70 @@ export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
   // the design system. An explicit `mode` prop pins the subtree; otherwise we
   // inherit the surrounding ThemeProvider's mode and fall back to the config's
   // declared default appearance when no provider is present.
-  const { themeMode } = useTheme();
+  const useThemeHook = Object.prototype.hasOwnProperty.call(
+    AppStudio,
+    'useTheme'
+  )
+    ? AppStudio.useTheme
+    : undefined;
+  const useMotionHook = Object.prototype.hasOwnProperty.call(
+    AppStudio,
+    'useMotion'
+  )
+    ? AppStudio.useMotion
+    : undefined;
+  const { themeMode } =
+    typeof useThemeHook === 'function'
+      ? useThemeHook()
+      : { themeMode: undefined };
+  const parentMotion =
+    typeof useMotionHook === 'function' ? useMotionHook() : undefined;
   const effectiveMode: DesignSystemAppearance =
     mode ?? themeMode ?? resolvedConfig.metadata.defaultAppearance;
   const theme = useMemo(
     () => ({ ...resolvedConfig.theme }),
     [resolvedConfig.theme]
   );
+  const effectiveMotion = useMemo<MotionTokens>(() => {
+    const configMotion = resolvedConfig.motion ?? resolvedConfig.tokens?.motion;
+    const parentReducedMode = parentMotion?.tokens?.reducedMotion;
+    return {
+      duration: {
+        ...DESIGN_SYSTEM_MOTION_TOKENS.duration,
+        ...configMotion?.duration,
+        ...motion?.duration,
+      },
+      ease: {
+        ...DESIGN_SYSTEM_MOTION_TOKENS.ease,
+        ...configMotion?.ease,
+        ...motion?.ease,
+      },
+      stagger: {
+        ...DESIGN_SYSTEM_MOTION_TOKENS.stagger,
+        ...configMotion?.stagger,
+        ...motion?.stagger,
+      },
+      reducedMotion:
+        motion?.reducedMotion ??
+        configMotion?.reducedMotion ??
+        (parentReducedMode && parentReducedMode !== 'user'
+          ? parentReducedMode
+          : DESIGN_SYSTEM_MOTION_TOKENS.reducedMotion),
+      paused:
+        motion?.paused ?? configMotion?.paused ?? parentMotion?.paused ?? false,
+    };
+  }, [
+    motion,
+    resolvedConfig.motion,
+    resolvedConfig.tokens?.motion,
+    parentMotion?.tokens?.reducedMotion,
+    parentMotion?.paused,
+  ]);
   const themeOptions = {
     mode: effectiveMode,
     targetWindow,
     transparentWrapper: true,
+    motion: effectiveMotion,
   };
 
   const value = useMemo(
@@ -120,7 +178,13 @@ export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
     </DesignSystemScope>
   );
 
-  if (inheritTheme) {
+  const Provider = Object.prototype.hasOwnProperty.call(
+    AppStudio,
+    'ThemeProvider'
+  )
+    ? AppStudio.ThemeProvider
+    : undefined;
+  if (inheritTheme || !Provider) {
     return (
       <DesignSystemContext.Provider value={value}>
         {scoped}
@@ -130,9 +194,9 @@ export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
 
   return (
     <DesignSystemContext.Provider value={value}>
-      <ThemeProvider theme={theme} {...themeOptions}>
+      <Provider theme={theme} {...themeOptions}>
         {scoped}
-      </ThemeProvider>
+      </Provider>
     </DesignSystemContext.Provider>
   );
 };
@@ -185,5 +249,6 @@ export function useDesignSystemComponentLayers<
   };
 }
 
+export * from './motion';
 export * from './types';
 export * from './utils';

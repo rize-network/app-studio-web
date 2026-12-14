@@ -29,6 +29,10 @@ export interface SidebarContextType {
   variant: Variant;
   // Optional styles to customize different internal parts of the Sidebar component.
   views?: SidebarStyles;
+  // Disables sidebar animations when true.
+  disableMotion?: boolean;
+  // Shared layout identifier for sliding active navigation items.
+  indicatorLayoutId?: string;
 }
 // Defines the interface for customizing the styles of various internal components within the Sidebar.
 export interface SidebarStyles {

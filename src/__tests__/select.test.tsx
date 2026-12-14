@@ -1,6 +1,12 @@
 import React from 'react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Select } from '../components/Form/Select/Select';
 
@@ -31,9 +37,13 @@ const nativeSelect = (container: HTMLElement) =>
 // the component keeps for form submission, so a bare text query always matches
 // twice. These look only at what the trigger actually shows.
 const shown = (text: string) =>
-  screen.getByText(text, { ignore: 'script, style, option' });
+  within(screen.getByRole('combobox')).getByText(text, {
+    ignore: 'script, style, option',
+  });
 const queryShown = (text: string) =>
-  screen.queryByText(text, { ignore: 'script, style, option' });
+  within(screen.getByRole('combobox')).queryByText(text, {
+    ignore: 'script, style, option',
+  });
 
 test('isRequired marks the combobox and the native select', () => {
   const { container } = render(

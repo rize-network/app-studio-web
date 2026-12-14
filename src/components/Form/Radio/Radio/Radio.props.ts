@@ -42,6 +42,8 @@ export interface RadioProps
   shadow?: Shadow | Elevation | ViewProps;
   // Optional supplementary text providing additional information about the radio.
   infoText?: string;
+  // Disables radio dot spring pop and press animations when true.
+  disableMotion?: boolean;
 }
 // Extends RadioProps with additional properties specific to the presentational view layer of the Radio component, often for internal state management.
 export interface RadioViewProps extends RadioProps {

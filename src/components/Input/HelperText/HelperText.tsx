@@ -23,7 +23,7 @@ export const HelperText: React.FC<HelperTextProps> = ({
     marginVertical={0}
     marginHorizontal={0}
     color="color-gray-500"
-    transition="color 0.2s ease, opacity 0.2s ease"
+    transition="fast"
     {...(views['helperText'] as any)}
     {...props}
   >

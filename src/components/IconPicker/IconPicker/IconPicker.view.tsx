@@ -147,7 +147,8 @@ const IconPickerView: React.FC<IconPickerViewProps> = ({
                   backgroundColor={
                     selectedIcon === iconName ? '#EFF6FF' : 'transparent'
                   }
-                  borderWidth={selectedIcon === iconName ? '1px' : '0px'}
+                  boxSizing="border-box"
+                  borderWidth="1px"
                   borderStyle="solid"
                   borderColor={
                     selectedIcon === iconName ? '#BFDBFE' : 'transparent'

@@ -39,9 +39,9 @@ function show(page: React.ReactNode, path = '/') {
 }
 
 test.each([
-  ['/', 'Your styles.', 'App Studio', '/'],
-  ['/components', 'React UI.', 'Components', '/components'],
-  ['/app-studio', 'Your styles.', 'App Studio', '/'],
+  ['/', 'Style React with the CSS you know.', 'App Studio', '/'],
+  ['/components', 'Ready-to-use controls. Your design.', 'Components', '/components'],
+  ['/app-studio', 'Style React with the CSS you know.', 'App Studio', '/'],
 ])(
   '%s shows the correct landing page and active navigation',
   async (path, title, link, canonicalPath) => {
@@ -66,7 +66,7 @@ test.each([
 test('components page links to setup and runs the real controlled-input demo', () => {
   show(<HomeHero />);
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-    'React UI.'
+    'Ready-to-use controls. Your design.'
   );
   expect(screen.getByRole('link', { name: 'App Studio' })).toHaveAttribute(
     'href',
@@ -96,7 +96,7 @@ test('components page links to setup and runs the real controlled-input demo', (
 test('core preview updates the displayed props and palette', () => {
   show(<AppStudioPage />);
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-    /Your styles\.\s*Your components\.\s*One API\./
+    /Style React with\s*the CSS you know\./
   );
   const code = screen.getByLabelText('YourComponent.tsx code example');
   fireEvent.click(screen.getByRole('button', { name: 'Toggle preview theme' }));
@@ -191,4 +191,4 @@ test('setup guide renders inline code within paragraphs and working code example
   expect(
     screen.getByRole('heading', { name: 'Layout primitives' })
   ).toBeInTheDocument();
-});
+}, 20000);

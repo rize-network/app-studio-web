@@ -1,6 +1,5 @@
 import React, { useMemo, useEffect, useRef } from 'react';
-import { View } from 'app-studio';
-import { Horizontal } from 'app-studio';
+import { View, Horizontal, useInView } from 'app-studio';
 import { Button } from '../../Button/Button';
 import { ChevronIcon } from '../../Icon/Icon';
 import {
@@ -19,6 +18,11 @@ import {
   getDefaultCarouselStyles,
 } from './Carousel.style';
 import { CarouselContext, useCarouselContext } from './Carousel.context';
+import {
+  MotionScope,
+  useComponentMotion,
+} from 'src/design-system/motion';
+
 // Defines the individual slide component within the carousel, responsible for rendering its content and managing its active state.
 export const CarouselSlide: React.FC<CarouselSlideProps> = ({
   children,
@@ -32,7 +36,10 @@ export const CarouselSlide: React.FC<CarouselSlideProps> = ({
       flexShrink={0}
       width="100%"
       height="100%"
-      display={isActive ? 'block' : 'none'}
+      role="group"
+      aria-roledescription="slide"
+      aria-hidden={!isActive || undefined}
+      data-state={isActive ? 'active' : 'inactive'}
       {...views}
       {...props}
     >
@@ -140,6 +147,7 @@ export const CarouselContentComponent: React.FC<CarouselContentProps> = ({
     styles: globalStyles,
     contentId,
   } = useCarouselContext();
+  const { reduced } = useComponentMotion();
   const defaultStyles = getDefaultCarouselStyles();
   const mergedContentStyles = {
     ...defaultStyles.content,
@@ -160,12 +168,16 @@ export const CarouselContentComponent: React.FC<CarouselContentProps> = ({
       id={contentId}
       aria-live="polite"
     >
-      {}
       <View
         {...mergedInnerStyles}
+        transition={
+          reduced
+            ? false
+            : { duration: 'slow', ease: 'out', properties: ['transform'] }
+        }
         style={{
           ...mergedInnerStyles?.style,
-          transform: `translateX(${translateX})`,
+          transform: `translate3d(${translateX}, 0, 0)`,
         }}
       >
         {children}
@@ -190,12 +202,16 @@ export const CarouselView: React.FC<CarouselProps> = ({
   pauseOnHover = true,
   infinite = true,
   direction = 'horizontal',
-  transitionDuration = 300,
+  transitionDuration = 360,
+  disableMotion = false,
   views,
   stepIndices,
   themeMode: elementMode,
   ...props
 }) => {
+  const { ref: inViewRef, inView } = useInView({ once: false, threshold: 0.05 });
+  const { active: motionActive, reduced, transition } =
+    useComponentMotion(disableMotion);
   const slides = useMemo(() => {
     return React.Children.toArray(children);
   }, [children]);
@@ -208,6 +224,8 @@ export const CarouselView: React.FC<CarouselProps> = ({
     pauseOnHover,
     infinite,
     totalSlides: slides.length,
+    stepIndices,
+    motionActive: motionActive && inView,
   });
   const {
     activeIndex,
@@ -223,11 +241,16 @@ export const CarouselView: React.FC<CarouselProps> = ({
   } = carouselState;
   const renderNavigation = () => {
     if (!showNavigation) return null;
+    const prevDisabled = !infinite && activeIndex === 0;
+    const nextDisabled = !infinite && activeIndex === slides.length - 1;
     const prevButtonElement = prevButton || (
       <View
         as="button"
+        type="button"
         aria-label="Previous slide"
+        interactive={!prevDisabled && !reduced ? 'press' : undefined}
         {...NavigationButtonStyles}
+        transition={transition('fast')}
         {...views?.prevButton}
       >
         &#10094;
@@ -236,8 +259,11 @@ export const CarouselView: React.FC<CarouselProps> = ({
     const nextButtonElement = nextButton || (
       <View
         as="button"
+        type="button"
         aria-label="Next slide"
+        interactive={!nextDisabled && !reduced ? 'press' : undefined}
         {...NavigationButtonStyles}
+        transition={transition('fast')}
         {...views?.nextButton}
       >
         &#10095;
@@ -251,8 +277,8 @@ export const CarouselView: React.FC<CarouselProps> = ({
           transform="translateY(-50%)"
           left={navigationPosition === 'inside' ? '10px' : '-40px'}
           onClick={prevSlide}
-          cursor={!infinite && activeIndex === 0 ? 'not-allowed' : 'pointer'}
-          opacity={!infinite && activeIndex === 0 ? 0.5 : 1}
+          cursor={prevDisabled ? 'not-allowed' : 'pointer'}
+          opacity={prevDisabled ? 0.5 : 1}
         >
           {prevButtonElement}
         </View>
@@ -262,12 +288,8 @@ export const CarouselView: React.FC<CarouselProps> = ({
           transform="translateY(-50%)"
           right={navigationPosition === 'inside' ? '10px' : '-40px'}
           onClick={nextSlide}
-          cursor={
-            !infinite && activeIndex === slides.length - 1
-              ? 'not-allowed'
-              : 'pointer'
-          }
-          opacity={!infinite && activeIndex === slides.length - 1 ? 0.5 : 1}
+          cursor={nextDisabled ? 'not-allowed' : 'pointer'}
+          opacity={nextDisabled ? 0.5 : 1}
         >
           {nextButtonElement}
         </View>
@@ -292,7 +314,9 @@ export const CarouselView: React.FC<CarouselProps> = ({
             key={index}
             onClick={() => goToSlide(index)}
             cursor="pointer"
+            data-state={index === activeIndex ? 'active' : 'inactive'}
             {...IndicatorStyles[indicatorVariant]}
+            transition={transition('fast')}
             {...(index === activeIndex
               ? { ...ActiveIndicatorStyles[indicatorVariant] }
               : {})}
@@ -317,77 +341,103 @@ export const CarouselView: React.FC<CarouselProps> = ({
   }, [children]);
   if (hasCompoundComponents) {
     return (
-      <CarouselContext.Provider
-        value={{
-          currentIndex: activeIndex,
-          totalSlides,
-          goToSlide,
-          goToNext: nextSlide,
-          goToPrevious: prevSlide,
-          canGoNext: carouselState.canGoNext,
-          canGoPrevious: carouselState.canGoPrevious,
-          registerSlide: carouselState.registerSlide,
-          unregisterSlide: carouselState.unregisterSlide,
-          styles: {
-            ...getDefaultCarouselStyles(),
-            ...views,
-          },
-          contentId: carouselState.contentId,
-          infinite,
-        }}
-      >
-        <View
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Carousel"
-          position="relative"
-          width="100%"
-          height="100%"
-          overflow="hidden"
-          {...views?.container}
-          {...props}
+      <MotionScope disableMotion={disableMotion}>
+        <CarouselContext.Provider
+          value={{
+            currentIndex: activeIndex,
+            totalSlides,
+            goToSlide,
+            goToNext: nextSlide,
+            goToPrevious: prevSlide,
+            canGoNext: carouselState.canGoNext,
+            canGoPrevious: carouselState.canGoPrevious,
+            registerSlide: carouselState.registerSlide,
+            unregisterSlide: carouselState.unregisterSlide,
+            styles: {
+              ...getDefaultCarouselStyles(),
+              ...views,
+            },
+            contentId: carouselState.contentId,
+            infinite,
+          }}
         >
-          {children}
-        </View>
-      </CarouselContext.Provider>
+          <View
+            ref={inViewRef as any}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Carousel"
+            position="relative"
+            width="100%"
+            height="100%"
+            overflow="hidden"
+            {...views?.container}
+            {...props}
+          >
+            {children}
+          </View>
+        </CarouselContext.Provider>
+      </MotionScope>
     );
   }
+  const isVertical = direction === 'vertical';
+  const trackTransform = isVertical
+    ? `translate3d(0, -${activeIndex * 100}%, 0)`
+    : `translate3d(-${activeIndex * 100}%, 0, 0)`;
+
   return (
-    <View
-      position="relative"
-      width="100%"
-      height="100%"
-      overflow="hidden"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onTouchStart={handleDragStart}
-      onTouchMove={handleDragMove}
-      onTouchEnd={handleDragEnd}
-      onMouseDown={handleDragStart}
-      onMouseMove={handleDragMove}
-      onMouseUp={handleDragEnd}
-      {...views?.container}
-      {...props}
-    >
+    <MotionScope disableMotion={disableMotion}>
       <View
+        ref={inViewRef as any}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Carousel"
+        position="relative"
         width="100%"
         height="100%"
-        position="relative"
-        {...views?.slideWrapper}
+        overflow="hidden"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onTouchStart={handleDragStart}
+        onTouchMove={handleDragMove}
+        onTouchEnd={handleDragEnd}
+        onMouseDown={handleDragStart}
+        onMouseMove={handleDragMove}
+        onMouseUp={handleDragEnd}
+        {...views?.container}
+        {...props}
       >
-        {slides.map((slide, index) => (
-          <CarouselSlide
-            key={index}
-            isActive={index === activeIndex}
-            index={index}
-            views={views?.slide}
-          >
-            {slide}
-          </CarouselSlide>
-        ))}
+        <View
+          width="100%"
+          height="100%"
+          position="relative"
+          display="flex"
+          flexDirection={isVertical ? 'column' : 'row'}
+          transition={
+            reduced
+              ? false
+              : {
+                  duration: transitionDuration,
+                  ease: 'out',
+                  properties: ['transform'],
+                }
+          }
+          style={{ transform: trackTransform }}
+          {...views?.slideWrapper}
+        >
+          {slides.map((slide, index) => (
+            <CarouselSlide
+              key={index}
+              isActive={index === activeIndex}
+              index={index}
+              views={views?.slide}
+            >
+              {slide}
+            </CarouselSlide>
+          ))}
+        </View>
+        {renderNavigation()}
+        {renderIndicators()}
       </View>
-      {renderNavigation()}
-      {renderIndicators()}
-    </View>
+    </MotionScope>
   );
 };

@@ -1,9 +1,11 @@
 import React from 'react';
 import { RadioGroupViewProps } from './RadioGroup.props';
 import { RadioProps } from '../Radio/Radio.props';
-import { Vertical } from 'app-studio';
-import { Horizontal } from 'app-studio';
-import { Text } from 'app-studio';
+import { Vertical, Horizontal, Text } from 'app-studio';
+import {
+  OVERLAY_MOTION,
+  useComponentMotion,
+} from '../../../../design-system/motion';
 // Defines the `RadioGroupView` functional component, responsible for rendering the visual structure of the radio group, including its label, helper text, and the layout of its radio children.
 const RadioGroupView: React.FC<RadioGroupViewProps> = ({
   children,
@@ -17,12 +19,14 @@ const RadioGroupView: React.FC<RadioGroupViewProps> = ({
   spacing = 8,
   isDisabled = false,
   isReadOnly = false,
+  disableMotion = false,
   views = { container: {}, label: {}, helperText: {} },
   onChange,
   value,
   defaultValue,
   ...props
 }) => {
+  const { reduced, transition } = useComponentMotion(disableMotion);
   // Dynamically selects the layout container (`Vertical` or `Horizontal`) based on the `direction` prop to arrange the radio buttons within the group.
   const Container = direction === 'vertical' ? Vertical : Horizontal;
   // Processes each child element (expected to be `Radio` components) to inject common props such as `name`, `isChecked`, `isDisabled`, `isReadOnly`, and a unified `onChange` handler, ensuring proper group functionality.
@@ -33,6 +37,7 @@ const RadioGroupView: React.FC<RadioGroupViewProps> = ({
         isChecked: child.props.value === selectedValue,
         isDisabled: isDisabled || child.props.isDisabled,
         isReadOnly: isReadOnly || child.props.isReadOnly,
+        disableMotion: disableMotion || child.props.disableMotion,
         onChange: (value: string) => {
           setSelectedValue(value);
           if (child.props.onChange) {
@@ -59,7 +64,6 @@ const RadioGroupView: React.FC<RadioGroupViewProps> = ({
       {...views.container}
       {...props}
     >
-      {}
       {label && (
         <Text
           id={labelId}
@@ -72,9 +76,7 @@ const RadioGroupView: React.FC<RadioGroupViewProps> = ({
           {label}
         </Text>
       )}
-      {}
       <Container gap={spacing}>{processedChildren}</Container>
-      {}
       {hasHelper && (
         <Text
           id={helperTextId}
@@ -83,7 +85,8 @@ const RadioGroupView: React.FC<RadioGroupViewProps> = ({
           lineHeight="20px"
           color={error ? 'theme-error' : 'color-gray-500'}
           marginTop={4}
-          transition="color 0.2s ease, opacity 0.2s ease"
+          enter={error && !reduced ? OVERLAY_MOTION.feedbackEnter : undefined}
+          transition={transition('fast')}
           {...views.helperText}
         >
           {error || helperText}

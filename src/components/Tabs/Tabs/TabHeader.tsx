@@ -1,6 +1,7 @@
 import React from 'react';
 import { Element, Text, ViewProps } from 'app-studio';
 import { Tab } from './Tabs.type';
+import { useComponentMotion } from 'src/design-system/motion';
 
 export interface TabHeaderProps {
   id: string;
@@ -17,6 +18,10 @@ export interface TabHeaderProps {
   tabStyles?: ViewProps;
   /** Custom styles for the tab text */
   textStyles?: ViewProps;
+  /** Optional shared-layout active indicator node (rendered behind content). */
+  indicator?: React.ReactNode;
+  /** Disable transition motion for this header. */
+  disableMotion?: boolean;
 }
 
 /**
@@ -33,7 +38,11 @@ export const TabHeader: React.FC<TabHeaderProps> = React.memo(
     iconPosition = 'left',
     tabStyles,
     textStyles,
+    indicator,
+    disableMotion,
   }) => {
+    const { transition } = useComponentMotion(disableMotion);
+
     // Determine the flex direction based on icon position
     const getFlexDirection = () => {
       switch (iconPosition) {
@@ -68,11 +77,12 @@ export const TabHeader: React.FC<TabHeaderProps> = React.memo(
     return (
       <Element
         as="div"
+        position="relative"
         display="flex"
         alignItems="center"
         justifyContent="center"
         cursor="pointer"
-        transition="background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease"
+        transition={transition('fast')}
         {...tabStyles}
         flexDirection={getFlexDirection()}
         gap={getGap()}
@@ -84,18 +94,30 @@ export const TabHeader: React.FC<TabHeaderProps> = React.memo(
         tabIndex={isActive ? 0 : -1}
         data-state={isActive ? 'active' : 'inactive'}
       >
+        {indicator}
+
         {/* 
         Force icon remount when active state changes to ensure strokeWidth prop is applied 
         even if the Icon component doesn't handle prop updates correctly.
       */}
         {iconElement && (
-          <Element key={isActive ? 'active-icon' : 'inactive-icon'}>
+          <Element
+            key={isActive ? 'active-icon' : 'inactive-icon'}
+            position="relative"
+            zIndex={1}
+          >
             {iconElement}
           </Element>
         )}
 
         {/* Grid wrapper to prevent layout shift when font weight changes */}
-        <Element display="grid" alignItems="center" justifyContent="center">
+        <Element
+          position="relative"
+          zIndex={1}
+          display="grid"
+          alignItems="center"
+          justifyContent="center"
+        >
           {/* Invisible bold text to reserve space */}
           {(typeof label === 'string' || typeof label === 'number') && (
             <Text

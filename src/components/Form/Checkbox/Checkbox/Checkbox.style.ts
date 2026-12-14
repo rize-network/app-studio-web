@@ -46,8 +46,7 @@ export const VariantStyles: Record<Variant, ViewProps> = {
     borderWidth: '2px',
     borderStyle: 'solid',
     color: 'color-white',
-    transition:
-      'background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
+    transition: 'fast',
   },
   unselected: {
     backgroundColor: 'transparent',
@@ -55,7 +54,7 @@ export const VariantStyles: Record<Variant, ViewProps> = {
     borderStyle: 'solid',
     borderColor: 'color-gray-300',
     color: 'inherit',
-    transition: 'all 0.2s ease-in-out',
+    transition: 'fast',
   },
   indeterminate: {
     backgroundColor: 'theme-primary',
@@ -63,8 +62,7 @@ export const VariantStyles: Record<Variant, ViewProps> = {
     borderWidth: '2px',
     borderStyle: 'solid',
     color: 'color-white',
-    transition:
-      'background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
+    transition: 'fast',
   },
 };
 

@@ -27,19 +27,16 @@ export const getCardVariants = (
     default: {
       backgroundColor: 'color-white',
       border: 'none',
-      transition: 'background-color 0.2s ease, box-shadow 0.2s ease',
+      transition: 'fast',
     },
     outlined: {
       backgroundColor: 'color-white',
       borderWidth: '1px',
       borderStyle: 'solid',
       borderColor: 'color-gray-200',
-      transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+      transition: 'fast',
       _hover: {
         borderColor: 'color-gray-300',
-        boxShadow: isDark
-          ? '0px 1px 3px rgba(0, 0, 0, 0.3)'
-          : '0px 1px 3px rgba(0, 0, 0, 0.05)',
       },
     },
     elevated: {
@@ -48,26 +45,21 @@ export const getCardVariants = (
         ? '0px 1px 3px rgba(0, 0, 0, 0.35), 0px 1px 2px rgba(0, 0, 0, 0.3)'
         : '0px 1px 3px rgba(0, 0, 0, 0.08), 0px 1px 2px rgba(0, 0, 0, 0.06)',
       border: 'none',
-      transition: 'box-shadow 0.2s ease',
-      _hover: {
-        boxShadow: isDark
-          ? '0px 4px 6px rgba(0, 0, 0, 0.4), 0px 2px 4px rgba(0, 0, 0, 0.35)'
-          : '0px 4px 6px rgba(0, 0, 0, 0.08), 0px 2px 4px rgba(0, 0, 0, 0.06)',
-      },
+      transition: 'fast',
     },
   };
 };
 // Provides default styles for the primary card container and its distinct sections (header, content, footer), adjusting colors and borders based on the active theme.
 export const getDefaultCardStyles = (theme: any): CardStyles => {
   const isDark = theme.themeMode === 'dark';
+  void isDark;
   return {
     container: {
       backgroundColor: 'color-white',
       color: 'color-gray-900',
       borderRadius: '8px',
       overflow: 'hidden',
-      transition:
-        'background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease',
+      transition: 'fast',
     },
     header: {
       padding: '16px',

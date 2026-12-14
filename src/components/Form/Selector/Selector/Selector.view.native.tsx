@@ -56,7 +56,6 @@ const SelectorView: React.FC<SelectorViewProps> = ({
           const textToken = isSelected ? accent : 'color-gray-500';
           const isFirst = index === 0;
           const isLast = index === arr.length - 1;
-          const showRightBorder = isLast || isSelected;
 
           return (
             <View
@@ -69,10 +68,9 @@ const SelectorView: React.FC<SelectorViewProps> = ({
               backgroundColor="transparent"
               borderStyle="solid"
               borderColor={borderToken}
-              borderTopWidth={1}
-              borderBottomWidth={1}
-              borderLeftWidth={1}
-              borderRightWidth={showRightBorder ? 1 : 0}
+              // Share one edge without changing the box on selection.
+              borderWidth={1}
+              marginLeft={isFirst ? 0 : -1}
               borderTopLeftRadius={isFirst ? 6 : 0}
               borderBottomLeftRadius={isFirst ? 6 : 0}
               borderTopRightRadius={isLast ? 6 : 0}
@@ -82,7 +80,7 @@ const SelectorView: React.FC<SelectorViewProps> = ({
             >
               <Text
                 fontSize="12px"
-                fontWeight={isSelected ? 'bold' : 'normal'}
+                fontWeight="500"
                 color={textToken}
               >
                 {option.label}

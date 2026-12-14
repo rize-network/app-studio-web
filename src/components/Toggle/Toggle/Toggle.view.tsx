@@ -1,7 +1,9 @@
+import { INTERACTIVE_PROPERTIES } from 'src/design-system/motion';
 import React, { useCallback, useMemo } from 'react';
 import { ViewProps, Center, useTheme } from 'app-studio';
 import { ToggleViewProps } from './Toggle.props';
 import { ToggleShapes, getToggleVariants } from './Toggle.style';
+import { useComponentMotion } from 'src/design-system/motion';
 
 interface Props extends ToggleViewProps {
   views?: {
@@ -26,6 +28,7 @@ const ToggleView: React.FC<Props> = React.memo(
     themeMode: elementMode,
     ...props
   }) => {
+    const { reduced, transition } = useComponentMotion();
     /* theme helpers */
     const { getColor, themeMode } = useTheme();
     const mode = elementMode ?? themeMode;
@@ -65,15 +68,20 @@ const ToggleView: React.FC<Props> = React.memo(
     return (
       <Center
         role="Toggle"
+        position="relative"
+        data-state={isActive ? 'on' : 'off'}
         padding={shape === 'pill' ? '8px 12px' : '8px'}
         width="fit-content"
         cursor={isDisabled ? 'not-allowed' : 'pointer'}
         borderRadius={ToggleShapes[shape]}
+        interactive={isDisabled || reduced ? undefined : 'press'}
         onClick={handleToggle}
         onMouseEnter={handleHover}
         onMouseLeave={() => setIsHovered(false)}
         /* Apply base variant styles */
         {...base}
+        transition={transition('fast')}
+        style={{ transitionProperty: INTERACTIVE_PROPERTIES }}
         /* Override with active state if toggled */
         {...(isActive && {
           ...(variant === 'link'

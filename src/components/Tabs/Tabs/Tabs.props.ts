@@ -60,6 +60,8 @@ export interface TabsProps {
   onValueChange?: (value: string | number) => void;
   /** Children for compound component pattern */
   children?: React.ReactNode;
+  /** Disable sliding active indicator and panel enter animations. */
+  disableMotion?: boolean;
 }
 
 /**
@@ -91,6 +93,8 @@ export interface TabsViewProps {
   renderContent?: (activeTab: Tab) => React.ReactNode;
   /** Mount every tab's content and hide inactive ones with display:none. */
   keepMounted?: boolean;
+  /** Disable sliding active indicator and panel enter animations. */
+  disableMotion?: boolean;
 }
 
 /**

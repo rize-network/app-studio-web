@@ -1,23 +1,24 @@
 /**
- * SlideEffect (React Native) — port of the web word-by-word slide effect.
- *   - Lines are laid out as a Vertical stack; words inside a line are a
- *     Horizontal with flexWrap. (Web uses inline-block + inline-flex which
- *     don't exist on RN.)
- *   - Each word uses v1 keyframes; Reanimated applies timing and stagger via
- *     the per-word `delay`. The same state machine as web drives `entering` and
- *     `exiting` phases.
+ * SlideEffect (React Native) — leverages `app-studio`'s `<TextRoller>` for
+ * rotating phrases and GPU `enter` transitions for single-phrase reveals, with
+ * zero manual `setTimeout` chains and full `useComponentMotion` / reduced-motion parity.
  */
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Element, Text as DefaultText } from 'app-studio';
-import type { KeyframesConfig } from 'app-studio';
+import React, { useMemo } from 'react';
+import { Element, Text as DefaultText, TextRoller } from 'app-studio';
+import { MotionScope, useComponentMotion } from 'src/design-system/motion';
 
-interface SlideEffectProps {
-  text: string;
+export interface SlideEffectProps {
+  text?: string | string[];
+  items?: React.ReactNode[];
   duration?: number;
+  interval?: number;
   direction?: 'up' | 'down';
   stagger?: number;
   sequential?: boolean;
+  fitWidth?: boolean;
+  active?: boolean;
+  disableMotion?: boolean;
   textStyle?: any;
   as?: any;
   wordProps?: any;
@@ -26,140 +27,111 @@ interface SlideEffectProps {
   [key: string]: any;
 }
 
-type AnimPhase = 'entering' | 'visible' | 'exiting';
-
 export const SlideEffect: React.FC<SlideEffectProps> = ({
-  text,
+  text = '',
+  items,
   duration = 500,
+  interval = 2400,
   direction = 'up',
   stagger = 50,
   sequential = false,
+  fitWidth = true,
+  active = true,
+  disableMotion = false,
   textStyle,
   as: _as,
   wordProps,
   textComponent,
   ...props
 }) => {
-  const [displayedText, setDisplayedText] = useState(text);
-  const [phase, setPhase] = useState<AnimPhase>('entering');
-  const [animKey, setAnimKey] = useState(0);
+  const { reduced } = useComponentMotion(disableMotion);
   const TextComponent = textComponent || DefaultText;
-  const pendingTextRef = useRef<string | null>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { style: customWordStyle, ...restWordProps } = wordProps || {};
 
-  useEffect(() => {
-    if (text === displayedText && phase === 'visible') return;
-    if (text !== displayedText) {
-      if (phase === 'entering' || phase === 'visible') {
-        pendingTextRef.current = text;
-        setPhase('exiting');
-      } else if (phase === 'exiting') {
-        pendingTextRef.current = text;
-      }
-    }
-  }, [text, displayedText, phase]);
+  const rollerItems = useMemo(() => {
+    const source = items ?? (Array.isArray(text) ? text : null);
+    if (!source || source.length === 0) return null;
+    return source.map((entry, idx) => (
+      <TextComponent key={idx} {...restWordProps} {...customWordStyle}>
+        {entry}
+      </TextComponent>
+    ));
+  }, [items, text, TextComponent, restWordProps, customWordStyle]);
 
-  const { lines, totalWordCount } = useMemo(() => {
-    const rawLines = displayedText.split('|');
-    const processedLines = rawLines.map((line) =>
+  const singleText = Array.isArray(text) ? text[0] ?? '' : text;
+
+  const lines = useMemo(() => {
+    const rawLines = String(singleText).split('|');
+    return rawLines.map((line) =>
       line
         .trim()
         .split(/\s+/)
         .filter((w) => w.length > 0)
     );
-    const count = processedLines.reduce((acc, line) => acc + line.length, 0);
-    return { lines: processedLines, totalWordCount: count };
-  }, [displayedText]);
+  }, [singleText]);
 
-  const totalDuration = useMemo(() => {
-    if (sequential) return totalWordCount * (duration + stagger);
-    return (Math.max(1, totalWordCount) - 1) * stagger + duration;
-  }, [totalWordCount, duration, stagger, sequential]);
+  if (rollerItems && rollerItems.length > 1) {
+    return (
+      <MotionScope disableMotion={disableMotion}>
+        <TextRoller
+          items={rollerItems}
+          interval={interval}
+          duration={duration}
+          ease="out"
+          fitWidth={fitWidth}
+          active={active && !reduced}
+          {...props}
+        />
+      </MotionScope>
+    );
+  }
 
-  useEffect(() => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    if (phase === 'entering') {
-      timeoutRef.current = setTimeout(() => {
-        setPhase('visible');
-      }, totalDuration + 50);
-    } else if (phase === 'exiting') {
-      timeoutRef.current = setTimeout(() => {
-        if (pendingTextRef.current !== null) {
-          setDisplayedText(pendingTextRef.current);
-          pendingTextRef.current = null;
-        }
-        setAnimKey((k) => k + 1);
-        setPhase('entering');
-      }, totalDuration + 50);
-    }
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, [phase, totalDuration]);
-
-  const { style: customWordStyle, ...restWordProps } = wordProps || {};
   const isUp = direction === 'up';
-
   const getDelay = (index: number) =>
     sequential ? index * (duration + stagger) : index * stagger;
 
   let globalWordIndex = 0;
 
   return (
-    <Element {...props}>
-      {lines.map((lineWords, lineIndex) => (
-        <Element
-          key={`line-${lineIndex}`}
-          flexDirection="row"
-          flexWrap="wrap"
-          alignItems="flex-end"
-          justifyContent="center"
-        >
-          {lineWords.map((word, wordIndex) => {
-            const currentGlobalIndex = globalWordIndex++;
-            const delay = getDelay(currentGlobalIndex);
-            const isLastInLine = wordIndex === lineWords.length - 1;
-            let wordKeyframes: KeyframesConfig | undefined;
-            if (phase === 'entering') {
-              wordKeyframes = {
-                from: {
-                  transform: isUp ? 'translateY(100%)' : 'translateY(-100%)',
-                  opacity: 0,
-                },
-                to: { transform: 'translateY(0)', opacity: 1 },
-                duration,
-                delay,
-                ease: 'out',
-                fill: 'both',
-              };
-            } else if (phase === 'exiting') {
-              wordKeyframes = {
-                from: { transform: 'translateY(0)', opacity: 1 },
-                to: {
-                  transform: isUp ? 'translateY(-100%)' : 'translateY(100%)',
-                  opacity: 0,
-                },
-                duration,
-                delay,
-                ease: 'in',
-                fill: 'both',
-              };
-            }
-            return (
-              <Element
-                key={`${animKey}-${lineIndex}-${wordIndex}`}
-                keyframes={wordKeyframes}
-                marginRight={isLastInLine ? 0 : 6}
-              >
-                <TextComponent {...restWordProps} {...customWordStyle}>
-                  {word}
-                </TextComponent>
-              </Element>
-            );
-          })}
-        </Element>
-      ))}
-    </Element>
+    <MotionScope disableMotion={disableMotion}>
+      <Element overflow="hidden" {...props}>
+        {lines.map((lineWords, lineIndex) => (
+          <Element
+            key={`line-${lineIndex}`}
+            flexDirection="row"
+            flexWrap="wrap"
+            alignItems="flex-end"
+            justifyContent="center"
+          >
+            {lineWords.map((word, wordIndex) => {
+              const currentGlobalIndex = globalWordIndex++;
+              const delay = getDelay(currentGlobalIndex);
+              const isLastInLine = wordIndex === lineWords.length - 1;
+              return (
+                <Element
+                  key={`${singleText}-${lineIndex}-${wordIndex}`}
+                  enter={
+                    reduced
+                      ? undefined
+                      : {
+                          from: { opacity: 0, y: isUp ? 16 : -16 },
+                          duration,
+                          delay,
+                          ease: 'out',
+                        }
+                  }
+                  marginRight={isLastInLine ? 0 : 6}
+                >
+                  <TextComponent {...restWordProps} {...customWordStyle}>
+                    {word}
+                  </TextComponent>
+                </Element>
+              );
+            })}
+          </Element>
+        ))}
+      </Element>
+    </MotionScope>
   );
 };
 
