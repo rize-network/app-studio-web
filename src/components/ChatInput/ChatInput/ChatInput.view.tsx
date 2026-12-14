@@ -23,6 +23,13 @@ import { AudioRecorder } from '../AudioRecorder';
 const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
   ({
     // Props from parent
+    formMode,
+    submitOnEnter,
+    submitDisabled,
+    submitLabel,
+    inputLabel,
+    maxLength,
+    defaultValue,
     onSubmit,
     placeholder = 'Type your message… use @ to mention',
     loading = false,
@@ -30,6 +37,8 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
     // Alias already collapsed into `disabled` by the ChatInput wrapper;
     // destructured here only so it never leaks onto the DOM container.
     isDisabled,
+    isWorkerRunning,
+    onStopWorker,
     rightElement,
     onKeyDown,
     isAgentRunning = false,
@@ -226,7 +235,7 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
               widthHeight={12}
               color="currentColor"
               filled={false}
-              style={{ animation: 'spin 1s linear infinite' }}
+              loop={{ preset: 'spin', duration: 1000 }}
             />
             <Text color="color-gray-500">{loadingText}</Text>
           </Horizontal>
@@ -234,8 +243,21 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
         <View position="relative" width="100%" overflow="visible">
           {/* Input Area */}
           <View
-            as="form"
-            onSubmit={handleSubmit}
+            as={formMode === 'embedded' ? 'div' : 'form'}
+            onSubmit={formMode === 'embedded' ? undefined : handleSubmit}
+            onKeyDown={(event: React.KeyboardEvent) => {
+              if (
+                submitOnEnter &&
+                event.target === editableRef.current &&
+                !event.defaultPrevented &&
+                !event.nativeEvent.isComposing &&
+                event.key === 'Enter' &&
+                !event.shiftKey &&
+                !isAgentRunning
+              ) {
+                handleSubmit(event);
+              }
+            }}
             overflow="visible"
             display="flex"
             flexDirection="column"
@@ -243,6 +265,8 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
             // transition="background-color 0.2s ease"
             // Apply base styles first, then override with conditional background color
 
+            boxSizing="border-box"
+            minWidth={0}
             {...contentStyles}
             {...containerStyles}
             paddingHorizontal={16}
@@ -286,8 +310,11 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
               hiddenInputRef={hiddenInputRef}
               views={{
                 container: {},
-                input: views?.editableInput,
-                hiddenInput: views?.hiddenInput,
+                input: {
+                  'aria-label': inputLabel ?? placeholder,
+                  ...views?.editableInput,
+                },
+                hiddenInput: { maxLength, ...views?.hiddenInput },
               }}
             />
 
@@ -296,8 +323,16 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
               justifyContent="space-between"
               alignItems="center"
               marginTop="8px"
+              gap={8}
+              flexWrap="wrap"
             >
-              <Horizontal gap={8} alignItems="center">
+              <Horizontal
+                minWidth={0}
+                maxWidth="100%"
+                gap={8}
+                flexWrap="wrap"
+                alignItems="center"
+              >
                 {/* File Upload Button */}
                 {!hideAttachments && (
                   // `display: contents` keeps the wrapper out of layout; it
@@ -372,7 +407,12 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
               </Horizontal>
 
               {/* Submit Button */}
-              <Horizontal gap={8} alignItems="center">
+              <Horizontal
+                marginLeft="auto"
+                flexShrink={0}
+                gap={8}
+                alignItems="center"
+              >
                 {rightElement}
                 {enableAudioRecording && (
                   <AudioRecorder
@@ -384,6 +424,8 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
                 <View
                   as="button"
                   type="button"
+                  data-chat-submit=""
+                  aria-label={submitLabel ?? (isAgentRunning ? 'Stop' : 'Send')}
                   onClick={handleSubmit}
                   height="40px"
                   width="40px"
@@ -402,7 +444,12 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
                   border="none"
                   cursor={hasText ? 'pointer' : 'not-allowed'}
                   disabled={
-                    !hasText || loading || (disabled && !isAgentRunning)
+                    !isAgentRunning &&
+                    (!hasText ||
+                      loading ||
+                      disabled ||
+                      submitDisabled ||
+                      (maxLength != null && (value?.length ?? 0) > maxLength))
                   }
                   transition="background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease"
                   _hover={{

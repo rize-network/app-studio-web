@@ -5,6 +5,8 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
+  within,
 } from '@testing-library/react';
 import { vi } from 'vitest';
 import { BlockEditor } from '../components/BlockEditor/BlockEditor';
@@ -52,6 +54,126 @@ afterEach(() => {
   cleanup();
   document.getSelection()?.removeAllRanges();
   vi.restoreAllMocks();
+});
+
+test('focus mode keeps the top toolbar available while using its portaled media panel', async () => {
+  const { rerender } = render(
+    <>
+      <BlockEditor
+        label="Editor"
+        defaultValue="Selected text"
+        toolbarMode="focus"
+      />
+      <button>Outside</button>
+    </>
+  );
+  const media = () =>
+    screen.queryByRole('button', { name: 'Insert image or video' });
+  expect(media()).toBeNull();
+  caret(fields()[0], 0);
+  expect(media()).toBeInTheDocument();
+
+  fireEvent.click(media()!);
+  const address = screen.getByRole('textbox', { name: 'Media address' });
+  expect(address).toHaveFocus();
+  await act(async () => {});
+  expect(media()).toBeInTheDocument();
+
+  fireEvent.pointerDown(screen.getByRole('button', { name: 'Outside' }));
+  expect(address).not.toBeInTheDocument();
+  await waitFor(() => expect(media()).toBeNull());
+
+  rerender(<BlockEditor label="Editor" defaultValue="Selected text" />);
+  expect(media()).toBeInTheDocument();
+});
+
+test('icon-only toolbar keeps localized labels, shows tooltips, and switches to and from source', async () => {
+  const save = vi.fn();
+  render(
+    <BlockEditor
+      label="Editor"
+      defaultValue="Example"
+      toolbarIconsOnly
+      labels={{ save: 'Enregistrer' }}
+      onSave={save}
+      generate={async () => ''}
+    />
+  );
+  const toolbar = screen.getByRole('toolbar');
+  for (const name of [
+    'Undo',
+    'Redo',
+    'Insert image or video',
+    'Markdown source',
+    'Edit document with AI',
+    'Enregistrer',
+    'Insert emoji',
+  ]) {
+    const button = within(toolbar).getByRole('button', { name });
+    expect(button).toHaveTextContent(/^$/);
+    await waitFor(() =>
+      expect(button.querySelector('svg')).toBeInTheDocument()
+    );
+  }
+  const saveButton = within(toolbar).getByRole('button', {
+    name: 'Enregistrer',
+  });
+  act(() => saveButton.focus());
+  expect(await screen.findByRole('tooltip')).toHaveTextContent('Enregistrer');
+  fireEvent.click(saveButton);
+  expect(save).toHaveBeenCalledOnce();
+
+  await act(async () =>
+    fireEvent.click(
+      within(toolbar).getByRole('button', { name: 'Markdown source' })
+    )
+  );
+  expect(screen.getByRole('textbox', { name: 'Editor' }).tagName).toBe(
+    'TEXTAREA'
+  );
+  const visual = within(toolbar).getByRole('button', { name: 'Visual editor' });
+  await waitFor(() => expect(visual.querySelector('svg')).toBeInTheDocument());
+  fireEvent.click(visual);
+  expect(screen.getByRole('textbox', { name: 'Editor' }).tagName).toBe('DIV');
+});
+
+test('hidden top toolbar keeps selection actions in the existing bubble and keyboard shortcuts active', () => {
+  const save = vi.fn();
+  const comment = vi.fn();
+  const agent = vi.fn();
+  render(
+    <BlockEditor
+      label="Editor"
+      defaultValue="Selected text"
+      toolbarMode="hidden"
+      onSave={save}
+      renderSelectionActions={(selection) => (
+        <>
+          <button onClick={() => comment(selection)}>Commenter</button>
+          <button onClick={() => agent(selection)}>Agent</button>
+        </>
+      )}
+    />
+  );
+  expect(screen.queryByRole('toolbar')).toBeNull();
+  caret(fields()[0], 0, 8);
+  const toolbar = screen.getByRole('toolbar', { name: 'Selection actions' });
+  expect(
+    within(toolbar).getByRole('button', { name: 'Bold' })
+  ).toBeInTheDocument();
+  const commentButton = within(toolbar).getByRole('button', {
+    name: 'Commenter',
+  });
+  expect(fireEvent.mouseDown(commentButton)).toBe(false);
+  fireEvent.click(commentButton);
+  fireEvent.click(within(toolbar).getByRole('button', { name: 'Agent' }));
+  const selection = { start: 0, end: 8, markdown: 'Selected' };
+  expect(comment).toHaveBeenCalledExactlyOnceWith(selection);
+  expect(agent).toHaveBeenCalledExactlyOnceWith(selection);
+  fireEvent.keyDown(fields()[0], { key: 's', ctrlKey: true });
+  expect(save).toHaveBeenCalledOnce();
+  caret(fields()[0], 8);
+  expect(screen.queryByRole('toolbar')).toBeNull();
 });
 
 test.each([

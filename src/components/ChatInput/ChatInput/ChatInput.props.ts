@@ -59,7 +59,20 @@ export interface ChatInputHandle {
  * Props for the ChatInput component
  */
 export interface ChatInputProps
-  extends Omit<ViewProps, 'onChange' | 'onSubmit' | 'loading'> {
+  extends Omit<
+    ViewProps,
+    'onChange' | 'onSubmit' | 'loading' | 'defaultValue'
+  > {
+  /** Render within an existing form. Without onSubmit the parent form handles submission. */
+  formMode?: 'standalone' | 'embedded';
+  defaultValue?: string;
+  submitOnEnter?: boolean;
+  submitLabel?: string;
+  submitDisabled?: boolean;
+  inputLabel?: string;
+  maxLength?: number;
+  leftButtons?: React.ReactNode;
+  rightButtons?: React.ReactNode;
   /**
    * Get the pending files
    */

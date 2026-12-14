@@ -2,66 +2,169 @@ import React from 'react';
 import { Horizontal, Text, Vertical } from 'app-studio';
 import { Button } from '../../Button/Button';
 import { EmojiPicker } from '../../EmojiPicker/EmojiPicker';
-import { Icon } from '../../Icon/Icon';
+import { Icon, type IconName } from '../../Icon/Icon';
 import { TextField } from '../../Form/TextField/TextField';
 import { TextArea } from '../../Form/TextArea/TextArea';
-import { BlockEditorProps } from './BlockEditor.props';
+import { Tooltip } from '../../Tooltip/Tooltip';
+import { useTooltipContext } from '../../Tooltip/Tooltip/Tooltip.view';
+import { BlockEditorLabels, BlockEditorProps } from './BlockEditor.props';
 import { BlockEditorState } from './BlockEditor.state';
 import { Inline } from './BlockEditor.model';
 import { BlockEditorUpload } from './BlockEditor.upload';
+
+const toolbarIcons: Partial<Record<keyof BlockEditorLabels, IconName>> = {
+  undo: 'undo-2',
+  redo: 'redo-2',
+  media: 'image-plus',
+  source: 'file-code',
+  visual: 'eye',
+  askSection: 'sparkles',
+  save: 'save',
+};
+
+function ToolbarTooltipTrigger({
+  native,
+  render,
+}: {
+  native: boolean;
+  render: (onLongPress?: () => void) => React.ReactElement;
+}) {
+  const { openTooltip } = useTooltipContext();
+  return render(native ? openTooltip : undefined);
+}
+
+function ToolbarTooltip({
+  label,
+  native,
+  children,
+}: {
+  label: string;
+  native: boolean;
+  children: (onLongPress?: () => void) => React.ReactElement;
+}) {
+  return (
+    <Tooltip content={label} position="bottom" size="sm">
+      <ToolbarTooltipTrigger native={native} render={children} />
+    </Tooltip>
+  );
+}
 
 export function BlockEditorControls({
   state: s,
   props,
   preserve,
   formatting = false,
+  selectionActions = false,
+  native = false,
 }: {
   state: BlockEditorState;
   props: BlockEditorProps;
   preserve?: React.PointerEventHandler;
   formatting?: boolean;
+  selectionActions?: boolean;
+  native?: boolean;
 }) {
-  const selected = s.selection.start !== s.selection.end;
+  const { start, end } = s.selection;
+  const selected = start !== end;
+  const iconsOnly = !formatting && props.toolbarIconsOnly;
   const controlSize = preserve ? 36 : 44;
   const button = (
     key: keyof typeof s.labels,
     action: () => void,
     disabled = false,
     content?: string
-  ) => (
-    <Button
-      key={key}
-      type="button"
-      size="sm"
-      variant="outline"
-      minWidth={controlSize}
-      minHeight={controlSize}
-      paddingHorizontal={10}
-      views={{
-        content: {
-          fontSize: 14,
-          fontWeight: key === 'bold' ? '700' : '600',
-          fontStyle: key === 'italic' ? 'italic' : 'normal',
-          textDecoration:
-            key === 'underline'
-              ? 'underline'
-              : key === 'strikethrough'
-              ? 'line-through'
-              : undefined,
-        },
-      }}
-      aria-label={
-        key === 'source' && s.source ? s.labels.visual : s.labels[key]
+  ) => {
+    const labelKey = key === 'source' && s.source ? 'visual' : key;
+    const label = s.labels[labelKey];
+    const icon = iconsOnly ? toolbarIcons[labelKey] : undefined;
+    const renderButton = (onLongPress?: () => void) => (
+      <Button
+        key={key}
+        type="button"
+        size="sm"
+        variant="outline"
+        minWidth={controlSize}
+        minHeight={controlSize}
+        paddingHorizontal={10}
+        views={{
+          content: {
+            fontSize: 14,
+            fontWeight: key === 'bold' ? '700' : '600',
+            fontStyle: key === 'italic' ? 'italic' : 'normal',
+            textDecoration:
+              key === 'underline'
+                ? 'underline'
+                : key === 'strikethrough'
+                ? 'line-through'
+                : undefined,
+          },
+        }}
+        ariaLabel={label}
+        title={icon ? undefined : label}
+        isIcon={!!icon}
+        icon={
+          icon && (
+            <Icon name={icon} widthHeight={18} strokeWidth={2} aria-hidden />
+          )
+        }
+        isDisabled={s.locked || disabled}
+        onPointerDown={preserve}
+        onMouseDown={preserve ? (event) => event.preventDefault() : undefined}
+        {...(onLongPress && { onLongPress })}
+        onClick={action}
+      >
+        {icon ? null : content || label}
+      </Button>
+    );
+    return icon ? (
+      <ToolbarTooltip key={key} label={label} native={native}>
+        {renderButton}
+      </ToolbarTooltip>
+    ) : (
+      renderButton()
+    );
+  };
+  const renderEmoji = (onLongPress?: () => void) => (
+    <EmojiPicker
+      trigger={
+        <Icon name="smile" widthHeight={18} strokeWidth={2} aria-hidden />
       }
-      title={s.labels[key]}
-      isDisabled={s.locked || disabled}
+      aria-label={s.labels.emoji}
+      isDisabled={s.locked}
       onPointerDown={preserve}
       onMouseDown={preserve ? (event) => event.preventDefault() : undefined}
-      onClick={action}
-    >
-      {content || s.labels[key]}
-    </Button>
+      onOpen={() => {
+        s.holdSelection.current = true;
+      }}
+      onClose={() => {
+        s.holdSelection.current = false;
+      }}
+      showRecentEmojis={false}
+      onChange={(emoji) => s.replace(emoji)}
+      views={{
+        container: { width: 'auto' },
+        trigger: {
+          width: controlSize,
+          height: controlSize,
+          minHeight: controlSize,
+          boxSizing: 'border-box',
+          padding: 0,
+          justifyContent: 'center',
+          alignItems: 'center',
+          ...(onLongPress && { onLongPress }),
+        },
+      }}
+    />
   );
+  const extraActions =
+    selectionActions &&
+    selected &&
+    !s.locked &&
+    props.renderSelectionActions?.({
+      start,
+      end,
+      markdown: s.value.slice(start, end),
+    });
   return (
     <Horizontal
       role="toolbar"
@@ -98,43 +201,28 @@ export function BlockEditorControls({
           {button('undo', () => s.undo(), !s.canUndo)}
           {button('redo', () => s.undo(true), !s.canRedo)}
           {button('media', s.openMedia)}
-          {button(
-            'source',
-            s.toggleSource,
-            s.document.sourceMode,
-            s.source ? s.labels.visual : s.labels.source
-          )}
+          {button('source', s.toggleSource, s.document.sourceMode)}
           {props.generate && button('askSection', () => s.openAi('section'))}
           {props.onSave && button('save', () => props.onSave?.())}
         </>
       )}
-      <EmojiPicker
-        trigger={<Icon name="smile" widthHeight={18} strokeWidth={2} />}
-        aria-label={s.labels.emoji}
-        isDisabled={s.locked}
-        onPointerDown={preserve}
-        onMouseDown={preserve ? (event) => event.preventDefault() : undefined}
-        onOpen={() => {
-          s.holdSelection.current = true;
-        }}
-        onClose={() => {
-          s.holdSelection.current = false;
-        }}
-        showRecentEmojis={false}
-        onChange={(emoji) => s.replace(emoji)}
-        views={{
-          container: { width: 'auto' },
-          trigger: {
-            width: controlSize,
-            height: controlSize,
-            minHeight: controlSize,
-            boxSizing: 'border-box',
-            padding: 0,
-            justifyContent: 'center',
-            alignItems: 'center',
-          },
-        }}
-      />
+      {iconsOnly ? (
+        <ToolbarTooltip label={s.labels.emoji} native={native}>
+          {renderEmoji}
+        </ToolbarTooltip>
+      ) : (
+        renderEmoji()
+      )}
+      {extraActions && (
+        <Horizontal
+          gap={4}
+          flexWrap="wrap"
+          onPointerDown={preserve}
+          onMouseDown={preserve ? (event) => event.preventDefault() : undefined}
+        >
+          {extraActions}
+        </Horizontal>
+      )}
     </Horizontal>
   );
 }

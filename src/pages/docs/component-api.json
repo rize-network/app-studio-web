@@ -7204,7 +7204,7 @@
             "required": false,
             "description": "Current controlled value. Update it from the matching change callback.",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 16
+            "line": 23
           },
           {
             "name": "defaultValue",
@@ -7212,7 +7212,7 @@
             "required": false,
             "description": "Initial value for uncontrolled usage.",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 17
+            "line": 24
           },
           {
             "name": "onChange",
@@ -7220,7 +7220,7 @@
             "required": false,
             "description": "Called with the new field value. Check the signature for the exact payload.",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 18
+            "line": 25
           },
           {
             "name": "label",
@@ -7228,7 +7228,7 @@
             "required": false,
             "description": "Visible label describing this control.",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 19
+            "line": 26
           },
           {
             "name": "isDisabled",
@@ -7236,7 +7236,7 @@
             "required": false,
             "description": "Disables user interaction.",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 20
+            "line": 27
           },
           {
             "name": "isReadOnly",
@@ -7244,7 +7244,36 @@
             "required": false,
             "description": "Keeps the value visible without allowing edits.",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 21
+            "line": 28
+          },
+          {
+            "name": "toolbarMode",
+            "type": "\"hidden\" | \"always\" | \"focus\"",
+            "required": false,
+            "description": "Controls visibility of the top toolbar. Defaults to 'always'.",
+            "values": [
+              "\"hidden\"",
+              "\"always\"",
+              "\"focus\""
+            ],
+            "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
+            "line": 30
+          },
+          {
+            "name": "toolbarIconsOnly",
+            "type": "boolean",
+            "required": false,
+            "description": "Use icons with accessible labels and tooltips in the top toolbar.",
+            "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
+            "line": 32
+          },
+          {
+            "name": "renderSelectionActions",
+            "type": "((selection: BlockEditorSelectionContext) => React.ReactNode)",
+            "required": false,
+            "description": "Append application actions to the toolbar for a non-empty selection.",
+            "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
+            "line": 34
           },
           {
             "name": "onSave",
@@ -7252,7 +7281,7 @@
             "required": false,
             "description": "",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 22
+            "line": 37
           },
           {
             "name": "uploadMedia",
@@ -7260,7 +7289,7 @@
             "required": false,
             "description": "Upload one user-selected file. The application owns storage and authorization.",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 24
+            "line": 39
           },
           {
             "name": "pickMedia",
@@ -7268,7 +7297,7 @@
             "required": false,
             "description": "Native applications supply their real picker; null means user cancellation.",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 29
+            "line": 44
           },
           {
             "name": "generate",
@@ -7276,7 +7305,7 @@
             "required": false,
             "description": "",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 30
+            "line": 45
           },
           {
             "name": "status",
@@ -7284,7 +7313,7 @@
             "required": false,
             "description": "",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 35
+            "line": 50
           },
           {
             "name": "labels",
@@ -7292,7 +7321,7 @@
             "required": false,
             "description": "",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 36
+            "line": 51
           },
           {
             "name": "views",
@@ -7300,7 +7329,7 @@
             "required": false,
             "description": "Style overrides for the named internal parts.",
             "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-            "line": 37
+            "line": 52
           }
         ],
         "inherited": [
@@ -7596,6 +7625,19 @@
         },
         {
           "name": "isReadOnly",
+          "kind": "boolean"
+        },
+        {
+          "name": "toolbarMode",
+          "kind": "enum",
+          "options": [
+            "hidden",
+            "always",
+            "focus"
+          ]
+        },
+        {
+          "name": "toolbarIconsOnly",
           "kind": "boolean"
         },
         {

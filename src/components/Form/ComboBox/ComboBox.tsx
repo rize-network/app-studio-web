@@ -19,7 +19,7 @@ const ComboBoxComponent: React.FC<ComboBoxProps> = ({
   ...props
 }) => {
   // Initializes ComboBox state using custom hook with items and placeholders
-  const state = useComboBoxState(items, placeholder, searchPlaceholder);
+  const state = useComboBoxState(items, placeholder, props.defaultValue);
   return (
     // Render ComboBoxView with passed and state props. `searchPlaceholder` is
     // forwarded so the search field can use it as its accessible name.
@@ -27,6 +27,7 @@ const ComboBoxComponent: React.FC<ComboBoxProps> = ({
       id={id}
       name={name}
       items={items}
+      placeholder={placeholder}
       searchPlaceholder={searchPlaceholder}
       {...state}
       {...props}

@@ -20,6 +20,25 @@ Use `defaultValue` for an uncontrolled editor. `onChange` receives the Markdown 
 
 To display this value without editing controls and with activatable links, use `<Markdown value={markdown} />`. See [Markdown](./Markdown.mdx) for display syntax, native navigation and source fallback. Read-only rendering supports additional syntax; that does not enable visual editing of it.
 
+## Top toolbar and selection actions
+
+`toolbarMode` accepts `'always'` (the default), `'focus'`, and `'hidden'`. The focus mode shows the top toolbar while focus is inside the web editor or while a native editor field is active. Set `toolbarIconsOnly` to show compact icons with localized accessible labels and tooltips. On web, tooltips open on hover or keyboard focus. On native, touch and hold an icon.
+
+`renderSelectionActions` adds your own controls to the floating toolbar for a visual text selection on web and to the selection actions row on native. It receives the selected Markdown and its `start` and `end` offsets in the editor value. The selection toolbar is available with a hidden top toolbar.
+
+```tsx
+<BlockEditor
+  toolbarMode="focus"
+  toolbarIconsOnly
+  renderSelectionActions={(selection) => (
+    <>
+      <Button onClick={() => openComment(selection)}>Comment</Button>
+      <Button onClick={() => openAgent(selection)}>Agent</Button>
+    </>
+  )}
+/>
+```
+
 ## Blocks and editing
 
 The block menu supports paragraphs, headings 1–3, bulleted and numbered lists, quotes, fenced code, and pipe tables. Type `/` in an empty block to open it. The block handle offers insertion, transformation, duplication, deletion and movement. Web dragging starts only from the handle, with a full-block preview. Neighboring blocks shift during dragging and a reserved gap matches the dragged block height. The preview leaves Markdown unchanged until drop, which creates one undoable transaction. Motion is disabled when reduced motion is preferred. Native provides move-up and move-down buttons.

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import { Horizontal, Text, Vertical, View } from 'app-studio';
 import { Button } from '../../Button/Button';
@@ -34,12 +34,16 @@ export function BlockEditorView({
     label = s.labels.document,
     isDisabled,
     isReadOnly,
+    toolbarMode = 'always',
+    toolbarIconsOnly: _toolbarIconsOnly,
+    renderSelectionActions: _renderSelectionActions,
     labels: _labels,
     views = {},
     status,
     ...containerProps
   } = props;
   const inputs = useRef<Record<string, NativeInput | null>>({});
+  const [focusedInput, setFocusedInput] = useState<string | null>(null);
   const localSelection = useRef({ start: 0, end: 0 });
   useEffect(() => {
     if (!s.restoreRequested.current) return;
@@ -68,6 +72,9 @@ export function BlockEditorView({
     inputRef: (node: NativeInput | null) => {
       inputs.current[key] = node;
     },
+    onFocus: () => setFocusedInput(key),
+    onBlur: () =>
+      setFocusedInput((focused) => (focused === key ? null : focused)),
     onSelectionChange: (event: {
       nativeEvent: { selection: { start: number; end: number } };
     }) => {
@@ -85,7 +92,16 @@ export function BlockEditorView({
       {...containerProps}
       {...views.container}
     >
-      {!isReadOnly && <BlockEditorControls state={s} props={props} />}
+      {!isReadOnly &&
+        (toolbarMode === 'always' ||
+          (toolbarMode === 'focus' &&
+            (focusedInput ||
+              s.linkOpen ||
+              s.ai ||
+              s.media ||
+              s.commandId))) && (
+          <BlockEditorControls state={s} props={props} native />
+        )}
       {s.document.sourceMode && (
         <Text accessibilityLiveRegion="polite" {...views.notice}>
           {s.labels.sourceFallback}
@@ -240,7 +256,13 @@ export function BlockEditorView({
         ))
       )}
       {!isReadOnly && (
-        <BlockEditorControls state={s} props={props} formatting />
+        <BlockEditorControls
+          state={s}
+          props={props}
+          formatting
+          selectionActions
+          native
+        />
       )}
       <ActionSheet
         isOpen={!!s.commandId && !s.locked}

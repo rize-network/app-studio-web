@@ -703,7 +703,7 @@ const HeroSection = ({ config }: { config: DesignSystemConfig }) => {
               },
             }}
           >
-            Build a beautiful design system in minutes
+            {`Explore the ${config.metadata.label} design system`}
           </Title>
 
           <Text
@@ -801,6 +801,7 @@ const HeroSection = ({ config }: { config: DesignSystemConfig }) => {
 };
 
 const FoundationPreview = ({ config }: { config: DesignSystemConfig }) => {
+  const { label } = config.metadata;
   const tableData = config.tokens.colors.slice(0, 5).map((color) => ({
     token: color.name,
     value: color.value,
@@ -839,7 +840,7 @@ const FoundationPreview = ({ config }: { config: DesignSystemConfig }) => {
               letterSpacing="0.96px"
               textTransform="uppercase"
             >
-              Making Life Multiplanetary
+              {label} in focus
             </Text>
             <Text fontSize={10} color={config.theme.muted}>
               Display — 48px / Bold / 1.00 / Uppercase
@@ -853,9 +854,8 @@ const FoundationPreview = ({ config }: { config: DesignSystemConfig }) => {
               lineHeight="1.7"
               fontWeight="400"
             >
-              SpaceX designs, manufactures and launches advanced rockets and
-              spacecraft. The company was founded to revolutionize space
-              technology.
+              Explore the type, color, and spacing that define the {label}{' '}
+              design system.
             </Text>
             <Text fontSize={10} color={config.theme.muted}>
               Body — 16px / 400 / 1.70
@@ -871,7 +871,7 @@ const FoundationPreview = ({ config }: { config: DesignSystemConfig }) => {
               letterSpacing="1.17px"
               textTransform="uppercase"
             >
-              Falcon 9 · Starship · Dragon
+              {label} · Foundations · Components
             </Text>
             <Text fontSize={10} color={config.theme.muted}>
               Nav Bold — 13px / 700 / 0.94 / Uppercase
@@ -887,7 +887,7 @@ const FoundationPreview = ({ config }: { config: DesignSystemConfig }) => {
               letterSpacing="1px"
               textTransform="uppercase"
             >
-              Mission Overview
+              {label} overview
             </Text>
             <Text fontSize={10} color={config.theme.muted}>
               Caption — 12px / 400 / 1.00 / Uppercase
@@ -903,7 +903,7 @@ const FoundationPreview = ({ config }: { config: DesignSystemConfig }) => {
               letterSpacing="1px"
               textTransform="uppercase"
             >
-              Launch Date: 2026-04-15
+              {label} · Typography
             </Text>
             <Text fontSize={10} color={config.theme.muted}>
               Micro — 10px / 400 / 0.94 / Uppercase
@@ -2240,38 +2240,6 @@ const BrandSnapshotSample = ({
     (config.tokens?.rawCssVars as any)?.display ||
     'inherit';
 
-  const heroTagline = personality.voice.includes('mission')
-    ? 'MAKING LIFE MULTIPLANETARY'
-    : personality.voice.includes('athletic')
-    ? 'JUST DO IT'
-    : personality.voice.includes('refined')
-    ? 'A new standard in payments'
-    : personality.voice.includes('speed')
-    ? 'Built for the makers'
-    : personality.voice.includes('rhythmic')
-    ? 'Music for everyone'
-    : personality.voice.includes('thoughtful')
-    ? 'The connected workspace'
-    : personality.voice.includes('warm')
-    ? 'Belong anywhere'
-    : personality.voice.includes('minimal')
-    ? 'Think different'
-    : personality.voice.includes('commerce')
-    ? 'The platform commerce is built on'
-    : personality.voice.includes('bold-fintech')
-    ? 'Money for the next generation'
-    : personality.voice.includes('trustworthy')
-    ? 'The future of money'
-    : personality.voice.includes('playful')
-    ? 'Nothing great is made alone'
-    : personality.voice.includes('motion')
-    ? 'Get there'
-    : personality.voice.includes('deploy')
-    ? 'Develop. Preview. Ship.'
-    : personality.voice.includes('futurist')
-    ? 'Accelerating the world to sustainable energy'
-    : `${config.metadata.label}`;
-
   const ctaPrimary =
     personality.typeCase === 'uppercase' ? 'EXPLORE' : 'Get started';
   const ctaSecondary =
@@ -2392,7 +2360,7 @@ const BrandSnapshotSample = ({
             fontFamily: brandFont,
           }}
         >
-          {heroTagline}
+          {config.metadata.label}
         </Text>
         <Horizontal gap={12} flexWrap="wrap" alignItems="center">
           <View
@@ -2583,22 +2551,19 @@ const ProductCardSample = ({
         flexWrap="wrap"
       >
         <Text color={palette.text} fontWeight="700">
-          {config.metadata.id === 'spacex' ? 'Falcon 9' : 'Product Card'}
+          {config.metadata.label} Product
         </Text>
         <Badge variant="filled" content="New" />
       </Horizontal>
     </Card.Header>
     <Card.Content>
       <Text fontSize={14} lineHeight="20px" color={palette.text}>
-        {config.metadata.id === 'spacex'
-          ? "The world's first orbital-class reusable rocket. Designed for reliable and safe transport of people and payloads."
-          : 'Card surfaces, borders, typography, and shadows come from the active JSON config.'}
+        Preview the {config.metadata.label} card surface, typography, and
+        actions.
       </Text>
     </Card.Content>
     <Card.Footer>
-      <Button size="sm">
-        {config.metadata.id === 'spacex' ? 'Explore' : 'Review'}
-      </Button>
+      <Button size="sm">Review</Button>
     </Card.Footer>
   </Card>
 );
@@ -3308,25 +3273,18 @@ const ComponentPreview = ({ config }: { config: DesignSystemConfig }) => {
                   gap={12}
                   flexWrap="wrap"
                 >
-                  <Text fontWeight="700">
-                    {config.metadata.id === 'spacex'
-                      ? 'Falcon 9'
-                      : 'Product Card'}
-                  </Text>
+                  <Text fontWeight="700">{config.metadata.label} Product</Text>
                   <Badge variant="filled" content="New" />
                 </Horizontal>
               </Card.Header>
               <Card.Content>
                 <Text fontSize={14} lineHeight="20px">
-                  {config.metadata.id === 'spacex'
-                    ? "The world's first orbital-class reusable rocket. Designed for reliable and safe transport of people and payloads."
-                    : 'Card surfaces, borders, typography, and shadows come from the active JSON config.'}
+                  Preview the {config.metadata.label} card surface, typography,
+                  and actions.
                 </Text>
               </Card.Content>
               <Card.Footer>
-                <Button size="sm">
-                  {config.metadata.id === 'spacex' ? 'Explore' : 'Review'}
-                </Button>
+                <Button size="sm">Review</Button>
               </Card.Footer>
             </Card>
 
@@ -3341,15 +3299,9 @@ const ComponentPreview = ({ config }: { config: DesignSystemConfig }) => {
                   <Horizontal gap={12} alignItems="center">
                     <Avatar fallback={config.metadata.label.slice(0, 2)} />
                     <Vertical gap={2}>
-                      <Text fontWeight="700">
-                        {config.metadata.id === 'spacex'
-                          ? 'Starship'
-                          : config.metadata.label}
-                      </Text>
+                      <Text fontWeight="700">{config.metadata.label}</Text>
                       <Text fontSize={12} color={config.theme.muted}>
-                        {config.metadata.id === 'spacex'
-                          ? 'Multiplanetary mission'
-                          : 'Config-driven preview'}
+                        Design system preview
                       </Text>
                     </Vertical>
                   </Horizontal>
@@ -3357,18 +3309,11 @@ const ComponentPreview = ({ config }: { config: DesignSystemConfig }) => {
                 </Horizontal>
               </Card.Header>
               <Card.Content>
-                {config.metadata.id === 'spacex' ? (
-                  <Text fontSize={14} lineHeight="20px">
-                    The most powerful launch vehicle ever developed. Designed to
-                    carry crew and cargo to Mars and beyond.
-                  </Text>
-                ) : (
-                  <Alert
-                    variant="info"
-                    title="Config active"
-                    description="This alert is rendered by the shared component."
-                  />
-                )}
+                <Alert
+                  variant="info"
+                  title="Config active"
+                  description={`This preview uses the ${config.metadata.label} configuration.`}
+                />
               </Card.Content>
             </Card>
           </Horizontal>
