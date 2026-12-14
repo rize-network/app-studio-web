@@ -138,7 +138,7 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
     ref
   ) => {
     // A mutable ref object to store the last known `value` prop, used to track changes and prevent unnecessary DOM updates when the prop is identical.
-    const lastValueRef = useRef(value);
+    const lastValueRef = useRef('');
     // State variable to keep track of the currently highlighted suggestion's index for keyboard navigation.
     const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
     // State variable to control the visibility of the placeholder text based on whether the input has content.
@@ -505,7 +505,7 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
           <View
             as="div"
             ref={ref}
-            contentEditable={!disabled}
+            contentEditable={disabled ? false : 'plaintext-only'}
             suppressContentEditableWarning={true}
             onInput={handleInput}
             onKeyDown={handleKeyDown}

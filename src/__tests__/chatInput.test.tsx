@@ -1,6 +1,7 @@
+import { ChatWidget } from 'src/components/ChatWidget/ChatWidget';
 import React, { useRef, useState } from 'react';
 import { vi } from 'vitest';
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ChatInput } from 'src/components';
 import type { ChatInputHandle } from 'src/components';
 
@@ -349,3 +350,20 @@ test('the isWorkerRunning / onStopWorker aliases reach the agent props', () => {
 
   expect(onStopWorker).toHaveBeenCalled();
 }, 30000);
+
+test('shows the initial draft in a plain-text editor', () => {
+  render(<ChatInput value="draft" autoFocus={false} onChange={() => {}} />);
+  const editor = screen.getByRole('textbox');
+  expect(editor).toHaveTextContent('draft');
+  expect(editor).toHaveAttribute('contenteditable', 'plaintext-only');
+});
+
+test('ChatWidget submits only after IME composition ends', () => {
+  const onSubmit = vi.fn();
+  render(<ChatWidget messages={[]} inputValue="draft" onSubmit={onSubmit} />);
+  const editor = screen.getByRole('textbox');
+  fireEvent.keyDown(editor, { key: 'Enter', isComposing: true });
+  expect(onSubmit).not.toHaveBeenCalled();
+  fireEvent.keyDown(editor, { key: 'Enter' });
+  expect(onSubmit).toHaveBeenCalledTimes(1);
+});
