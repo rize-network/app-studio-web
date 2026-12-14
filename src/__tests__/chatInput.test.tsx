@@ -1,8 +1,42 @@
 import React, { useRef, useState } from 'react';
 import { vi } from 'vitest';
-import { act, cleanup, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  render,
+  screen,
+  fireEvent,
+} from '@testing-library/react';
 import { ChatInput } from 'src/components';
 import type { ChatInputHandle } from 'src/components';
+
+test('embedded composer preserves drafts and delegates to one form outside IME composition', () => {
+  const submit = vi.fn((event) => event.preventDefault());
+  const { container } = render(
+    <form onSubmit={submit}>
+      <ChatInput
+        formMode="embedded"
+        name="draft"
+        defaultValue="Hello"
+        submitOnEnter
+        hideAttachments
+      />
+    </form>
+  );
+  expect(container.querySelectorAll('form')).toHaveLength(1);
+  const editor = screen.getByRole('textbox');
+  expect(editor).toHaveTextContent('Hello');
+  editor.textContent = 'Bonjour';
+  fireEvent.input(editor);
+  fireEvent.keyDown(editor, { key: 'Enter', isComposing: true });
+  fireEvent.keyDown(editor, { key: 'Enter', shiftKey: true });
+  expect(submit).not.toHaveBeenCalled();
+  fireEvent.keyDown(editor, { key: 'Enter' });
+  expect(submit).toHaveBeenCalledTimes(1);
+  expect(new FormData(container.querySelector('form')!).get('draft')).toBe(
+    'Bonjour'
+  );
+});
 
 afterEach(() => {
   cleanup();

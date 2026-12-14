@@ -53,25 +53,6 @@ export const dropdownStyles: ViewProps = {
 };
 
 /**
- * Dropdown animation keyframes (applied via style prop)
- */
-export const dropdownAnimation = {
-  enter: {
-    opacity: 1,
-    transform: 'translateY(0) scale(1)',
-    transition: 'all 0.2s ease-in-out',
-  },
-  exit: {
-    opacity: 0,
-    transform: 'translateY(-4px) scale(0.98)',
-  },
-  initial: {
-    opacity: 0,
-    transform: 'translateY(-8px) scale(0.96)',
-  },
-};
-
-/**
  * Search field container styles
  */
 export const searchContainerStyles: ViewProps = {

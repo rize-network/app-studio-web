@@ -35,7 +35,9 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
     controlledValue !== undefined && controlledOnChange !== undefined;
 
   // State for uncontrolled input
-  const [uncontrolledValue, setUncontrolledValue] = useState('');
+  const [uncontrolledValue, setUncontrolledValue] = useState(
+    props.defaultValue ?? ''
+  );
   const value = isControlled ? controlledValue : uncontrolledValue;
 
   // State for file uploads
@@ -114,7 +116,13 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (isAgentRunning && onStopAgent) {
+      onStopAgent();
+      return;
+    }
     if (
+      props.submitDisabled ||
+      (props.maxLength != null && value.length > props.maxLength) ||
       (!(value as string).trim() && uploadedFiles.length === 0) ||
       loading ||
       (disabled && !isAgentRunning)
@@ -122,8 +130,8 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
       return;
     }
 
-    if (isAgentRunning && onStopAgent) {
-      onStopAgent();
+    if (props.formMode === 'embedded' && !onSubmit) {
+      e.currentTarget.closest('form')?.requestSubmit();
       return;
     }
 
@@ -153,7 +161,7 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
     });
 
     // Clear the input if uncontrolled
-    if (!isControlled) {
+    if (!isControlled && props.formMode !== 'embedded') {
       setUncontrolledValue('');
     }
 

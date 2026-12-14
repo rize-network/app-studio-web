@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Portal } from '../../../Portal/Portal';
-import { View, Horizontal, Vertical, useElementPosition } from 'app-studio';
+import { createPortal } from 'react-dom';
+import { View, Horizontal, Vertical, useReducedMotion } from 'app-studio';
 import { ComboBoxItem, ComboBoxViewProps } from './ComboBox.props';
 import { Text } from 'app-studio';
 import TextField from '../../../Form/TextField/TextField/TextField.view';
@@ -13,7 +13,6 @@ import {
 import { FieldContent } from '../../../Input/FieldContent/FieldContent';
 import {
   dropdownStyles,
-  dropdownAnimation,
   searchContainerStyles,
   optionStyles,
   emptyStateStyles,
@@ -32,9 +31,16 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
   left,
   right,
   label,
+  name,
+  value,
+  defaultValue,
+  selectProps,
+  ariaLabel,
+  emptyText,
+  disabled,
   filteredItems,
   setSelectedItem,
-  selectedItem,
+  selectedItem: currentItem,
   selectedItems,
   setSelectedItems,
   highlightedIndex,
@@ -51,42 +57,91 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
   // Collects all further props not destructured explicitly.
   ...props
 }) => {
+  const nativeRef = useRef<HTMLSelectElement>(null);
+  const fallback =
+    placeholder || !items.length
+      ? { value: '', label: placeholder ?? '' }
+      : items[0];
+  const selectedItem =
+    items.find((item) => item.value === (value ?? currentItem.value)) ??
+    fallback;
+  useEffect(() => {
+    setFilteredItems(
+      items.filter((item) =>
+        item.label.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    );
+    setHighlightedIndex(0);
+  }, [items, searchQuery, setFilteredItems, setHighlightedIndex]);
+  useEffect(() => {
+    const form = nativeRef.current?.form;
+    const reset = () =>
+      setSelectedItem(
+        items.find((item) => item.value === defaultValue) ?? fallback
+      );
+    form?.addEventListener('reset', reset);
+    return () => form?.removeEventListener('reset', reset);
+  }, [items, defaultValue, fallback, setSelectedItem]);
   const generatedId = React.useId();
   const comboId = (props as { id?: string }).id ?? generatedId;
   const dropdownId = `${comboId}-dropdown`;
   const labelId = `${comboId}-label`;
-  const { ref: triggerRef, relation } = useElementPosition({
-    trackChanges: true,
-    trackOnScroll: true,
-    trackOnResize: true,
-    throttleMs: 10,
-  });
-
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  // Get optimal positioning style based on available space
-  // Get optimal positioning style based on available space
+  // The trigger can move while a parent animates or loads content.
+  // Track only the open portal, including mobile keyboard viewport changes.
+  const [, reposition] = React.useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!isDropdownVisible || typeof requestAnimationFrame === 'undefined')
+      return;
+    let previous = '';
+    let frame: number;
+    const track = () => {
+      const rect = triggerRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const viewport = window.visualViewport;
+      const next = [
+        rect.left,
+        rect.top,
+        rect.width,
+        rect.height,
+        window.innerWidth,
+        window.innerHeight,
+        viewport?.height,
+        viewport?.offsetTop,
+      ].join(',');
+      if (previous !== next) reposition();
+      previous = next;
+      frame = requestAnimationFrame(track);
+    };
+    frame = requestAnimationFrame(track);
+    return () => cancelAnimationFrame(frame);
+  }, [isDropdownVisible]);
   const getDropdownStyle = () => {
-    const animationStyle = isAnimating
-      ? dropdownAnimation.enter
-      : dropdownAnimation.initial;
-
     if (!triggerRef.current) return {};
 
     const rect = triggerRef.current.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const top = rect.top - (viewport?.offsetTop ?? 0);
+    const bottom = (viewport?.height ?? window.innerHeight) - top - rect.height;
     const baseStyle: React.CSSProperties = {
+      fontFamily: window.getComputedStyle(triggerRef.current).fontFamily,
+      boxSizing: 'border-box',
       position: 'fixed',
-      left: rect.left,
-      width: rect.width,
+      left: Math.max(
+        8,
+        Math.min(rect.left, window.innerWidth - Math.max(200, rect.width) - 8)
+      ),
+      width: Math.min(window.innerWidth - 16, Math.max(200, rect.width)),
+      maxHeight: Math.min(320, Math.max(0, top - 16, bottom - 16)),
+      overflowY: 'auto',
       zIndex: 10000,
-      ...animationStyle,
     };
 
-    // Use relation to determine vertical placement if available, otherwise default to bottom
-    const isTop = relation?.space?.vertical === 'top';
+    const isTop = top > bottom;
 
     if (isTop) {
       return {
@@ -100,17 +155,6 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
       };
     }
   };
-
-  // Trigger animation when dropdown opens
-  useEffect(() => {
-    if (isDropdownVisible) {
-      // Small delay to allow initial render before animation
-      const timer = setTimeout(() => setIsAnimating(true), 10);
-      return () => clearTimeout(timer);
-    }
-    setIsAnimating(false);
-    return undefined;
-  }, [isDropdownVisible]);
 
   // Sets up an effect to handle clicking outside the dropdown to close it.
   useEffect(() => {
@@ -134,15 +178,6 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
   // Defines 'handleSearch' to filter items based on the user's query.
   const handleSearch = (query: string) => {
     setSearchQuery(query);
-    if (query === '') {
-      setFilteredItems(items);
-    } else {
-      const filtered = items.filter((item) =>
-        item.label.toLowerCase().includes(query.toLowerCase())
-      );
-      setFilteredItems(filtered);
-    }
-    setHighlightedIndex(0);
   };
   // Defines 'handleSelect' to handle item selection and close the dropdown.
   const handleSelect = (item: ComboBoxItem) => {
@@ -164,8 +199,15 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
       // Don't close dropdown in multi-select mode
     } else {
       setSelectedItem(item);
-      onSelect?.(item);
       setIsDropdownVisible(false);
+      triggerRef.current?.focus();
+      const native = nativeRef.current;
+      if (native && native.value !== item.value) {
+        native.value = item.value;
+        native.dispatchEvent(new Event('input', { bubbles: true }));
+        native.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      onSelect?.(item);
     }
   };
 
@@ -189,6 +231,41 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
     }
     return item.value === selectedItem.value;
   };
+  useEffect(() => {
+    if (!isDropdownVisible) setSearchQuery('');
+  }, [isDropdownVisible, setSearchQuery]);
+
+  const navigate = (event: React.KeyboardEvent) => {
+    if (disabled || event.nativeEvent.isComposing) return;
+    if (event.key === 'Tab') {
+      setIsDropdownVisible(false);
+      return;
+    }
+    if (!['ArrowDown', 'ArrowUp', 'Enter', 'Escape', ' '].includes(event.key))
+      return;
+    if (event.key === ' ' && event.target !== triggerRef.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === 'Escape') {
+      setIsDropdownVisible(false);
+      triggerRef.current?.focus();
+    } else if (!isDropdownVisible) {
+      setIsDropdownVisible(true);
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      if (filteredItems[highlightedIndex])
+        handleSelect(filteredItems[highlightedIndex]);
+    } else if (filteredItems.length) {
+      const count = filteredItems.length;
+      const next =
+        (highlightedIndex + (event.key === 'ArrowDown' ? 1 : -1) + count) %
+        count;
+      setHighlightedIndex(next);
+      dropdownRef.current
+        ?.querySelectorAll('[role=option]')
+        [next]?.scrollIntoView?.({ block: 'nearest' });
+    }
+  };
+
   // Starts the JSX returned by the component representing the combobox.
   return (
     <Horizontal
@@ -198,6 +275,41 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
       width="100%"
       {...props}
     >
+      {!isMulti && (name || selectProps) && (
+        <select
+          {...selectProps}
+          hidden
+          tabIndex={-1}
+          aria-hidden="true"
+          ref={nativeRef}
+          name={name}
+          disabled={disabled}
+          value={selectedItem.value}
+          onInput={(event) => {
+            const item = items.find(
+              (option) => option.value === event.currentTarget.value
+            );
+            if (item) setSelectedItem(item);
+            selectProps?.onInput?.(event);
+          }}
+          onChange={(event) => {
+            const item = items.find(
+              (option) => option.value === event.target.value
+            );
+            if (item) setSelectedItem(item);
+            selectProps?.onChange?.(event);
+          }}
+        >
+          {placeholder && !items.some((item) => item.value === '') && (
+            <option value="">{placeholder}</option>
+          )}
+          {items.map((item) => (
+            <option key={item.value} value={item.value}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      )}
       {label && (
         <Text id={labelId} views={views?.label}>
           {label}
@@ -210,24 +322,20 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
         <div
           ref={triggerRef as React.RefObject<HTMLDivElement>}
           role="combobox"
-          tabIndex={0}
+          tabIndex={disabled ? -1 : 0}
+          aria-label={ariaLabel}
+          aria-disabled={disabled}
+          aria-activedescendant={
+            isDropdownVisible && filteredItems.length
+              ? dropdownId + '-' + highlightedIndex
+              : undefined
+          }
           aria-expanded={isDropdownVisible}
           aria-haspopup="listbox"
           aria-controls={isDropdownVisible ? dropdownId : undefined}
           aria-labelledby={label ? labelId : undefined}
-          onClick={() => setIsDropdownVisible(!isDropdownVisible)}
-          onKeyDown={(event) => {
-            if (
-              event.key === 'Enter' ||
-              event.key === ' ' ||
-              event.key === 'ArrowDown'
-            ) {
-              event.preventDefault();
-              setIsDropdownVisible(true);
-            } else if (event.key === 'Escape') {
-              setIsDropdownVisible(false);
-            }
-          }}
+          onClick={() => !disabled && setIsDropdownVisible(!isDropdownVisible)}
+          onKeyDown={navigate}
           style={{ width: '100%' }}
         >
           <FieldContent
@@ -340,14 +448,16 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
             </Horizontal>
           </FieldContent>
         </div>
-        {isDropdownVisible && (
-          <Portal>
+        {isDropdownVisible &&
+          createPortal(
             <View
               ref={dropdownRef}
+              onKeyDown={navigate}
               id={dropdownId}
               role="listbox"
               aria-labelledby={label ? labelId : undefined}
               {...dropdownStyles}
+              enter={reducedMotion ? undefined : 'fadeUp'}
               style={getDropdownStyle()}
               {...views?.dropdown}
             >
@@ -395,6 +505,7 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
                     return (
                       <Horizontal
                         role="option"
+                        id={dropdownId + '-' + index}
                         aria-selected={isSelected}
                         justifyContent="space-between"
                         alignItems="center"
@@ -437,16 +548,13 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
                 <Vertical {...emptyStateStyles}>
                   <SearchIcon widthHeight={24} color="color-gray-300" />
                   <Text color="color-gray-500" size="sm" align="center">
-                    No results found
-                  </Text>
-                  <Text color="color-gray-400" size="xs" align="center">
-                    Try a different search term
+                    {emptyText ?? 'No results found'}
                   </Text>
                 </Vertical>
               )}
-            </View>
-          </Portal>
-        )}
+            </View>,
+            triggerRef.current?.closest('dialog') ?? document.body
+          )}
       </View>
     </Horizontal>
   );
