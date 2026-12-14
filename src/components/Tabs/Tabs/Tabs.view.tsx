@@ -1,11 +1,5 @@
 import React, { createContext, useCallback, useContext } from 'react';
-import {
-  View,
-  Vertical,
-  SharedLayout,
-  useTheme,
-  ViewProps,
-} from 'app-studio';
+import { View, Vertical, SharedLayout, useTheme, ViewProps } from 'app-studio';
 import {
   TabsViewProps,
   TabsListProps,
@@ -380,7 +374,9 @@ export const TabsView: React.FC<TabsViewProps> = ({
               variant !== 'underline' &&
                 (isOpaqueBg(instanceViews?.tab?.backgroundColor) ||
                   isOpaqueBg(instanceViews?.activeTab?.backgroundColor) ||
-                  isOpaqueBg((instanceViews?.tab?.style as any)?.backgroundColor) ||
+                  isOpaqueBg(
+                    (instanceViews?.tab?.style as any)?.backgroundColor
+                  ) ||
                   isOpaqueBg(
                     (instanceViews?.activeTab?.style as any)?.backgroundColor
                   ))

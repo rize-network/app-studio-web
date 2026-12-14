@@ -18,10 +18,7 @@ import {
   getDefaultCarouselStyles,
 } from './Carousel.style';
 import { CarouselContext, useCarouselContext } from './Carousel.context';
-import {
-  MotionScope,
-  useComponentMotion,
-} from 'src/design-system/motion';
+import { MotionScope, useComponentMotion } from 'src/design-system/motion';
 
 // Defines the individual slide component within the carousel, responsible for rendering its content and managing its active state.
 export const CarouselSlide: React.FC<CarouselSlideProps> = ({
@@ -209,9 +206,15 @@ export const CarouselView: React.FC<CarouselProps> = ({
   themeMode: elementMode,
   ...props
 }) => {
-  const { ref: inViewRef, inView } = useInView({ once: false, threshold: 0.05 });
-  const { active: motionActive, reduced, transition } =
-    useComponentMotion(disableMotion);
+  const { ref: inViewRef, inView } = useInView({
+    once: false,
+    threshold: 0.05,
+  });
+  const {
+    active: motionActive,
+    reduced,
+    transition,
+  } = useComponentMotion(disableMotion);
   const slides = useMemo(() => {
     return React.Children.toArray(children);
   }, [children]);

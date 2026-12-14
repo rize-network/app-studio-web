@@ -23,10 +23,7 @@ import {
   deepMerge,
   mergeDesignSystemViews,
 } from 'src/design-system/theme';
-import {
-  MotionScope,
-  useComponentMotion,
-} from 'src/design-system/motion';
+import { MotionScope, useComponentMotion } from 'src/design-system/motion';
 import { Variant } from './Button.type';
 
 const LOADER_ENTER = {

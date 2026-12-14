@@ -173,7 +173,9 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
       <View
         position="absolute"
         zIndex={9999}
-        flexDirection={position.includes('bottom') ? 'column-reverse' : 'column'}
+        flexDirection={
+          position.includes('bottom') ? 'column-reverse' : 'column'
+        }
         gap={gap}
         maxWidth="100%"
         {...({ pointerEvents: 'box-none' } as any)}

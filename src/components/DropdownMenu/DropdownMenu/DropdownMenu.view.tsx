@@ -233,7 +233,9 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
       >
         {items.map((item, index) => {
           if (item.divider) {
-            return <DropdownMenuDivider key={`divider-${index}`} views={views} />;
+            return (
+              <DropdownMenuDivider key={`divider-${index}`} views={views} />
+            );
           }
           return <DropdownMenuItem key={item.id} item={item} views={views} />;
         })}

@@ -25,7 +25,10 @@ import {
   DotStyles,
   DotStateStyles,
 } from './Radio.style';
-import { MotionScope, useComponentMotion } from '../../../../design-system/motion';
+import {
+  MotionScope,
+  useComponentMotion,
+} from '../../../../design-system/motion';
 
 const RADIO_DOT_ENTER = {
   from: { opacity: 0, scale: 0.2 },

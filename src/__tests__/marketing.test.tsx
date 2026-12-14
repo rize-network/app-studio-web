@@ -40,7 +40,12 @@ function show(page: React.ReactNode, path = '/') {
 
 test.each([
   ['/', 'Style React with the CSS you know.', 'App Studio', '/'],
-  ['/components', 'Ready-to-use controls. Your design.', 'Components', '/components'],
+  [
+    '/components',
+    'Ready-to-use controls. Your design.',
+    'Components',
+    '/components',
+  ],
   ['/app-studio', 'Style React with the CSS you know.', 'App Studio', '/'],
 ])(
   '%s shows the correct landing page and active navigation',

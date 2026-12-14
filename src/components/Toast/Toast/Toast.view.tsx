@@ -262,7 +262,9 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
         position="fixed"
         zIndex={9999}
         display="flex"
-        flexDirection={position.includes('bottom') ? 'column-reverse' : 'column'}
+        flexDirection={
+          position.includes('bottom') ? 'column-reverse' : 'column'
+        }
         gap={`${gap}px`}
         width="fit-content"
         maxWidth="100%"

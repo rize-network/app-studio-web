@@ -16,10 +16,7 @@ import { AlertProps } from './Alert.props';
 import { getThemes } from './Alert.style';
 import { Variant } from './Alert.type';
 import { mergeDesignSystemViews } from 'src/design-system/theme';
-import {
-  OVERLAY_MOTION,
-  useComponentMotion,
-} from 'src/design-system/motion';
+import { OVERLAY_MOTION, useComponentMotion } from 'src/design-system/motion';
 
 const defaultRoles: Record<Variant, AlertProps['role']> = {
   default: 'alert',

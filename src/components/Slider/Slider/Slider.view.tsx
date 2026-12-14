@@ -109,11 +109,11 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
     const fillTransition =
       isDragging || reduced
         ? false
-        : ({
+        : {
             duration: 'fast' as const,
             ease: 'out' as const,
             properties: ['transform'],
-          });
+          };
     const thumbScale =
       isDisabled || reduced
         ? 1
@@ -125,11 +125,11 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
     const thumbTransition =
       isDragging || reduced
         ? false
-        : ({
+        : {
             duration: 'fast' as const,
             ease: 'spring' as const,
             properties: ['transform', 'opacity'],
-          });
+          };
     const tooltipMotion = useMemo(
       () => getPopoverMotion(isVertical ? 'right' : 'top', 4),
       [isVertical]
@@ -384,7 +384,9 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
                 ? '0 0 0 2px #ffffff, 0 0 0 4px rgba(59, 130, 246, 0.45)'
                 : '0 1px 3px rgba(0, 0, 0, 0.2)'
             }
-            cursor={isDisabled ? 'not-allowed' : isDragging ? 'grabbing' : 'grab'}
+            cursor={
+              isDisabled ? 'not-allowed' : isDragging ? 'grabbing' : 'grab'
+            }
             transform={
               isVertical
                 ? `translateX(-50%) scale(${thumbScale})`

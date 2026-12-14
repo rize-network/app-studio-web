@@ -113,9 +113,10 @@ export const OVERLAY_MOTION = {
 export type OverlaySide = 'top' | 'bottom' | 'left' | 'right';
 export type OverlayAlign = 'start' | 'center' | 'end';
 
-export function getDrawerMotion(
-  placement: OverlaySide = 'right'
-): { enter: EnterConfig; exit: EnterConfig } {
+export function getDrawerMotion(placement: OverlaySide = 'right'): {
+  enter: EnterConfig;
+  exit: EnterConfig;
+} {
   const from =
     placement === 'left'
       ? { x: '-100%', opacity: 0.96 }
@@ -159,7 +160,11 @@ export function getPopoverMotion(
       ? { opacity: 0, x: Math.max(2, Math.round(distance * 0.5)), scale: 0.98 }
       : side === 'right'
       ? { opacity: 0, x: -Math.max(2, Math.round(distance * 0.5)), scale: 0.98 }
-      : { opacity: 0, y: -Math.max(2, Math.round(distance * 0.5)), scale: 0.98 };
+      : {
+          opacity: 0,
+          y: -Math.max(2, Math.round(distance * 0.5)),
+          scale: 0.98,
+        };
 
   return {
     enter: {
@@ -297,9 +302,7 @@ export const MotionScope: React.FC<{
 }> = ({ disableMotion, children }) => {
   const Provider = readAppStudioExport('MotionProvider');
   if (disableMotion && Provider) {
-    return (
-      <Provider motion={{ reducedMotion: 'always' }}>{children}</Provider>
-    );
+    return <Provider motion={{ reducedMotion: 'always' }}>{children}</Provider>;
   }
   return <>{children}</>;
 };

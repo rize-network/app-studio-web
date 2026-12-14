@@ -181,8 +181,9 @@ export const PaginationView: React.FC<PaginationProps> = ({
           gap={8}
           data-current-page={currentPage}
         >
-          {visiblePageNumbers.map((pageNumber: string | number, index: number) =>
-            renderPageButton(pageNumber as number, index)
+          {visiblePageNumbers.map(
+            (pageNumber: string | number, index: number) =>
+              renderPageButton(pageNumber as number, index)
           )}
         </SharedLayout>
         <View

@@ -218,7 +218,11 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
                 opacity={0}
                 zIndex={1}
                 cursor={
-                  isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer'
+                  isDisabled
+                    ? 'not-allowed'
+                    : isReadOnly
+                    ? 'default'
+                    : 'pointer'
                 }
                 aria-describedby={describedBy}
                 // Consumer rest props (aria-*, role, data-*) belong on the real

@@ -265,69 +265,69 @@ export const CommandView: React.FC<
               placeholder={placeholder}
               views={views?.searchInput}
             />
-          <View ref={listRef} flex={1} overflow="auto" {...views?.list}>
-            {isEmpty ? (
-              emptyState ? (
-                emptyState
+            <View ref={listRef} flex={1} overflow="auto" {...views?.list}>
+              {isEmpty ? (
+                emptyState ? (
+                  emptyState
+                ) : (
+                  <CommandEmpty views={views?.empty} />
+                )
+              ) : hasGroups ? (
+                filteredGroups.map((group) => (
+                  <CommandGroup
+                    key={group.id}
+                    heading={group.name}
+                    views={views?.groupHeading}
+                  >
+                    {group.commands.map((item: any) => {
+                      const commandIndex = filteredCommands.findIndex(
+                        (cmd) => cmd.id === item.id
+                      );
+                      return (
+                        <CommandItem
+                          key={item.id}
+                          item={item}
+                          selected={commandIndex === selectedIndex}
+                          onSelect={() => handleItemSelect(item)}
+                          data-index={commandIndex}
+                          views={{
+                            container: views?.item,
+                            icon: views?.icon,
+                            content: views?.content,
+                            name: views?.name,
+                            description: views?.description,
+                            shortcut: views?.shortcut,
+                          }}
+                        />
+                      );
+                    })}
+                  </CommandGroup>
+                ))
               ) : (
-                <CommandEmpty views={views?.empty} />
-              )
-            ) : hasGroups ? (
-              filteredGroups.map((group) => (
-                <CommandGroup
-                  key={group.id}
-                  heading={group.name}
-                  views={views?.groupHeading}
-                >
-                  {group.commands.map((item: any) => {
-                    const commandIndex = filteredCommands.findIndex(
-                      (cmd) => cmd.id === item.id
-                    );
-                    return (
-                      <CommandItem
-                        key={item.id}
-                        item={item}
-                        selected={commandIndex === selectedIndex}
-                        onSelect={() => handleItemSelect(item)}
-                        data-index={commandIndex}
-                        views={{
-                          container: views?.item,
-                          icon: views?.icon,
-                          content: views?.content,
-                          name: views?.name,
-                          description: views?.description,
-                          shortcut: views?.shortcut,
-                        }}
-                      />
-                    );
-                  })}
-                </CommandGroup>
-              ))
-            ) : (
-              filteredCommands.map((item, index) => (
-                <CommandItem
-                  key={item.id}
-                  item={item}
-                  selected={index === selectedIndex}
-                  onSelect={() => handleItemSelect(item)}
-                  data-index={index}
-                  views={{
-                    container: views?.item,
-                    icon: views?.icon,
-                    content: views?.content,
-                    name: views?.name,
-                    description: views?.description,
-                    shortcut: views?.shortcut,
-                  }}
-                />
-              ))
-            )}
-          </View>
-          {footer && (
-            <View {...CommandFooterStyles} {...views?.footer}>
-              {footer}
+                filteredCommands.map((item, index) => (
+                  <CommandItem
+                    key={item.id}
+                    item={item}
+                    selected={index === selectedIndex}
+                    onSelect={() => handleItemSelect(item)}
+                    data-index={index}
+                    views={{
+                      container: views?.item,
+                      icon: views?.icon,
+                      content: views?.content,
+                      name: views?.name,
+                      description: views?.description,
+                      shortcut: views?.shortcut,
+                    }}
+                  />
+                ))
+              )}
             </View>
-          )}
+            {footer && (
+              <View {...CommandFooterStyles} {...views?.footer}>
+                {footer}
+              </View>
+            )}
           </View>
         </Presence>
       </CommandProvider>

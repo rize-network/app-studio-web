@@ -214,7 +214,11 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
 
                 {header}
 
-                <Vertical overflowY="auto" paddingBottom={4} {...views?.content}>
+                <Vertical
+                  overflowY="auto"
+                  paddingBottom={4}
+                  {...views?.content}
+                >
                   {items.map((item, index) => {
                     if (item.divider) {
                       return (
