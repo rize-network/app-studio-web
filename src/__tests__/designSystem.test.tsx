@@ -191,5 +191,4 @@ describe('DesignSystemPage', () => {
       screen.queryByText(/making life multiplanetary|falcon 9|starship/i)
     ).toBeNull();
   }, 15000);
-
 });

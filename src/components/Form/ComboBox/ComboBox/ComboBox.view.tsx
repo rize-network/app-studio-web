@@ -151,7 +151,6 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
   const getDropdownStyle = () => {
     if (!triggerRef.current) return {};
 
-
     const rect = triggerRef.current.getBoundingClientRect();
     const viewport = window.visualViewport;
     const top = rect.top - (viewport?.offsetTop ?? 0);
@@ -177,7 +176,6 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
     const isTop = top > bottom;
 
     if (isTop) {
-
       return {
         ...baseStyle,
         bottom: window.innerHeight - rect.top + 6, // 6px gap
@@ -490,117 +488,117 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
               exit={popoverMotions[getPopoverSide()].exit}
               unmountOnExit
             >
+              <View
+                ref={dropdownRef}
+                onKeyDown={navigate}
+                id={dropdownId}
+                role="listbox"
+                aria-hidden={!isDropdownVisible || undefined}
+                aria-labelledby={label ? labelId : undefined}
+                data-state={isDropdownVisible ? 'open' : 'closed'}
+                data-side={dropdownSide}
+                {...dropdownStyles}
+                enter={reducedMotion ? undefined : 'fadeUp'}
+                style={getDropdownStyle()}
+                {...views?.dropdown}
+              >
+                {searchEnabled && (
+                  <View {...searchContainerStyles}>
+                    <TextField
+                      id={`${comboId}-search`}
+                      name={`${
+                        (props as { name?: string }).name ?? comboId
+                      }-search`}
+                      width="100%"
+                      type="search"
+                      autoFocus
+                      value={searchQuery}
+                      onChange={(value) => handleSearch(value)}
+                      hint={searchPlaceholder || placeholder || 'Search...'}
+                      // TextField spreads rest props onto its <input>, so this
+                      // names a field that otherwise only has a placeholder.
+                      aria-label={searchPlaceholder || 'Search'}
+                      isClearable={false}
+                      left={
+                        <SearchIcon widthHeight={14} color="color-gray-400" />
+                      }
+                      views={{
+                        container: {
+                          width: '100%',
+                          padding: '0',
+                          backgroundColor: 'transparent',
+                          borderColor: 'color-gray-200',
+                          ...views?.text,
+                        },
+                        field: {
+                          fontSize: '13px',
+                        },
+                      }}
+                    />
+                  </View>
+                )}
+                {filteredItems.length > 0 && (
+                  <View margin={0} padding="4px">
+                    {filteredItems.map((item, index) => {
+                      const isSelected = isItemSelected(item);
+                      const isHighlighted = index === highlightedIndex;
 
-            <View
-              ref={dropdownRef}
-              onKeyDown={navigate}
-              id={dropdownId}
-              role="listbox"
-              aria-hidden={!isDropdownVisible || undefined}
-              aria-labelledby={label ? labelId : undefined}
-              data-state={isDropdownVisible ? 'open' : 'closed'}
-              data-side={dropdownSide}
-              {...dropdownStyles}
-              enter={reducedMotion ? undefined : 'fadeUp'}
-              style={getDropdownStyle()}
-              {...views?.dropdown}
-            >
-              {searchEnabled && (
-                <View {...searchContainerStyles}>
-                  <TextField
-                    id={`${comboId}-search`}
-                    name={`${
-                      (props as { name?: string }).name ?? comboId
-                    }-search`}
-                    width="100%"
-                    type="search"
-                    autoFocus
-                    value={searchQuery}
-                    onChange={(value) => handleSearch(value)}
-                    hint={searchPlaceholder || placeholder || 'Search...'}
-                    // TextField spreads rest props onto its <input>, so this
-                    // names a field that otherwise only has a placeholder.
-                    aria-label={searchPlaceholder || 'Search'}
-                    isClearable={false}
-                    left={
-                      <SearchIcon widthHeight={14} color="color-gray-400" />
-                    }
-                    views={{
-                      container: {
-                        width: '100%',
-                        padding: '0',
-                        backgroundColor: 'transparent',
-                        borderColor: 'color-gray-200',
-                        ...views?.text,
-                      },
-                      field: {
-                        fontSize: '13px',
-                      },
-                    }}
-                  />
-                </View>
-              )}
-              {filteredItems.length > 0 && (
-                <View margin={0} padding="4px">
-                  {filteredItems.map((item, index) => {
-                    const isSelected = isItemSelected(item);
-                    const isHighlighted = index === highlightedIndex;
-
-                    return (
-                      <Horizontal
-                        role="option"
-                        id={dropdownId + '-' + index}
-                        aria-selected={isSelected}
-                        justifyContent="space-between"
-                        alignItems="center"
-                        key={item.value}
-                        {...optionStyles}
-                        backgroundColor={
-                          isSelected && isHighlighted
-                            ? 'color-blue-100'
-                            : isSelected
-                            ? 'color-blue-50'
-                            : isHighlighted
-                            ? 'color-gray-100'
-                            : 'transparent'
-                        }
-                        onMouseEnter={() => setHighlightedIndex(index)}
-                        onClick={() => handleSelect(item)}
-                        {...views?.item}
-                      >
-                        <Horizontal gap={8} alignItems="center">
-                          {item.icon && <View flexShrink={0}>{item.icon}</View>}
-                          <Text
-                            size="sm"
-                            color={
-                              isSelected ? 'theme-primary' : 'color-gray-800'
-                            }
-                            weight={isSelected ? 'medium' : 'normal'}
-                          >
-                            {item.label}
-                          </Text>
+                      return (
+                        <Horizontal
+                          role="option"
+                          id={dropdownId + '-' + index}
+                          aria-selected={isSelected}
+                          justifyContent="space-between"
+                          alignItems="center"
+                          key={item.value}
+                          {...optionStyles}
+                          backgroundColor={
+                            isSelected && isHighlighted
+                              ? 'color-blue-100'
+                              : isSelected
+                              ? 'color-blue-50'
+                              : isHighlighted
+                              ? 'color-gray-100'
+                              : 'transparent'
+                          }
+                          onMouseEnter={() => setHighlightedIndex(index)}
+                          onClick={() => handleSelect(item)}
+                          {...views?.item}
+                        >
+                          <Horizontal gap={8} alignItems="center">
+                            {item.icon && (
+                              <View flexShrink={0}>{item.icon}</View>
+                            )}
+                            <Text
+                              size="sm"
+                              color={
+                                isSelected ? 'theme-primary' : 'color-gray-800'
+                              }
+                              weight={isSelected ? 'medium' : 'normal'}
+                            >
+                              {item.label}
+                            </Text>
+                          </Horizontal>
+                          {isSelected && showTick && (
+                            <TickIcon widthHeight={16} color="theme-primary" />
+                          )}
                         </Horizontal>
-                        {isSelected && showTick && (
-                          <TickIcon widthHeight={16} color="theme-primary" />
-                        )}
-                      </Horizontal>
-                    );
-                  })}
-                </View>
-              )}
-              {filteredItems.length === 0 && (
-                <Vertical {...emptyStateStyles}>
-                  <SearchIcon widthHeight={24} color="color-gray-300" />
-                  <Text color="color-gray-500" size="sm" align="center">
-                    {emptyText ?? 'No results found'}
-                  </Text>
-                </Vertical>
-              )}
-            </View>
+                      );
+                    })}
+                  </View>
+                )}
+                {filteredItems.length === 0 && (
+                  <Vertical {...emptyStateStyles}>
+                    <SearchIcon widthHeight={24} color="color-gray-300" />
+                    <Text color="color-gray-500" size="sm" align="center">
+                      {emptyText ?? 'No results found'}
+                    </Text>
+                  </Vertical>
+                )}
+              </View>
             </Presence>,
             triggerRef.current?.closest('dialog') ?? document.body
           )}
-
       </View>
     </Horizontal>
   );
