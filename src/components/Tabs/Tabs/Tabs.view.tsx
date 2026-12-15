@@ -1,11 +1,5 @@
 import React, { createContext, useCallback, useContext } from 'react';
-import {
-  View,
-  Vertical,
-  SharedLayout,
-  useTheme,
-  ViewProps,
-} from 'app-studio';
+import { View, Vertical, SharedLayout, useTheme, ViewProps } from 'app-studio';
 import {
   TabsViewProps,
   TabsListProps,
@@ -81,10 +75,10 @@ function renderSlidingIndicator(
         aria-hidden="true"
         data-tabs-indicator="pill"
         position="absolute"
-        top={0}
-        right={0}
-        bottom={0}
-        left={0}
+        top={-1}
+        right={-1}
+        bottom={-1}
+        left={-1}
         borderRadius="999px"
         backgroundColor="theme-primary"
         pointerEvents="none"
@@ -101,7 +95,7 @@ function renderSlidingIndicator(
       position="absolute"
       left={0}
       right={0}
-      bottom={0}
+      bottom={-3}
       height={3}
       borderRadius={999}
       backgroundColor="theme-primary"
@@ -380,11 +374,70 @@ export const TabsView: React.FC<TabsViewProps> = ({
               variant !== 'underline' &&
                 (isOpaqueBg(instanceViews?.tab?.backgroundColor) ||
                   isOpaqueBg(instanceViews?.activeTab?.backgroundColor) ||
-                  isOpaqueBg((instanceViews?.tab?.style as any)?.backgroundColor) ||
+                  isOpaqueBg(
+                    (instanceViews?.tab?.style as any)?.backgroundColor
+                  ) ||
                   isOpaqueBg(
                     (instanceViews?.activeTab?.style as any)?.backgroundColor
                   ))
             );
+            const useSlidingIndicator = isActive && !hasExplicitBgOverride;
+
+            // Keep variant border & contrast geometry immune to design-system
+            // `activeTab.borderColor` / `activeText.color` leaks when our
+            // SharedLayout sliding indicator owns the active surface:
+            // - segmented: keep transparent 1px border (no blue border pop-in)
+            // - underline: keep transparent 3px bottom border (no double 6px bar)
+            // - pill: keep transparent border + crisp white label on theme-primary pill
+            const indicatorSafeTabOverrides: ViewProps = useSlidingIndicator
+              ? variant === 'segmented'
+                ? {
+                    borderColor:
+                      instanceViews?.activeTab?.borderColor ?? 'transparent',
+                    color: instanceViews?.activeTab?.color ?? 'color-gray-900',
+                  }
+                : variant === 'pill'
+                ? {
+                    backgroundColor: 'transparent',
+                    borderColor:
+                      instanceViews?.activeTab?.borderColor ?? 'transparent',
+                    color: instanceViews?.activeTab?.color ?? 'color-white',
+                  }
+                : {
+                    borderColor:
+                      instanceViews?.activeTab?.borderColor ?? 'transparent',
+                    borderBottomColor:
+                      instanceViews?.activeTab?.borderBottomColor ??
+                      'transparent',
+                  }
+              : {};
+
+            const baseTextStyles = style
+              ? style.title
+              : {
+                  ...variantStyles.text,
+                  ...views.title,
+                  ...(isActive ? variantStyles.activeText : {}),
+                  ...(isActive ? views.activeText : {}),
+                };
+            const indicatorSafeTextStyles: ViewProps =
+              useSlidingIndicator && variant === 'pill'
+                ? {
+                    ...baseTextStyles,
+                    color:
+                      instanceViews?.activeText?.color ??
+                      instanceViews?.activeTab?.color ??
+                      'color-white',
+                  }
+                : useSlidingIndicator && variant === 'segmented'
+                ? {
+                    ...baseTextStyles,
+                    color:
+                      instanceViews?.activeText?.color ??
+                      instanceViews?.activeTab?.color ??
+                      'color-gray-900',
+                  }
+                : baseTextStyles;
 
             // Default rendering for a tab using our custom TabHeader component
             return (
@@ -398,7 +451,7 @@ export const TabsView: React.FC<TabsViewProps> = ({
                 iconPosition={iconPosition}
                 disableMotion={disableMotion}
                 indicator={
-                  isActive && !hasExplicitBgOverride
+                  useSlidingIndicator
                     ? renderSlidingIndicator(
                         variant,
                         indicatorLayoutId,
@@ -406,17 +459,11 @@ export const TabsView: React.FC<TabsViewProps> = ({
                       )
                     : undefined
                 }
-                tabStyles={resolvedTabStyles}
-                textStyles={
-                  style
-                    ? style.title
-                    : {
-                        ...variantStyles.text,
-                        ...views.title,
-                        ...(isActive ? variantStyles.activeText : {}),
-                        ...(isActive ? views.activeText : {}),
-                      }
-                }
+                tabStyles={{
+                  ...resolvedTabStyles,
+                  ...indicatorSafeTabOverrides,
+                }}
+                textStyles={indicatorSafeTextStyles}
               />
             );
           })}
@@ -592,11 +639,76 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
           isOpaqueBg((rootViews?.activeTab?.style as any)?.backgroundColor))
     );
 
+    const useSlidingIndicator = isActive && !hasExplicitBgOverride;
+    const indicatorSafeTabOverrides: ViewProps = useSlidingIndicator
+      ? variant === 'segmented'
+        ? {
+            borderColor:
+              views?.activeState?.borderColor ??
+              rootViews?.activeTab?.borderColor ??
+              'transparent',
+            color:
+              views?.activeState?.color ??
+              rootViews?.activeTab?.color ??
+              'color-gray-900',
+          }
+        : variant === 'pill'
+        ? {
+            backgroundColor: 'transparent',
+            borderColor:
+              views?.activeState?.borderColor ??
+              rootViews?.activeTab?.borderColor ??
+              'transparent',
+            color:
+              views?.activeState?.color ??
+              rootViews?.activeTab?.color ??
+              'color-white',
+          }
+        : {
+            borderColor:
+              views?.activeState?.borderColor ??
+              rootViews?.activeTab?.borderColor ??
+              'transparent',
+            borderBottomColor:
+              views?.activeState?.borderBottomColor ??
+              rootViews?.activeTab?.borderBottomColor ??
+              'transparent',
+          }
+      : {};
+
+    const triggerTextStyles: ViewProps = standardStyles
+      ? standardStyles.title
+      : {
+          ...variantStyles.text,
+          ...(isActive ? variantStyles.activeText : {}),
+        };
+    const resolvedTriggerTextStyles: ViewProps =
+      useSlidingIndicator && variant === 'pill'
+        ? {
+            ...triggerTextStyles,
+            color:
+              views?.activeState?.color ??
+              rootViews?.activeText?.color ??
+              'color-white',
+          }
+        : useSlidingIndicator && variant === 'segmented'
+        ? {
+            ...triggerTextStyles,
+            color:
+              views?.activeState?.color ??
+              rootViews?.activeText?.color ??
+              'color-gray-900',
+          }
+        : triggerTextStyles;
+
     const handleClick = useCallback(() => {
       if (!disabled) {
         setActiveValue(value);
       }
     }, [disabled, value, setActiveValue]);
+
+    const isPrimitiveLabel =
+      typeof children === 'string' || typeof children === 'number';
 
     return (
       <View
@@ -617,6 +729,7 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
               ...mergedViews?.trigger,
               ...(isActive ? mergedViews?.activeState : {}),
             })}
+        {...indicatorSafeTabOverrides}
         id={ids.trigger}
         role="tab"
         data-state={isActive ? 'active' : 'inactive'}
@@ -625,20 +738,34 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
         aria-controls={isActive ? ids.panel : undefined}
         tabIndex={!disabled && (isActive || activeValue === null) ? 0 : -1}
       >
-        {isActive &&
-          !hasExplicitBgOverride &&
+        {useSlidingIndicator &&
           renderSlidingIndicator(variant, indicatorLayoutId, themeMode)}
         <View
           position="relative"
           zIndex={1}
-          {...(standardStyles
-            ? standardStyles.title
-            : {
-                ...variantStyles.text,
-                ...(isActive ? variantStyles.activeText : {}),
-              })}
+          display={isPrimitiveLabel ? 'grid' : 'flex'}
+          alignItems="center"
+          justifyContent="center"
+          {...resolvedTriggerTextStyles}
         >
-          {children}
+          {isPrimitiveLabel && (
+            <View
+              as="span"
+              aria-hidden="true"
+              fontWeight="600"
+              visibility="hidden"
+              style={{ gridArea: '1 / 1' }}
+            >
+              {children}
+            </View>
+          )}
+          <View
+            as="span"
+            fontWeight={isActive ? '600' : '500'}
+            style={isPrimitiveLabel ? { gridArea: '1 / 1' } : undefined}
+          >
+            {children}
+          </View>
         </View>
       </View>
     );

@@ -452,7 +452,9 @@ describe('Looping feedback & Accordion motion integration', () => {
       </ReducedMotionWrapper>
     );
 
-    const dot = container.querySelector('[data-role="status-dot"]') as HTMLElement;
+    const dot = container.querySelector(
+      '[data-role="status-dot"]'
+    ) as HTMLElement;
     expect(dot.className).not.toMatch(/as-loop-/);
 
     const loaderSvg = container.querySelector('svg') as SVGElement;
@@ -470,7 +472,9 @@ describe('Looping feedback & Accordion motion integration', () => {
       </DesignSystemProvider>
     );
 
-    const dot = container.querySelector('[data-role="status-dot"]') as HTMLElement;
+    const dot = container.querySelector(
+      '[data-role="status-dot"]'
+    ) as HTMLElement;
     expect(dot.className).toMatch(/as-loop-/);
 
     const loaderSvg = container.querySelector('svg') as SVGElement;

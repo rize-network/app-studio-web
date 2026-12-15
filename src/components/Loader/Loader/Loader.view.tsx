@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  Center,
-  useInView,
-  useTheme,
-  View,
-  ViewProps,
-} from 'app-studio';
+import { Center, useInView, useTheme, View, ViewProps } from 'app-studio';
 
 import {
   DefaultSpinnerProps,

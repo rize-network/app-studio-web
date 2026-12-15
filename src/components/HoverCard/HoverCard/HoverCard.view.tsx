@@ -6,6 +6,7 @@ import React, {
   isValidElement,
   useEffect,
   useMemo,
+  useRef,
 } from 'react';
 import { Presence, View, useElementPosition } from 'app-studio';
 import { HoverCardContextType } from './HoverCard.type';
@@ -204,7 +205,13 @@ export const HoverCardContent: React.FC<HoverCardContentProps> = ({
     };
   };
 
-  const positionStyles = isOpen ? getPositionStyles() : undefined;
+  // Keep last measured anchored coordinates during exit transition so HoverCard
+  // fades out in place instead of collapsing back into document flow on close.
+  const lastPositionRef = useRef<React.CSSProperties | undefined>(undefined);
+  if (isOpen) {
+    lastPositionRef.current = getPositionStyles();
+  }
+  const positionStyles = lastPositionRef.current;
 
   return (
     <Presence

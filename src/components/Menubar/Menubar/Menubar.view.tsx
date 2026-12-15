@@ -210,8 +210,33 @@ export const MenubarTrigger: React.FC<MenubarTriggerProps> = ({
           zIndex={0}
         />
       )}
-      <View position="relative" zIndex={1} display="flex" alignItems="center">
-        {children}
+      <View
+        position="relative"
+        zIndex={1}
+        display="inline-grid"
+        alignItems="center"
+        justifyContent="center"
+      >
+        {/* Invisible bold clone reserves active width so switching menus causes 0px shift */}
+        <View
+          as="span"
+          aria-hidden="true"
+          fontWeight="600"
+          visibility="hidden"
+          display="flex"
+          alignItems="center"
+          style={{ gridArea: '1 / 1' }}
+        >
+          {children}
+        </View>
+        <View
+          as="span"
+          display="flex"
+          alignItems="center"
+          style={{ gridArea: '1 / 1' }}
+        >
+          {children}
+        </View>
       </View>
     </View>
   );
@@ -223,123 +248,140 @@ export const MenubarContent: React.FC<MenubarContentProps> = ({
 }) => {
   const { isMenuOpen, orientation, triggerRefs } = useMenubarContext();
   const contentRef = useRef<HTMLDivElement>(null);
+  const computeMenuPosition = () => {
+    if (!menuId || !triggerRefs.current[menuId]) return null;
+    const contentRect = contentRef.current?.getBoundingClientRect();
+    const triggerRect = triggerRefs.current[menuId]!.getBoundingClientRect();
+    const contentWidth = Math.max(contentRect?.width || 200, 200);
+    const contentHeight = Math.max(contentRect?.height || 150, 150);
+    const viewportWidth =
+      typeof window !== 'undefined' ? window.innerWidth : 1024;
+    const viewportHeight =
+      typeof window !== 'undefined' ? window.innerHeight : 768;
+    const availableSpace = {
+      top: triggerRect.top,
+      right: viewportWidth - triggerRect.right,
+      bottom: viewportHeight - triggerRect.bottom,
+      left: triggerRect.left,
+    };
+    const placements =
+      orientation === 'horizontal'
+        ? [
+            {
+              placement: 'bottom' as const,
+              space: availableSpace.bottom,
+              fits: availableSpace.bottom >= contentHeight + 8,
+              x: triggerRect.left,
+              y: triggerRect.bottom + 8,
+            },
+            {
+              placement: 'top' as const,
+              space: availableSpace.top,
+              fits: availableSpace.top >= contentHeight + 8,
+              x: triggerRect.left,
+              y: triggerRect.top - contentHeight - 8,
+            },
+            {
+              placement: 'right' as const,
+              space: availableSpace.right,
+              fits: availableSpace.right >= contentWidth + 8,
+              x: triggerRect.right + 8,
+              y: triggerRect.top,
+            },
+            {
+              placement: 'left' as const,
+              space: availableSpace.left,
+              fits: availableSpace.left >= contentWidth + 8,
+              x: triggerRect.left - contentWidth - 8,
+              y: triggerRect.top,
+            },
+          ]
+        : [
+            {
+              placement: 'right' as const,
+              space: availableSpace.right,
+              fits: availableSpace.right >= contentWidth + 8,
+              x: triggerRect.right + 8,
+              y: triggerRect.top,
+            },
+            {
+              placement: 'left' as const,
+              space: availableSpace.left,
+              fits: availableSpace.left >= contentWidth + 8,
+              x: triggerRect.left - contentWidth - 8,
+              y: triggerRect.top,
+            },
+            {
+              placement: 'bottom' as const,
+              space: availableSpace.bottom,
+              fits: availableSpace.bottom >= contentHeight + 8,
+              x: triggerRect.left,
+              y: triggerRect.bottom + 8,
+            },
+            {
+              placement: 'top' as const,
+              space: availableSpace.top,
+              fits: availableSpace.top >= contentHeight + 8,
+              x: triggerRect.left,
+              y: triggerRect.top - contentHeight - 8,
+            },
+          ];
+    const fittingPlacement = placements.find((p) => p.fits);
+    if (fittingPlacement) {
+      return {
+        x: fittingPlacement.x,
+        y: fittingPlacement.y,
+        placement: fittingPlacement.placement,
+      };
+    }
+    const bestPlacement = placements.reduce((best, current) =>
+      current.space > best.space ? current : best
+    );
+    let finalX = bestPlacement.x;
+    let finalY = bestPlacement.y;
+    if (finalX + contentWidth > viewportWidth) {
+      finalX = viewportWidth - contentWidth - 8;
+    }
+    if (finalX < 8) {
+      finalX = 8;
+    }
+    if (finalY + contentHeight > viewportHeight) {
+      finalY = viewportHeight - contentHeight - 8;
+    }
+    if (finalY < 8) {
+      finalY = 8;
+    }
+    return {
+      x: finalX,
+      y: finalY,
+      placement: bestPlacement.placement,
+    };
+  };
+
   const [optimalPosition, setOptimalPosition] = useState({
     x: 0,
     y: 0,
     placement: orientation === 'horizontal' ? 'bottom' : 'right',
   });
+  const lastPositionRef = useRef(optimalPosition);
   const isOpen = isMenuOpen(menuId);
   useIsomorphicLayoutEffect(() => {
-    if (isOpen && menuId && triggerRefs.current[menuId]) {
-      const contentRect = contentRef.current?.getBoundingClientRect();
-      const triggerRect = triggerRefs.current[menuId]!.getBoundingClientRect();
-      const contentWidth = Math.max(contentRect?.width || 200, 200);
-      const contentHeight = Math.max(contentRect?.height || 150, 150);
-      const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
-      const availableSpace = {
-        top: triggerRect.top,
-        right: viewportWidth - triggerRect.right,
-        bottom: viewportHeight - triggerRect.bottom,
-        left: triggerRect.left,
-      };
-      const placements =
-        orientation === 'horizontal'
-          ? [
-              {
-                placement: 'bottom' as const,
-                space: availableSpace.bottom,
-                fits: availableSpace.bottom >= contentHeight + 8,
-                x: triggerRect.left,
-                y: triggerRect.bottom + 8,
-              },
-              {
-                placement: 'top' as const,
-                space: availableSpace.top,
-                fits: availableSpace.top >= contentHeight + 8,
-                x: triggerRect.left,
-                y: triggerRect.top - contentHeight - 8,
-              },
-              {
-                placement: 'right' as const,
-                space: availableSpace.right,
-                fits: availableSpace.right >= contentWidth + 8,
-                x: triggerRect.right + 8,
-                y: triggerRect.top,
-              },
-              {
-                placement: 'left' as const,
-                space: availableSpace.left,
-                fits: availableSpace.left >= contentWidth + 8,
-                x: triggerRect.left - contentWidth - 8,
-                y: triggerRect.top,
-              },
-            ]
-          : [
-              {
-                placement: 'right' as const,
-                space: availableSpace.right,
-                fits: availableSpace.right >= contentWidth + 8,
-                x: triggerRect.right + 8,
-                y: triggerRect.top,
-              },
-              {
-                placement: 'left' as const,
-                space: availableSpace.left,
-                fits: availableSpace.left >= contentWidth + 8,
-                x: triggerRect.left - contentWidth - 8,
-                y: triggerRect.top,
-              },
-              {
-                placement: 'bottom' as const,
-                space: availableSpace.bottom,
-                fits: availableSpace.bottom >= contentHeight + 8,
-                x: triggerRect.left,
-                y: triggerRect.bottom + 8,
-              },
-              {
-                placement: 'top' as const,
-                space: availableSpace.top,
-                fits: availableSpace.top >= contentHeight + 8,
-                x: triggerRect.left,
-                y: triggerRect.top - contentHeight - 8,
-              },
-            ];
-      const fittingPlacement = placements.find((p) => p.fits);
-      if (fittingPlacement) {
-        setOptimalPosition({
-          x: fittingPlacement.x,
-          y: fittingPlacement.y,
-          placement: fittingPlacement.placement,
-        });
-        return;
+    if (isOpen) {
+      const next = computeMenuPosition();
+      if (next) {
+        lastPositionRef.current = next;
+        setOptimalPosition(next);
       }
-      const bestPlacement = placements.reduce((best, current) =>
-        current.space > best.space ? current : best
-      );
-      let finalX = bestPlacement.x;
-      let finalY = bestPlacement.y;
-      if (finalX + contentWidth > viewportWidth) {
-        finalX = viewportWidth - contentWidth - 8;
-      }
-      if (finalX < 8) {
-        finalX = 8;
-      }
-      if (finalY + contentHeight > viewportHeight) {
-        finalY = viewportHeight - contentHeight - 8;
-      }
-      if (finalY < 8) {
-        finalY = 8;
-      }
-      setOptimalPosition({
-        x: finalX,
-        y: finalY,
-        placement: bestPlacement.placement,
-      });
     }
   }, [isOpen, orientation, menuId, triggerRefs]);
 
-  const placementSide = (optimalPosition.placement || 'bottom') as OverlaySide;
+  const livePosition = isOpen ? computeMenuPosition() : null;
+  if (livePosition) {
+    lastPositionRef.current = livePosition;
+  }
+  const activePosition = livePosition ?? lastPositionRef.current;
+
+  const placementSide = (activePosition.placement || 'bottom') as OverlaySide;
   const popoverMotion = useMemo(
     () => getPopoverMotion(placementSide, 5),
     [placementSide]
@@ -350,8 +392,8 @@ export const MenubarContent: React.FC<MenubarContentProps> = ({
   );
   const positionStyles: React.CSSProperties = {
     position: 'fixed',
-    left: optimalPosition.x,
-    top: optimalPosition.y,
+    left: activePosition.x,
+    top: activePosition.y,
     zIndex: 1000,
     transformOrigin,
   };

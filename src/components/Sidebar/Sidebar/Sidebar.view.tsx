@@ -299,7 +299,7 @@ export const SideBarNavItem = ({
           ? 'color-blue-600'
           : 'color-gray-700'
       }
-      fontWeight={isActive ? 'bold' : 'normal'}
+      fontWeight={isActive ? '600' : '500'}
       cursor={isDisabled ? 'not-allowed' : 'pointer'}
       opacity={isDisabled ? 0.6 : 1}
       data-state={isActive ? 'active' : 'inactive'}
@@ -337,9 +337,22 @@ export const SideBarNavItem = ({
         {icon}
       </View>
       {isExpanded && (
-        <Text position="relative" zIndex={1}>
-          {label}
-        </Text>
+        <View
+          position="relative"
+          zIndex={1}
+          display="inline-grid"
+          alignItems="center"
+        >
+          <Text
+            aria-hidden="true"
+            fontWeight="600"
+            visibility="hidden"
+            style={{ gridArea: '1 / 1' }}
+          >
+            {label}
+          </Text>
+          <Text style={{ gridArea: '1 / 1' }}>{label}</Text>
+        </View>
       )}
       {isExpanded && badge && (
         <View position="relative" zIndex={1}>

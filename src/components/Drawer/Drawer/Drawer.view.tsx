@@ -72,7 +72,7 @@ export const DrawerOverlay: React.FC<DrawerOverlayProps> = ({
         <Presence
           show={isOpen}
           enter={OVERLAY_MOTION.backdropEnter}
-          exit={OVERLAY_MOTION.backdropExit}
+          exit={OVERLAY_MOTION.panelBackdropExit}
           unmountOnExit
         >
           <View

@@ -92,21 +92,13 @@ export const ToastView: React.FC<ToastProps> = ({
 
   const iconEnter = useMemo(() => {
     if (reduced) return undefined;
-    if (variant === 'error' || variant === 'warning') {
-      return {
-        from: { opacity: 0, scale: 0.72, rotate: -10 },
-        duration: 'base' as const,
-        ease: 'spring' as const,
-        delay: 60,
-      };
-    }
     return {
-      from: { opacity: 0, scale: 0.72 },
-      duration: 'base' as const,
-      ease: 'spring' as const,
-      delay: 60,
+      from: { opacity: 0, scale: 0.85 },
+      duration: 'fast' as const,
+      ease: 'out' as const,
+      delay: 40,
     };
-  }, [reduced, variant]);
+  }, [reduced]);
 
   return (
     <MotionScope disableMotion={disableMotion}>
@@ -262,7 +254,9 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
         position="fixed"
         zIndex={9999}
         display="flex"
-        flexDirection={position.includes('bottom') ? 'column-reverse' : 'column'}
+        flexDirection={
+          position.includes('bottom') ? 'column-reverse' : 'column'
+        }
         gap={`${gap}px`}
         width="fit-content"
         maxWidth="100%"

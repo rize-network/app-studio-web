@@ -25,7 +25,6 @@ export const DefaultTableStyles: TableViewStyles = {
       '0px 1px 3px rgba(0, 0, 0, 0.06), 0px 1px 2px rgba(0, 0, 0, 0.04)',
     border: '1px solid',
     borderColor: 'color-gray-200',
-    transition: 'box-shadow 0.2s ease',
     media: {
       mobile: {
         overflowX: 'auto', // Enable horizontal scroll on mobile
@@ -77,7 +76,7 @@ export const DefaultTableStyles: TableViewStyles = {
     flexDirection: 'row',
     alignItems: 'stretch',
     width: '100%',
-    transition: 'background-color 0.15s ease',
+    transition: 'fast',
     _hover: {
       backgroundColor: 'color-gray-50',
     },

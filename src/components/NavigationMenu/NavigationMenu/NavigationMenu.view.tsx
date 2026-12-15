@@ -162,9 +162,11 @@ export const NavigationMenuItem: React.FC<NavigationMenuItemProps> = ({
       left={0}
       borderRadius="8px"
       backgroundColor="color-blue-50"
-      borderLeft={orientation === 'vertical' ? '3px solid' : undefined}
-      borderBottom={orientation === 'horizontal' ? '2px solid' : undefined}
-      borderColor="color-blue-600"
+      boxShadow={
+        orientation === 'vertical'
+          ? 'inset 3px 0 0 var(--color-blue-600)'
+          : 'inset 0 -2px 0 var(--color-blue-600)'
+      }
       pointerEvents="none"
       zIndex={0}
     />
@@ -263,8 +265,33 @@ export const NavigationMenuItem: React.FC<NavigationMenuItemProps> = ({
             {item.icon}
           </View>
         )}
-        <View position="relative" zIndex={1}>
-          {item.label}
+        <View
+          position="relative"
+          zIndex={1}
+          display={
+            typeof item.label === 'string' ? 'inline-grid' : 'inline-flex'
+          }
+          alignItems="center"
+        >
+          {typeof item.label === 'string' && (
+            <View
+              as="span"
+              aria-hidden="true"
+              fontWeight="600"
+              visibility="hidden"
+              style={{ gridArea: '1 / 1' }}
+            >
+              {item.label}
+            </View>
+          )}
+          <View
+            as="span"
+            style={
+              typeof item.label === 'string' ? { gridArea: '1 / 1' } : undefined
+            }
+          >
+            {item.label}
+          </View>
         </View>
       </View>
     );

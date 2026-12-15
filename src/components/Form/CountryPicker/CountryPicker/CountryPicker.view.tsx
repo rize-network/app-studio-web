@@ -57,9 +57,9 @@ export const DropDownItem: React.FC<DropDownItemProps> = ({
       onClick={handleOptionClick}
       fontSize={Typography.fontSizes[size]}
       backgroundColor={isHighlighted ? 'color-gray-100' : undefined}
+      transition="fast"
       _hover={{
         backgroundColor: 'color-gray-100',
-        transition: 'all 0.15s ease-in-out',
       }}
       {...views['text']}
     >
@@ -231,7 +231,7 @@ export const CountryPickerView: React.FC<CountryPickerViewProps> = ({
     height: '100%',
     border: 'none',
     on: { focus: { outline: 'none' } },
-    transition: 'all 0.2s ease-in-out',
+    transition: 'fast' as const,
     fontSize: Typography.fontSizes[size],
     backgroundColor: 'transparent',
     color: isDisabled ? 'color-gray-400' : 'color-gray-900',

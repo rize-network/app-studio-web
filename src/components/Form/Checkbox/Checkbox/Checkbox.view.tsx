@@ -149,7 +149,7 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
       ...Sizes[size],
 
       // Animation
-      transition: reduced ? false : ('spring' as const),
+      transition: transition('fast'),
 
       // Apply shadow and custom styles
       ...shadow,
@@ -218,7 +218,11 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
                 opacity={0}
                 zIndex={1}
                 cursor={
-                  isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer'
+                  isDisabled
+                    ? 'not-allowed'
+                    : isReadOnly
+                    ? 'default'
+                    : 'pointer'
                 }
                 aria-describedby={describedBy}
                 // Consumer rest props (aria-*, role, data-*) belong on the real
@@ -235,7 +239,7 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
                     reduced
                       ? undefined
                       : {
-                          from: { opacity: 0, scale: 0.72 },
+                          from: { opacity: 0, scale: 0.8 },
                           duration: 'fast',
                           ease: 'spring',
                         }

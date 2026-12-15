@@ -13,6 +13,8 @@ const ToggleGroupComponent = ({
   variant,
   // Destructure 'onToggleChange' prop for the callback when toggle state changes
   onToggleChange,
+  views,
+  disableMotion = false,
 }: ToggleGroupProps) => {
   // Hook to manage toggle group state, returns active toggles and a setter for it
   const { activeToggles, setActiveToggles } = useToggleGroupState();
@@ -24,6 +26,8 @@ const ToggleGroupComponent = ({
       activeToggles={activeToggles}
       setActiveToggles={setActiveToggles}
       onToggleChange={onToggleChange}
+      views={views}
+      disableMotion={disableMotion}
     />
   );
 };

@@ -17,10 +17,7 @@ import {
   deepMerge,
   useDesignSystemComponentProps,
 } from 'src/design-system/theme';
-import {
-  MOTION_EASE_OUT,
-  useComponentMotion,
-} from 'src/design-system/motion';
+import { MOTION_EASE_OUT, useComponentMotion } from 'src/design-system/motion';
 // Initializes the Accordion context with default values, providing a centralized store for managing accordion state and functionality across all related components.
 const AccordionContext = createContext<AccordionContextType>({
   expandedItems: [],
@@ -172,7 +169,7 @@ export const AccordionTrigger: React.FC<
         transition={transition({
           duration: 'base',
           ease: 'out',
-          properties: ['transform'],
+          properties: ['rotate', 'transform'],
         })}
         rotate={
           effectiveIconVariant === 'chevron'

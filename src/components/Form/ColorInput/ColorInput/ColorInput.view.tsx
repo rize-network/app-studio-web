@@ -237,7 +237,7 @@ const ColorInputView: React.FC<ColorInputViewProps> = ({
                     : 'transparent'
                 }
                 cursor="pointer"
-                transition="transform 0.2s ease, border-color 0.2s ease"
+                transition="fast"
                 onClick={() => handleColorSelect(colorOption.value)}
                 onKeyDown={(event: React.KeyboardEvent) => {
                   // Divs with role="option" get no native key handling.
@@ -277,7 +277,7 @@ const ColorInputView: React.FC<ColorInputViewProps> = ({
                         : 'color-gray-300'
                     }
                     cursor="pointer"
-                    transition="transform 0.2s ease, border-color 0.2s ease"
+                    transition="fast"
                     onClick={() => handleColorSelect(color)}
                     title={color}
                     _hover={{
@@ -316,7 +316,7 @@ const ColorInputView: React.FC<ColorInputViewProps> = ({
                   borderRadius="8px"
                   cursor="pointer"
                   onClick={handleCustomColorSubmit}
-                  transition="background-color 0.2s ease, opacity 0.2s ease"
+                  transition="fast"
                   _hover={{ backgroundColor: 'color-blue-700' }}
                 >
                   <Text color="color-white" fontSize="12px" fontWeight="500">

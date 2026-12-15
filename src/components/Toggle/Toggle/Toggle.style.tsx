@@ -33,8 +33,10 @@ export const getToggleVariants = (
   ghost: {
     backgroundColor: 'transparent',
     color: color,
-    borderWidth: 0,
-    borderStyle: 'none',
+    // Always reserve a 1px transparent border so toggling active state never
+    // grows the button by +2px in width/height or shifts ToggleGroup siblings.
+    borderWidth: 1,
+    borderStyle: 'solid',
     borderColor: 'transparent',
     _hover: {
       backgroundColor: 'color-gray-50',

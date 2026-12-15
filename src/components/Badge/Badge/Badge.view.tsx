@@ -21,9 +21,9 @@ import { getThemes } from '../../StatusIndicator/StatusIndicator/StatusIndicator
 import { useComponentMotion } from 'src/design-system/motion';
 
 const BADGE_ENTER = {
-  from: { opacity: 0, scale: 0.9 },
+  from: { opacity: 0, scale: 0.94 },
   duration: 'fast' as const,
-  ease: 'spring' as const,
+  ease: 'out' as const,
 };
 
 /**

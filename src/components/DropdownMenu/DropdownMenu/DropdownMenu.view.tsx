@@ -109,77 +109,95 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
     trackOnScroll: true,
     trackOnResize: true,
   });
+  const computePosition = () => {
+    if (!triggerRef.current) return null;
+    const triggerRect = triggerRef.current.getBoundingClientRect();
+    let placement = side;
+    if (relation) {
+      if (side === 'bottom' && relation.space.vertical === 'top') {
+        placement = 'top';
+      } else if (side === 'top' && relation.space.vertical === 'bottom') {
+        placement = 'bottom';
+      } else if (side === 'right' && relation.space.horizontal === 'left') {
+        placement = 'left';
+      } else if (side === 'left' && relation.space.horizontal === 'right') {
+        placement = 'right';
+      }
+    }
+    let x = 0;
+    let y = 0;
+    switch (placement) {
+      case 'bottom':
+        x =
+          align === 'start'
+            ? triggerRect.left
+            : align === 'end'
+            ? triggerRect.right - 180
+            : triggerRect.left + triggerRect.width / 2 - 90;
+        y = triggerRect.bottom + 8;
+        break;
+      case 'top':
+        x =
+          align === 'start'
+            ? triggerRect.left
+            : align === 'end'
+            ? triggerRect.right - 180
+            : triggerRect.left + triggerRect.width / 2 - 90;
+        y = triggerRect.top - 8;
+        break;
+      case 'right':
+        x = triggerRect.right + 8;
+        y =
+          align === 'start'
+            ? triggerRect.top
+            : align === 'end'
+            ? triggerRect.bottom - 100
+            : triggerRect.top + triggerRect.height / 2 - 50;
+        break;
+      case 'left':
+        x = triggerRect.left - 8;
+        y =
+          align === 'start'
+            ? triggerRect.top
+            : align === 'end'
+            ? triggerRect.bottom - 100
+            : triggerRect.top + triggerRect.height / 2 - 50;
+        break;
+    }
+    return { x, y, placement, positioned: true };
+  };
+
   const [optimalPosition, setOptimalPosition] = useState({
     x: 0,
     y: 0,
     placement: side,
     positioned: false,
   });
+  const lastPositionRef = useRef(optimalPosition);
   useEffect(() => {
     if (triggerRef.current && positionRef) {
       (positionRef as any).current = triggerRef.current;
     }
   }, [triggerRef, positionRef, isOpen]);
   useIsomorphicLayoutEffect(() => {
-    if (isOpen && triggerRef.current) {
-      const triggerRect = triggerRef.current.getBoundingClientRect();
-      let placement = side;
-      if (relation) {
-        if (side === 'bottom' && relation.space.vertical === 'top') {
-          placement = 'top';
-        } else if (side === 'top' && relation.space.vertical === 'bottom') {
-          placement = 'bottom';
-        } else if (side === 'right' && relation.space.horizontal === 'left') {
-          placement = 'left';
-        } else if (side === 'left' && relation.space.horizontal === 'right') {
-          placement = 'right';
-        }
+    if (isOpen) {
+      const next = computePosition();
+      if (next) {
+        lastPositionRef.current = next;
+        setOptimalPosition(next);
       }
-      let x = 0;
-      let y = 0;
-      switch (placement) {
-        case 'bottom':
-          x =
-            align === 'start'
-              ? triggerRect.left
-              : align === 'end'
-              ? triggerRect.right - 180
-              : triggerRect.left + triggerRect.width / 2 - 90;
-          y = triggerRect.bottom + 8;
-          break;
-        case 'top':
-          x =
-            align === 'start'
-              ? triggerRect.left
-              : align === 'end'
-              ? triggerRect.right - 180
-              : triggerRect.left + triggerRect.width / 2 - 90;
-          y = triggerRect.top - 8;
-          break;
-        case 'right':
-          x = triggerRect.right + 8;
-          y =
-            align === 'start'
-              ? triggerRect.top
-              : align === 'end'
-              ? triggerRect.bottom - 100
-              : triggerRect.top + triggerRect.height / 2 - 50;
-          break;
-        case 'left':
-          x = triggerRect.left - 8;
-          y =
-            align === 'start'
-              ? triggerRect.top
-              : align === 'end'
-              ? triggerRect.bottom - 100
-              : triggerRect.top + triggerRect.height / 2 - 50;
-          break;
-      }
-      setOptimalPosition({ x, y, placement, positioned: true });
     }
   }, [isOpen, side, align, triggerRef, relation]);
 
-  const placementSide = (optimalPosition.placement || side) as OverlaySide;
+  // Resolve coordinates synchronously on first open frame to avoid a (0,0) flash,
+  // and keep the last measured anchor locked during Presence exit transitions.
+  const livePosition = isOpen ? computePosition() : null;
+  if (livePosition) {
+    lastPositionRef.current = livePosition;
+  }
+  const activePosition = livePosition ?? lastPositionRef.current;
+
+  const placementSide = (activePosition.placement || side) as OverlaySide;
   const popoverMotion = useMemo(
     () => getPopoverMotion(placementSide, 5),
     [placementSide]
@@ -192,12 +210,12 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
   const getPositionStyles = (): React.CSSProperties => {
     const baseStyles: React.CSSProperties = {
       position: 'fixed',
-      left: optimalPosition.x,
-      top: optimalPosition.y,
+      left: activePosition.x,
+      top: activePosition.y,
       zIndex: 1000,
       transformOrigin,
     };
-    switch (optimalPosition.placement) {
+    switch (activePosition.placement) {
       case 'top':
         return { ...baseStyles, transform: 'translateY(-100%)' };
       case 'left':
@@ -233,7 +251,9 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
       >
         {items.map((item, index) => {
           if (item.divider) {
-            return <DropdownMenuDivider key={`divider-${index}`} views={views} />;
+            return (
+              <DropdownMenuDivider key={`divider-${index}`} views={views} />
+            );
           }
           return <DropdownMenuItem key={item.id} item={item} views={views} />;
         })}

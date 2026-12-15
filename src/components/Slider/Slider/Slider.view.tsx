@@ -109,27 +109,27 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
     const fillTransition =
       isDragging || reduced
         ? false
-        : ({
+        : {
             duration: 'fast' as const,
             ease: 'out' as const,
             properties: ['transform'],
-          });
+          };
     const thumbScale =
       isDisabled || reduced
         ? 1
         : isDragging
-        ? 1.14
+        ? 1.1
         : isHovered || isFocused
-        ? 1.08
+        ? 1.05
         : 1;
     const thumbTransition =
       isDragging || reduced
         ? false
-        : ({
+        : {
             duration: 'fast' as const,
-            ease: 'spring' as const,
+            ease: 'out' as const,
             properties: ['transform', 'opacity'],
-          });
+          };
     const tooltipMotion = useMemo(
       () => getPopoverMotion(isVertical ? 'right' : 'top', 4),
       [isVertical]
@@ -155,6 +155,7 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
         )}
         <View
           ref={trackRef}
+          data-slider-track=""
           position="relative"
           cursor={isDisabled ? 'not-allowed' : 'pointer'}
           opacity={isDisabled ? 0.6 : 1}
@@ -208,67 +209,81 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
             {...views.filledTrack}
           />
           <View
-            ref={thumbRef}
-            role="slider"
-            tabIndex={isDisabled ? -1 : 0}
-            aria-valuemin={min}
-            aria-valuemax={max}
-            aria-valuenow={currentValue}
-            aria-orientation={orientation}
-            aria-disabled={isDisabled}
-            aria-label={ariaLabel}
-            data-dragging={isDragging ? '' : undefined}
             position="absolute"
-            top="50%"
-            left={`${thumbPositionPercent}%`}
-            borderRadius="50%"
-            backgroundColor="color-white"
-            boxShadow={
-              isFocused
-                ? '0 0 0 2px #ffffff, 0 0 0 4px rgba(59, 130, 246, 0.45)'
-                : '0 2px 4px rgba(0, 0, 0, 0.2)'
-            }
-            borderWidth={2}
-            borderStyle="solid"
-            transition={thumbTransition}
-            {...colorStyleProp('borderColor', activeTrackColor)}
-            transform={`translate(-50%, -50%) scale(${thumbScale})`}
+            top={0}
+            right={0}
+            bottom={0}
+            left={0}
+            pointerEvents="none"
             zIndex={2}
-            onMouseDown={handleThumbMouseDown}
-            onTouchStart={handleThumbMouseDown}
-            onKeyDown={handleKeyDown}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            {...ThumbSizes[size]}
-            {...views.thumb}
+            transition={fillTransition}
+            style={{
+              transform: `translate3d(${thumbPositionPercent}%, 0, 0)`,
+            }}
           >
-            <Presence
-              show={tooltipVisible}
-              enter={tooltipMotion.enter}
-              exit={tooltipMotion.exit}
-              unmountOnExit
+            <View
+              ref={thumbRef}
+              role="slider"
+              tabIndex={isDisabled ? -1 : 0}
+              aria-valuemin={min}
+              aria-valuemax={max}
+              aria-valuenow={currentValue}
+              aria-orientation={orientation}
+              aria-disabled={isDisabled}
+              aria-label={ariaLabel}
+              data-dragging={isDragging ? '' : undefined}
+              position="absolute"
+              top="50%"
+              left={0}
+              pointerEvents="auto"
+              borderRadius="50%"
+              backgroundColor="color-white"
+              boxShadow={
+                isFocused
+                  ? '0 0 0 2px #ffffff, 0 0 0 4px rgba(59, 130, 246, 0.45)'
+                  : '0 2px 4px rgba(0, 0, 0, 0.2)'
+              }
+              borderWidth={2}
+              borderStyle="solid"
+              transition={thumbTransition}
+              {...colorStyleProp('borderColor', activeTrackColor)}
+              transform={`translate(-50%, -50%) scale(${thumbScale})`}
+              onMouseDown={handleThumbMouseDown}
+              onTouchStart={handleThumbMouseDown}
+              onKeyDown={handleKeyDown}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
+              {...ThumbSizes[size]}
+              {...views.thumb}
             >
-              <View
-                position="absolute"
-                bottom="100%"
-                left="50%"
-                transform="translateX(-50%)"
-                marginBottom={8}
-                padding="4px 8px"
-                backgroundColor="color-black"
-                color="color-white"
-                borderRadius={4}
-                fontSize={12}
-                whiteSpace="nowrap"
-                zIndex={3}
-                aria-hidden={!tooltipVisible || undefined}
-                {...views.tooltip}
+              <Presence
+                show={tooltipVisible}
+                enter={tooltipMotion.enter}
+                exit={tooltipMotion.exit}
+                unmountOnExit
               >
-                <Text {...views.tooltip?.text}>
-                  {currentValue?.toFixed(step < 1 ? 1 : 0)}
-                </Text>
-              </View>
-            </Presence>
+                <View
+                  position="absolute"
+                  bottom="100%"
+                  left="50%"
+                  transform="translateX(-50%)"
+                  marginBottom={8}
+                  padding="4px 8px"
+                  backgroundColor="color-black"
+                  color="color-white"
+                  borderRadius={4}
+                  fontSize={12}
+                  whiteSpace="nowrap"
+                  zIndex={3}
+                  aria-hidden={!tooltipVisible || undefined}
+                  {...views.tooltip}
+                >
+                  <Text {...views.tooltip?.text}>
+                    {currentValue?.toFixed(step < 1 ? 1 : 0)}
+                  </Text>
+                </View>
+              </Presence>
+            </View>
           </View>
         </View>
         {helperText && <HelperText>{helperText}</HelperText>}
@@ -302,6 +317,7 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
         )}
         <View
           ref={trackRef}
+          data-slider-track=""
           position="relative"
           borderRadius={trackCrossAxisSize / 2}
           backgroundColor={isDisabled ? disabledColor : trackColor}
@@ -362,88 +378,106 @@ export const SliderView: React.FC<SliderViewProps> = React.memo(
             {...views?.progress}
           />
           <View
-            ref={thumbRef}
-            role="slider"
-            tabIndex={isDisabled ? -1 : 0}
-            aria-valuemin={min}
-            aria-valuemax={max}
-            aria-valuenow={currentValue}
-            aria-orientation={orientation}
-            aria-disabled={isDisabled}
-            aria-label={ariaLabel}
-            data-dragging={isDragging ? '' : undefined}
             position="absolute"
-            width={`${thumbSize}px`}
-            height={`${thumbSize}px`}
-            borderRadius="50%"
-            borderWidth={2}
-            borderStyle="solid"
-            borderColor="color-white"
-            boxShadow={
-              isFocused
-                ? '0 0 0 2px #ffffff, 0 0 0 4px rgba(59, 130, 246, 0.45)'
-                : '0 1px 3px rgba(0, 0, 0, 0.2)'
-            }
-            cursor={isDisabled ? 'not-allowed' : isDragging ? 'grabbing' : 'grab'}
-            transform={
-              isVertical
-                ? `translateX(-50%) scale(${thumbScale})`
-                : `translateY(-50%) scale(${thumbScale})`
-            }
+            top={0}
+            right={0}
+            bottom={0}
+            left={0}
+            pointerEvents="none"
             zIndex={2}
-            transition={thumbTransition}
-            {...colorStyleProp('backgroundColor', activeTrackColor)}
-            {...(isVertical
-              ? {
-                  left: '50%',
-                  bottom: `${thumbPositionPercent}%`,
-                }
-              : {
-                  top: '50%',
-                  left: `${thumbPositionPercent}%`,
-                })}
-            onMouseDown={handleThumbMouseDown}
-            onTouchStart={handleThumbMouseDown}
-            onKeyDown={handleKeyDown}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            {...views?.thumb}
+            transition={fillTransition}
+            style={{
+              transform: isVertical
+                ? `translate3d(0, -${thumbPositionPercent}%, 0)`
+                : `translate3d(${thumbPositionPercent}%, 0, 0)`,
+            }}
           >
-            <Presence
-              show={tooltipVisible}
-              enter={tooltipMotion.enter}
-              exit={tooltipMotion.exit}
-              unmountOnExit
+            <View
+              ref={thumbRef}
+              role="slider"
+              tabIndex={isDisabled ? -1 : 0}
+              aria-valuemin={min}
+              aria-valuemax={max}
+              aria-valuenow={currentValue}
+              aria-orientation={orientation}
+              aria-disabled={isDisabled}
+              aria-label={ariaLabel}
+              data-dragging={isDragging ? '' : undefined}
+              position="absolute"
+              pointerEvents="auto"
+              width={`${thumbSize}px`}
+              height={`${thumbSize}px`}
+              borderRadius="50%"
+              borderWidth={2}
+              borderStyle="solid"
+              borderColor="color-white"
+              boxShadow={
+                isFocused
+                  ? '0 0 0 2px #ffffff, 0 0 0 4px rgba(59, 130, 246, 0.45)'
+                  : '0 1px 3px rgba(0, 0, 0, 0.2)'
+              }
+              cursor={
+                isDisabled ? 'not-allowed' : isDragging ? 'grabbing' : 'grab'
+              }
+              transform={
+                isVertical
+                  ? `translate(-50%, 50%) scale(${thumbScale})`
+                  : `translate(-50%, -50%) scale(${thumbScale})`
+              }
+              transition={thumbTransition}
+              {...colorStyleProp('backgroundColor', activeTrackColor)}
+              {...(isVertical
+                ? {
+                    left: '50%',
+                    bottom: 0,
+                  }
+                : {
+                    top: '50%',
+                    left: 0,
+                  })}
+              onMouseDown={handleThumbMouseDown}
+              onTouchStart={handleThumbMouseDown}
+              onKeyDown={handleKeyDown}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
+              {...views?.thumb}
             >
-              <View
-                position="absolute"
-                padding="4px 8px"
-                backgroundColor={'color-black'}
-                color={'color-white'}
-                borderRadius="4px"
-                whiteSpace="nowrap"
-                zIndex={3}
-                aria-hidden={!tooltipVisible || undefined}
-                {...(isVertical
-                  ? {
-                      left: '100%',
-                      marginLeft: '8px',
-                      bottom: '0',
-                      transform: 'translateY(50%)',
-                    }
-                  : {
-                      bottom: '100%',
-                      left: '50%',
-                      marginBottom: '8px',
-                      transform: 'translateX(-50%)',
-                    })}
-                {...views?.tooltip}
+              <Presence
+                show={tooltipVisible}
+                enter={tooltipMotion.enter}
+                exit={tooltipMotion.exit}
+                unmountOnExit
               >
-                <Text {...views?.tooltip?.text}>
-                  {currentValue?.toFixed(step < 1 ? 1 : 0)}
-                </Text>
-              </View>
-            </Presence>
+                <View
+                  position="absolute"
+                  padding="4px 8px"
+                  backgroundColor={'color-black'}
+                  color={'color-white'}
+                  borderRadius="4px"
+                  whiteSpace="nowrap"
+                  zIndex={3}
+                  aria-hidden={!tooltipVisible || undefined}
+                  {...(isVertical
+                    ? {
+                        left: '100%',
+                        marginLeft: '8px',
+                        bottom: '0',
+                        transform: 'translateY(50%)',
+                      }
+                    : {
+                        bottom: '100%',
+                        left: '50%',
+                        marginBottom: '8px',
+                        transform: 'translateX(-50%)',
+                      })}
+                  {...views?.tooltip}
+                >
+                  <Text {...views?.tooltip?.text}>
+                    {currentValue?.toFixed(step < 1 ? 1 : 0)}
+                  </Text>
+                </View>
+              </Presence>
+            </View>
           </View>
         </View>
         {helperText && <HelperText marginTop={8}>{helperText}</HelperText>}

@@ -13,6 +13,8 @@ export interface ToggleGroupProps extends Omit<InputProps, 'size'> {
   onToggleChange?: (activeIds: string[]) => void;
   // Optional style overrides forwarded by callers.
   views?: any;
+  // Optional opt-out for sliding indicator and press animations.
+  disableMotion?: boolean;
 }
 // Interface extending ToggleGroup props for use in the ToggleGroupView component.
 export interface ToggleGroupViewProps extends Omit<ToggleGroupProps, ''> {

@@ -14,7 +14,7 @@ export const DefaultColorInputStyles = {
     alignItems: 'center',
     justifyContent: 'space-between',
     cursor: 'pointer',
-    transition: 'all 0.2s ease-in-out',
+    transition: 'fast',
     backgroundColor: 'color-white',
     borderWidth: '1px',
     borderStyle: 'solid',

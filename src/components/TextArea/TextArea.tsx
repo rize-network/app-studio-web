@@ -39,6 +39,7 @@ export const TextArea: React.FC<TextAreaProps> = ({
       rows={rows}
       disabled={isDisabled}
       className={className}
+      transition="fast"
       style={{
         width: '100%',
         padding: '12px 16px',
@@ -48,7 +49,6 @@ export const TextArea: React.FC<TextAreaProps> = ({
         lineHeight: '20px',
         resize: 'vertical',
         outline: 'none',
-        transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
         backgroundColor: isDisabled ? 'color-gray-50' : 'color-white',
         color: isDisabled ? 'color-gray-400' : 'inherit',
         ...style,

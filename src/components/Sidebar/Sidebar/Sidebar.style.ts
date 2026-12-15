@@ -123,9 +123,7 @@ export const SidebarItemActive: ViewProps = {
   backgroundColor: 'theme-primary-100',
   color: 'theme-primary',
   fontWeight: '600',
-  borderLeftWidth: '2px',
-  borderLeftStyle: 'solid',
-  borderLeftColor: 'theme-primary',
+  boxShadow: 'inset 2px 0 0 var(--theme-primary)',
 };
 // Specifies the visual styles to apply when a user hovers over a sidebar item, primarily changing the background color with a transition.
 export const SidebarItemHover: ViewProps = {

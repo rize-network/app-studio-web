@@ -16,10 +16,7 @@ import { AlertProps } from './Alert.props';
 import { getThemes } from './Alert.style';
 import { Variant } from './Alert.type';
 import { mergeDesignSystemViews } from 'src/design-system/theme';
-import {
-  OVERLAY_MOTION,
-  useComponentMotion,
-} from 'src/design-system/motion';
+import { OVERLAY_MOTION, useComponentMotion } from 'src/design-system/motion';
 
 const defaultRoles: Record<Variant, AlertProps['role']> = {
   default: 'alert',
@@ -30,9 +27,9 @@ const defaultRoles: Record<Variant, AlertProps['role']> = {
 };
 
 const ALERT_ICON_ENTER = {
-  from: { opacity: 0, scale: 0.84 },
+  from: { opacity: 0, scale: 0.88 },
   duration: 'fast' as const,
-  ease: 'spring' as const,
+  ease: 'out' as const,
 };
 
 /**

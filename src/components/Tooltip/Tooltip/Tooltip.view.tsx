@@ -3,6 +3,7 @@ import React, {
   useCallback,
   useContext,
   useMemo,
+  useRef,
   useState,
   useEffect,
   useLayoutEffect,
@@ -145,81 +146,92 @@ export const TooltipView: React.FC<
     trackOnScroll: true,
     trackOnResize: true,
   });
+  const computePosition = () => {
+    if (!triggerRef?.current) return null;
+    const triggerRect = triggerRef.current.getBoundingClientRect();
+    let placement = position;
+    if (relation) {
+      if (position === 'top' && relation.space.vertical === 'bottom') {
+        placement = 'bottom';
+      } else if (position === 'bottom' && relation.space.vertical === 'top') {
+        placement = 'top';
+      } else if (position === 'right' && relation.space.horizontal === 'left') {
+        placement = 'left';
+      } else if (position === 'left' && relation.space.horizontal === 'right') {
+        placement = 'right';
+      }
+    }
+    let x = 0;
+    let y = 0;
+    switch (placement) {
+      case 'top':
+        x =
+          align === 'start'
+            ? triggerRect.left
+            : align === 'end'
+            ? triggerRect.right - 120
+            : triggerRect.left + triggerRect.width / 2 - 60;
+        y = triggerRect.top - 8;
+        break;
+      case 'bottom':
+        x =
+          align === 'start'
+            ? triggerRect.left
+            : align === 'end'
+            ? triggerRect.right - 120
+            : triggerRect.left + triggerRect.width / 2 - 60;
+        y = triggerRect.bottom + 8;
+        break;
+      case 'right':
+        x = triggerRect.right + 8;
+        y =
+          align === 'start'
+            ? triggerRect.top
+            : align === 'end'
+            ? triggerRect.bottom - 32
+            : triggerRect.top + triggerRect.height / 2 - 16;
+        break;
+      case 'left':
+        x = triggerRect.left - 8;
+        y =
+          align === 'start'
+            ? triggerRect.top
+            : align === 'end'
+            ? triggerRect.bottom - 32
+            : triggerRect.top + triggerRect.height / 2 - 16;
+        break;
+    }
+    return { x, y, placement };
+  };
+
   const [optimalPosition, setOptimalPosition] = useState({
     x: 0,
     y: 0,
     placement: position,
   });
+  const lastPositionRef = useRef(optimalPosition);
   useEffect(() => {
     if (triggerRef?.current && positionRef) {
       (positionRef as any).current = triggerRef.current;
     }
   }, [triggerRef, positionRef, isOpen]);
   useIsomorphicLayoutEffect(() => {
-    if (isOpen && triggerRef?.current) {
-      const triggerRect = triggerRef.current.getBoundingClientRect();
-      let placement = position;
-      if (relation) {
-        if (position === 'top' && relation.space.vertical === 'bottom') {
-          placement = 'bottom';
-        } else if (position === 'bottom' && relation.space.vertical === 'top') {
-          placement = 'top';
-        } else if (
-          position === 'right' &&
-          relation.space.horizontal === 'left'
-        ) {
-          placement = 'left';
-        } else if (
-          position === 'left' &&
-          relation.space.horizontal === 'right'
-        ) {
-          placement = 'right';
-        }
+    if (isOpen) {
+      const next = computePosition();
+      if (next) {
+        lastPositionRef.current = next;
+        setOptimalPosition(next);
       }
-      let x = 0;
-      let y = 0;
-      switch (placement) {
-        case 'top':
-          x =
-            align === 'start'
-              ? triggerRect.left
-              : align === 'end'
-              ? triggerRect.right - 120
-              : triggerRect.left + triggerRect.width / 2 - 60;
-          y = triggerRect.top - 8;
-          break;
-        case 'bottom':
-          x =
-            align === 'start'
-              ? triggerRect.left
-              : align === 'end'
-              ? triggerRect.right - 120
-              : triggerRect.left + triggerRect.width / 2 - 60;
-          y = triggerRect.bottom + 8;
-          break;
-        case 'right':
-          x = triggerRect.right + 8;
-          y =
-            align === 'start'
-              ? triggerRect.top
-              : align === 'end'
-              ? triggerRect.bottom - 32
-              : triggerRect.top + triggerRect.height / 2 - 16;
-          break;
-        case 'left':
-          x = triggerRect.left - 8;
-          y =
-            align === 'start'
-              ? triggerRect.top
-              : align === 'end'
-              ? triggerRect.bottom - 32
-              : triggerRect.top + triggerRect.height / 2 - 16;
-          break;
-      }
-      setOptimalPosition({ x, y, placement });
     }
   }, [isOpen, position, align, triggerRef, contentRef, relation]);
-  const placementSide = (optimalPosition.placement || position) as OverlaySide;
+
+  const livePosition = isOpen ? computePosition() : null;
+  if (livePosition) {
+    lastPositionRef.current = livePosition;
+  }
+  const activePosition = livePosition ?? lastPositionRef.current;
+
+  const placementSide = (activePosition.placement || position) as OverlaySide;
   const popoverMotion = useMemo(
     () => getPopoverMotion(placementSide, 4),
     [placementSide]
@@ -230,18 +242,18 @@ export const TooltipView: React.FC<
   );
   const arrowStyles = useMemo(
     () =>
-      showArrow ? getArrowStyles(optimalPosition.placement as Position) : {},
-    [showArrow, optimalPosition.placement]
+      showArrow ? getArrowStyles(activePosition.placement as Position) : {},
+    [showArrow, activePosition.placement]
   );
   const positionStyles = useMemo((): React.CSSProperties => {
     const baseStyles: React.CSSProperties = {
       position: 'fixed',
-      left: optimalPosition.x,
-      top: optimalPosition.y,
+      left: activePosition.x,
+      top: activePosition.y,
       zIndex: 1000,
       transformOrigin,
     };
-    switch (optimalPosition.placement) {
+    switch (activePosition.placement) {
       case 'top':
         return { ...baseStyles, transform: 'translateY(-100%)' };
       case 'left':
@@ -252,9 +264,9 @@ export const TooltipView: React.FC<
         return baseStyles;
     }
   }, [
-    optimalPosition.x,
-    optimalPosition.y,
-    optimalPosition.placement,
+    activePosition.x,
+    activePosition.y,
+    activePosition.placement,
     transformOrigin,
   ]);
   return (

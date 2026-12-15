@@ -74,7 +74,7 @@ const DatePickerView: React.FC<DatePickerViewProps> = ({
         backgroundColor: 'transparent',
       },
     },
-    transition: 'all 0.2s ease-in-out',
+    transition: 'fast' as const,
     fontSize: Typography.fontSizes[size],
     backgroundColor: 'transparent',
     color: isDisabled ? 'color-gray-400' : 'color-gray-900',

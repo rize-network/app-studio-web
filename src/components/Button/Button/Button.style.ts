@@ -222,9 +222,11 @@ export const getButtonVariants = (
     },
     ghost: {
       color: effectiveBorder,
-      borderWidth: 0,
+      // Reserve a transparent 1px border so ghost buttons match filled/outline
+      // box geometry and never jump in size if a variant or border state changes.
+      borderWidth: 1,
       borderStyle: 'solid',
-      borderColor: effectiveBorder,
+      borderColor: 'transparent',
       backgroundColor: 'transparent',
       _hover: { opacity: 0.86 },
       _active: { opacity: 0.94 },

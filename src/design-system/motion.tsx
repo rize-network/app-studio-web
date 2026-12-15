@@ -20,11 +20,12 @@ function readAppStudioExport<K extends keyof typeof AppStudio>(
   }
 }
 
-const FALLBACK_SPRING_LINEAR_CSS =
-  'linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1)';
+// Refined, nearly critically damped spring (zeta ≈ 0.78, ~2% tactile micro-settle,
+// zero secondary ringing) — cohesive Linear / Apple / Stripe feel without cartoon bounce.
+const REFINED_SPRING_LINEAR_CSS =
+  'linear(0, 0.038 4%, 0.131 8%, 0.283 13%, 0.474 19%, 0.669 26%, 0.833 34%, 0.935 42%, 0.99 50%, 1.014 58%, 1.02 67%, 1.016 77%, 1.009 88%, 1)';
 
-const RESOLVED_SPRING_LINEAR_CSS =
-  readAppStudioExport('SPRING_LINEAR_CSS') ?? FALLBACK_SPRING_LINEAR_CSS;
+const RESOLVED_SPRING_LINEAR_CSS = REFINED_SPRING_LINEAR_CSS;
 
 const RESOLVED_SCENE_DURATION =
   readAppStudioExport('DEFAULT_MOTION_TOKENS')?.duration?.scene ?? 800;
@@ -59,7 +60,7 @@ export const DESIGN_SYSTEM_MOTION_TOKENS: MotionTokens = {
 export const MOTION_EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 export const MOTION_EASE_IN_OUT = 'cubic-bezier(0.4, 0, 0.2, 1)';
 export const MOTION_EASE_SPRING = RESOLVED_SPRING_LINEAR_CSS;
-export const MOTION_EASE_SWITCH = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
+export const MOTION_EASE_SWITCH = 'cubic-bezier(0.22, 1.12, 0.36, 1)';
 
 export const INSTANT_MOTION_CONFIG: EnterConfig = {
   from: {},
@@ -78,13 +79,20 @@ export const OVERLAY_MOTION = {
     duration: 'fast' as const,
     ease: 'out' as const,
   },
-  modalEnter: {
-    from: { opacity: 0, scale: 0.96, y: 6 },
+  // Matches `base` exit duration of sliding drawers & action sheets so the outer
+  // backdrop Presence never unmounts the sliding surface mid-exit.
+  panelBackdropExit: {
+    from: { opacity: 0 },
     duration: 'base' as const,
-    ease: 'spring' as const,
+    ease: 'out' as const,
+  },
+  modalEnter: {
+    from: { opacity: 0, scale: 0.97, y: 6 },
+    duration: 'base' as const,
+    ease: 'out' as const,
   },
   modalExit: {
-    from: { opacity: 0, scale: 0.98, y: 2 },
+    from: { opacity: 0, scale: 0.985, y: 2 },
     duration: 'fast' as const,
     ease: 'out' as const,
   },
@@ -99,23 +107,24 @@ export const OVERLAY_MOTION = {
     ease: 'out' as const,
   },
   tabContentEnter: {
-    from: { opacity: 0, y: 3 },
+    from: { opacity: 0, y: 2 },
     duration: 'fast' as const,
     ease: 'out' as const,
   },
   feedbackEnter: {
-    from: { opacity: 0, y: -4, scale: 0.98 },
+    from: { opacity: 0, y: -3, scale: 0.985 },
     duration: 'fast' as const,
-    ease: 'spring' as const,
+    ease: 'out' as const,
   },
 } satisfies Record<string, EnterConfig>;
 
 export type OverlaySide = 'top' | 'bottom' | 'left' | 'right';
 export type OverlayAlign = 'start' | 'center' | 'end';
 
-export function getDrawerMotion(
-  placement: OverlaySide = 'right'
-): { enter: EnterConfig; exit: EnterConfig } {
+export function getDrawerMotion(placement: OverlaySide = 'right'): {
+  enter: EnterConfig;
+  exit: EnterConfig;
+} {
   const from =
     placement === 'left'
       ? { x: '-100%', opacity: 0.96 }
@@ -159,13 +168,17 @@ export function getPopoverMotion(
       ? { opacity: 0, x: Math.max(2, Math.round(distance * 0.5)), scale: 0.98 }
       : side === 'right'
       ? { opacity: 0, x: -Math.max(2, Math.round(distance * 0.5)), scale: 0.98 }
-      : { opacity: 0, y: -Math.max(2, Math.round(distance * 0.5)), scale: 0.98 };
+      : {
+          opacity: 0,
+          y: -Math.max(2, Math.round(distance * 0.5)),
+          scale: 0.98,
+        };
 
   return {
     enter: {
       from: enterFrom,
       duration: 'fast',
-      ease: 'spring',
+      ease: 'out',
     },
     exit: {
       from: exitFrom,
@@ -205,8 +218,8 @@ export function getToastMotion(position: string = 'bottom-right'): {
   const isLeft = position.endsWith('left');
   const isRight = position.endsWith('right');
 
-  const yOffset = isTop ? -14 : 14;
-  const xOffset = isLeft ? -8 : isRight ? 8 : 0;
+  const yOffset = isTop ? -12 : 12;
+  const xOffset = isLeft ? -6 : isRight ? 6 : 0;
 
   return {
     enter: {
@@ -214,7 +227,7 @@ export function getToastMotion(position: string = 'bottom-right'): {
         opacity: 0,
         y: yOffset,
         ...(xOffset !== 0 ? { x: xOffset } : {}),
-        scale: 0.96,
+        scale: 0.97,
       },
       duration: 'base',
       ease: 'spring',
@@ -222,9 +235,9 @@ export function getToastMotion(position: string = 'bottom-right'): {
     exit: {
       from: {
         opacity: 0,
-        y: isTop ? -8 : 8,
+        y: isTop ? -6 : 6,
         ...(xOffset !== 0 ? { x: xOffset } : {}),
-        scale: 0.96,
+        scale: 0.97,
       },
       duration: 'fast',
       ease: 'out',
@@ -297,9 +310,7 @@ export const MotionScope: React.FC<{
 }> = ({ disableMotion, children }) => {
   const Provider = readAppStudioExport('MotionProvider');
   if (disableMotion && Provider) {
-    return (
-      <Provider motion={{ reducedMotion: 'always' }}>{children}</Provider>
-    );
+    return <Provider motion={{ reducedMotion: 'always' }}>{children}</Provider>;
   }
   return <>{children}</>;
 };

@@ -3,6 +3,7 @@ import { SharedLayout, View } from 'app-studio';
 import { Toggle } from '../../Toggle/Toggle';
 import { ToggleGroupViewProps } from './ToggleGroup.props';
 import { ToggleShapes } from '../../Toggle/Toggle/Toggle.style';
+import { MotionScope } from 'src/design-system/motion';
 
 // ToggleGroupView component declaration with destructured properties from props.
 export const ToggleGroupView = ({
@@ -19,6 +20,7 @@ export const ToggleGroupView = ({
   // Prop 'variant' with default value 'ghost' represents the visual style variant of the toggles.
   variant = 'ghost',
   views,
+  disableMotion = false,
 }: ToggleGroupViewProps) => {
   const groupId = useId();
   const indicatorLayoutId = `toggle-group-indicator-${groupId}`;
@@ -49,69 +51,74 @@ export const ToggleGroupView = ({
   const singleActiveId = activeIds.length === 1 ? activeIds[0] : undefined;
 
   return (
-    <SharedLayout
-      duration="base"
-      ease="spring"
-      role="ToggleGroup"
-      display="flex"
-      flexDirection="row"
-      gap={8}
-      flexWrap="wrap"
-      {...views?.container}
-    >
-      {items.map((item: any) => {
-        const isActive = activeToggles.includes(item.id) || item.isActive;
-        const showSlidingIndicator =
-          isActive && singleActiveId === item.id && variant !== 'link';
-        return (
-          <View key={item.id} position="relative" display="inline-flex">
-            {showSlidingIndicator && (
-              <View
-                layoutId={indicatorLayoutId}
-                aria-hidden="true"
-                data-toggle-group-indicator=""
-                position="absolute"
-                top={0}
-                right={0}
-                bottom={0}
-                left={0}
-                borderRadius={ToggleShapes[shape]}
-                backgroundColor="color-blue-50"
-                borderWidth={1}
-                borderStyle="solid"
-                borderColor="color-blue-200"
-                pointerEvents="none"
-                zIndex={0}
-              />
-            )}
-            <Toggle
-              role={`toggle-${item.id}`}
-              shape={shape}
-              variant={variant}
-              isToggled={isActive}
-              onToggle={(state) => handleToggle(item.id, state)}
-              isDisabled={item.isDisabled}
-              views={
-                showSlidingIndicator
-                  ? {
-                      ...(views?.toggle as Record<string, any> | undefined),
-                      container: {
-                        backgroundColor: 'transparent',
-                        borderColor: 'transparent',
-                        ...((views?.toggle as { container?: Record<string, any> } | undefined)
-                          ?.container ?? {}),
-                      },
-                    }
-                  : views?.toggle
-              }
-              position="relative"
-              zIndex={1}
-            >
-              {item.value}
-            </Toggle>
-          </View>
-        );
-      })}
-    </SharedLayout>
+    <MotionScope disableMotion={disableMotion}>
+      <SharedLayout
+        duration="base"
+        ease="spring"
+        role="ToggleGroup"
+        display="flex"
+        flexDirection="row"
+        gap={8}
+        flexWrap="wrap"
+        {...views?.container}
+      >
+        {items.map((item: any) => {
+          const isActive = activeToggles.includes(item.id) || item.isActive;
+          const showSlidingIndicator =
+            isActive && singleActiveId === item.id && variant !== 'link';
+          return (
+            <View key={item.id} position="relative" display="inline-flex">
+              {showSlidingIndicator && (
+                <View
+                  layoutId={indicatorLayoutId}
+                  aria-hidden="true"
+                  data-toggle-group-indicator=""
+                  position="absolute"
+                  top={0}
+                  right={0}
+                  bottom={0}
+                  left={0}
+                  borderRadius={ToggleShapes[shape]}
+                  backgroundColor="color-blue-50"
+                  borderWidth={1}
+                  borderStyle="solid"
+                  borderColor="color-blue-200"
+                  pointerEvents="none"
+                  zIndex={0}
+                />
+              )}
+              <Toggle
+                role={`toggle-${item.id}`}
+                shape={shape}
+                variant={variant}
+                isToggled={isActive}
+                onToggle={(state) => handleToggle(item.id, state)}
+                isDisabled={item.isDisabled}
+                views={
+                  showSlidingIndicator
+                    ? {
+                        ...(views?.toggle as Record<string, any> | undefined),
+                        container: {
+                          backgroundColor: 'transparent',
+                          borderColor: 'transparent',
+                          ...((
+                            views?.toggle as
+                              | { container?: Record<string, any> }
+                              | undefined
+                          )?.container ?? {}),
+                        },
+                      }
+                    : views?.toggle
+                }
+                position="relative"
+                zIndex={1}
+              >
+                {item.value}
+              </Toggle>
+            </View>
+          );
+        })}
+      </SharedLayout>
+    </MotionScope>
   );
 };

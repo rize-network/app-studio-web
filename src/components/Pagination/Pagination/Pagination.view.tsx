@@ -89,6 +89,9 @@ export const PaginationView: React.FC<PaginationProps> = ({
             ? {
                 color: ActivePageButtonStyles.color,
                 backgroundColor: 'transparent',
+                ...(variant === 'outline'
+                  ? { borderColor: 'theme-primary' }
+                  : {}),
                 _hover: { backgroundColor: 'transparent', opacity: 0.92 },
               }
             : ActivePageButtonStyles
@@ -173,7 +176,7 @@ export const PaginationView: React.FC<PaginationProps> = ({
           <ChevronIcon orientation="left" widthHeight={16} />
         </View>
         <SharedLayout
-          duration="fast"
+          duration="base"
           ease="spring"
           display="flex"
           flexDirection="row"
@@ -181,8 +184,9 @@ export const PaginationView: React.FC<PaginationProps> = ({
           gap={8}
           data-current-page={currentPage}
         >
-          {visiblePageNumbers.map((pageNumber: string | number, index: number) =>
-            renderPageButton(pageNumber as number, index)
+          {visiblePageNumbers.map(
+            (pageNumber: string | number, index: number) =>
+              renderPageButton(pageNumber as number, index)
           )}
         </SharedLayout>
         <View

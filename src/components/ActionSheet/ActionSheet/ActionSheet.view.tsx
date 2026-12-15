@@ -58,6 +58,13 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
   views,
   animationType: _animationType,
   disableMotion,
+  // Strip controlled/state props so they never leak onto the sheet DOM node.
+  isOpen: _isOpen,
+  defaultOpen: _defaultOpen,
+  onOpenChange: _onOpenChange,
+  onClose: _onClose,
+  value: _value,
+  defaultValue: _defaultValue,
   ...props
 }) => {
   const { reduced, transition } = useComponentMotion(disableMotion);
@@ -123,7 +130,7 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
         <Presence
           show={isSheetOpen}
           enter={OVERLAY_MOTION.backdropEnter}
-          exit={OVERLAY_MOTION.backdropExit}
+          exit={OVERLAY_MOTION.panelBackdropExit}
           unmountOnExit
         >
           <View
@@ -138,7 +145,10 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
             zIndex={9999}
             backgroundColor="color-dark-50-360"
             display="flex"
+            flexDirection="column"
+            alignItems="center"
             justifyContent="flex-end"
+            pointerEvents={isSheetOpen ? 'auto' : 'none'}
             onClick={handleBackdropClick}
             {...views?.overlay}
           >
@@ -214,7 +224,11 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
 
                 {header}
 
-                <Vertical overflowY="auto" paddingBottom={4} {...views?.content}>
+                <Vertical
+                  overflowY="auto"
+                  paddingBottom={4}
+                  {...views?.content}
+                >
                   {items.map((item, index) => {
                     if (item.divider) {
                       return (

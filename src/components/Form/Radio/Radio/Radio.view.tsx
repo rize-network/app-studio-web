@@ -26,13 +26,13 @@ import {
 } from '../../../../design-system/motion';
 
 const RADIO_DOT_ENTER = {
-  from: { opacity: 0, scale: 0.2 },
+  from: { opacity: 0, scale: 0.45 },
   duration: 'fast' as const,
   ease: 'spring' as const,
 };
 
 const RADIO_DOT_EXIT = {
-  from: { opacity: 0, scale: 0.2 },
+  from: { opacity: 0, scale: 0.45 },
   duration: 'fast' as const,
   ease: 'out' as const,
 };
@@ -160,7 +160,7 @@ const RadioView: React.FC<RadioViewProps> = ({
       ...dotStateStyle,
       borderRadius: '50%',
       ...DotSizes[size],
-      transition: transition('spring'),
+      transition: transition('fast'),
     },
   };
   const infoTextId = `${radioId}-info`;
@@ -222,7 +222,11 @@ const RadioView: React.FC<RadioViewProps> = ({
                 opacity={0}
                 zIndex={1}
                 cursor={
-                  isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer'
+                  isDisabled
+                    ? 'not-allowed'
+                    : isReadOnly
+                    ? 'default'
+                    : 'pointer'
                 }
                 aria-describedby={describedBy}
                 // Consumer rest props (aria-*, role, data-*) belong on the real

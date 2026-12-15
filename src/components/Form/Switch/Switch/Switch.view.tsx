@@ -108,8 +108,8 @@ const SwitchView: React.FC<SwitchViewProps> = ({
   const handleBlur = () => setIsFocused(false);
   const descriptionId = `${switchId}-description`;
 
-  const knobScaleX = isPressed && !reduced ? 1.12 : 1;
-  const knobScale = isHovered && canInteract && !reduced ? 1.04 : 1;
+  const knobScaleX = isPressed && !reduced ? 1.08 : 1;
+  const knobScale = isHovered && canInteract && !reduced ? 1.02 : 1;
   const knobTransform = `translate3d(${
     checked ? knobTravelPx : 0
   }px, -50%, 0) scaleX(${knobScaleX}) scale(${knobScale})`;

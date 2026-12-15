@@ -45,7 +45,7 @@ const TagChip: React.FC<{
       borderWidth="1px"
       borderStyle="solid"
       borderColor="theme-primary-250"
-      transition="all 0.15s ease-in-out"
+      transition="fast"
       opacity={isDisabled ? 0.6 : 1}
       // A chip never grows past the field it lives in. Without this a single
       // long tag pushed the chip straight out of the input's box instead of
@@ -79,7 +79,7 @@ const TagChip: React.FC<{
           cursor="pointer"
           padding="2px"
           borderRadius="50%"
-          transition="all 0.15s ease-in-out"
+          transition="fast"
           backgroundColor={isRemoveHovered ? 'color-red-100' : 'transparent'}
           opacity={isRemoveHovered ? 1 : 0.7}
           onMouseEnter={() => setIsRemoveHovered(true)}
@@ -163,7 +163,7 @@ const TagInputView: React.FC<TagInputViewProps> = ({
     color: isDisabled ? 'color-gray-400' : 'color-gray-800',
     flex: 1,
     minWidth: '120px',
-    transition: 'all 0.2s ease-in-out',
+    transition: 'fast' as const,
     ...views?.input,
   };
   return (

@@ -103,7 +103,9 @@ export const DrawerContainer: React.FC<DrawerContainerProps> = ({
   // independent of react-native-reanimated. 1 = off-screen, 0 = in place.
   const offset = isVertical ? dims.height : dims.width;
   const sign = placement === 'left' || placement === 'top' ? -1 : 1;
-  const slide = useRef(new Animated.Value(reduced ? (isOpen ? 0 : 1) : 1)).current;
+  const slide = useRef(
+    new Animated.Value(reduced ? (isOpen ? 0 : 1) : 1)
+  ).current;
   useEffect(() => {
     if (reduced) {
       slide.setValue(isOpen ? 0 : 1);

@@ -136,10 +136,20 @@ export const ContextMenuContent: React.FC<ContextMenuContentProps> = ({
   const { relation } = useElementPosition({});
   const targetPos = position || contextPosition;
   const [menuPosition, setMenuPosition] = useState(targetPos);
+  const lastTargetRef = useRef(targetPos);
+
+  // Sync to fresh pointer coordinates before the first entering frame so reopening
+  // at a new location never flashes at the previous click position.
+  const isNewTarget =
+    isOpen &&
+    (lastTargetRef.current.x !== targetPos.x ||
+      lastTargetRef.current.y !== targetPos.y);
+  const resolvedPos = isNewTarget ? targetPos : menuPosition;
 
   useIsomorphicLayoutEffect(() => {
     if (!isOpen) return;
     const pos = position || contextPosition;
+    lastTargetRef.current = pos;
     const menuWidth = ref.current?.offsetWidth ?? 0;
     const menuHeight = ref.current?.offsetHeight ?? 0;
     const viewportWidth =
@@ -183,8 +193,8 @@ export const ContextMenuContent: React.FC<ContextMenuContentProps> = ({
 
   const positionStyles: React.CSSProperties = {
     position: 'fixed',
-    top: `${menuPosition.y}px`,
-    left: `${menuPosition.x}px`,
+    top: `${resolvedPos.y}px`,
+    left: `${resolvedPos.x}px`,
     zIndex: 1000,
     transformOrigin,
   };

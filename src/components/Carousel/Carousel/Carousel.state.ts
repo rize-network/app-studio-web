@@ -84,7 +84,13 @@ export const useCarouselState = ({
     goToSlide(activeIndex - 1);
   }, [activeIndex, goToSlide]);
   useEffect(() => {
-    if (autoPlay && motionActive && !isHovered && !isDragging && totalSlides > 1) {
+    if (
+      autoPlay &&
+      motionActive &&
+      !isHovered &&
+      !isDragging &&
+      totalSlides > 1
+    ) {
       autoPlayTimerRef.current = setInterval(() => {
         nextSlide();
       }, autoPlayInterval);

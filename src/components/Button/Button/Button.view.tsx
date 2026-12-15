@@ -23,22 +23,29 @@ import {
   deepMerge,
   mergeDesignSystemViews,
 } from 'src/design-system/theme';
-import {
-  MotionScope,
-  useComponentMotion,
-} from 'src/design-system/motion';
+import { MotionScope, useComponentMotion } from 'src/design-system/motion';
 import { Variant } from './Button.type';
 
 const LOADER_ENTER = {
-  from: { opacity: 0, scale: 0.78 },
+  from: { opacity: 0, scale: 0.84 },
   duration: 'fast' as const,
-  ease: 'spring' as const,
+  ease: 'out' as const,
 };
 
 const LOADER_EXIT = {
-  from: { opacity: 0, scale: 0.78 },
+  from: { opacity: 0, scale: 0.84 },
   duration: 'fast' as const,
   ease: 'out' as const,
+};
+
+// Exact numeric spinner diameter per button size so toggling `isLoading` never
+// increases button height or width (matches ShareButton's icon scale & line-height).
+const BUTTON_LOADER_PX: Record<NonNullable<ButtonProps['size']>, number> = {
+  xs: 12,
+  sm: 14,
+  md: 16,
+  lg: 18,
+  xl: 20,
 };
 
 // --- Helper: Button Content ---
@@ -78,7 +85,7 @@ const ButtonContent: React.FC<{
       ? Horizontal
       : Vertical;
     const sizeStyles = ButtonSizes[size];
-    const loaderSize = size === 'xs' || size === 'sm' ? 'sm' : 'md';
+    const loaderSize = BUTTON_LOADER_PX[size] ?? 16;
     const hasSwapIcon = Boolean(icon);
     const isLeadingIcon = hasSwapIcon && ['left', 'top'].includes(iconPosition);
     const isTrailingIcon =
@@ -93,15 +100,15 @@ const ButtonContent: React.FC<{
       />
     );
 
-    // When an `icon` prop is provided, swap the icon and loader in the exact
-    // same CSS grid cell so the label stays readable with zero width shift.
+    // When an `icon` prop is provided, render the loader in an absolute overlay
+    // centered over the icon slot so toggling `isLoading` preserves exact width & height (0px shift).
     const renderIconOrLoaderSlot = () => (
       <View
-        display="inline-grid"
+        position="relative"
+        display="inline-flex"
         alignItems="center"
         justifyContent="center"
         color={resolvedTextColor}
-        style={{ placeItems: 'center' }}
         {...views?.icon}
       >
         <View
@@ -109,9 +116,8 @@ const ButtonContent: React.FC<{
           alignItems="center"
           justifyContent="center"
           opacity={isLoading ? 0 : 1}
-          scale={isLoading ? 0.78 : 1}
+          scale={isLoading ? 0.82 : 1}
           transition={transition('fast')}
-          style={{ gridArea: '1 / 1' }}
           aria-hidden={isLoading ? true : undefined}
         >
           {icon}
@@ -123,10 +129,15 @@ const ButtonContent: React.FC<{
           unmountOnExit
         >
           <View
+            position="absolute"
+            top={0}
+            right={0}
+            bottom={0}
+            left={0}
             display="inline-flex"
             alignItems="center"
             justifyContent="center"
-            style={{ gridArea: '1 / 1' }}
+            pointerEvents="none"
           >
             {renderLoaderNode()}
           </View>
@@ -151,7 +162,6 @@ const ButtonContent: React.FC<{
         opacity={overlayActive ? 0 : 1}
         scale={overlayActive ? 0.96 : 1}
         transition={transition('fast')}
-        style={useOverlayLoader ? { gridArea: '1 / 1' } : undefined}
         {...views?.content}
       >
         {leftIcon && (
@@ -178,14 +188,14 @@ const ButtonContent: React.FC<{
       return row;
     }
 
-    // Without a swappable icon, stack the loader in the same CSS grid cell
-    // over the hidden label so toggling `isLoading` causes zero width jump.
+    // Without a swappable icon, center the loader in an absolute overlay over
+    // the faded label so toggling `isLoading` preserves exact width & height (CLS = 0).
     return (
       <View
-        display="inline-grid"
+        position="relative"
+        display="inline-flex"
         alignItems="center"
         justifyContent="center"
-        style={{ placeItems: 'center' }}
       >
         {row}
         <Presence
@@ -195,10 +205,15 @@ const ButtonContent: React.FC<{
           unmountOnExit
         >
           <View
+            position="absolute"
+            top={0}
+            right={0}
+            bottom={0}
+            left={0}
             display="inline-flex"
             alignItems="center"
             justifyContent="center"
-            style={{ gridArea: '1 / 1' }}
+            pointerEvents="none"
           >
             {renderLoaderNode()}
           </View>
