@@ -11,10 +11,7 @@ import { HelperText } from '../HelperText/HelperText';
 
 import { ContainerProps } from './FieldContainer/FieldContainer.props';
 import { Text, Vertical } from 'app-studio';
-import {
-  OVERLAY_MOTION,
-  useComponentMotion,
-} from 'src/design-system/motion';
+import { OVERLAY_MOTION, useComponentMotion } from 'src/design-system/motion';
 
 export const FieldContainer = React.forwardRef<HTMLDivElement, ContainerProps>(
   ({ children, helperText, error = false, errorId, views, ...props }, ref) => {

@@ -78,11 +78,7 @@ const SelectorView: React.FC<SelectorViewProps> = ({
               zIndex={isSelected ? 1 : 0}
               {...views.item}
             >
-              <Text
-                fontSize="12px"
-                fontWeight="500"
-                color={textToken}
-              >
+              <Text fontSize="12px" fontWeight="500" color={textToken}>
                 {option.label}
               </Text>
             </View>

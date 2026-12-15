@@ -1,7 +1,13 @@
 import { ChatWidget } from 'src/components/ChatWidget/ChatWidget';
 import React, { useRef, useState } from 'react';
 import { vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from '@testing-library/react';
 
 import { ChatInput } from 'src/components';
 import type { ChatInputHandle } from 'src/components';

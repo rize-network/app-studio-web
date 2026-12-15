@@ -1,10 +1,7 @@
 import React, { useMemo } from 'react';
 import { View, Text, useTheme } from 'app-studio';
 import { ProgressBarProps } from './ProgressBar.props';
-import {
-  MOTION_EASE_OUT,
-  useComponentMotion,
-} from 'src/design-system/motion';
+import { MOTION_EASE_OUT, useComponentMotion } from 'src/design-system/motion';
 
 const isRawCssColor = (value?: string) =>
   typeof value === 'string' &&

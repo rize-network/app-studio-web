@@ -58,7 +58,8 @@ export const DESIGN_SYSTEM_MOTION_TOKENS: MotionTokens = {
 
 // app-studio's interactive class also sets a broad transition shorthand.
 // Constrain the longhand on the element regardless of CSS insertion order.
-export const INTERACTIVE_PROPERTIES = 'opacity, translate, scale, rotate, transform, clip-path';
+export const INTERACTIVE_PROPERTIES =
+  'opacity, translate, scale, rotate, transform, clip-path';
 
 export const MOTION_EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 export const MOTION_EASE_IN_OUT = 'cubic-bezier(0.4, 0, 0.2, 1)';
@@ -123,9 +124,10 @@ export const OVERLAY_MOTION = {
 export type OverlaySide = 'top' | 'bottom' | 'left' | 'right';
 export type OverlayAlign = 'start' | 'center' | 'end';
 
-export function getDrawerMotion(
-  placement: OverlaySide = 'right'
-): { enter: EnterConfig; exit: EnterConfig } {
+export function getDrawerMotion(placement: OverlaySide = 'right'): {
+  enter: EnterConfig;
+  exit: EnterConfig;
+} {
   const from =
     placement === 'left'
       ? { x: '-100%', opacity: 0.96 }
@@ -169,7 +171,11 @@ export function getPopoverMotion(
       ? { opacity: 0, x: Math.max(2, Math.round(distance * 0.5)), scale: 0.98 }
       : side === 'right'
       ? { opacity: 0, x: -Math.max(2, Math.round(distance * 0.5)), scale: 0.98 }
-      : { opacity: 0, y: -Math.max(2, Math.round(distance * 0.5)), scale: 0.98 };
+      : {
+          opacity: 0,
+          y: -Math.max(2, Math.round(distance * 0.5)),
+          scale: 0.98,
+        };
 
   return {
     enter: {
@@ -291,11 +297,15 @@ export function useComponentMotion(disableMotion?: boolean) {
     paused,
     active: !reduced && !paused,
     transition: (preset: TransitionProp = 'fast'): TransitionProp =>
-      reduced ? false : typeof preset === 'string' ? {
-        duration: preset === 'spring' ? 'base' : preset,
-        ease: preset === 'spring' ? 'spring' : 'out',
-        properties: INTERACTIVE_PROPERTIES.split(', '),
-      } : preset,
+      reduced
+        ? false
+        : typeof preset === 'string'
+        ? {
+            duration: preset === 'spring' ? 'base' : preset,
+            ease: preset === 'spring' ? 'spring' : 'out',
+            properties: INTERACTIVE_PROPERTIES.split(', '),
+          }
+        : preset,
     enter: (preset: EnterProp): EnterProp =>
       reduced ? INSTANT_MOTION_CONFIG : preset,
   };
@@ -311,9 +321,7 @@ export const MotionScope: React.FC<{
 }> = ({ disableMotion, children }) => {
   const Provider = readAppStudioExport('MotionProvider');
   if (disableMotion && Provider) {
-    return (
-      <Provider motion={{ reducedMotion: 'always' }}>{children}</Provider>
-    );
+    return <Provider motion={{ reducedMotion: 'always' }}>{children}</Provider>;
   }
   return <>{children}</>;
 };

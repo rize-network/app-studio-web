@@ -16,7 +16,10 @@ export function registerToast(id: string) {
     else mounted.delete(id);
     queueMicrotask(() => {
       const state = useToastStore.getState();
-      if (!mounted.has(id) && state.toasts.some(t => t.id === id && !t.isVisible)) {
+      if (
+        !mounted.has(id) &&
+        state.toasts.some((t) => t.id === id && !t.isVisible)
+      ) {
         state.finalizeRemove(id);
       }
     });

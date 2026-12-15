@@ -123,7 +123,8 @@ const ModalDialogSurface = React.forwardRef<
     useEffect(() => {
       const node = dialog.current;
       if (!isOpen || !node) return;
-      triggerRef.current = node.ownerDocument.activeElement as HTMLElement | null;
+      triggerRef.current = node.ownerDocument
+        .activeElement as HTMLElement | null;
       (getFocusableElements(node)[0] ?? node).focus();
       return () => {
         if (triggerRef.current?.isConnected) {

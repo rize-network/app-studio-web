@@ -134,7 +134,9 @@ export const CardView: React.FC<
   ];
   const sizePadding = CardSizes[size]?.padding || '16px';
   const clickable = Boolean(
-    isClickable || props.onClick !== undefined || (props as any).onPress !== undefined
+    isClickable ||
+      props.onClick !== undefined ||
+      (props as any).onPress !== undefined
   );
   const resolvedInteractive =
     interactive !== undefined
@@ -190,7 +192,13 @@ export const CardView: React.FC<
       ? { interactive: resolvedInteractive }
       : {}),
     ...props,
-    style: { ...(resolvedInteractive ? { transitionProperty: INTERACTIVE_PROPERTIES } : {}), ...contextValue.styles.container?.style, ...style },
+    style: {
+      ...(resolvedInteractive
+        ? { transitionProperty: INTERACTIVE_PROPERTIES }
+        : {}),
+      ...contextValue.styles.container?.style,
+      ...style,
+    },
   };
   return (
     <CardContext.Provider value={contextValue}>

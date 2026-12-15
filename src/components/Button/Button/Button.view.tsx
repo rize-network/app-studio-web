@@ -24,10 +24,7 @@ import {
   deepMerge,
   mergeDesignSystemViews,
 } from 'src/design-system/theme';
-import {
-  MotionScope,
-  useComponentMotion,
-} from 'src/design-system/motion';
+import { MotionScope, useComponentMotion } from 'src/design-system/motion';
 import { Variant } from './Button.type';
 
 const LOADER_ENTER = {
@@ -388,12 +385,13 @@ const StandardButton: React.FC<
   ...props
 }) => {
   const { reduced, transition } = useComponentMotion(disableMotion);
-  const resolvedInteractive =
-    reduced ? undefined : interactive !== undefined
-      ? interactive
-      : !isDisabled && !isLoading && !reduced
-      ? 'press'
-      : undefined;
+  const resolvedInteractive = reduced
+    ? undefined
+    : interactive !== undefined
+    ? interactive
+    : !isDisabled && !isLoading && !reduced
+    ? 'press'
+    : undefined;
   const resolvedTransition = transition('fast');
   // --- Common Helpers ---
   const numericBorderRadius = getNumericBorderRadius(shape);

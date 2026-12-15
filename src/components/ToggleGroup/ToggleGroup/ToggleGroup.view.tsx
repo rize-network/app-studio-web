@@ -101,8 +101,11 @@ export const ToggleGroupView = ({
                       container: {
                         backgroundColor: 'transparent',
                         borderColor: 'transparent',
-                        ...((views?.toggle as { container?: Record<string, any> } | undefined)
-                          ?.container ?? {}),
+                        ...((
+                          views?.toggle as
+                            | { container?: Record<string, any> }
+                            | undefined
+                        )?.container ?? {}),
                       },
                     }
                   : views?.toggle

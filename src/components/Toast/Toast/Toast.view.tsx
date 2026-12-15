@@ -131,11 +131,15 @@ export const ToastView: React.FC<ToastProps> = ({
               display="inline-flex"
               alignItems="center"
               justifyContent="center"
-              enter={reduced ? undefined : {
-                from: { opacity: 0, scale: 0.9 },
-                duration: 'fast',
-                ease: 'out',
-              }}
+              enter={
+                reduced
+                  ? undefined
+                  : {
+                      from: { opacity: 0, scale: 0.9 },
+                      duration: 'fast',
+                      ease: 'out',
+                    }
+              }
               {...views?.icon}
             >
               {getIcon()}
@@ -253,7 +257,9 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
         position="fixed"
         zIndex={9999}
         display="flex"
-        flexDirection={position.includes('bottom') ? 'column-reverse' : 'column'}
+        flexDirection={
+          position.includes('bottom') ? 'column-reverse' : 'column'
+        }
         gap={`${gap}px`}
         width="fit-content"
         maxWidth="100%"
