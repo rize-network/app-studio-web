@@ -57,6 +57,11 @@ export const DESIGN_SYSTEM_MOTION_TOKENS: MotionTokens = {
   reducedMotion: 'user',
 };
 
+// app-studio's interactive class also sets a broad transition shorthand.
+// Constrain the longhand on the element regardless of CSS insertion order.
+export const INTERACTIVE_PROPERTIES =
+  'opacity, translate, scale, rotate, transform, clip-path';
+
 export const MOTION_EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 export const MOTION_EASE_IN_OUT = 'cubic-bezier(0.4, 0, 0.2, 1)';
 export const MOTION_EASE_SPRING = RESOLVED_SPRING_LINEAR_CSS;

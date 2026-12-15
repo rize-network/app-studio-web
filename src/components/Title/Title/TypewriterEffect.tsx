@@ -70,7 +70,14 @@ export const TypewriterEffect: React.FC<TypewriterEffectProps> = ({
         lineBreakChar="|"
         loop={loop}
         active={active}
-        style={{ ...textStyle, ...style }}
+        style={{
+          display: 'inline-block',
+          verticalAlign: 'baseline',
+          // The ghost omits the 2px cursor and its 2px left margin.
+          paddingInlineEnd: showCursor && reserveSpace ? 4 : undefined,
+          ...textStyle,
+          ...style,
+        }}
         {...props}
       />
     </MotionScope>

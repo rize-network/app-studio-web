@@ -7,10 +7,10 @@ import {
   Presence,
   SharedLayout,
 } from 'app-studio';
-import { InfoIcon, PlayIcon, DustBinIcon, CloseIcon } from '../../Icon/Icon';
+import { InfoIcon, CheckIcon, CloseIcon } from '../../Icon/Icon';
 import { ToastProps, ToastContainerProps } from './Toast.props';
 import { Themes, ToastPositions } from './Toast.style';
-import { useToastStore } from './Toast.store';
+import { registerToast, useToastStore } from './Toast.store';
 import { ToastPosition } from './Toast.type';
 import {
   getToastMotion,
@@ -40,6 +40,10 @@ export const ToastView: React.FC<ToastProps> = ({
   themeMode: elementMode,
 }) => {
   const { reduced, transition } = useComponentMotion(disableMotion);
+  React.useEffect(() => {
+    if (id && onExited) return registerToast(id);
+    return undefined;
+  }, [id, Boolean(onExited)]);
   const toastMotion = useMemo(() => getToastMotion(position), [position]);
 
   // Initializes the `Theme` variable, prioritizing a custom `theme` if provided, otherwise defaulting to the `Themes` object for styling.
@@ -56,13 +60,13 @@ export const ToastView: React.FC<ToastProps> = ({
       case 'info':
         return <InfoIcon widthHeight={20} color={iconColor} />;
       case 'success':
-        return <PlayIcon widthHeight={20} color={iconColor} />;
+        return <CheckIcon widthHeight={20} color={iconColor} />;
       case 'warning':
         return (
           <InfoIcon widthHeight={20} color={iconColor} orientation="down" />
         );
       case 'error':
-        return <DustBinIcon widthHeight={20} color={iconColor} />;
+        return <InfoIcon widthHeight={20} color={iconColor} />;
       default:
         return <InfoIcon widthHeight={20} color={Themes.info.icon.color} />;
     }
@@ -90,16 +94,6 @@ export const ToastView: React.FC<ToastProps> = ({
   const ariaLive =
     variant === 'error' || variant === 'warning' ? 'assertive' : 'polite';
 
-  const iconEnter = useMemo(() => {
-    if (reduced) return undefined;
-    return {
-      from: { opacity: 0, scale: 0.85 },
-      duration: 'fast' as const,
-      ease: 'out' as const,
-      delay: 40,
-    };
-  }, [reduced]);
-
   return (
     <MotionScope disableMotion={disableMotion}>
       <Presence
@@ -117,6 +111,7 @@ export const ToastView: React.FC<ToastProps> = ({
           data-state={isVisible ? 'open' : 'closed'}
           data-position={position}
           gap={12}
+          boxSizing="border-box"
           width="100%"
           maxWidth="380px"
           borderWidth="1px"
@@ -136,7 +131,15 @@ export const ToastView: React.FC<ToastProps> = ({
               display="inline-flex"
               alignItems="center"
               justifyContent="center"
-              enter={iconEnter}
+              enter={
+                reduced
+                  ? undefined
+                  : {
+                      from: { opacity: 0, scale: 0.9 },
+                      duration: 'fast',
+                      ease: 'out',
+                    }
+              }
               {...views?.icon}
             >
               {getIcon()}

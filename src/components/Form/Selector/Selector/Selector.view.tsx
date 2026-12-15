@@ -89,7 +89,6 @@ const SelectorView: React.FC<SelectorViewProps> = ({
           const textToken = isSelected ? accent : 'color-gray-500';
           const isFirst = index === 0;
           const isLast = index === arr.length - 1;
-          const showRightBorder = isLast || isSelected;
 
           return (
             <View
@@ -117,7 +116,7 @@ const SelectorView: React.FC<SelectorViewProps> = ({
               paddingVertical={6}
               paddingHorizontal={12}
               fontSize="12px"
-              fontWeight={isSelected ? 'bold' : 'normal'}
+              fontWeight="500"
               cursor={
                 isDisabled ? 'not-allowed' : isReadOnly ? 'default' : 'pointer'
               }
@@ -125,15 +124,13 @@ const SelectorView: React.FC<SelectorViewProps> = ({
               color={textToken}
               borderStyle="solid"
               borderColor={borderToken}
-              borderTopWidth={1}
-              borderBottomWidth={1}
-              borderLeftWidth={1}
-              borderRightWidth={showRightBorder ? 1 : 0}
+              // Share one edge without changing the box on selection.
+              borderWidth={1}
+              marginLeft={isFirst ? 0 : -1}
               borderRadius={
                 isFirst ? '6px 0 0 6px' : isLast ? '0 6px 6px 0' : '0'
               }
               zIndex={isSelected ? 1 : 0}
-              transition="color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease"
               {...views.item}
             >
               {option.label}
@@ -156,7 +153,7 @@ const SelectorView: React.FC<SelectorViewProps> = ({
           marginTop={0}
           fontWeight={error ? '500' : '400'}
           color={error ? 'theme-error' : 'color-gray-500'}
-          transition="color 0.2s ease, opacity 0.2s ease"
+          transition={{ duration: 'fast', properties: ['opacity'] }}
           {...views.helperText}
         >
           {helperText}

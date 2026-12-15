@@ -12,7 +12,7 @@ export const DefaultIconPickerStyles = {
     alignItems: 'center',
     justifyContent: 'space-between',
     cursor: 'pointer',
-    transition: 'all 0.2s ease-in-out',
+    transition: { duration: 'fast', properties: ['transform', 'opacity'] },
   } as ViewProps,
   dropdown: {
     position: 'absolute',
@@ -60,7 +60,7 @@ export const DefaultIconPickerStyles = {
     justifyContent: 'center',
     cursor: 'pointer',
     borderRadius: 8,
-    transition: 'all 0.2s ease-in-out',
+    transition: { duration: 'fast', properties: ['transform', 'opacity'] },
   } as ViewProps,
 };
 // A collection of predefined style objects, each representing a distinct size variant for the IconPicker component, such as extra small (xs) to extra large (xl).

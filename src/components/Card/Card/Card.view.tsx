@@ -1,3 +1,4 @@
+import { INTERACTIVE_PROPERTIES } from 'src/design-system/motion';
 import React, { useMemo } from 'react';
 import { View, useTheme } from 'app-studio';
 import { Vertical } from 'app-studio';
@@ -191,7 +192,13 @@ export const CardView: React.FC<
       ? { interactive: resolvedInteractive }
       : {}),
     ...props,
-    style: { ...contextValue.styles.container?.style, ...style },
+    style: {
+      ...(resolvedInteractive
+        ? { transitionProperty: INTERACTIVE_PROPERTIES }
+        : {}),
+      ...contextValue.styles.container?.style,
+      ...style,
+    },
   };
   return (
     <CardContext.Provider value={contextValue}>

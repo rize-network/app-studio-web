@@ -3,7 +3,7 @@ import { Dimensions } from 'react-native';
 import { View, Text, Vertical, Horizontal, Presence } from 'app-studio';
 import { ToastProps, ToastContainerProps } from './Toast.props';
 import { Themes, ToastPositions } from './Toast.style';
-import { useToastStore } from './Toast.store';
+import { registerToast, useToastStore } from './Toast.store';
 import { ToastPosition } from './Toast.type';
 import { getToastMotion, MotionScope } from 'src/design-system/motion';
 
@@ -27,6 +27,10 @@ export const ToastView: React.FC<ToastProps> = ({
   disableMotion,
   themeMode: elementMode,
 }) => {
+  React.useEffect(() => {
+    if (id && onExited) return registerToast(id);
+    return undefined;
+  }, [id, Boolean(onExited)]);
   const toastMotion = useMemo(() => getToastMotion(position), [position]);
   const Theme = theme ?? Themes;
   if (render) {

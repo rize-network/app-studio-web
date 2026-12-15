@@ -135,7 +135,8 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
         >
           <View
             role="dialog"
-            aria-modal="true"
+            aria-modal={isSheetOpen || undefined}
+            aria-hidden={!isSheetOpen || undefined}
             data-state={isSheetOpen ? 'open' : 'closed'}
             position="fixed"
             top={0}

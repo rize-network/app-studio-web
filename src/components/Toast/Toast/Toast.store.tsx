@@ -5,8 +5,26 @@ import { ToastOptions, ToastVariant } from './Toast.type';
 const generateId = () => Math.random().toString(36).substring(2, 9);
 // Stores a map of toast IDs to their corresponding timeout IDs, used for clearing timers if a toast is dismissed manually.
 let timeouts = new Map<string, NodeJS.Timeout>();
-// Stores a map of toast IDs to their corresponding exit cleanup timeout IDs.
-let exitTimeouts = new Map<string, NodeJS.Timeout>();
+// A rendered toast owns its exit until Presence finishes. Unrendered
+// notifications (including those outside the stack limit) need no delay.
+const mounted = new Map<string, number>();
+export function registerToast(id: string) {
+  mounted.set(id, (mounted.get(id) ?? 0) + 1);
+  return () => {
+    const count = (mounted.get(id) ?? 1) - 1;
+    if (count) mounted.set(id, count);
+    else mounted.delete(id);
+    queueMicrotask(() => {
+      const state = useToastStore.getState();
+      if (
+        !mounted.has(id) &&
+        state.toasts.some((t) => t.id === id && !t.isVisible)
+      ) {
+        state.finalizeRemove(id);
+      }
+    });
+  };
+}
 // Initializes the Zustand store for managing toast notifications, providing state and actions to interact with the toasts.
 export const useToastStore = create<ToastState>((set) => ({
   // Represents the array of active toast notifications currently in the store's state.
@@ -44,10 +62,6 @@ export const useToastStore = create<ToastState>((set) => ({
     return id;
   },
   finalizeRemove: (id) => {
-    if (exitTimeouts.has(id)) {
-      clearTimeout(exitTimeouts.get(id)!);
-      exitTimeouts.delete(id);
-    }
     set((state) => ({
       toasts: state.toasts.filter((toast) => toast.id !== id),
     }));
@@ -67,34 +81,11 @@ export const useToastStore = create<ToastState>((set) => ({
       // Removes the toast's timeout ID from the `timeouts` map.
       timeouts.delete(id);
     }
-    if (exitTimeouts.has(id)) {
-      clearTimeout(exitTimeouts.get(id)!);
-    }
-    // Fallback cleanup when ToastContainer is not mounted; Presence calls finalizeRemove sooner on exit / reducedMotion.
-    const exitTimer = setTimeout(() => {
-      exitTimeouts.delete(id);
-      set((state) => ({
-        toasts: state.toasts.filter((toast) => toast.id !== id),
-      }));
-    }, 320);
-    exitTimeouts.set(id, exitTimer);
+    if (!mounted.has(id)) useToastStore.getState().finalizeRemove(id);
   },
-  // Action function to remove all current toast notifications from the display and state.
   removeAll: () => {
-    // Iterates through all stored timeout IDs and clears each associated timer.
-    timeouts.forEach(clearTimeout);
-    // Clears the map that stores all toast timeout IDs.
-    timeouts.clear();
-    exitTimeouts.forEach(clearTimeout);
-    exitTimeouts.clear();
-    // Updates the state by marking all toasts as invisible to trigger their exit animations.
-    set((state) => ({
-      toasts: state.toasts.map((toast) => ({ ...toast, isVisible: false })),
-    }));
-    // Fallback cleanup after exit transitions finish.
-    setTimeout(() => {
-      set({ toasts: [] });
-    }, 320);
+    const { toasts, remove } = useToastStore.getState();
+    toasts.forEach(({ id }) => remove(id));
   },
 }));
 // Public function to display a toast notification with a specified variant, title, description, and optional settings.

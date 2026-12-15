@@ -1,3 +1,4 @@
+import { INTERACTIVE_PROPERTIES } from 'src/design-system/motion';
 import React, { useCallback, useMemo } from 'react';
 import { ViewProps, Center, useTheme } from 'app-studio';
 import { ToggleViewProps } from './Toggle.props';
@@ -74,12 +75,13 @@ const ToggleView: React.FC<Props> = React.memo(
         cursor={isDisabled ? 'not-allowed' : 'pointer'}
         borderRadius={ToggleShapes[shape]}
         interactive={isDisabled || reduced ? undefined : 'press'}
-        transition={transition('fast')}
         onClick={handleToggle}
         onMouseEnter={handleHover}
         onMouseLeave={() => setIsHovered(false)}
         /* Apply base variant styles */
         {...base}
+        transition={transition('fast')}
+        style={{ transitionProperty: INTERACTIVE_PROPERTIES }}
         /* Override with active state if toggled */
         {...(isActive && {
           ...(variant === 'link'
