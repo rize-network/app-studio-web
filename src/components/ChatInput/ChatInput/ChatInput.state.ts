@@ -28,6 +28,9 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
     onUploadSuccess,
     onUploadError,
     onFileUpload,
+    onSubmitError,
+    allowDrop,
+    hideAttachments = false,
   } = props;
 
   // Determine if the component is controlled
@@ -39,6 +42,18 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
     props.defaultValue ?? ''
   );
   const value = isControlled ? controlledValue : uncontrolledValue;
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
+  const isMountedRef = useRef(true);
+  const latestValueRef = useRef(value);
+  latestValueRef.current = value;
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
   // State for file uploads
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
@@ -112,6 +127,10 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
     handleChange(newValue);
   };
 
+  const effectiveLoading = loading || isSubmitting;
+  const isDropEnabled =
+    (allowDrop ?? !hideAttachments) && !(disabled && !isAgentRunning);
+
   // Handle form submission
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,7 +143,8 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
       props.submitDisabled ||
       (props.maxLength != null && value.length > props.maxLength) ||
       (!(value as string).trim() && uploadedFiles.length === 0) ||
-      loading ||
+      effectiveLoading ||
+      isSubmittingRef.current ||
       (disabled && !isAgentRunning)
     ) {
       return;
@@ -135,12 +155,14 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
       return;
     }
 
+    const submittedValue = value;
+    const submittedFiles = uploadedFiles;
     let message = value;
 
     // Add file information to the message if files are uploaded
-    if (uploadedFiles.length > 0) {
-      const fileInfo = uploadedFiles
-        .map((file) => `[Uploaded File: ${URL.createObjectURL(file)}}]`)
+    if (submittedFiles.length > 0) {
+      const fileInfo = submittedFiles
+        .map((file) => `[Uploaded File: ${URL.createObjectURL(file)}]`)
         .join('\n');
       message = message ? `${message}\n\n${fileInfo}` : fileInfo;
     }
@@ -154,21 +176,60 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
       thinkingEnabled = true;
     }
 
-    // Call the onSubmit callback
-    onSubmit?.(message as string, {
+    const clearSubmittedDraft = () => {
+      if (!isMountedRef.current) return;
+      if (
+        !isControlled &&
+        props.formMode !== 'embedded' &&
+        latestValueRef.current === submittedValue
+      ) {
+        setUncontrolledValue('');
+      }
+      if (submittedFiles.length > 0) {
+        const submittedSet = new Set(submittedFiles);
+        setUploadedFiles((prev) =>
+          prev.filter((file) => !submittedSet.has(file))
+        );
+        setPendingFiles((prev) =>
+          prev.filter((file) => !submittedSet.has(file))
+        );
+      }
+    };
+
+    // Call the onSubmit callback; if it throws synchronously or returns a rejected
+    // Promise, preserve the draft and attached files for retry.
+    const submitResult = onSubmit?.(message as string, {
       model_name: baseModelName,
       enable_thinking: thinkingEnabled,
+      ...(submittedFiles.length > 0 ? { files: [...submittedFiles] } : {}),
     });
 
-    // Clear the input if uncontrolled
-    if (!isControlled && props.formMode !== 'embedded') {
-      setUncontrolledValue('');
+    if (
+      submitResult &&
+      typeof (submitResult as PromiseLike<unknown>).then === 'function'
+    ) {
+      isSubmittingRef.current = true;
+      setIsSubmitting(true);
+      Promise.resolve(submitResult).then(
+        () => {
+          isSubmittingRef.current = false;
+          if (isMountedRef.current) {
+            setIsSubmitting(false);
+          }
+          clearSubmittedDraft();
+        },
+        (error) => {
+          isSubmittingRef.current = false;
+          if (isMountedRef.current) {
+            setIsSubmitting(false);
+          }
+          onSubmitError?.(error);
+        }
+      );
+      return;
     }
 
-    // Clear uploaded files
-    setUploadedFiles([]);
-    // Also clear pending files that were staged for sending
-    setPendingFiles([]);
+    clearSubmittedDraft();
   };
 
   // Handle removing an uploaded file
@@ -182,12 +243,17 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
 
   // Handle drag events
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    if (!isDropEnabled) return;
     e.preventDefault();
     e.stopPropagation();
     setIsDraggingOver(true);
   };
 
   const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    if (!isDropEnabled) {
+      if (isDraggingOver) setIsDraggingOver(false);
+      return;
+    }
     e.preventDefault();
     e.stopPropagation();
     setIsDraggingOver(false);
@@ -297,6 +363,7 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
 
   return {
     onSubmit,
+    loading: effectiveLoading,
     getPendingFiles,
     clearPendingFiles,
     value,
@@ -308,7 +375,8 @@ export const useChatInputState = (props: UseChatInputStateProps) => {
     hiddenInputRef,
     isUploading,
     uploadProgress,
-    isDraggingOver,
+    isDraggingOver: isDropEnabled && isDraggingOver,
+    isDropEnabled,
     uploadedFiles,
     pendingFiles,
     removeUploadedFile,

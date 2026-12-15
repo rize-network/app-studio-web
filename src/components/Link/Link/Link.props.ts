@@ -1,6 +1,7 @@
 import React from 'react';
 import { Size, Styles, TextDecorationStyle } from './Link.type';
 import { ViewProps } from 'app-studio';
+import type { LinkAdapter } from './Link.adapter';
 // Defines the props for the Link component, excluding 'size' which comes from the extended 'ViewProps'.
 export interface LinkProps extends Omit<ViewProps, 'size'> {
   // Represents the content within the Link component which can be any valid React node.
@@ -21,6 +22,10 @@ export interface LinkProps extends Omit<ViewProps, 'size'> {
   href?: string;
   // Click handler attached to the anchor element itself.
   onClick?: (event: React.MouseEvent) => void;
+  // Optional navigation callback invoked on plain internal link activation.
+  onNavigate?: (to: string, event?: any) => void;
+  // Optional per-instance router/navigation adapter overriding LinkAdapterProvider / registerLinkAdapter.
+  adapter?: LinkAdapter;
   // Optional styles object to customize the appearance using predefined style types.
   views?: Styles;
 }

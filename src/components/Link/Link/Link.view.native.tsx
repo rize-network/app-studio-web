@@ -10,6 +10,7 @@ import React from 'react';
 import { Linking } from 'react-native';
 import { Horizontal } from 'app-studio';
 import { ExternalLinkIcon } from '../../Icon/Icon';
+import { useLinkAdapter } from './Link.adapter';
 import { LinkViewProps } from './Link.props';
 import { IconSizes, LinkActiveStyles } from './Link.style';
 
@@ -25,6 +26,8 @@ const LinkView = React.forwardRef<any, LinkViewProps>(
       isActive = false,
       views = { icon: {}, text: {} },
       onPress,
+      onNavigate,
+      adapter: propAdapter,
       accessibilityState,
       isHovered,
       setIsHovered,
@@ -32,6 +35,8 @@ const LinkView = React.forwardRef<any, LinkViewProps>(
     },
     ref
   ) => {
+    const contextAdapter = useLinkAdapter();
+    const adapter = propAdapter ?? contextAdapter;
     const textDecoration =
       underline === 'underline' || underline === 'hover' ? 'underline' : 'none';
 
@@ -44,6 +49,12 @@ const LinkView = React.forwardRef<any, LinkViewProps>(
         return;
       }
       onPress?.(e);
+      if (e?.defaultPrevented) return;
+      if (onNavigate) {
+        onNavigate(to, e);
+      } else {
+        adapter?.navigate?.(to, e);
+      }
     };
 
     return (

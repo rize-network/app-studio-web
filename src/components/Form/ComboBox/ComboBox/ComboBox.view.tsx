@@ -1,13 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  Presence,
-  View,
-  Horizontal,
-  Vertical,
-  useElementPosition,
-  useReducedMotion,
-} from 'app-studio';
+import { Presence, View, Horizontal, Vertical } from 'app-studio';
 
 import { ComboBoxItem, ComboBoxViewProps } from './ComboBox.props';
 import { Text } from 'app-studio';
@@ -101,7 +94,6 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
   const dropdownId = `${comboId}-dropdown`;
   const labelId = `${comboId}-label`;
   const triggerRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -142,11 +134,11 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
     frame = requestAnimationFrame(track);
     return () => cancelAnimationFrame(frame);
   }, [isDropdownVisible]);
-  const getPopoverSide = () => {
+  const getPopoverSide = (): 'top' | 'bottom' => {
     const style = getDropdownStyle();
     if ('bottom' in style) return 'top';
     if ('top' in style) return 'bottom';
-    return relation?.space?.vertical === 'top' ? 'top' : 'bottom';
+    return 'bottom';
   };
   const getDropdownStyle = () => {
     if (!triggerRef.current) return {};
@@ -187,6 +179,7 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
       };
     }
   };
+  const dropdownSide = getPopoverSide();
 
   // Sets up an effect to handle clicking outside the dropdown to close it.
   useEffect(() => {
@@ -484,8 +477,8 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
           createPortal(
             <Presence
               show={isDropdownVisible}
-              enter={popoverMotions[getPopoverSide()].enter}
-              exit={popoverMotions[getPopoverSide()].exit}
+              enter={popoverMotions[dropdownSide].enter}
+              exit={popoverMotions[dropdownSide].exit}
               unmountOnExit
             >
               <View
@@ -498,7 +491,6 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
                 data-state={isDropdownVisible ? 'open' : 'closed'}
                 data-side={dropdownSide}
                 {...dropdownStyles}
-                enter={reducedMotion ? undefined : 'fadeUp'}
                 style={getDropdownStyle()}
                 {...views?.dropdown}
               >

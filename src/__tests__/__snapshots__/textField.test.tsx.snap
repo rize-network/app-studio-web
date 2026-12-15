@@ -21,7 +21,31 @@ exports[`TextField to match snapshot 1`] = `
     <div
       className="wh-12px ht-12px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
       ref={null}
-    />
+    >
+      <svg
+        aria-hidden="true"
+        className="lucide lucide-user"
+        fill="none"
+        height={12}
+        ref={null}
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1}
+        viewBox="0 0 24 24"
+        width={12}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"
+        />
+        <circle
+          cx="12"
+          cy="7"
+          r="4"
+        />
+      </svg>
+    </div>
     <div
       className="dy-flex fdn-column gp-4px fx-1 wh-100 mwhh-100 bsgg-border-box"
       ref={null}

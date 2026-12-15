@@ -14,7 +14,10 @@ export interface ChatWidgetProps extends Omit<ViewProps, 'size' | 'onSubmit'> {
   // Callback function triggered when the value of the chat input field changes.
   onInputChange?: (value: string) => void;
   // Callback function triggered when a message is submitted via the chat input.
-  onSubmit?: (message: string) => void;
+  // When returning a Promise, uncontrolled input text is preserved while pending and on rejection.
+  onSubmit?: (message: string) => void | Promise<unknown>;
+  // Optional callback invoked when an async `onSubmit` promise rejects.
+  onSubmitError?: (error: unknown) => void;
   // Optional placeholder text to display in the chat input field when it's empty.
   inputPlaceholder?: string;
   // A boolean flag to disable the chat input field, preventing user interaction.

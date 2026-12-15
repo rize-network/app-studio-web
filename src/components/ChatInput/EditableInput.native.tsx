@@ -85,6 +85,18 @@ interface EditableInputProps {
  * contract. Mentions and suggestions are rendered as a simple inline list of
  * `View`/`Text` choices that invoke the same selection callbacks.
  */
+export function readEditableText(element: unknown): string {
+  if (
+    element &&
+    typeof element === 'object' &&
+    'textContent' in element &&
+    typeof (element as { textContent?: unknown }).textContent === 'string'
+  ) {
+    return (element as { textContent: string }).textContent;
+  }
+  return '';
+}
+
 export const EditableInput = forwardRef<any, EditableInputProps>(
   (
     {

@@ -2,7 +2,17 @@ import React from 'react';
 import { Horizontal, Text, Vertical } from 'app-studio';
 import { Button } from '../../Button/Button';
 import { EmojiPicker } from '../../EmojiPicker/EmojiPicker';
-import { Icon, type IconName } from '../../Icon/Icon';
+import {
+  FileCodeIcon,
+  ImagePlusIcon,
+  OpenEyeIcon,
+  RedoIcon,
+  SaveIcon,
+  SmileIcon,
+  SparklesIcon,
+  UndoIcon,
+  type IconProps,
+} from '../../Icon/Icon';
 import { TextField } from '../../Form/TextField/TextField';
 import { TextArea } from '../../Form/TextArea/TextArea';
 import { Tooltip } from '../../Tooltip/Tooltip';
@@ -12,14 +22,16 @@ import { BlockEditorState } from './BlockEditor.state';
 import { Inline } from './BlockEditor.model';
 import { BlockEditorUpload } from './BlockEditor.upload';
 
-const toolbarIcons: Partial<Record<keyof BlockEditorLabels, IconName>> = {
-  undo: 'undo-2',
-  redo: 'redo-2',
-  media: 'image-plus',
-  source: 'file-code',
-  visual: 'eye',
-  askSection: 'sparkles',
-  save: 'save',
+const toolbarIcons: Partial<
+  Record<keyof BlockEditorLabels, React.FC<Omit<IconProps, 'name'>>>
+> = {
+  undo: UndoIcon,
+  redo: RedoIcon,
+  media: ImagePlusIcon,
+  source: FileCodeIcon,
+  visual: OpenEyeIcon,
+  askSection: SparklesIcon,
+  save: SaveIcon,
 };
 
 function ToolbarTooltipTrigger({
@@ -76,7 +88,7 @@ export function BlockEditorControls({
   ) => {
     const labelKey = key === 'source' && s.source ? 'visual' : key;
     const label = s.labels[labelKey];
-    const icon = iconsOnly ? toolbarIcons[labelKey] : undefined;
+    const ToolbarIcon = iconsOnly ? toolbarIcons[labelKey] : undefined;
     const renderButton = (onLongPress?: () => void) => (
       <Button
         key={key}
@@ -100,11 +112,11 @@ export function BlockEditorControls({
           },
         }}
         ariaLabel={label}
-        title={icon ? undefined : label}
-        isIcon={!!icon}
+        title={ToolbarIcon ? undefined : label}
+        isIcon={!!ToolbarIcon}
         icon={
-          icon && (
-            <Icon name={icon} widthHeight={18} strokeWidth={2} aria-hidden />
+          ToolbarIcon && (
+            <ToolbarIcon widthHeight={18} strokeWidth={2} aria-hidden />
           )
         }
         isDisabled={s.locked || disabled}
@@ -113,10 +125,10 @@ export function BlockEditorControls({
         {...(onLongPress && { onLongPress })}
         onClick={action}
       >
-        {icon ? null : content || label}
+        {ToolbarIcon ? null : content || label}
       </Button>
     );
-    return icon ? (
+    return ToolbarIcon ? (
       <ToolbarTooltip key={key} label={label} native={native}>
         {renderButton}
       </ToolbarTooltip>
@@ -126,9 +138,7 @@ export function BlockEditorControls({
   };
   const renderEmoji = (onLongPress?: () => void) => (
     <EmojiPicker
-      trigger={
-        <Icon name="smile" widthHeight={18} strokeWidth={2} aria-hidden />
-      }
+      trigger={<SmileIcon widthHeight={18} strokeWidth={2} aria-hidden />}
       aria-label={s.labels.emoji}
       isDisabled={s.locked}
       onPointerDown={preserve}

@@ -50,6 +50,8 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
     autoFocus = true,
     sandboxId,
     hideAttachments = false,
+    allowDrop,
+    isDropEnabled: stateIsDropEnabled,
     attachmentText = '',
     promptExamples = [],
     suggestions = [],
@@ -73,6 +75,7 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
     onUploadSuccess,
     onUploadError,
     onFileUpload,
+    onSubmitError,
     onPromptExampleSelect,
 
     // Form-control mirror props (kept off the container element)
@@ -170,8 +173,13 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
       [startUpload]
     );
 
+    const isDropEnabled =
+      stateIsDropEnabled ??
+      ((allowDrop ?? !hideAttachments) && !(disabled && !isAgentRunning));
+
     const handleDrop = useCallback(
       (e: React.DragEvent<HTMLDivElement>) => {
+        if (!isDropEnabled) return;
         e.preventDefault();
         e.stopPropagation();
         handleDragLeave(e);
@@ -181,7 +189,7 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
           handleMultipleFileUpload(files);
         }
       },
-      [handleDragLeave, handleMultipleFileUpload]
+      [isDropEnabled, handleDragLeave, handleMultipleFileUpload]
     );
 
     // Combine mention data with uploaded files (memoized to avoid recreation on every render)
@@ -204,9 +212,13 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
         boxSizing="border-box"
         {...containerStyles}
         {...props}
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
+        {...(isDropEnabled
+          ? {
+              onDragOver: handleDragOver,
+              onDragLeave: handleDragLeave,
+              onDrop: handleDrop,
+            }
+          : {})}
       >
         {/* Prompt Examples */}
         {promptExamples.length > 0 && (
@@ -248,9 +260,10 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
             onKeyDown={(event: React.KeyboardEvent) => {
               if (
                 submitOnEnter &&
-                event.target === editableRef.current &&
+                editableRef.current?.contains(event.target as Node) &&
                 !event.defaultPrevented &&
                 !event.nativeEvent.isComposing &&
+                event.keyCode !== 229 &&
                 event.key === 'Enter' &&
                 !event.shiftKey &&
                 !isAgentRunning

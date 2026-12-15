@@ -83,12 +83,23 @@ export interface ChatInputProps
    */
   clearPendingFiles?: () => void;
   /**
-   * Callback function when the form is submitted
+   * Callback function when the form is submitted.
+   * When it returns a Promise, uncontrolled draft text and attached files are preserved
+   * while pending and on rejection, and cleared only after the Promise fulfills.
    */
   onSubmit?: (
     message: string,
-    options?: { model_name?: string; enable_thinking?: boolean }
-  ) => void;
+    options?: {
+      model_name?: string;
+      enable_thinking?: boolean;
+      files?: File[];
+    }
+  ) => void | Promise<unknown>;
+
+  /**
+   * Optional error handler called when an async `onSubmit` promise rejects.
+   */
+  onSubmitError?: (error: unknown) => void;
 
   /**
    * Placeholder text for the input
@@ -212,6 +223,12 @@ export interface ChatInputProps
    * Whether to hide the attachment button
    */
   hideAttachments?: boolean;
+
+  /**
+   * Explicitly enable or disable drag-and-drop file attachment on the composer.
+   * Defaults to `!hideAttachments`.
+   */
+  allowDrop?: boolean;
 
   /**
    * Enable audio recording button
@@ -370,6 +387,11 @@ export interface ChatInputViewProps extends ChatInputProps {
    * Whether the user is dragging files over the input
    */
   isDraggingOver: boolean;
+
+  /**
+   * Whether drag-and-drop file attachment is currently active
+   */
+  isDropEnabled?: boolean;
 
   /**
    * List of uploaded files

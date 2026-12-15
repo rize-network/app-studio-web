@@ -7,7 +7,8 @@ import {
   screen,
   fireEvent,
 } from '@testing-library/react';
-import { ChatInput } from 'src/components';
+import { ChatInput, ChatWidget } from 'src/components';
+import { EditableInput } from 'src/components/ChatInput/EditableInput';
 import type { ChatInputHandle } from 'src/components';
 
 test('embedded composer preserves drafts and delegates to one form outside IME composition', () => {
@@ -383,3 +384,284 @@ test('the isWorkerRunning / onStopWorker aliases reach the agent props', () => {
 
   expect(onStopWorker).toHaveBeenCalled();
 }, 30000);
+
+describe('ChatInput / EditableInput / ChatWidget unified fixes', () => {
+  it('1. hydrates initial non-empty value, supports reopening with new value, and resets cleanly', () => {
+    const { container, rerender } = render(
+      <ChatInput
+        autoFocus={false}
+        value="Initial saved draft with 41 chars!!123"
+        onChange={() => {}}
+      />
+    );
+    const editable = container.querySelector(
+      '[contenteditable][role="textbox"]'
+    ) as HTMLDivElement;
+    const mirror = container.querySelector(
+      '[data-editable-input-mirror]'
+    ) as HTMLTextAreaElement;
+
+    expect(editable.textContent).toBe('Initial saved draft with 41 chars!!123');
+    expect(mirror.value).toBe('Initial saved draft with 41 chars!!123');
+
+    // Reopen / replace with another non-empty draft
+    rerender(
+      <ChatInput autoFocus={false} value="Reopened draft" onChange={() => {}} />
+    );
+    expect(editable.textContent).toBe('Reopened draft');
+    expect(mirror.value).toBe('Reopened draft');
+
+    // Reset back to empty
+    rerender(<ChatInput autoFocus={false} value="" onChange={() => {}} />);
+    expect(editable.textContent).toBe('');
+    expect(mirror.value).toBe('');
+  });
+
+  it('1b. hydrates EditableInput directly even without a forwarded ref or with a callback ref', () => {
+    let capturedNode: HTMLDivElement | null = null;
+    const onChange = vi.fn();
+    render(
+      <EditableInput
+        ref={(node) => {
+          capturedNode = node;
+        }}
+        value="Callback ref draft"
+        onChange={onChange}
+        autoFocus={false}
+      />
+    );
+    expect(capturedNode).not.toBeNull();
+    expect(capturedNode!.textContent).toBe('Callback ref draft');
+  });
+
+  it('2. preserves newlines on Enter across plaintext-only text nodes, <br>, and <div> blocks', () => {
+    const changes: string[] = [];
+    const { container } = render(
+      <ChatInput
+        autoFocus={false}
+        name="multiline"
+        onChange={(next) => changes.push(next)}
+        value=""
+      />
+    );
+    const editable = container.querySelector(
+      '[contenteditable][role="textbox"]'
+    ) as HTMLDivElement;
+    const mirror = container.querySelector(
+      '[data-editable-input-mirror]'
+    ) as HTMLTextAreaElement;
+
+    expect(editable.getAttribute('contenteditable')).toBe('plaintext-only');
+
+    // Browser creates block nodes on Enter in non-plaintext fallback or paste
+    act(() => {
+      editable.innerHTML = '<div>Première ligne</div><div>Suite</div>';
+      fireEvent.input(editable);
+    });
+    expect(changes[changes.length - 1]).toBe('Première ligne\nSuite');
+    expect(mirror.value).toBe('Première ligne\nSuite');
+
+    // Browser creates <br> between lines
+    act(() => {
+      editable.innerHTML = 'Première ligne<br>Suite';
+      fireEvent.input(editable);
+    });
+    expect(changes[changes.length - 1]).toBe('Première ligne\nSuite');
+    expect(mirror.value).toBe('Première ligne\nSuite');
+  });
+
+  it('3. guards against IME composition (isComposing and keyCode 229) in ChatInput and ChatWidget', () => {
+    const onChatInputSubmit = vi.fn();
+    const { container: inputContainer } = render(
+      <ChatInput
+        autoFocus={false}
+        defaultValue="日本語"
+        submitOnEnter
+        onSubmit={onChatInputSubmit}
+      />
+    );
+    const editable = inputContainer.querySelector(
+      '[role="textbox"]'
+    ) as HTMLDivElement;
+    fireEvent.keyDown(editable, { key: 'Enter', isComposing: true });
+    fireEvent.keyDown(editable, { key: 'Enter', keyCode: 229 });
+    expect(onChatInputSubmit).not.toHaveBeenCalled();
+    fireEvent.keyDown(editable, { key: 'Enter' });
+    expect(onChatInputSubmit).toHaveBeenCalledTimes(1);
+
+    const onWidgetSubmit = vi.fn();
+    const { container: widgetContainer } = render(
+      <ChatWidget onSubmit={onWidgetSubmit} />
+    );
+    const textarea = widgetContainer.querySelector(
+      'textarea'
+    ) as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: '漢字' } });
+    fireEvent.keyDown(textarea, { key: 'Enter', isComposing: true });
+    fireEvent.keyDown(textarea, { key: 'Enter', keyCode: 229 });
+    expect(onWidgetSubmit).not.toHaveBeenCalled();
+    fireEvent.keyDown(textarea, { key: 'Enter' });
+    expect(onWidgetSubmit).toHaveBeenCalledWith('漢字');
+  });
+
+  it('4. disables dropzone when hideAttachments is true (unless allowDrop=true) and fixes file token formatting + structured files', () => {
+    const onUpload = vi.fn();
+    const { container, rerender } = render(
+      <ChatInput autoFocus={false} hideAttachments onFileUpload={onUpload} />
+    );
+    const dropRoot = container.firstElementChild as HTMLElement;
+    const file = new File(['hello'], 'notes.txt', { type: 'text/plain' });
+
+    fireEvent.dragOver(dropRoot, { dataTransfer: { files: [file] } });
+    fireEvent.drop(dropRoot, { dataTransfer: { files: [file] } });
+    expect(onUpload).not.toHaveBeenCalled();
+
+    // Explicit allowDrop=true still allows drops even with the attach button hidden
+    const onSubmit = vi.fn();
+    rerender(
+      <ChatInput
+        autoFocus={false}
+        hideAttachments
+        allowDrop
+        onFileUpload={onUpload}
+        onSubmit={onSubmit}
+      />
+    );
+    fireEvent.drop(dropRoot, { dataTransfer: { files: [file] } });
+    expect(onUpload).toHaveBeenCalledWith(file);
+
+    const submitBtn = container.querySelector(
+      '[data-chat-submit]'
+    ) as HTMLButtonElement;
+    fireEvent.click(submitBtn);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    const [submittedMessage, submittedOptions] = onSubmit.mock.calls[0];
+    expect(submittedMessage).toBe('[Uploaded File: blob:mock]');
+    expect(submittedMessage).not.toContain('}}');
+    expect(submittedOptions.files).toEqual([file]);
+  });
+
+  it('5. preserves uncontrolled draft and attachments on async onSubmit rejection and clears on resolve', async () => {
+    let rejectFirst!: (reason?: unknown) => void;
+    let resolveSecond!: () => void;
+    const onSubmitError = vi.fn();
+    const onSubmit = vi
+      .fn()
+      .mockImplementationOnce(
+        () =>
+          new Promise<void>((_, reject) => {
+            rejectFirst = reject;
+          })
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise<void>((resolve) => {
+            resolveSecond = resolve;
+          })
+      );
+
+    const { container } = render(
+      <ChatInput
+        autoFocus={false}
+        defaultValue="Keep me safe"
+        onSubmit={onSubmit}
+        onSubmitError={onSubmitError}
+      />
+    );
+    const editable = container.querySelector(
+      '[role="textbox"]'
+    ) as HTMLDivElement;
+    const mirror = container.querySelector(
+      '[data-editable-input-mirror]'
+    ) as HTMLTextAreaElement;
+    const submitBtn = container.querySelector(
+      '[data-chat-submit]'
+    ) as HTMLButtonElement;
+
+    // Attach a file too
+    const file = new File(['data'], 'report.txt', { type: 'text/plain' });
+    const fileInput = container.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
+    await act(async () => {
+      Object.defineProperty(fileInput, 'files', { value: [file] });
+      fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    // Trigger first async submit
+    await act(async () => {
+      fireEvent.click(submitBtn);
+    });
+    // Draft & attachment remain intact while pending, and double-submit is disabled
+    expect(editable.textContent).toBe('Keep me safe');
+    expect(mirror.value).toBe('Keep me safe');
+    expect(submitBtn).toBeDisabled();
+
+    // Reject first attempt -> draft & file preserved, retry re-enabled
+    await act(async () => {
+      rejectFirst(new Error('network error'));
+    });
+    expect(onSubmitError).toHaveBeenCalledTimes(1);
+    expect(editable.textContent).toBe('Keep me safe');
+    expect(mirror.value).toBe('Keep me safe');
+    expect(submitBtn).not.toBeDisabled();
+
+    // Retry succeeds -> draft & files cleared after resolve
+    await act(async () => {
+      fireEvent.click(submitBtn);
+    });
+    expect(onSubmit).toHaveBeenCalledTimes(2);
+    expect(onSubmit.mock.calls[1][1].files).toEqual([file]);
+
+    await act(async () => {
+      resolveSecond();
+    });
+    expect(editable.textContent).toBe('');
+    expect(mirror.value).toBe('');
+  });
+
+  it('5b. preserves ChatWidget draft on async onSubmit rejection and clears on resolve', async () => {
+    let rejectFirst!: (reason?: unknown) => void;
+    let resolveSecond!: () => void;
+    const onSubmitError = vi.fn();
+    const onSubmit = vi
+      .fn()
+      .mockImplementationOnce(
+        () =>
+          new Promise<void>((_, reject) => {
+            rejectFirst = reject;
+          })
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise<void>((resolve) => {
+            resolveSecond = resolve;
+          })
+      );
+
+    const { container } = render(
+      <ChatWidget onSubmit={onSubmit} onSubmitError={onSubmitError} />
+    );
+    const textarea = container.querySelector('textarea') as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: 'Widget draft' } });
+
+    await act(async () => {
+      fireEvent.keyDown(textarea, { key: 'Enter' });
+    });
+    expect(textarea.value).toBe('Widget draft');
+
+    await act(async () => {
+      rejectFirst(new Error('timeout'));
+    });
+    expect(onSubmitError).toHaveBeenCalledTimes(1);
+    expect(textarea.value).toBe('Widget draft');
+
+    await act(async () => {
+      fireEvent.keyDown(textarea, { key: 'Enter' });
+    });
+    await act(async () => {
+      resolveSecond();
+    });
+    expect(textarea.value).toBe('');
+  });
+});

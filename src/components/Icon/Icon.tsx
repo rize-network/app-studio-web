@@ -1,37 +1,161 @@
 import { useTheme } from 'app-studio';
 import React, { lazy, Suspense, useMemo } from 'react';
-import type { LucideProps } from 'lucide-react';
-import type dynamicIconImportsType from 'lucide-react/dynamicIconImports';
-import { IconWrapper } from './Icon.frame';
-import type { IconName, IconProps } from './Icon.frame';
+import {
+  ArrowRight,
+  ArrowUp,
+  AtSign,
+  BarChart,
+  Battery,
+  Bell,
+  Bluetooth,
+  Bookmark,
+  Calendar,
+  Camera,
+  Check,
+  ChevronUp,
+  CircleAlert,
+  CircleCheck,
+  CircleHelp,
+  Clock,
+  Cloud,
+  Copy,
+  CreditCard,
+  Crop,
+  Download,
+  Edit,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  Facebook,
+  File,
+  FileCode,
+  FileText,
+  Filter,
+  Folder,
+  Gift,
+  GripHorizontal,
+  GripVertical,
+  Heart,
+  Home,
+  Image,
+  ImagePlus,
+  Info,
+  Instagram,
+  Layout,
+  Link,
+  Linkedin,
+  Loader,
+  Lock,
+  LogOut,
+  MapPin,
+  Menu,
+  Mic,
+  Minus,
+  Moon,
+  MoreHorizontal,
+  MousePointer2,
+  PanelLeft,
+  Paperclip,
+  Pause,
+  Play,
+  Plus,
+  Power,
+  Printer,
+  Redo2,
+  RefreshCw,
+  RotateCw,
+  Save,
+  Search,
+  Send,
+  Settings,
+  Shapes,
+  Share,
+  Shield,
+  SlidersHorizontal,
+  Smile,
+  Sparkles,
+  Square,
+  Star,
+  ThumbsDown,
+  ThumbsUp,
+  Trash,
+  TriangleAlert,
+  Twitch,
+  Twitter,
+  Type,
+  Undo2,
+  Unlock,
+  Upload,
+  User,
+  Video,
+  Volume,
+  Wand,
+  Wifi,
+  X,
+  Youtube,
+  Zap,
+  ZoomIn,
+  ZoomOut,
+  type LucideProps,
+} from 'lucide-react';
+import {
+  IconWrapper,
+  clearRegisteredIcons,
+  getRegisteredIcon,
+  getRegisteredIconLoader,
+  normalizeIconName,
+  registerIconLoader,
+  registerIcons,
+  resolveIconFromMap,
+  type IconComponent,
+  type IconLoader,
+  type IconMap,
+  type IconName,
+  type IconProps,
+} from './Icon.frame';
 
-export type { IconName, IconProps } from './Icon.frame';
+export {
+  clearRegisteredIcons,
+  registerIconLoader,
+  registerIcons,
+  type IconComponent,
+  type IconLoader,
+  type IconMap,
+  type IconName,
+  type IconProps,
+};
 
-function loadDynamicIcons(): Promise<{
-  default: typeof dynamicIconImportsType;
-}> {
-  // @ts-ignore Lucide publishes the runtime .mjs entry with a .d.ts file.
-  return import('lucide-react/dynamicIconImports.mjs');
-}
-
-// Cache for lazy-loaded icon components to avoid recreating them on every render
+// Cache for optional runtime-loaded lazy icon components (only populated when a
+// consumer explicitly installs an async loader via `registerIconLoader`).
 const iconCache = new Map<
   string,
   React.LazyExoticComponent<React.ComponentType<LucideProps>>
 >();
+let cachedLoaderVersion = -1;
 
 const getLazyIcon = (
   iconName: string,
+  loader: IconLoader,
+  version: number,
   fallback?: React.ReactNode,
   children?: React.ReactNode
 ) => {
+  if (cachedLoaderVersion !== version) {
+    iconCache.clear();
+    cachedLoaderVersion = version;
+  }
   if (!iconCache.has(iconName)) {
     iconCache.set(
       iconName,
       lazy<React.ComponentType<LucideProps>>(async () => {
-        const { default: icons } = await loadDynamicIcons();
-        const load = icons[iconName as keyof typeof icons];
-        return load ? load() : { default: () => <>{fallback || children}</> };
+        const loaded = await loader(iconName);
+        const component =
+          loaded && typeof loaded === 'object' && 'default' in loaded
+            ? loaded.default
+            : loaded;
+        return component
+          ? { default: component }
+          : { default: () => <>{fallback || children || null}</> };
       })
     );
   }
@@ -40,7 +164,9 @@ const getLazyIcon = (
 
 export const Icon: React.FC<IconProps> = React.memo(
   ({
-    name = 'circle',
+    name,
+    icon,
+    icons,
     widthHeight = 24,
     color = 'currentColor',
     filled = false,
@@ -67,150 +193,577 @@ export const Icon: React.FC<IconProps> = React.memo(
       };
     }, [filled, color, strokeWidth, getColor]);
 
-    if (!name) {
+    if (icon) {
+      if (React.isValidElement(icon)) {
+        return (
+          <IconWrapper widthHeight={iconSize} color={color} {...props}>
+            {icon}
+          </IconWrapper>
+        );
+      }
+      const ExplicitIcon = icon as IconComponent;
       return (
-        <IconWrapper widthHeight={widthHeight} color={color} {...props}>
-          {children}
+        <IconWrapper widthHeight={iconSize} color={color} {...props}>
+          <ExplicitIcon size={iconSize as number | string} {...svgProps} />
         </IconWrapper>
       );
     }
 
-    // Normalize icon name (convert to kebab-case if needed)
-    const iconName = name
-      .toLowerCase()
-      .replace(/([a-z])([A-Z])/g, '$1-$2')
-      .toLowerCase();
+    if (!name) {
+      return (
+        <IconWrapper widthHeight={widthHeight} color={color} {...props}>
+          {children ?? fallback ?? null}
+        </IconWrapper>
+      );
+    }
 
-    // Use cached lazy component instead of creating a new one each render
-    const LucideIcon = getLazyIcon(iconName, fallback, children);
+    const resolvedIcon =
+      resolveIconFromMap(icons, name) ?? getRegisteredIcon(name);
+    if (resolvedIcon) {
+      const RegisteredIcon = resolvedIcon;
+      return (
+        <IconWrapper widthHeight={iconSize} color={color} {...props}>
+          <RegisteredIcon size={iconSize as number | string} {...svgProps} />
+        </IconWrapper>
+      );
+    }
+
+    const { loader, version } = getRegisteredIconLoader();
+    if (loader) {
+      const iconName = normalizeIconName(name);
+      const LazyIcon = getLazyIcon(
+        iconName,
+        loader,
+        version,
+        fallback,
+        children
+      );
+      return (
+        <IconWrapper widthHeight={iconSize} color={color} {...props}>
+          <Suspense fallback={fallback || null}>
+            <LazyIcon size={iconSize as number | string} {...svgProps} />
+          </Suspense>
+        </IconWrapper>
+      );
+    }
 
     return (
       <IconWrapper widthHeight={iconSize} color={color} {...props}>
-        <Suspense fallback={fallback || null}>
-          <LucideIcon size={iconSize as number | string} {...svgProps} />
-        </Suspense>
+        {fallback ?? children ?? null}
       </IconWrapper>
     );
   }
 );
 
-// Re-export specific icons for backward compatibility mapping to Lucide names
-// We use 'Icon' component with 'name' prop.
-
-// The specific-icon factory pins `name` to a literal, so consumers cannot pass
-// a different one. Returning `Omit<IconProps, 'name'>` also means that
-// spreading style objects typed as `ViewProps` (which now carries `name?:
-// string` via ElementProps) onto e.g. `<InfoIcon {...views.icon} />` works:
-// the `name` field is excluded from the component's prop surface.
-const createIcon = (name: IconName, defaultProps: Partial<IconProps> = {}) => {
+// Named icon components bind their static Lucide glyph directly so bundlers
+// tree-shake unused exports and never drag in dynamicIconImports.
+const createStaticIcon = (
+  Glyph: React.ComponentType<LucideProps>,
+  defaultProps: Partial<Omit<IconProps, 'name' | 'icon' | 'icons'>> = {},
+  displayName?: string
+) => {
   const IconComponent: React.FC<Omit<IconProps, 'name'>> = (props) => (
-    <Icon name={name} {...defaultProps} {...props} />
+    <Icon icon={Glyph} {...defaultProps} {...props} />
   );
-  IconComponent.displayName = `${name}Icon`;
+  IconComponent.displayName =
+    displayName || `${Glyph.displayName || Glyph.name || 'Lucide'}Icon`;
   return IconComponent;
 };
 
-export const UserIcon = createIcon('user', { filled: false });
-export const HelpIcon = createIcon('circle-help', { filled: false });
-export const FolderIcon = createIcon('folder', { filled: false });
-export const ChevronIcon = createIcon('chevron-up', { filled: false });
-export const DragHandleIcon = createIcon('grip-vertical', { filled: false });
-export const FileIcon = createIcon('file', { filled: false });
-export const VideoIcon = createIcon('video', { filled: false });
-export const ImageIcon = createIcon('image', { filled: false });
-export const AudioIcon = createIcon('volume', { filled: false });
-export const TwitterIcon = createIcon('twitter', { filled: false });
-export const XIcon = createIcon('x', { filled: false });
-export const TwitchIcon = createIcon('twitch', { filled: false });
-export const CloseIcon = createIcon('x', { filled: false, strokeWidth: 2 });
-export const InstagramIcon = createIcon('instagram', { filled: false });
-export const YoutubeIcon = createIcon('youtube', { filled: false });
-export const FacebookIcon = createIcon('facebook', { filled: false });
-export const LinkedinIcon = createIcon('linkedin', { filled: false });
-export const ThreadsIcon = createIcon('at-sign', { filled: false }); // Fallback
-export const MinusIcon = createIcon('minus', { filled: false });
-export const InfoIcon = createIcon('info', { filled: false });
-export const PlayIcon = createIcon('play', { filled: false });
-export const PauseIcon = createIcon('pause', { filled: false });
-export const HeartIcon = createIcon('heart', { filled: false });
-export const StarIcon = createIcon('star', { filled: false });
-export const SaveIcon = createIcon('save', { filled: false });
-export const WarningIcon = createIcon('triangle-alert', { filled: false });
-export const BatteryIcon = createIcon('battery', { filled: false });
-export const BookmarkIcon = createIcon('bookmark', { filled: false });
-export const CloudIcon = createIcon('cloud', { filled: false });
-export const CopyIcon = createIcon('copy', { filled: false });
-export const DustBinIcon = createIcon('trash', { filled: false });
+export const UserIcon = /* @__PURE__ */ createStaticIcon(
+  User,
+  { filled: false },
+  'userIcon'
+);
+export const HelpIcon = /* @__PURE__ */ createStaticIcon(
+  CircleHelp,
+  { filled: false },
+  'circle-helpIcon'
+);
+export const FolderIcon = /* @__PURE__ */ createStaticIcon(
+  Folder,
+  { filled: false },
+  'folderIcon'
+);
+export const ChevronIcon = /* @__PURE__ */ createStaticIcon(
+  ChevronUp,
+  { filled: false },
+  'chevron-upIcon'
+);
+export const DragHandleIcon = /* @__PURE__ */ createStaticIcon(
+  GripVertical,
+  { filled: false },
+  'grip-verticalIcon'
+);
+export const FileIcon = /* @__PURE__ */ createStaticIcon(
+  File,
+  { filled: false },
+  'fileIcon'
+);
+export const VideoIcon = /* @__PURE__ */ createStaticIcon(
+  Video,
+  { filled: false },
+  'videoIcon'
+);
+export const ImageIcon = /* @__PURE__ */ createStaticIcon(
+  Image,
+  { filled: false },
+  'imageIcon'
+);
+export const AudioIcon = /* @__PURE__ */ createStaticIcon(
+  Volume,
+  { filled: false },
+  'volumeIcon'
+);
+export const TwitterIcon = /* @__PURE__ */ createStaticIcon(
+  Twitter,
+  { filled: false },
+  'twitterIcon'
+);
+export const XIcon = /* @__PURE__ */ createStaticIcon(
+  X,
+  { filled: false },
+  'xIcon'
+);
+export const TwitchIcon = /* @__PURE__ */ createStaticIcon(
+  Twitch,
+  { filled: false },
+  'twitchIcon'
+);
+export const CloseIcon = /* @__PURE__ */ createStaticIcon(
+  X,
+  { filled: false, strokeWidth: 2 },
+  'xIcon'
+);
+export const InstagramIcon = /* @__PURE__ */ createStaticIcon(
+  Instagram,
+  { filled: false },
+  'instagramIcon'
+);
+export const YoutubeIcon = /* @__PURE__ */ createStaticIcon(
+  Youtube,
+  { filled: false },
+  'youtubeIcon'
+);
+export const FacebookIcon = /* @__PURE__ */ createStaticIcon(
+  Facebook,
+  { filled: false },
+  'facebookIcon'
+);
+export const LinkedinIcon = /* @__PURE__ */ createStaticIcon(
+  Linkedin,
+  { filled: false },
+  'linkedinIcon'
+);
+export const ThreadsIcon = /* @__PURE__ */ createStaticIcon(
+  AtSign,
+  { filled: false },
+  'at-signIcon'
+);
+export const MinusIcon = /* @__PURE__ */ createStaticIcon(
+  Minus,
+  { filled: false },
+  'minusIcon'
+);
+export const InfoIcon = /* @__PURE__ */ createStaticIcon(
+  Info,
+  { filled: false },
+  'infoIcon'
+);
+export const PlayIcon = /* @__PURE__ */ createStaticIcon(
+  Play,
+  { filled: false },
+  'playIcon'
+);
+export const PauseIcon = /* @__PURE__ */ createStaticIcon(
+  Pause,
+  { filled: false },
+  'pauseIcon'
+);
+export const HeartIcon = /* @__PURE__ */ createStaticIcon(
+  Heart,
+  { filled: false },
+  'heartIcon'
+);
+export const StarIcon = /* @__PURE__ */ createStaticIcon(
+  Star,
+  { filled: false },
+  'starIcon'
+);
+export const SaveIcon = /* @__PURE__ */ createStaticIcon(
+  Save,
+  { filled: false },
+  'saveIcon'
+);
+export const WarningIcon = /* @__PURE__ */ createStaticIcon(
+  TriangleAlert,
+  { filled: false },
+  'triangle-alertIcon'
+);
+export const BatteryIcon = /* @__PURE__ */ createStaticIcon(
+  Battery,
+  { filled: false },
+  'batteryIcon'
+);
+export const BookmarkIcon = /* @__PURE__ */ createStaticIcon(
+  Bookmark,
+  { filled: false },
+  'bookmarkIcon'
+);
+export const CloudIcon = /* @__PURE__ */ createStaticIcon(
+  Cloud,
+  { filled: false },
+  'cloudIcon'
+);
+export const CopyIcon = /* @__PURE__ */ createStaticIcon(
+  Copy,
+  { filled: false },
+  'copyIcon'
+);
+export const DustBinIcon = /* @__PURE__ */ createStaticIcon(
+  Trash,
+  { filled: false },
+  'trashIcon'
+);
 export const DeleteIcon = DustBinIcon;
-export const EditIcon = createIcon('edit', { filled: false });
-export const MicrophoneIcon = createIcon('mic', { filled: false });
-export const StopIcon = createIcon('square', { filled: false });
-export const SendIcon = createIcon('send', { filled: false });
-export const LoadingSpinnerIcon = createIcon('loader', { filled: false }); // Note: usage might require animation class
-export const AttachmentIcon = createIcon('paperclip', { filled: false });
-export const SearchIcon = createIcon('search', { filled: false });
-export const HomeIcon = createIcon('home', { filled: false });
-export const SettingsIcon = createIcon('settings', { filled: false });
-export const DownloadIcon = createIcon('download', { filled: false });
-export const ShareIcon = createIcon('share', { filled: false });
-export const TickIcon = createIcon('check', { filled: false });
-export const PlusIcon = createIcon('plus', { filled: false });
-export const CloseEyeIcon = createIcon('eye-off', { filled: false });
-export const OpenEyeIcon = createIcon('eye', { filled: false });
-export const LockIcon = createIcon('lock', { filled: false });
-export const ProfileIcon = createIcon('user', { filled: false });
-export const ExternalLinkIcon = createIcon('external-link', { filled: false });
-export const SuccessIcon = createIcon('check-circle', { filled: false });
-export const ErrorIcon = createIcon('alert-circle', { filled: false });
-export const NotificationIcon = createIcon('bell', { filled: false });
-export const DocumentIcon = createIcon('file-text', { filled: false });
-export const ChartIcon = createIcon('bar-chart', { filled: false });
-export const MoonIcon = createIcon('moon', { filled: false });
-export const PanelIcon = createIcon('panel-left', { filled: false }); // Sidebar or PanelLeft
-export const UploadIcon = createIcon('upload', { filled: false });
+export const EditIcon = /* @__PURE__ */ createStaticIcon(
+  Edit,
+  { filled: false },
+  'editIcon'
+);
+export const MicrophoneIcon = /* @__PURE__ */ createStaticIcon(
+  Mic,
+  { filled: false },
+  'micIcon'
+);
+export const StopIcon = /* @__PURE__ */ createStaticIcon(
+  Square,
+  { filled: false },
+  'squareIcon'
+);
+export const SendIcon = /* @__PURE__ */ createStaticIcon(
+  Send,
+  { filled: false },
+  'sendIcon'
+);
+export const LoadingSpinnerIcon = /* @__PURE__ */ createStaticIcon(
+  Loader,
+  { filled: false },
+  'loaderIcon'
+);
+export const AttachmentIcon = /* @__PURE__ */ createStaticIcon(
+  Paperclip,
+  { filled: false },
+  'paperclipIcon'
+);
+export const SearchIcon = /* @__PURE__ */ createStaticIcon(
+  Search,
+  { filled: false },
+  'searchIcon'
+);
+export const HomeIcon = /* @__PURE__ */ createStaticIcon(
+  Home,
+  { filled: false },
+  'homeIcon'
+);
+export const SettingsIcon = /* @__PURE__ */ createStaticIcon(
+  Settings,
+  { filled: false },
+  'settingsIcon'
+);
+export const DownloadIcon = /* @__PURE__ */ createStaticIcon(
+  Download,
+  { filled: false },
+  'downloadIcon'
+);
+export const ShareIcon = /* @__PURE__ */ createStaticIcon(
+  Share,
+  { filled: false },
+  'shareIcon'
+);
+export const TickIcon = /* @__PURE__ */ createStaticIcon(
+  Check,
+  { filled: false },
+  'checkIcon'
+);
+export const PlusIcon = /* @__PURE__ */ createStaticIcon(
+  Plus,
+  { filled: false },
+  'plusIcon'
+);
+export const CloseEyeIcon = /* @__PURE__ */ createStaticIcon(
+  EyeOff,
+  { filled: false },
+  'eye-offIcon'
+);
+export const OpenEyeIcon = /* @__PURE__ */ createStaticIcon(
+  Eye,
+  { filled: false },
+  'eyeIcon'
+);
+export const LockIcon = /* @__PURE__ */ createStaticIcon(
+  Lock,
+  { filled: false },
+  'lockIcon'
+);
+export const ProfileIcon = /* @__PURE__ */ createStaticIcon(
+  User,
+  { filled: false },
+  'userIcon'
+);
+export const ExternalLinkIcon = /* @__PURE__ */ createStaticIcon(
+  ExternalLink,
+  { filled: false },
+  'external-linkIcon'
+);
+export const SuccessIcon = /* @__PURE__ */ createStaticIcon(
+  CircleCheck,
+  { filled: false },
+  'check-circleIcon'
+);
+export const ErrorIcon = /* @__PURE__ */ createStaticIcon(
+  CircleAlert,
+  { filled: false },
+  'alert-circleIcon'
+);
+export const NotificationIcon = /* @__PURE__ */ createStaticIcon(
+  Bell,
+  { filled: false },
+  'bellIcon'
+);
+export const DocumentIcon = /* @__PURE__ */ createStaticIcon(
+  FileText,
+  { filled: false },
+  'file-textIcon'
+);
+export const ChartIcon = /* @__PURE__ */ createStaticIcon(
+  BarChart,
+  { filled: false },
+  'bar-chartIcon'
+);
+export const MoonIcon = /* @__PURE__ */ createStaticIcon(
+  Moon,
+  { filled: false },
+  'moonIcon'
+);
+export const PanelIcon = /* @__PURE__ */ createStaticIcon(
+  PanelLeft,
+  { filled: false },
+  'panel-leftIcon'
+);
+export const UploadIcon = /* @__PURE__ */ createStaticIcon(
+  Upload,
+  { filled: false },
+  'uploadIcon'
+);
 
-// Restored icons
 export const CheckIcon = TickIcon;
 export const BackIcon = (props: IconProps) => (
   <ChevronIcon orientation="left" {...props} />
 );
-export const ZoomOutIcon = createIcon('zoom-out', { filled: false });
-export const TextIcon = createIcon('type', { filled: false });
-export const ShapeIcon = createIcon('shapes', { filled: false });
-export const RotateIcon = createIcon('rotate-cw', { filled: false });
-export const GiftIcon = createIcon('gift', { filled: false });
-export const ShieldIcon = createIcon('shield', { filled: false });
-export const LogoutIcon = createIcon('log-out', { filled: false });
-export const PowerOffIcon = createIcon('power', { filled: false });
-export const LinkIcon = createIcon('link', { filled: false });
-export const LayoutIcon = createIcon('layout', { filled: false });
-export const ZapIcon = createIcon('zap', { filled: false });
-export const CreditCardIcon = createIcon('credit-card', { filled: false });
-export const MoreIcon = createIcon('more-horizontal', { filled: false });
+export const ZoomOutIcon = /* @__PURE__ */ createStaticIcon(
+  ZoomOut,
+  { filled: false },
+  'zoom-outIcon'
+);
+export const TextIcon = /* @__PURE__ */ createStaticIcon(
+  Type,
+  { filled: false },
+  'typeIcon'
+);
+export const ShapeIcon = /* @__PURE__ */ createStaticIcon(
+  Shapes,
+  { filled: false },
+  'shapesIcon'
+);
+export const RotateIcon = /* @__PURE__ */ createStaticIcon(
+  RotateCw,
+  { filled: false },
+  'rotate-cwIcon'
+);
+export const GiftIcon = /* @__PURE__ */ createStaticIcon(
+  Gift,
+  { filled: false },
+  'giftIcon'
+);
+export const ShieldIcon = /* @__PURE__ */ createStaticIcon(
+  Shield,
+  { filled: false },
+  'shieldIcon'
+);
+export const LogoutIcon = /* @__PURE__ */ createStaticIcon(
+  LogOut,
+  { filled: false },
+  'log-outIcon'
+);
+export const PowerOffIcon = /* @__PURE__ */ createStaticIcon(
+  Power,
+  { filled: false },
+  'powerIcon'
+);
+export const LinkIcon = /* @__PURE__ */ createStaticIcon(
+  Link,
+  { filled: false },
+  'linkIcon'
+);
+export const LayoutIcon = /* @__PURE__ */ createStaticIcon(
+  Layout,
+  { filled: false },
+  'layoutIcon'
+);
+export const ZapIcon = /* @__PURE__ */ createStaticIcon(
+  Zap,
+  { filled: false },
+  'zapIcon'
+);
+export const CreditCardIcon = /* @__PURE__ */ createStaticIcon(
+  CreditCard,
+  { filled: false },
+  'credit-cardIcon'
+);
+export const MoreIcon = /* @__PURE__ */ createStaticIcon(
+  MoreHorizontal,
+  { filled: false },
+  'more-horizontalIcon'
+);
 export const TrashIcon = DustBinIcon;
-export const FilterIcon = createIcon('filter', { filled: false });
-export const CalendarIcon = createIcon('calendar', { filled: false });
-export const ClockIcon = createIcon('clock', { filled: false });
-export const MapPinIcon = createIcon('map-pin', { filled: false });
-export const MenuIcon = createIcon('menu', { filled: false });
-export const RefreshIcon = createIcon('refresh-cw', { filled: false });
-export const PrintIcon = createIcon('printer', { filled: false });
-export const MagicWandIcon = createIcon('wand', { filled: false });
-export const UnLikeIcon = createIcon('thumbs-down', { filled: false });
-export const LikeIcon = createIcon('thumbs-up', { filled: false });
-export const CameraIcon = createIcon('camera', { filled: false });
-export const BluetoothIcon = createIcon('bluetooth', { filled: false });
-export const UnlockIcon = createIcon('unlock', { filled: false });
-export const WifiIcon = createIcon('wifi', { filled: false });
-export const BoldArrowIcon = createIcon('arrow-right', { filled: false });
-export const ArrowIcon = createIcon('arrow-up', { filled: false });
-export const SpinnerIcon = createIcon('loader', { filled: false });
-export const SliderIcon = createIcon('sliders-horizontal', { filled: false });
-export const CropIcon = createIcon('crop', { filled: false });
-export const ZoomInIcon = createIcon('zoom-in', { filled: false });
-export const DragHandleLinesIcon = createIcon('grip-horizontal', {
-  filled: false,
-});
-export const MousePointerIcon = createIcon('mouse-pointer-2', {
-  filled: false,
-});
+export const FilterIcon = /* @__PURE__ */ createStaticIcon(
+  Filter,
+  { filled: false },
+  'filterIcon'
+);
+export const CalendarIcon = /* @__PURE__ */ createStaticIcon(
+  Calendar,
+  { filled: false },
+  'calendarIcon'
+);
+export const ClockIcon = /* @__PURE__ */ createStaticIcon(
+  Clock,
+  { filled: false },
+  'clockIcon'
+);
+export const MapPinIcon = /* @__PURE__ */ createStaticIcon(
+  MapPin,
+  { filled: false },
+  'map-pinIcon'
+);
+export const MenuIcon = /* @__PURE__ */ createStaticIcon(
+  Menu,
+  { filled: false },
+  'menuIcon'
+);
+export const RefreshIcon = /* @__PURE__ */ createStaticIcon(
+  RefreshCw,
+  { filled: false },
+  'refresh-cwIcon'
+);
+export const PrintIcon = /* @__PURE__ */ createStaticIcon(
+  Printer,
+  { filled: false },
+  'printerIcon'
+);
+export const MagicWandIcon = /* @__PURE__ */ createStaticIcon(
+  Wand,
+  { filled: false },
+  'wandIcon'
+);
+export const UnLikeIcon = /* @__PURE__ */ createStaticIcon(
+  ThumbsDown,
+  { filled: false },
+  'thumbs-downIcon'
+);
+export const LikeIcon = /* @__PURE__ */ createStaticIcon(
+  ThumbsUp,
+  { filled: false },
+  'thumbs-upIcon'
+);
+export const CameraIcon = /* @__PURE__ */ createStaticIcon(
+  Camera,
+  { filled: false },
+  'cameraIcon'
+);
+export const BluetoothIcon = /* @__PURE__ */ createStaticIcon(
+  Bluetooth,
+  { filled: false },
+  'bluetoothIcon'
+);
+export const UnlockIcon = /* @__PURE__ */ createStaticIcon(
+  Unlock,
+  { filled: false },
+  'unlockIcon'
+);
+export const WifiIcon = /* @__PURE__ */ createStaticIcon(
+  Wifi,
+  { filled: false },
+  'wifiIcon'
+);
+export const BoldArrowIcon = /* @__PURE__ */ createStaticIcon(
+  ArrowRight,
+  { filled: false },
+  'arrow-rightIcon'
+);
+export const ArrowIcon = /* @__PURE__ */ createStaticIcon(
+  ArrowUp,
+  { filled: false },
+  'arrow-upIcon'
+);
+export const SpinnerIcon = /* @__PURE__ */ createStaticIcon(
+  Loader,
+  { filled: false },
+  'loaderIcon'
+);
+export const SliderIcon = /* @__PURE__ */ createStaticIcon(
+  SlidersHorizontal,
+  { filled: false },
+  'sliders-horizontalIcon'
+);
+export const CropIcon = /* @__PURE__ */ createStaticIcon(
+  Crop,
+  { filled: false },
+  'cropIcon'
+);
+export const ZoomInIcon = /* @__PURE__ */ createStaticIcon(
+  ZoomIn,
+  { filled: false },
+  'zoom-inIcon'
+);
+export const DragHandleLinesIcon = /* @__PURE__ */ createStaticIcon(
+  GripHorizontal,
+  { filled: false },
+  'grip-horizontalIcon'
+);
+export const MousePointerIcon = /* @__PURE__ */ createStaticIcon(
+  MousePointer2,
+  { filled: false },
+  'mouse-pointer-2Icon'
+);
+export const UndoIcon = /* @__PURE__ */ createStaticIcon(
+  Undo2,
+  { filled: false },
+  'undo-2Icon'
+);
+export const RedoIcon = /* @__PURE__ */ createStaticIcon(
+  Redo2,
+  { filled: false },
+  'redo-2Icon'
+);
+export const ImagePlusIcon = /* @__PURE__ */ createStaticIcon(
+  ImagePlus,
+  { filled: false },
+  'image-plusIcon'
+);
+export const FileCodeIcon = /* @__PURE__ */ createStaticIcon(
+  FileCode,
+  { filled: false },
+  'file-codeIcon'
+);
+export const SparklesIcon = /* @__PURE__ */ createStaticIcon(
+  Sparkles,
+  { filled: false },
+  'sparklesIcon'
+);
+export const SmileIcon = /* @__PURE__ */ createStaticIcon(
+  Smile,
+  { filled: false },
+  'smileIcon'
+);

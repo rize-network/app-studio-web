@@ -24,7 +24,32 @@ exports[`Link to open external link in a new tab should match snapshot 1`] = `
     <div
       className="wh-14px ht-14px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
       ref={null}
-    />
+    >
+      <svg
+        aria-hidden="true"
+        className="lucide lucide-external-link"
+        fill="none"
+        height={14}
+        ref={null}
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1}
+        viewBox="0 0 24 24"
+        width={14}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M15 3h6v6"
+        />
+        <path
+          d="M10 14 21 3"
+        />
+        <path
+          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+        />
+      </svg>
+    </div>
   </a>,
 ]
 `;

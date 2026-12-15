@@ -1,7 +1,7 @@
 import React from 'react';
 import { Vertical, Horizontal, Text, View } from 'app-studio';
 import { Button } from '../Button/Button';
-import { Icon } from '../Icon/Icon';
+import { ChevronIcon, MagicWandIcon } from '../Icon/Icon';
 // We'll assume Select is available in app-studio or we mock it.
 // Since I can't verify 'app-studio' exports easily without package inspection (which I did but 'main' helps),
 // I will create a simple mock Select for the purpose of this visual component if the real one is complex or missing.
@@ -20,7 +20,7 @@ const MockSelect = ({ label, value, options }: any) => (
       transition="border-color 0.2s ease, background-color 0.2s ease"
     >
       <Text color="color-gray-900">{value || options[0]?.label}</Text>
-      <Icon name="chevron-down" size={16} />
+      <ChevronIcon orientation="down" size={16} />
     </Horizontal>
   </View>
 );
@@ -87,7 +87,7 @@ export const EditPanel: React.FC<EditPanelProps> = ({
         </Text>
         <Button
           variant="outline"
-          icon={<Icon name="wand" size={16} />}
+          icon={<MagicWandIcon size={16} />}
           iconPosition="left"
         >
           Brand Studio
@@ -109,7 +109,7 @@ export const EditPanel: React.FC<EditPanelProps> = ({
       {/* Header */}
       <Horizontal alignItems="center" gap={8} marginBottom="16px">
         <View onClick={onClose} cursor="pointer">
-          <Icon name="chevron-left" size={20} />
+          <ChevronIcon orientation="left" size={20} />
         </View>
         <Text fontWeight="bold" fontSize="18px">
           {activeToolId === 'text'
