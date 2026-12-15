@@ -1,4 +1,4 @@
-import { ViewProps } from 'app-studio';
+import { TransitionProp, ViewProps } from 'app-studio';
 import {
   Position,
   Size,
@@ -31,18 +31,15 @@ export const SidebarSizes: Record<
 // Generates a set of `ViewProps` for the sidebar based on its `Variant` (default, filled, outline, subtle, elevated) and the current `themeMode` (light/dark).
 export const getSidebar = (themeMode: string): Record<Variant, ViewProps> => {
   const isDark = themeMode === 'dark';
+  void isDark;
   return {
     default: {
       backgroundColor: 'color-white',
       color: 'color-gray-800',
-      transition:
-        'background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease',
     },
     filled: {
       backgroundColor: 'color-gray-100',
       color: 'color-gray-800',
-      transition:
-        'background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease',
     },
     outline: {
       backgroundColor: 'color-white',
@@ -50,19 +47,15 @@ export const getSidebar = (themeMode: string): Record<Variant, ViewProps> => {
       borderStyle: 'solid',
       borderColor: 'color-gray-200',
       color: 'color-gray-800',
-      transition:
-        'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
     },
     subtle: {
       backgroundColor: 'color-gray-50',
       color: 'color-gray-800',
-      transition: 'background-color 0.2s ease, color 0.2s ease',
     },
     elevated: {
       backgroundColor: 'color-white',
       boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
       color: 'color-gray-800',
-      transition: 'all 0.2s ease-in-out',
     },
   };
 };
@@ -96,12 +89,34 @@ export const SidebarElevations: Record<Elevation, ViewProps> = {
     boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15)',
   },
 };
-// Provides predefined CSS transition strings for various animation speed `TransitionPreset` options (fast, normal, slow, bounce).
-export const SidebarTransitions: Record<TransitionPreset, string> = {
-  fast: 'all 0.2s ease-in-out',
-  normal: 'all 0.3s ease-in-out',
-  slow: 'all 0.5s ease-in-out',
-  bounce: 'all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55)',
+const SIDEBAR_TRANSITION_PROPERTIES = [
+  'width',
+  'transform',
+  'translate',
+  'opacity',
+];
+// Provides predefined app-studio transition tokens for various animation speed `TransitionPreset` options (fast, normal, slow, bounce).
+export const SidebarTransitions: Record<TransitionPreset, TransitionProp> = {
+  fast: {
+    duration: 'fast',
+    ease: 'out',
+    properties: SIDEBAR_TRANSITION_PROPERTIES,
+  },
+  normal: {
+    duration: 'base',
+    ease: 'out',
+    properties: SIDEBAR_TRANSITION_PROPERTIES,
+  },
+  slow: {
+    duration: 'slow',
+    ease: 'out',
+    properties: SIDEBAR_TRANSITION_PROPERTIES,
+  },
+  bounce: {
+    duration: 'base',
+    ease: 'spring',
+    properties: SIDEBAR_TRANSITION_PROPERTIES,
+  },
 };
 // Defines the visual styles to apply when a sidebar item is in an active state, including background color, text color, font weight, and a left border.
 export const SidebarItemActive: ViewProps = {
@@ -115,5 +130,4 @@ export const SidebarItemActive: ViewProps = {
 // Specifies the visual styles to apply when a user hovers over a sidebar item, primarily changing the background color with a transition.
 export const SidebarItemHover: ViewProps = {
   backgroundColor: 'color-gray-100',
-  transition: 'all 0.2s ease-in-out',
 };

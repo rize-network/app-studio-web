@@ -50,6 +50,8 @@ export interface CarouselProps
   stepIndices?: number[];
   // Styling properties for various parts of the carousel component.
   views?: CarouselStyles;
+  // Disables carousel slide transitions and autoplay when true.
+  disableMotion?: boolean;
 }
 // Defines the properties for an individual CarouselSlide component.
 export interface CarouselSlideProps extends ViewProps {

@@ -1,6 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { useTheme, View, ViewProps } from 'app-studio';
-import { Center } from 'app-studio';
+import React from 'react';
+import {
+  Center,
+  useInView,
+  useTheme,
+  View,
+  ViewProps,
+} from 'app-studio';
 
 import {
   DefaultSpinnerProps,
@@ -8,8 +13,9 @@ import {
   LoaderProps,
   QuarterProps,
 } from '../Loader/Loader.props';
-
-import { DefaultSizes, DefaultSpeeds } from './Loader.style';
+import { Speed } from './Loader.type';
+import { DefaultSizes } from './Loader.style';
+import { useComponentMotion } from 'src/design-system/motion';
 
 interface Props extends LoaderProps {
   views?: {
@@ -18,6 +24,12 @@ interface Props extends LoaderProps {
   };
 }
 
+const SPIN_DURATION_MS: Record<Speed, number> = {
+  fast: 550,
+  normal: 900,
+  slow: 1600,
+};
+
 const isRawCssColor = (value?: string) =>
   typeof value === 'string' &&
   (/^(#|rgb\(|rgba\(|hsl\(|hsla\(|var\()/.test(value) ||
@@ -25,31 +37,38 @@ const isRawCssColor = (value?: string) =>
       value
     ));
 
+const useSpinnerLoop = (speed: Speed, disableMotion?: boolean) => {
+  const { reduced, paused } = useComponentMotion(disableMotion);
+  const { ref, inView } = useInView({ once: false, threshold: 0 });
+  const loopProp = reduced
+    ? undefined
+    : speed === 'normal'
+    ? ('spin' as const)
+    : { preset: 'spin' as const, duration: SPIN_DURATION_MS[speed] };
+  const loopPaused = !reduced && (paused || !inView);
+  return { ref, loopProp, loopPaused };
+};
+
 const DefaultSpinner: React.FC<DefaultSpinnerProps> = ({
   size = 'md',
   speed = 'normal',
   color = 'theme-loading',
   themeMode: elementMode,
+  disableMotion = false,
   ...props
 }) => {
   const { getColor, themeMode } = useTheme();
-  const colorStyle = getColor(color, {
-    themeMode: elementMode ? elementMode : themeMode,
-  });
+  const { ref, loopProp, loopPaused } = useSpinnerLoop(speed, disableMotion);
+  const colorStyle = isRawCssColor(color)
+    ? color
+    : getColor(color, {
+        themeMode: elementMode ? elementMode : themeMode,
+      });
   const sizeStyle = typeof size === 'number' ? size : DefaultSizes[size];
-
-  const [angle, setAngle] = useState(0);
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setAngle((prevAngle) => prevAngle + 45);
-    }, DefaultSpeeds[speed]);
-
-    return () => clearInterval(intervalId);
-  }, [speed]);
 
   return (
     <View
+      ref={ref as any}
       as="svg"
       xmlns="http://www.w3.org/2000/svg"
       width={`${sizeStyle}px`}
@@ -60,17 +79,19 @@ const DefaultSpinner: React.FC<DefaultSpinnerProps> = ({
       strokeWidth="1"
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={{ transform: `rotate(${angle}deg)` }}
+      loop={loopProp}
+      loopPaused={loopPaused}
+      aria-hidden="true"
       {...props}
     >
-      <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
+      <g id="SVGRepo_bgCarrier" strokeWidth="0" />
       <g
         id="SVGRepo_tracerCarrier"
         strokeLinecap="round"
         strokeLinejoin="round"
-      ></g>
+      />
       <g id="SVGRepo_iconCarrier">
-        <path d="M21 12a9 9 0 11-6.219-8.56"></path>
+        <path d="M21 12a9 9 0 11-6.219-8.56" />
       </g>
     </View>
   );
@@ -81,32 +102,29 @@ const Dotted: React.FC<DottedProps> = ({
   speed = 'normal',
   color = 'theme-loading',
   themeMode: elementMode,
+  disableMotion = false,
   ...props
 }) => {
   const { getColor, themeMode } = useTheme();
-  const colorStyle = getColor(color, {
-    themeMode: elementMode ? elementMode : themeMode,
-  });
+  const { ref, loopProp, loopPaused } = useSpinnerLoop(speed, disableMotion);
+  const colorStyle = isRawCssColor(color)
+    ? color
+    : getColor(color, {
+        themeMode: elementMode ? elementMode : themeMode,
+      });
   const sizeStyle = typeof size === 'number' ? size : DefaultSizes[size];
-
-  const [angle, setAngle] = useState(0);
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setAngle((prevAngle) => prevAngle + 45);
-    }, DefaultSpeeds[speed]);
-
-    return () => clearInterval(intervalId);
-  }, [speed]);
 
   return (
     <View
+      ref={ref as any}
       as="svg"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 50 50"
       width={`${sizeStyle}px`}
       height={`${sizeStyle}px`}
-      style={{ transform: `rotate(${angle}deg)` }}
+      loop={loopProp}
+      loopPaused={loopPaused}
+      aria-hidden="true"
       {...props}
     >
       <circle cx="10" cy="25" r="4" fill={colorStyle} />
@@ -121,32 +139,29 @@ const Quarter: React.FC<QuarterProps> = ({
   speed = 'normal',
   color = 'theme-loading',
   themeMode: elementMode,
+  disableMotion = false,
   ...props
 }) => {
   const { getColor, themeMode } = useTheme();
-  const colorStyle = getColor(color, {
-    themeMode: elementMode ? elementMode : themeMode,
-  });
+  const { ref, loopProp, loopPaused } = useSpinnerLoop(speed, disableMotion);
+  const colorStyle = isRawCssColor(color)
+    ? color
+    : getColor(color, {
+        themeMode: elementMode ? elementMode : themeMode,
+      });
   const sizeStyle = typeof size === 'number' ? size : DefaultSizes[size];
-
-  const [angle, setAngle] = useState(0);
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setAngle((prevAngle) => prevAngle + 45);
-    }, DefaultSpeeds[speed]);
-
-    return () => clearInterval(intervalId);
-  }, [speed]);
 
   return (
     <View
+      ref={ref as any}
       as="svg"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 50 50"
       width={`${sizeStyle}px`}
       height={`${sizeStyle}px`}
-      style={{ transform: `rotate(${angle}deg)` }}
+      loop={loopProp}
+      loopPaused={loopPaused}
+      aria-hidden="true"
       {...props}
     >
       <circle
@@ -161,6 +176,7 @@ const Quarter: React.FC<QuarterProps> = ({
     </View>
   );
 };
+
 const LoaderView: React.FC<Props> = ({
   size,
   children,
@@ -169,29 +185,37 @@ const LoaderView: React.FC<Props> = ({
   type = 'default',
   speed = 'normal',
   textPosition = 'right',
+  disableMotion = false,
   views,
   ...props
 }) => {
   const { getColor } = useTheme();
   const resolveColor = (value?: string) =>
     isRawCssColor(value) ? value : getColor(value || 'theme-loading');
-  loaderColor = resolveColor(
+  const resolvedLoaderColor = resolveColor(
     loaderColor || (props.color as string) || 'theme-loading'
   );
-  textColor = resolveColor(
+  const resolvedTextColor = resolveColor(
     textColor || (props.color as string) || 'theme-loading'
   );
 
-  const style = { size, speed, color: loaderColor };
+  const spinnerProps = {
+    size,
+    speed,
+    color: resolvedLoaderColor,
+    disableMotion,
+  };
 
   const variants = {
-    default: <DefaultSpinner {...style} />,
-    dotted: <Dotted {...style} />,
-    quarter: <Quarter {...style} />,
+    default: <DefaultSpinner {...spinnerProps} />,
+    dotted: <Dotted {...spinnerProps} />,
+    quarter: <Quarter {...spinnerProps} />,
   };
 
   return (
     <Center
+      role="status"
+      aria-live="polite"
       gap={10}
       flexDirection={
         textPosition === 'top' || textPosition === 'bottom' ? 'column' : 'row'
@@ -200,13 +224,13 @@ const LoaderView: React.FC<Props> = ({
       {...views?.container}
     >
       {(textPosition === 'left' || textPosition === 'top') && children && (
-        <View color={textColor} {...views?.text}>
+        <View color={resolvedTextColor} {...views?.text}>
           {children}
         </View>
       )}
       {variants[type]}
       {(textPosition === 'right' || textPosition === 'bottom') && children && (
-        <View color={textColor} {...views?.text}>
+        <View color={resolvedTextColor} {...views?.text}>
           {children}
         </View>
       )}

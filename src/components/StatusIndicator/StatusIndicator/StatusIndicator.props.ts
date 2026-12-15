@@ -9,5 +9,11 @@ export interface StatusIndicatorProps extends ViewProps {
   views?: StatusIndicatorStyles;
   // Optional color override or semantic color name ('success' | 'error' | 'warning' | ...).
   color?: string;
+  // Enables a gentle loop="pulse" indicator animation (defaults to true for active statuses, auto-paused offscreen and under reducedMotion).
+  pulse?: boolean;
+  // Enables an optional subtle entrance animation when mounted.
+  animated?: boolean;
+  // Disables pulse and entrance animations when true.
+  disableMotion?: boolean;
   // Sets the theme mode for the component, allowing it to adapt to 'light' or 'dark' UI environments.
 }

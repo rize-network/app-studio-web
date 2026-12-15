@@ -12,6 +12,7 @@ import {
   AccordionView,
 } from './Accordion/Accordion.view';
 import { useMergedDesignSystemComponentProps } from 'src/design-system/theme';
+import { MotionScope } from 'src/design-system/motion';
 // Defines the main `Accordion` component, which orchestrates state management using `useAccordionState` and provides context to its sub-components (`Item`, `Trigger`, `Content`) to render a complete and functional accordion UI.
 const AccordionComponent: React.FC<AccordionProps> = (componentProps) => {
   const mergedProps = useMergedDesignSystemComponentProps(
@@ -29,6 +30,7 @@ const AccordionComponent: React.FC<AccordionProps> = (componentProps) => {
     variant = 'default',
     iconVariant = 'chevron',
     views,
+    disableMotion = false,
     ...props
   } = mergedProps;
   const legacyDefaultValue = Array.isArray(defaultValue)
@@ -44,29 +46,32 @@ const AccordionComponent: React.FC<AccordionProps> = (componentProps) => {
     collapsible,
   });
   return (
-    <AccordionProvider
-      value={{
-        expandedItems: accordionState.expandedItems,
-        toggleItem: accordionState.toggleItem,
-        isItemExpanded: accordionState.isItemExpanded,
-        type: accordionState.type,
-        collapsible: accordionState.collapsible,
-        baseId: accordionState.baseId,
-        iconVariant,
-      }}
-    >
-      <AccordionView
-        shape={shape}
-        variant={variant}
-        views={views}
-        baseId={accordionState.baseId}
-        type={accordionState.type}
-        collapsible={accordionState.collapsible}
-        {...props}
+    <MotionScope disableMotion={disableMotion}>
+      <AccordionProvider
+        value={{
+          expandedItems: accordionState.expandedItems,
+          toggleItem: accordionState.toggleItem,
+          isItemExpanded: accordionState.isItemExpanded,
+          type: accordionState.type,
+          collapsible: accordionState.collapsible,
+          baseId: accordionState.baseId,
+          iconVariant,
+          disableMotion,
+        }}
       >
-        {children}
-      </AccordionView>
-    </AccordionProvider>
+        <AccordionView
+          shape={shape}
+          variant={variant}
+          views={views}
+          baseId={accordionState.baseId}
+          type={accordionState.type}
+          collapsible={accordionState.collapsible}
+          {...props}
+        >
+          {children}
+        </AccordionView>
+      </AccordionProvider>
+    </MotionScope>
   );
 };
 export const Accordion = AccordionComponent as AccordionComponentType;

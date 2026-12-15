@@ -28,14 +28,13 @@ export const getToggleVariants = (
     _active: {
       backgroundColor: 'color-gray-100',
     },
-    transition:
-      'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+    transition: 'fast',
   },
   ghost: {
     backgroundColor: 'transparent',
     color: color,
-    borderWidth: 0,
-    borderStyle: 'none',
+    borderWidth: 1,
+    borderStyle: 'solid',
     borderColor: 'transparent',
     _hover: {
       backgroundColor: 'color-gray-50',
@@ -43,7 +42,7 @@ export const getToggleVariants = (
     _active: {
       backgroundColor: 'color-gray-100',
     },
-    transition: 'background-color 0.2s ease, color 0.2s ease',
+    transition: 'fast',
   },
   link: {
     backgroundColor: 'transparent',
@@ -60,6 +59,6 @@ export const getToggleVariants = (
     _active: {
       opacity: 0.9,
     },
-    transition: 'opacity 0.2s ease',
+    transition: 'fast',
   },
 });

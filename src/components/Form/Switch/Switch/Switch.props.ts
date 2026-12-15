@@ -32,6 +32,8 @@ export interface SwitchProps
   label?: React.ReactNode;
   // Optional secondary text rendered below the label to describe the switch.
   description?: React.ReactNode;
+  // Disables switch thumb glide and tactile stretch animations when true.
+  disableMotion?: boolean;
 }
 // Extends SwitchProps to include properties specific to the switch's view, like hover state.
 export interface SwitchViewProps extends SwitchProps {

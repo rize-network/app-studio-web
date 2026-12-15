@@ -196,8 +196,7 @@ export const getButtonVariants = (
       _hover: { opacity: 0.92 },
       _active: { opacity: 0.96 },
       _focusVisible: focusVisible,
-      transition:
-        'background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease',
+      transition: 'fast',
     },
     empty: {
       color: effectiveBorder,
@@ -208,7 +207,7 @@ export const getButtonVariants = (
       _hover: { opacity: 0.9 },
       _active: { opacity: 0.95 },
       _focusVisible: focusVisible,
-      transition: 'background-color 0.2s ease, opacity 0.2s ease',
+      transition: 'fast',
     },
     outline: {
       color: effectiveBorder,
@@ -219,8 +218,7 @@ export const getButtonVariants = (
       _hover: { opacity: 0.9 },
       _active: { opacity: 0.95 },
       _focusVisible: focusVisible,
-      transition:
-        'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+      transition: 'fast',
     },
     ghost: {
       color: effectiveBorder,
@@ -231,7 +229,7 @@ export const getButtonVariants = (
       _hover: { opacity: 0.86 },
       _active: { opacity: 0.94 },
       _focusVisible: focusVisible,
-      transition: 'background-color 0.2s ease, color 0.2s ease',
+      transition: 'fast',
     },
     link: {
       color: effectiveBorder,
@@ -251,7 +249,7 @@ export const getButtonVariants = (
       _hover: { opacity: 0.8 },
       _active: { opacity: 0.9 },
       _focusVisible: focusVisible,
-      transition: 'opacity 0.2s ease',
+      transition: 'fast',
     },
     subtle: {
       // Translucent tints via `alphaColor`: tokens get the app-studio
@@ -270,8 +268,7 @@ export const getButtonVariants = (
         backgroundColor: alphaColor(effectiveBorder, reversed ? 380 : 240),
       },
       _focusVisible: focusVisible,
-      transition:
-        'background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
+      transition: 'fast',
     },
   };
 };

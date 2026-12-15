@@ -13,14 +13,14 @@ export const AccordionVariants: Record<Variant, ViewProps> = {
   default: {
     borderWidth: 0,
     style: { backgroundColor: 'transparent' },
-    transition: 'background-color 0.15s ease',
+    transition: 'fast',
   },
   // Styles for the outline variant, including a border, border color, and hover effects.
   outline: {
     borderWidth: 1,
     borderStyle: 'solid',
     borderColor: 'color-gray-200',
-    transition: 'border-color 0.15s ease, background-color 0.15s ease',
+    transition: 'fast',
     _hover: {
       borderColor: 'color-gray-300',
     },
@@ -28,7 +28,7 @@ export const AccordionVariants: Record<Variant, ViewProps> = {
   // Styles for the filled variant, providing a background color and hover effects.
   filled: {
     backgroundColor: 'color-gray-50',
-    transition: 'background-color 0.15s ease',
+    transition: 'fast',
     _hover: {
       backgroundColor: 'color-gray-100',
     },
@@ -36,7 +36,7 @@ export const AccordionVariants: Record<Variant, ViewProps> = {
 };
 // Defines styles for the accordion trigger element, including transition effects for hover and focus states.
 export const AccordionTriggerStyles: ViewProps = {
-  transition: 'background-color 0.15s ease, color 0.15s ease',
+  transition: 'fast',
   _hover: {
     backgroundColor: 'color-gray-50',
   },
@@ -49,7 +49,11 @@ export const AccordionTriggerStyles: ViewProps = {
     boxShadow: '0 0 0 2px rgba(255, 255, 255, 1), 0 0 0 4px rgba(0, 0, 0, 0.1)',
   },
 };
-// Defines styles for the accordion content area, primarily handling transition effects for height and opacity during expansion/collapse.
+// Defines styles for the accordion content area, aligning expansion/collapse motion to the design system base token.
 export const AccordionContentStyles: ViewProps = {
-  transition: 'height 0.2s ease, opacity 0.2s ease',
+  transition: {
+    duration: 'base',
+    ease: 'out',
+    properties: ['grid-template-rows', 'opacity'],
+  },
 };

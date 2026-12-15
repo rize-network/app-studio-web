@@ -2,7 +2,7 @@
 
 exports[`Icon matches snapshot 1`] = `
 <div
-  className="wh-24px ht-24px wht-24 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
-  ref={[Function]}
+  className="wh-24px ht-24px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
+  ref={null}
 />
 `;

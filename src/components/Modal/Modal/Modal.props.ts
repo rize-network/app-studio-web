@@ -31,6 +31,8 @@ export interface ModalProps
   id?: string;
   // Optional title rendered by modal registries / dynamic-modal renderers.
   title?: string;
+  /** Disable enter/exit motion animations for this modal. */
+  disableMotion?: boolean;
 }
 // Describes the structure of the Modal component, including its sub-components.
 export interface ModalType extends React.FunctionComponent<ModalProps> {
@@ -66,6 +68,8 @@ export interface OverlayProps extends Omit<ViewProps, 'position' | 'isOpen'> {
   isFullScreen?: boolean;
   // Callback function to be executed when the overlay should trigger a close action.
   onClose: () => void;
+  /** Disable enter/exit motion animations for this modal overlay. */
+  disableMotion?: boolean;
 }
 // Defines the properties for the modal's header component.
 export interface HeaderProps extends Omit<ViewProps, 'size'> {
@@ -135,6 +139,8 @@ export interface ContainerProps
   position?: Position;
   // Defines the shadow style or elevation applied to the container.
   shadow?: Shadow | Elevation | ViewProps;
+  /** Disable enter/exit motion animations for this modal container. */
+  disableMotion?: boolean;
 }
 // Defines the properties for the modal's body content area.
 export interface BodyProps extends ViewProps {

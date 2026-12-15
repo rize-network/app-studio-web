@@ -7,9 +7,16 @@
  * ModalHeader / ModalBody / ModalFooter.
  */
 
-import React, { useCallback } from 'react';
+import React, { createContext, useCallback, useContext, useMemo } from 'react';
 import { Modal as RNModal } from 'react-native';
-import { View, Horizontal, ViewProps, Vertical, Center } from 'app-studio';
+import {
+  View,
+  Horizontal,
+  ViewProps,
+  Vertical,
+  Center,
+  Presence,
+} from 'app-studio';
 import { CloseIcon } from '../../Icon/FixedIcons';
 import { hideModal } from './Modal.store';
 import {
@@ -25,6 +32,16 @@ import {
   ModalTypography,
 } from '../Modal/Modal.style';
 import { Position } from './Modal.type';
+import {
+  MotionScope,
+  OVERLAY_MOTION,
+  useComponentMotion,
+} from 'src/design-system/motion';
+
+const ModalMotionContext = createContext<{
+  isOpen: boolean;
+  disableMotion?: boolean;
+} | null>(null);
 
 export interface OverlayProps {
   views?: {
@@ -37,6 +54,7 @@ export interface OverlayProps {
   onClose?: () => void;
   position?: Position;
   children?: React.ReactNode;
+  disableMotion?: boolean;
 }
 
 export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
@@ -47,50 +65,60 @@ export const ModalOverlay: React.FC<OverlayProps & any> = React.memo(
     onClose = () => {},
     position = 'center',
     views,
+    disableMotion,
     ...props
   }) => {
+    const { reduced } = useComponentMotion(disableMotion);
+    const motionCtx = useMemo(
+      () => ({ isOpen, disableMotion }),
+      [isOpen, disableMotion]
+    );
     const handlePress = useCallback(() => {
       if (!isClosePrevented) onClose();
     }, [isClosePrevented, onClose]);
 
     return (
-      <RNModal
-        visible={isOpen}
-        transparent
-        animationType="fade"
-        onRequestClose={handlePress}
-      >
-        <Center
-          flex={1}
-          backgroundColor="color-dark-50-360"
-          {...OverlayAlignments[position]}
-          {...views?.container}
-        >
-          <View
-            position="absolute"
-            top={0}
-            bottom={0}
-            left={0}
-            right={0}
-            onPress={isClosePrevented ? undefined : handlePress}
-            accessible={false}
-            importantForAccessibility="no"
-          />
-          <View
-            accessibilityViewIsModal={isOpen}
-            onAccessibilityEscape={handlePress}
-            pointerEvents="box-none"
-            flex={1}
-            width="100%"
-            justifyContent="center"
-            alignItems="center"
-            {...props}
-            {...views?.view}
+      <MotionScope disableMotion={disableMotion}>
+        <ModalMotionContext.Provider value={motionCtx}>
+          <RNModal
+            visible={isOpen}
+            transparent
+            animationType={reduced ? 'none' : 'fade'}
+            onRequestClose={handlePress}
           >
-            {children}
-          </View>
-        </Center>
-      </RNModal>
+            <Center
+              flex={1}
+              backgroundColor="color-dark-50-360"
+              {...OverlayAlignments[position]}
+              {...views?.container}
+            >
+              <View
+                position="absolute"
+                top={0}
+                bottom={0}
+                left={0}
+                right={0}
+                onPress={isClosePrevented ? undefined : handlePress}
+                accessible={false}
+                importantForAccessibility="no"
+              />
+              <View
+                accessibilityViewIsModal={isOpen}
+                onAccessibilityEscape={handlePress}
+                pointerEvents="box-none"
+                flex={1}
+                width="100%"
+                justifyContent="center"
+                alignItems="center"
+                {...props}
+                {...views?.view}
+              >
+                {children}
+              </View>
+            </Center>
+          </RNModal>
+        </ModalMotionContext.Provider>
+      </MotionScope>
     );
   }
 );
@@ -110,22 +138,39 @@ export const ModalContainer: React.FC<ContainerProps> = React.memo(
     isFullScreen = false,
     shape = 'rounded',
     views,
+    isOpen,
+    disableMotion,
     position: _position,
     ...props
   }) => {
+    const overlayMotion = useContext(ModalMotionContext);
+    const effectiveOpen = isOpen ?? overlayMotion?.isOpen ?? true;
+    const effectiveDisableMotion =
+      disableMotion ?? overlayMotion?.disableMotion;
+
     // stopPropagation isn't needed on RN — touch events don't bubble up like web
     return (
-      <Vertical
-        backgroundColor="color-white"
-        width={isFullScreen ? '100%' : '90%'}
-        maxWidth={600}
-        {...(shadow ? shadow : nativeShadow)}
-        {...ContainerShapes[shape]}
-        {...props}
-        {...views?.container}
-      >
-        {children}
-      </Vertical>
+      <MotionScope disableMotion={effectiveDisableMotion}>
+        <Presence
+          show={effectiveOpen}
+          enter={OVERLAY_MOTION.modalEnter}
+          exit={OVERLAY_MOTION.modalExit}
+          unmountOnExit={false}
+          appear
+        >
+          <Vertical
+            backgroundColor="color-white"
+            width={isFullScreen ? '100%' : '90%'}
+            maxWidth={600}
+            {...(shadow ? shadow : nativeShadow)}
+            {...ContainerShapes[shape]}
+            {...props}
+            {...views?.container}
+          >
+            {children}
+          </Vertical>
+        </Presence>
+      </MotionScope>
     );
   }
 );

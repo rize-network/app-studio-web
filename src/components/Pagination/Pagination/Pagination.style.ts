@@ -52,7 +52,7 @@ export const PaginationVariants: Record<Variant, ViewProps> = {
     color: 'color-gray-800',
     borderWidth: '0px',
     borderStyle: 'none',
-    transition: 'all 0.2s ease-in-out',
+    transition: 'fast',
     _hover: {
       backgroundColor: 'color-gray-100',
     },
@@ -62,7 +62,7 @@ export const PaginationVariants: Record<Variant, ViewProps> = {
     color: 'color-gray-800',
     borderWidth: '0px',
     borderStyle: 'none',
-    transition: 'all 0.2s ease-in-out',
+    transition: 'fast',
     _hover: {
       backgroundColor: 'color-gray-200',
     },
@@ -73,7 +73,7 @@ export const PaginationVariants: Record<Variant, ViewProps> = {
     borderStyle: 'solid',
     borderColor: 'color-gray-200',
     color: 'color-gray-800',
-    transition: 'all 0.2s ease-in-out',
+    transition: 'fast',
     _hover: {
       backgroundColor: 'color-gray-100',
     },
@@ -95,7 +95,7 @@ export const PaginationShapes: Record<Shape, ViewProps> = {
 export const ActivePageButtonStyles: ViewProps = {
   backgroundColor: 'theme-primary',
   color: 'color-white',
-  transition: 'all 0.2s ease-in-out',
+  transition: 'fast',
   _hover: {
     backgroundColor: 'theme-primary',
     opacity: 0.9,
@@ -105,7 +105,7 @@ export const ActivePageButtonStyles: ViewProps = {
 export const DisabledButtonStyles: ViewProps = {
   opacity: 0.5,
   cursor: 'not-allowed',
-  transition: 'all 0.2s ease-in-out',
+  transition: 'fast',
   _hover: {
     backgroundColor: 'transparent',
   },

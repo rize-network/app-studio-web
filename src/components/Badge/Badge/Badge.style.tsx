@@ -183,11 +183,9 @@ export const getBadgeAnnouncementVariant = (themeMode: string): ViewProps => {
     borderColor: 'color-white',
     backdropFilter: 'blur(12px)',
     boxShadow: '0 1px 2px rgba(15, 23, 42, 0.08)',
-    transition:
-      'background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
+    transition: 'fast',
     _hover: {
       backgroundColor: 'color-white-800',
-      boxShadow: '0 2px 8px rgba(15, 23, 42, 0.1)',
     },
   };
 };
@@ -199,6 +197,7 @@ export const getBadgeVariants = (
   themeMode: string
 ): Record<Variant, ViewProps> => {
   const isDark = themeMode === 'dark';
+  void isDark;
 
   return {
     filled: {
@@ -207,7 +206,7 @@ export const getBadgeVariants = (
       borderWidth: '1px',
       borderStyle: 'solid',
       borderColor: 'theme-primary',
-      transition: 'background-color 0.2s ease, opacity 0.2s ease',
+      transition: 'fast',
       _hover: {
         opacity: 0.9,
       },
@@ -221,7 +220,7 @@ export const getBadgeVariants = (
       borderColor: 'theme-primary',
       color: 'theme-primary',
       style: { backgroundColor: 'transparent' },
-      transition: 'border-color 0.2s ease, opacity 0.2s ease',
+      transition: 'fast',
       _hover: {
         opacity: 0.9,
       },
@@ -240,7 +239,7 @@ export const getBadgeVariants = (
         textUnderlineOffset: '2px',
         textDecorationThickness: '1px',
       },
-      transition: 'opacity 0.2s ease',
+      transition: 'fast',
       _hover: {
         opacity: 0.8,
       },
@@ -251,7 +250,7 @@ export const getBadgeVariants = (
       borderStyle: 'solid',
       borderColor: 'color-gray-500',
       style: { backgroundColor: 'transparent' },
-      transition: 'background-color 0.2s ease, color 0.2s ease',
+      transition: 'fast',
       _hover: {
         backgroundColor: 'color-gray-100',
       },

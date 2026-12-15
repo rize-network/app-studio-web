@@ -46,7 +46,6 @@ export const MenubarOrientations: Record<Orientation, ViewProps> = {
 export const MenubarItemStates = {
   active: {
     backgroundColor: 'color-gray-200',
-    fontWeight: 'bold',
   },
   hover: {
     backgroundColor: 'color-gray-100',

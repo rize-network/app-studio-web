@@ -5,6 +5,23 @@ import { ToastOptions, ToastVariant } from './Toast.type';
 const generateId = () => Math.random().toString(36).substring(2, 9);
 // Stores a map of toast IDs to their corresponding timeout IDs, used for clearing timers if a toast is dismissed manually.
 let timeouts = new Map<string, NodeJS.Timeout>();
+// A rendered toast owns its exit until Presence finishes. Unrendered
+// notifications (including those outside the stack limit) need no delay.
+const mounted = new Map<string, number>();
+export function registerToast(id: string) {
+  mounted.set(id, (mounted.get(id) ?? 0) + 1);
+  return () => {
+    const count = (mounted.get(id) ?? 1) - 1;
+    if (count) mounted.set(id, count);
+    else mounted.delete(id);
+    queueMicrotask(() => {
+      const state = useToastStore.getState();
+      if (!mounted.has(id) && state.toasts.some(t => t.id === id && !t.isVisible)) {
+        state.finalizeRemove(id);
+      }
+    });
+  };
+}
 // Initializes the Zustand store for managing toast notifications, providing state and actions to interact with the toasts.
 export const useToastStore = create<ToastState>((set) => ({
   // Represents the array of active toast notifications currently in the store's state.
@@ -41,6 +58,11 @@ export const useToastStore = create<ToastState>((set) => ({
     // Returns the unique identifier of the newly added toast.
     return id;
   },
+  finalizeRemove: (id) => {
+    set((state) => ({
+      toasts: state.toasts.filter((toast) => toast.id !== id),
+    }));
+  },
   // Action function to initiate the removal process for a specific toast by its ID.
   remove: (id) => {
     // Updates the toast's `isVisible` property to `false`, allowing for exit animations before permanent removal.
@@ -56,27 +78,11 @@ export const useToastStore = create<ToastState>((set) => ({
       // Removes the toast's timeout ID from the `timeouts` map.
       timeouts.delete(id);
     }
-    // After a short delay (300ms, typically for animation), permanently filters the toast out of the `toasts` array from the state.
-    setTimeout(() => {
-      set((state) => ({
-        toasts: state.toasts.filter((toast) => toast.id !== id),
-      }));
-    }, 300);
+    if (!mounted.has(id)) useToastStore.getState().finalizeRemove(id);
   },
-  // Action function to remove all current toast notifications from the display and state.
   removeAll: () => {
-    // Iterates through all stored timeout IDs and clears each associated timer.
-    timeouts.forEach(clearTimeout);
-    // Clears the map that stores all toast timeout IDs.
-    timeouts.clear();
-    // Updates the state by marking all toasts as invisible to trigger their exit animations.
-    set((state) => ({
-      toasts: state.toasts.map((toast) => ({ ...toast, isVisible: false })),
-    }));
-    // After an animation delay, completely clears the `toasts` array from the state, effectively removing all toasts.
-    setTimeout(() => {
-      set({ toasts: [] });
-    }, 300);
+    const { toasts, remove } = useToastStore.getState();
+    toasts.forEach(({ id }) => remove(id));
   },
 }));
 // Public function to display a toast notification with a specified variant, title, description, and optional settings.

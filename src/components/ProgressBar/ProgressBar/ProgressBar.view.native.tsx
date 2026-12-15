@@ -8,14 +8,15 @@ import React, { useMemo } from 'react';
 import { Animated, Easing } from 'react-native';
 import { View, Text, useTheme } from 'app-studio';
 import { ProgressBarProps } from './ProgressBar.props';
+import { useComponentMotion } from 'src/design-system/motion';
 
 const durationMs = (d?: string | number): number => {
   if (typeof d === 'number') return d < 100 ? d * 1000 : d;
-  if (!d) return 500;
+  if (!d) return 360;
   const s = String(d).trim();
-  if (s.endsWith('ms')) return parseFloat(s) || 500;
-  if (s.endsWith('s')) return (parseFloat(s) || 0.5) * 1000;
-  return parseFloat(s) || 500;
+  if (s.endsWith('ms')) return parseFloat(s) || 360;
+  if (s.endsWith('s')) return (parseFloat(s) || 0.36) * 1000;
+  return parseFloat(s) || 360;
 };
 
 let Svg: any = null;
@@ -50,19 +51,19 @@ const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
     showLabel = false,
     labelColor = 'color-black-primary',
     animated: _animated = true,
-    animationDuration: _animationDuration = '0.5s',
+    animationDuration: _animationDuration,
+    disableMotion = false,
     views,
     themeMode: elementMode,
     ...props
   }) => {
     const { getColor, themeMode } = useTheme();
+    const { reduced } = useComponentMotion(disableMotion);
     const currentMode = elementMode ? elementMode : themeMode;
     const validValue = Math.min(max, Math.max(0, value));
-    const percentage = (validValue / max) * 100;
-    const resolveColor = (value: string) =>
-      isRawCssColor(value)
-        ? value
-        : getColor(value, { themeMode: currentMode });
+    const percentage = max > 0 ? (validValue / max) * 100 : 0;
+    const resolveColor = (val: string) =>
+      isRawCssColor(val) ? val : getColor(val, { themeMode: currentMode });
     const trackColor = useMemo(
       () => resolveColor(backgroundColor) as string,
       [backgroundColor, currentMode]
@@ -78,17 +79,17 @@ const ProgressBarView: React.FC<ProgressBarProps> = React.memo(
     // 0→100 value and interpolate to a percentage string.
     const fillAnim = React.useRef(new Animated.Value(percentage)).current;
     React.useEffect(() => {
-      if (_animated === false) {
+      if (_animated === false || reduced) {
         fillAnim.setValue(percentage);
         return;
       }
       Animated.timing(fillAnim, {
         toValue: percentage,
         duration: durationMs(_animationDuration),
-        easing: Easing.out(Easing.cubic),
+        easing: Easing.bezier(0.22, 1, 0.36, 1),
         useNativeDriver: false,
       }).start();
-    }, [percentage, _animated, _animationDuration, fillAnim]);
+    }, [percentage, _animated, _animationDuration, fillAnim, reduced]);
 
     // --- Circle shape ---
     if (shape === 'circle' && Svg && Circle) {

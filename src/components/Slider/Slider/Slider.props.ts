@@ -45,6 +45,8 @@ export interface SliderProps
   shadow?: ViewProps;
   // An ARIA label for accessibility purposes.
   ariaLabel?: string;
+  // Disables slider thumb, track fill, and tooltip transitions when true.
+  disableMotion?: boolean;
 }
 export interface SliderViewProps extends SliderProps {
   // The current value being displayed or dragged.

@@ -35,6 +35,7 @@ const TabsComponent: React.FC<TabsProps> = (props) => {
     variant = 'underline',
     iconPosition = 'left',
     keepMounted = false,
+    disableMotion,
     value,
     onValueChange,
     children,
@@ -55,7 +56,14 @@ const TabsComponent: React.FC<TabsProps> = (props) => {
   if (children) {
     return (
       <TabsContext.Provider
-        value={{ ...compoundState, variant, id, views, themeViews }}
+        value={{
+          ...compoundState,
+          variant,
+          id,
+          views,
+          themeViews,
+          disableMotion,
+        }}
       >
         {children}
       </TabsContext.Provider>
@@ -95,6 +103,7 @@ const TabsComponent: React.FC<TabsProps> = (props) => {
         variant={variant}
         iconPosition={iconPosition}
         keepMounted={keepMounted}
+        disableMotion={disableMotion}
       />
     );
   }

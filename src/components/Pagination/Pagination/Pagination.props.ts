@@ -37,4 +37,6 @@ export interface PaginationProps extends ViewProps {
   views?: PaginationStyles;
   // Array of page numbers (or ellipsis markers) to display (provided by usePaginationState). Optional.
   visiblePageNumbers?: (number | string)[];
+  // Disables pagination highlight and tactile press animations when true.
+  disableMotion?: boolean;
 }

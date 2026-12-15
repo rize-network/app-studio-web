@@ -2,8 +2,9 @@
 
 exports[`FieldLabel with custom color matches snapshot 1`] = `
 <label
-  className="wh-100 fse-11px fsee-normal fwt-500 tdn-none pn-static lsg--0p01em wse-nowrap cr-inherit tn-color-0p2s-ease"
-  ref={[Function]}
+  className="as-tr-1amlazq wh-100 fse-11px fsee-normal fwt-500 tdn-none pn-static lsg--0p01em wse-nowrap cr-inherit"
+  data-as-motion=""
+  ref={null}
 >
   Custom Color Label
 </label>
@@ -11,8 +12,9 @@ exports[`FieldLabel with custom color matches snapshot 1`] = `
 
 exports[`FieldLabel with custom views matches snapshot 1`] = `
 <label
-  className="wh-100 fse-18px fsee-normal fwt-bold tdn-none pn-static lsg--0p01em wse-nowrap cr-inherit tn-color-0p2s-ease ttm-uppercase"
-  ref={[Function]}
+  className="as-tr-1amlazq wh-100 fse-18px fsee-normal fwt-bold tdn-none pn-static lsg--0p01em wse-nowrap cr-inherit ttm-uppercase"
+  data-as-motion=""
+  ref={null}
 >
   Styled Label
 </label>
@@ -20,8 +22,9 @@ exports[`FieldLabel with custom views matches snapshot 1`] = `
 
 exports[`FieldLabel with default props matches snapshot 1`] = `
 <label
-  className="wh-100 fse-11px fsee-normal fwt-500 tdn-none pn-static lsg--0p01em wse-nowrap cr-inherit tn-color-0p2s-ease"
-  ref={[Function]}
+  className="as-tr-1amlazq wh-100 fse-11px fsee-normal fwt-500 tdn-none pn-static lsg--0p01em wse-nowrap cr-inherit"
+  data-as-motion=""
+  ref={null}
 >
   Default Label
 </label>
@@ -29,8 +32,9 @@ exports[`FieldLabel with default props matches snapshot 1`] = `
 
 exports[`FieldLabel with error state matches snapshot 1`] = `
 <label
-  className="wh-100 fse-11px fsee-normal fwt-500 tdn-none pn-static lsg--0p01em wse-nowrap cr-var--theme-error tn-color-0p2s-ease"
-  ref={[Function]}
+  className="as-tr-1amlazq wh-100 fse-11px fsee-normal fwt-500 tdn-none pn-static lsg--0p01em wse-nowrap cr-var--theme-error"
+  data-as-motion=""
+  ref={null}
 >
   Error State Label
 </label>
@@ -38,8 +42,9 @@ exports[`FieldLabel with error state matches snapshot 1`] = `
 
 exports[`FieldLabel with large size matches snapshot 1`] = `
 <label
-  className="wh-100 fse-12px fsee-normal fwt-500 tdn-none pn-static lsg--0p01em wse-nowrap cr-inherit tn-color-0p2s-ease"
-  ref={[Function]}
+  className="as-tr-1amlazq wh-100 fse-12px fsee-normal fwt-500 tdn-none pn-static lsg--0p01em wse-nowrap cr-inherit"
+  data-as-motion=""
+  ref={null}
 >
   Large Size Label
 </label>
@@ -47,8 +52,9 @@ exports[`FieldLabel with large size matches snapshot 1`] = `
 
 exports[`FieldLabel with small size matches snapshot 1`] = `
 <label
-  className="wh-100 fse-11px fsee-normal fwt-500 tdn-none pn-static lsg--0p01em wse-nowrap cr-inherit tn-color-0p2s-ease"
-  ref={[Function]}
+  className="as-tr-1amlazq wh-100 fse-11px fsee-normal fwt-500 tdn-none pn-static lsg--0p01em wse-nowrap cr-inherit"
+  data-as-motion=""
+  ref={null}
 >
   Small Size Label
 </label>

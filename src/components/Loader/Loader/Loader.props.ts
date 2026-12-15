@@ -17,6 +17,8 @@ export interface LoaderProps extends Omit<ViewProps, 'size'> {
   size?: number | Size;
   // Controls the speed of the loader's animation, using the values from the Speed enum.
   speed?: Speed;
+  // Disables continuous spin animation when true.
+  disableMotion?: boolean;
 }
 // Defines properties specific to the default spinner variant of the loader.
 export interface DefaultSpinnerProps extends Omit<ViewProps, 'size'> {
@@ -24,6 +26,7 @@ export interface DefaultSpinnerProps extends Omit<ViewProps, 'size'> {
   speed?: Speed;
   // Overrides the color for the default spinner loader variant.
   color?: string;
+  disableMotion?: boolean;
 }
 // Defines properties for the dotted variant of the loader component.
 export interface DottedProps extends Omit<ViewProps, 'size'> {
@@ -31,6 +34,7 @@ export interface DottedProps extends Omit<ViewProps, 'size'> {
   speed?: Speed;
   // Overrides the color for the dotted loader variant.
   color?: string;
+  disableMotion?: boolean;
 }
 // Defines properties for the quarter variant of the loader component.
 export interface QuarterProps extends Omit<ViewProps, 'size'> {
@@ -38,4 +42,5 @@ export interface QuarterProps extends Omit<ViewProps, 'size'> {
   speed?: Speed;
   // Overrides the color for the quarter loader variant.
   color?: string;
+  disableMotion?: boolean;
 }

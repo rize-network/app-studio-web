@@ -11,6 +11,7 @@ import { ActivityIndicator, Animated, Easing } from 'react-native';
 import { useTheme, View, ViewProps, Center } from 'app-studio';
 import { LoaderProps } from '../Loader/Loader.props';
 import { DefaultSizes, DefaultSpeeds } from './Loader.style';
+import { useComponentMotion } from 'src/design-system/motion';
 
 interface Props extends LoaderProps {
   views?: {
@@ -41,9 +42,13 @@ const isRawCssColor = (value?: string) =>
       value
     ));
 
-const useSpinAnim = (durationMs: number) => {
+const useSpinAnim = (durationMs: number, active: boolean) => {
   const value = useRef(new Animated.Value(0)).current;
   useEffect(() => {
+    if (!active) {
+      value.stopAnimation();
+      return;
+    }
     value.setValue(0);
     const loop = Animated.loop(
       Animated.timing(value, {
@@ -55,7 +60,7 @@ const useSpinAnim = (durationMs: number) => {
     );
     loop.start();
     return () => loop.stop();
-  }, [durationMs, value]);
+  }, [durationMs, value, active]);
   return value.interpolate({
     inputRange: [0, 1],
     outputRange: ['0deg', '360deg'],
@@ -66,11 +71,16 @@ const DefaultSpinner: React.FC<{
   size: number;
   color: string;
   durationMs: number;
-}> = ({ size, color, durationMs }) => {
-  const rotate = useSpinAnim(durationMs * 8); // 8 frames × interval ≈ full turn
+  active: boolean;
+}> = ({ size, color, durationMs, active }) => {
+  const rotate = useSpinAnim(durationMs * 8, active);
   if (!Svg) {
     return (
-      <ActivityIndicator size={size > 24 ? 'large' : 'small'} color={color} />
+      <ActivityIndicator
+        animating={active}
+        size={size > 24 ? 'large' : 'small'}
+        color={color}
+      />
     );
   }
   return (
@@ -81,7 +91,7 @@ const DefaultSpinner: React.FC<{
         <Path
           d="M21 12a9 9 0 11-6.219-8.56"
           stroke={color}
-          strokeWidth={1}
+          strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -90,15 +100,20 @@ const DefaultSpinner: React.FC<{
   );
 };
 
-const Dotted: React.FC<{ size: number; color: string; durationMs: number }> = ({
-  size,
-  color,
-  durationMs,
-}) => {
-  const rotate = useSpinAnim(durationMs * 8);
+const Dotted: React.FC<{
+  size: number;
+  color: string;
+  durationMs: number;
+  active: boolean;
+}> = ({ size, color, durationMs, active }) => {
+  const rotate = useSpinAnim(durationMs * 8, active);
   if (!Svg) {
     return (
-      <ActivityIndicator size={size > 24 ? 'large' : 'small'} color={color} />
+      <ActivityIndicator
+        animating={active}
+        size={size > 24 ? 'large' : 'small'}
+        color={color}
+      />
     );
   }
   return (
@@ -118,11 +133,16 @@ const Quarter: React.FC<{
   size: number;
   color: string;
   durationMs: number;
-}> = ({ size, color, durationMs }) => {
-  const rotate = useSpinAnim(durationMs * 8);
+  active: boolean;
+}> = ({ size, color, durationMs, active }) => {
+  const rotate = useSpinAnim(durationMs * 8, active);
   if (!Svg) {
     return (
-      <ActivityIndicator size={size > 24 ? 'large' : 'small'} color={color} />
+      <ActivityIndicator
+        animating={active}
+        size={size > 24 ? 'large' : 'small'}
+        color={color}
+      />
     );
   }
   return (
@@ -152,10 +172,12 @@ const LoaderView: React.FC<Props> = ({
   type = 'default',
   speed = 'normal',
   textPosition = 'right',
+  disableMotion = false,
   views,
   ...props
 }) => {
   const { getColor } = useTheme();
+  const { active } = useComponentMotion(disableMotion);
   const resolveColor = (value?: string) =>
     isRawCssColor(value) ? value : getColor(value || 'theme-loading');
   const finalLoaderColor = resolveColor(
@@ -175,6 +197,7 @@ const LoaderView: React.FC<Props> = ({
         size={sizeValue}
         color={finalLoaderColor}
         durationMs={durationMs}
+        active={active}
       />
     ),
     dotted: (
@@ -182,6 +205,7 @@ const LoaderView: React.FC<Props> = ({
         size={sizeValue}
         color={finalLoaderColor}
         durationMs={durationMs}
+        active={active}
       />
     ),
     quarter: (
@@ -189,6 +213,7 @@ const LoaderView: React.FC<Props> = ({
         size={sizeValue}
         color={finalLoaderColor}
         durationMs={durationMs}
+        active={active}
       />
     ),
   };

@@ -33,29 +33,22 @@ export const HeaderIconSizes: Record<Size, number> = {
   lg: 24,
   xl: 28,
 };
-// Contains keyframe definitions for the modal's entry and exit animations, including opacity and transform.
+import { OVERLAY_MOTION } from 'src/design-system/motion';
+
+// Contains animation presets for the modal's entry and exit transitions, backed by app-studio motion tokens.
 export const ModalAnimations = {
-  enter: {
-    opacity: [0, 1],
-    transform: ['scale(0.95)', 'scale(1)'],
-    transition: 'opacity 0.2s ease-out, transform 0.2s ease-out',
-  },
-  exit: {
-    opacity: [1, 0],
-    transform: ['scale(1)', 'scale(0.95)'],
-    transition: 'opacity 0.15s ease-in, transform 0.15s ease-in',
-  },
+  enter: OVERLAY_MOTION.modalEnter,
+  exit: OVERLAY_MOTION.modalExit,
 };
 // Provides the default background and transition styles for the modal overlay.
 export const OverlayStyles: ViewProps = {
   backgroundColor: 'color-dark-50-240',
-  transition: 'background-color 0.2s ease',
+  transition: 'fast',
 };
 // Sets the foundational background, shadow, and focus styles for the modal's content container.
 export const ContainerBaseStyles: ViewProps = {
   backgroundColor: 'color-white',
   boxShadow: '0 10px 30px rgba(0, 0, 0, 0.12)',
-  transition: 'box-shadow 0.2s ease',
   _focusVisible: {
     outline: 'none',
     boxShadow: '0 0 0 2px color-white, 0 0 0 4px theme-primary',
