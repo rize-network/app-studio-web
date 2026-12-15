@@ -149,18 +149,39 @@ export const TooltipView: React.FC<
   const computePosition = () => {
     if (!triggerRef?.current) return null;
     const triggerRect = triggerRef.current.getBoundingClientRect();
+    const viewportW =
+      typeof window !== 'undefined' ? window.innerWidth : 1024;
+    const viewportH =
+      typeof window !== 'undefined' ? window.innerHeight : 768;
+    const minSpaceV = 56;
+    const minSpaceH = 140;
     let placement = position;
-    if (relation) {
-      if (position === 'top' && relation.space.vertical === 'bottom') {
-        placement = 'bottom';
-      } else if (position === 'bottom' && relation.space.vertical === 'top') {
-        placement = 'top';
-      } else if (position === 'right' && relation.space.horizontal === 'left') {
-        placement = 'left';
-      } else if (position === 'left' && relation.space.horizontal === 'right') {
-        placement = 'right';
-      }
+    if (
+      position === 'top' &&
+      triggerRect.top < minSpaceV &&
+      viewportH - triggerRect.bottom > triggerRect.top
+    ) {
+      placement = 'bottom';
+    } else if (
+      position === 'bottom' &&
+      viewportH - triggerRect.bottom < minSpaceV &&
+      triggerRect.top > viewportH - triggerRect.bottom
+    ) {
+      placement = 'top';
+    } else if (
+      position === 'right' &&
+      viewportW - triggerRect.right < minSpaceH &&
+      triggerRect.left > viewportW - triggerRect.right
+    ) {
+      placement = 'left';
+    } else if (
+      position === 'left' &&
+      triggerRect.left < minSpaceH &&
+      viewportW - triggerRect.right > triggerRect.left
+    ) {
+      placement = 'right';
     }
+
     let x = 0;
     let y = 0;
     switch (placement) {
@@ -169,8 +190,8 @@ export const TooltipView: React.FC<
           align === 'start'
             ? triggerRect.left
             : align === 'end'
-            ? triggerRect.right - 120
-            : triggerRect.left + triggerRect.width / 2 - 60;
+            ? triggerRect.right
+            : triggerRect.left + triggerRect.width / 2;
         y = triggerRect.top - 8;
         break;
       case 'bottom':
@@ -178,8 +199,8 @@ export const TooltipView: React.FC<
           align === 'start'
             ? triggerRect.left
             : align === 'end'
-            ? triggerRect.right - 120
-            : triggerRect.left + triggerRect.width / 2 - 60;
+            ? triggerRect.right
+            : triggerRect.left + triggerRect.width / 2;
         y = triggerRect.bottom + 8;
         break;
       case 'right':
@@ -188,8 +209,8 @@ export const TooltipView: React.FC<
           align === 'start'
             ? triggerRect.top
             : align === 'end'
-            ? triggerRect.bottom - 32
-            : triggerRect.top + triggerRect.height / 2 - 16;
+            ? triggerRect.bottom
+            : triggerRect.top + triggerRect.height / 2;
         break;
       case 'left':
         x = triggerRect.left - 8;
@@ -197,8 +218,8 @@ export const TooltipView: React.FC<
           align === 'start'
             ? triggerRect.top
             : align === 'end'
-            ? triggerRect.bottom - 32
-            : triggerRect.top + triggerRect.height / 2 - 16;
+            ? triggerRect.bottom
+            : triggerRect.top + triggerRect.height / 2;
         break;
     }
     return { x, y, placement };
@@ -253,20 +274,35 @@ export const TooltipView: React.FC<
       zIndex: 1000,
       transformOrigin,
     };
-    switch (activePosition.placement) {
-      case 'top':
-        return { ...baseStyles, transform: 'translateY(-100%)' };
-      case 'left':
-        return { ...baseStyles, transform: 'translateX(-100%)' };
-      case 'bottom':
-      case 'right':
-      default:
-        return baseStyles;
+    const tx =
+      activePosition.placement === 'left'
+        ? '-100%'
+        : activePosition.placement === 'right'
+        ? '0%'
+        : align === 'center'
+        ? '-50%'
+        : align === 'end'
+        ? '-100%'
+        : '0%';
+    const ty =
+      activePosition.placement === 'top'
+        ? '-100%'
+        : activePosition.placement === 'bottom'
+        ? '0%'
+        : align === 'center'
+        ? '-50%'
+        : align === 'end'
+        ? '-100%'
+        : '0%';
+    if (tx !== '0%' || ty !== '0%') {
+      return { ...baseStyles, transform: `translate(${tx}, ${ty})` };
     }
+    return baseStyles;
   }, [
     activePosition.x,
     activePosition.y,
     activePosition.placement,
+    align,
     transformOrigin,
   ]);
   return (

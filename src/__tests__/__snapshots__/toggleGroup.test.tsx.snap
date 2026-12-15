@@ -19,6 +19,11 @@ exports[`ToggleGroup Component > ToggleGroup to match snapshot 1`] = `
       onMouseLeave={[Function]}
       ref={null}
       role="toggle-B"
+      style={
+        {
+          "transitionProperty": "opacity, translate, scale, rotate, transform, clip-path",
+        }
+      }
     >
       <span
         className="fsee-normal tdn-none"
@@ -49,6 +54,11 @@ exports[`ToggleGroup Component > ToggleGroup to match snapshot 1`] = `
       onMouseLeave={[Function]}
       ref={null}
       role="toggle-C"
+      style={
+        {
+          "transitionProperty": "opacity, translate, scale, rotate, transform, clip-path",
+        }
+      }
     >
       <span
         className="fsee-normal tdn-none"
@@ -72,6 +82,11 @@ exports[`ToggleGroup Component > ToggleGroup to match snapshot 1`] = `
       onMouseLeave={[Function]}
       ref={null}
       role="toggle-D"
+      style={
+        {
+          "transitionProperty": "opacity, translate, scale, rotate, transform, clip-path",
+        }
+      }
     >
       <span
         className="fsee-normal tdn-none"

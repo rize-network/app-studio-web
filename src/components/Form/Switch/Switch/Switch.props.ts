@@ -49,4 +49,6 @@ export interface SwitchViewProps extends SwitchProps {
   on?: boolean;
   // Setter for the on/off state managed by the state hook.
   setOn?: (on: boolean) => void;
+  // Caller-provided views before design-system defaults are merged.
+  explicitViews?: SwitchStyles;
 }

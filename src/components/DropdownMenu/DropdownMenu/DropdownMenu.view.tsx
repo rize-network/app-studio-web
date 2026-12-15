@@ -112,17 +112,37 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
   const computePosition = () => {
     if (!triggerRef.current) return null;
     const triggerRect = triggerRef.current.getBoundingClientRect();
+    const viewportW =
+      typeof window !== 'undefined' ? window.innerWidth : 1024;
+    const viewportH =
+      typeof window !== 'undefined' ? window.innerHeight : 768;
+    const menuH = contentRef.current?.offsetHeight || 160;
+    const menuW = contentRef.current?.offsetWidth || 180;
     let placement = side;
-    if (relation) {
-      if (side === 'bottom' && relation.space.vertical === 'top') {
-        placement = 'top';
-      } else if (side === 'top' && relation.space.vertical === 'bottom') {
-        placement = 'bottom';
-      } else if (side === 'right' && relation.space.horizontal === 'left') {
-        placement = 'left';
-      } else if (side === 'left' && relation.space.horizontal === 'right') {
-        placement = 'right';
-      }
+    if (
+      side === 'bottom' &&
+      viewportH - triggerRect.bottom < menuH + 12 &&
+      triggerRect.top > viewportH - triggerRect.bottom
+    ) {
+      placement = 'top';
+    } else if (
+      side === 'top' &&
+      triggerRect.top < menuH + 12 &&
+      viewportH - triggerRect.bottom > triggerRect.top
+    ) {
+      placement = 'bottom';
+    } else if (
+      side === 'right' &&
+      viewportW - triggerRect.right < menuW + 12 &&
+      triggerRect.left > viewportW - triggerRect.right
+    ) {
+      placement = 'left';
+    } else if (
+      side === 'left' &&
+      triggerRect.left < menuW + 12 &&
+      viewportW - triggerRect.right > triggerRect.left
+    ) {
+      placement = 'right';
     }
     let x = 0;
     let y = 0;
@@ -132,8 +152,8 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
           align === 'start'
             ? triggerRect.left
             : align === 'end'
-            ? triggerRect.right - 180
-            : triggerRect.left + triggerRect.width / 2 - 90;
+            ? triggerRect.right
+            : triggerRect.left + triggerRect.width / 2;
         y = triggerRect.bottom + 8;
         break;
       case 'top':
@@ -141,8 +161,8 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
           align === 'start'
             ? triggerRect.left
             : align === 'end'
-            ? triggerRect.right - 180
-            : triggerRect.left + triggerRect.width / 2 - 90;
+            ? triggerRect.right
+            : triggerRect.left + triggerRect.width / 2;
         y = triggerRect.top - 8;
         break;
       case 'right':
@@ -151,8 +171,8 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
           align === 'start'
             ? triggerRect.top
             : align === 'end'
-            ? triggerRect.bottom - 100
-            : triggerRect.top + triggerRect.height / 2 - 50;
+            ? triggerRect.bottom
+            : triggerRect.top + triggerRect.height / 2;
         break;
       case 'left':
         x = triggerRect.left - 8;
@@ -160,8 +180,8 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
           align === 'start'
             ? triggerRect.top
             : align === 'end'
-            ? triggerRect.bottom - 100
-            : triggerRect.top + triggerRect.height / 2 - 50;
+            ? triggerRect.bottom
+            : triggerRect.top + triggerRect.height / 2;
         break;
     }
     return { x, y, placement, positioned: true };
@@ -215,16 +235,30 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
       zIndex: 1000,
       transformOrigin,
     };
-    switch (activePosition.placement) {
-      case 'top':
-        return { ...baseStyles, transform: 'translateY(-100%)' };
-      case 'left':
-        return { ...baseStyles, transform: 'translateX(-100%)' };
-      case 'bottom':
-      case 'right':
-      default:
-        return baseStyles;
+    const tx =
+      activePosition.placement === 'left'
+        ? '-100%'
+        : activePosition.placement === 'right'
+        ? '0%'
+        : align === 'center'
+        ? '-50%'
+        : align === 'end'
+        ? '-100%'
+        : '0%';
+    const ty =
+      activePosition.placement === 'top'
+        ? '-100%'
+        : activePosition.placement === 'bottom'
+        ? '0%'
+        : align === 'center'
+        ? '-50%'
+        : align === 'end'
+        ? '-100%'
+        : '0%';
+    if (tx !== '0%' || ty !== '0%') {
+      return { ...baseStyles, transform: `translate(${tx}, ${ty})` };
     }
+    return baseStyles;
   };
   const positionStyles = getPositionStyles();
   return (
@@ -266,7 +300,7 @@ export const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
   views,
   ...props
 }) => {
-  const { activeSubmenuId, setActiveSubmenuId, size } =
+  const { setIsOpen, activeSubmenuId, setActiveSubmenuId, size } =
     useDropdownMenuContext();
   const { transition } = useComponentMotion();
   const [isHovered, setIsHovered] = useState(false);
@@ -287,6 +321,7 @@ export const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
     if (item.disabled) return;
     if (!hasSubmenu && item.onClick) {
       item.onClick();
+      setIsOpen(false);
     }
   };
   return (

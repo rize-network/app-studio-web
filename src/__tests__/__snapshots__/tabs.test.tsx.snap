@@ -48,7 +48,8 @@ exports[`Tabs matches snapshot 1`] = `
           Tab 1
         </span>
         <span
-          className="fsee-normal tdn-none fse-14px lht-20px lsg--0p01em cr-inherit fwt-600 gcn-1 grw-1"
+          className="as-tr-1jc5ahx fsee-normal tdn-none fse-14px lht-20px lsg--0p01em cr-inherit fwt-600 gcn-1 grw-1"
+          data-as-motion=""
           ref={null}
           style={{}}
         >
@@ -63,7 +64,7 @@ exports[`Tabs matches snapshot 1`] = `
   >
     <div
       aria-labelledby="_r_0_-tab-0"
-      className="as-enter-17w2edu"
+      className="as-enter-5r220d"
       data-as-motion=""
       id="_r_0_-panel-0"
       ref={null}

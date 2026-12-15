@@ -1,12 +1,5 @@
 import React, { createContext, useContext } from 'react';
-import {
-  View,
-  Vertical,
-  Horizontal,
-  Text,
-  Presence,
-  SharedLayout,
-} from 'app-studio';
+import { View, Vertical, Horizontal, Text, Presence } from 'app-studio';
 import { ChevronIcon } from '../../Icon/Icon';
 import {
   SidebarProps,
@@ -24,6 +17,7 @@ import {
 import { SidebarContextType } from './Sidebar.type';
 import { Badge } from '../../Badge/Badge';
 import {
+  MotionSharedLayout,
   OVERLAY_MOTION,
   useComponentMotion,
 } from '../../../design-system/motion';
@@ -121,9 +115,14 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({
   views,
   ...props
 }) => {
-  const { isExpanded } = useSidebarContext();
+  const { isExpanded, disableMotion } = useSidebarContext();
   return (
-    <SharedLayout duration="base" ease="spring">
+    <MotionSharedLayout
+      duration="base"
+      ease="out"
+      axis="y"
+      disableMotion={disableMotion}
+    >
       <View
         flex="1"
         width="100%"
@@ -135,7 +134,7 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({
       >
         {children}
       </View>
-    </SharedLayout>
+    </MotionSharedLayout>
   );
 };
 export const SidebarFooter: React.FC<SidebarFooterProps> = ({

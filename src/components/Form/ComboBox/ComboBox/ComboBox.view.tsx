@@ -147,6 +147,8 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
     const viewport = window.visualViewport;
     const top = rect.top - (viewport?.offsetTop ?? 0);
     const bottom = (viewport?.height ?? window.innerHeight) - top - rect.height;
+    const estimatedHeight = Math.min(320, filteredItems.length * 40 + 68);
+    const isTop = bottom < estimatedHeight && top > bottom;
     const baseStyle: React.CSSProperties = {
       fontFamily: window.getComputedStyle(triggerRef.current).fontFamily,
       boxSizing: 'border-box',
@@ -156,16 +158,14 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
         Math.min(rect.left, window.innerWidth - Math.max(200, rect.width) - 8)
       ),
       width: Math.min(window.innerWidth - 16, Math.max(200, rect.width)),
-      maxHeight: Math.min(320, Math.max(0, top - 16, bottom - 16)),
+      maxHeight: Math.min(320, Math.max(0, (isTop ? top : bottom) - 16)),
       overflowY: 'auto',
       zIndex: 10000,
       transformOrigin: getPopoverTransformOrigin(
-        top > bottom ? 'top' : 'bottom',
+        isTop ? 'top' : 'bottom',
         'center'
       ),
     };
-
-    const isTop = top > bottom;
 
     if (isTop) {
       return {

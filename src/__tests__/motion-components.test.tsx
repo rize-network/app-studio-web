@@ -18,6 +18,7 @@ import {
   Drawer,
   Loader,
   Modal,
+  Pagination,
   ShareButton,
   Slider,
   StatusIndicator,
@@ -27,9 +28,11 @@ import {
   Toast,
   Toggle,
   ToggleGroup,
+  Tooltip,
 } from 'src/components';
 import {
   DESIGN_SYSTEM_MOTION_TOKENS,
+  MotionSharedLayout,
   OVERLAY_MOTION,
 } from 'src/design-system/motion';
 import { useToastStore } from 'src/components/Toast/Toast/Toast.store';
@@ -692,5 +695,123 @@ describe('Refined spring physics, overlay sync & border stability guarantees', (
     const thumb = screen.getByRole('slider');
     const rail = thumb.parentElement as HTMLElement;
     expect(rail.style.transform).toBe('translate3d(40%, 0, 0)');
+  });
+
+  it('preserves active theme-primary background on Switch and Checkbox under DesignSystemProvider', () => {
+    const { container } = render(
+      <DesignSystemProvider>
+        <Switch isChecked={true} label="Notifications" onChange={() => {}} />
+        <Checkbox isChecked={true} label="GPU" onChange={() => {}} />
+      </DesignSystemProvider>
+    );
+
+    const switchTrack = container.querySelector(
+      '[data-state="checked"]:not([data-switch-thumb])'
+    ) as HTMLElement;
+    expect(switchTrack).not.toBeNull();
+    expect(switchTrack.className).toContain('bcr-var--theme-primary');
+
+    const checkboxBox = container.querySelector(
+      '[data-checkbox-box]'
+    ) as HTMLElement;
+    expect(checkboxBox).not.toBeNull();
+    expect(checkboxBox.className).toContain('bcr-var--theme-primary');
+  });
+
+  it('centers Tooltip with exact CSS translate instead of fixed pixel guesses', () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <DesignSystemProvider>
+        <Tooltip
+          content="Shortcut ⌘K"
+          position="top"
+          align="center"
+          openDelay={0}
+        >
+          <button type="button">Hover me</button>
+        </Tooltip>
+      </DesignSystemProvider>
+    );
+    const triggerWrap = screen.getByText('Hover me').parentElement as HTMLElement;
+    vi.spyOn(triggerWrap, 'getBoundingClientRect').mockReturnValue({
+      top: 240,
+      bottom: 276,
+      left: 300,
+      right: 420,
+      width: 120,
+      height: 36,
+      x: 300,
+      y: 240,
+      toJSON: () => {},
+    });
+    fireEvent.mouseEnter(screen.getByText('Hover me'));
+    act(() => {
+      vi.advanceTimersByTime(20);
+    });
+    const tooltip = container.querySelector('[role="tooltip"]') as HTMLElement;
+    expect(tooltip).not.toBeNull();
+    expect(tooltip.style.transform).toBe('translate(-50%, -100%)');
+    expect(tooltip.style.left).toBe('360px');
+  });
+
+  it('prevents MotionSharedLayout from re-triggering FLIP on unrelated re-renders of the same node', () => {
+    const animateSpy = vi.fn(() => ({
+      cancel: vi.fn(),
+      onfinish: null,
+      oncancel: null,
+    }));
+
+    function LayoutHarness({ active, tick }: { active: number; tick: number }) {
+      return (
+        <MotionSharedLayout duration="base" ease="out" axis="x" data-tick={tick}>
+          {[0, 1].map((idx) => (
+            <div key={idx} style={{ position: 'relative' }}>
+              {active === idx && (
+                <div data-as-layout-id="pill" data-testid={`pill-${idx}`} />
+              )}
+            </div>
+          ))}
+        </MotionSharedLayout>
+      );
+    }
+
+    const { rerender, getByTestId } = render(
+      <LayoutHarness active={0} tick={0} />
+    );
+    const pill0 = getByTestId('pill-0');
+    Object.defineProperty(pill0, 'offsetLeft', { configurable: true, value: 0 });
+    Object.defineProperty(pill0, 'offsetWidth', {
+      configurable: true,
+      value: 80,
+    });
+    Object.defineProperty(pill0, 'offsetHeight', {
+      configurable: true,
+      value: 32,
+    });
+    (pill0 as any).animate = animateSpy;
+
+    // Unrelated re-renders while pill-0 stays at the exact same box must never fire WAAPI
+    rerender(<LayoutHarness active={0} tick={1} />);
+    rerender(<LayoutHarness active={0} tick={2} />);
+    expect(animateSpy).not.toHaveBeenCalled();
+
+    // Switching to pill-1 mounts the target node cleanly
+    rerender(<LayoutHarness active={1} tick={3} />);
+    expect(getByTestId('pill-1')).toBeInTheDocument();
+  });
+
+  it('keeps active outline Pagination border transparent behind its inset sliding indicator', () => {
+    render(
+      <DesignSystemProvider>
+        <Pagination
+          currentPage={2}
+          totalPages={5}
+          variant="outline"
+          onPageChange={() => {}}
+        />
+      </DesignSystemProvider>
+    );
+    const activeBtn = screen.getByRole('button', { name: 'Page 2' });
+    expect(activeBtn.className).toContain('bcrr-transparent');
   });
 });

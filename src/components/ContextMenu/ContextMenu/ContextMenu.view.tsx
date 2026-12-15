@@ -133,7 +133,6 @@ export const ContextMenuContent: React.FC<ContextMenuContentProps> = ({
   } = useContextMenuContext();
   const menuRef = useRef<HTMLDivElement>(null);
   const ref = contentRef || menuRef;
-  const { relation } = useElementPosition({});
   const targetPos = position || contextPosition;
   const [menuPosition, setMenuPosition] = useState(targetPos);
   const lastTargetRef = useRef(targetPos);
@@ -158,14 +157,6 @@ export const ContextMenuContent: React.FC<ContextMenuContentProps> = ({
       typeof window !== 'undefined' ? window.innerHeight : 768;
     let finalX = pos.x;
     let finalY = pos.y;
-    if (relation) {
-      if (relation.space.horizontal === 'left' && menuWidth > 0) {
-        finalX = pos.x - menuWidth;
-      }
-      if (relation.space.vertical === 'top' && menuHeight > 0) {
-        finalY = pos.y - menuHeight;
-      }
-    }
     if (menuWidth > 0 && finalX + menuWidth > viewportWidth) {
       finalX = viewportWidth - menuWidth - 8;
     }
@@ -179,7 +170,7 @@ export const ContextMenuContent: React.FC<ContextMenuContentProps> = ({
       finalY = 8;
     }
     setMenuPosition({ x: finalX, y: finalY });
-  }, [isOpen, contextPosition, position, side, align, ref, relation]);
+  }, [isOpen, contextPosition, position, side, align, ref]);
 
   const placementSide = side as OverlaySide;
   const popoverMotion = useMemo(

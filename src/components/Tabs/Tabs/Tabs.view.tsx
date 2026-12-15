@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext } from 'react';
-import { View, Vertical, SharedLayout, useTheme, ViewProps } from 'app-studio';
+import { View, Vertical, useTheme, ViewProps } from 'app-studio';
 import {
   TabsViewProps,
   TabsListProps,
@@ -16,6 +16,7 @@ import {
 } from 'src/design-system/theme';
 import {
   MotionScope,
+  MotionSharedLayout,
   OVERLAY_MOTION,
   useComponentMotion,
 } from 'src/design-system/motion';
@@ -327,10 +328,12 @@ export const TabsView: React.FC<TabsViewProps> = ({
     <MotionScope disableMotion={disableMotion}>
       {/* Use Vertical layout for overall structure (tabs header above content) */}
       <Vertical width="100%" height={'100%'} {...views.container}>
-        {/* SharedLayout tracks the sliding active indicator across tabs via FLIP */}
-        <SharedLayout
+        {/* MotionSharedLayout tracks the sliding active indicator across tabs via untransformed FLIP */}
+        <MotionSharedLayout
           duration="base"
           ease="spring"
+          axis={variant === 'pill' ? 'both' : 'x'}
+          disableMotion={disableMotion}
           display="flex"
           flexDirection="row"
           alignItems="center"
@@ -469,7 +472,7 @@ export const TabsView: React.FC<TabsViewProps> = ({
               />
             );
           })}
-        </SharedLayout>
+        </MotionSharedLayout>
 
         {/* Content area */}
         <View height="100%" {...variantStyles.content} {...views.content}>
@@ -561,9 +564,11 @@ export const TabsList: React.FC<TabsListProps> = React.memo(
 
     return (
       <MotionScope disableMotion={disableMotion}>
-        <SharedLayout
+        <MotionSharedLayout
           duration="base"
           ease="spring"
+          axis={variant === 'pill' ? 'both' : 'x'}
+          disableMotion={disableMotion}
           display="flex"
           flexDirection="row"
           alignItems="center"
@@ -580,7 +585,7 @@ export const TabsList: React.FC<TabsListProps> = React.memo(
           }}
         >
           {children}
-        </SharedLayout>
+        </MotionSharedLayout>
       </MotionScope>
     );
   }
@@ -772,6 +777,13 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
           <View
             as="span"
             fontWeight={isActive ? '600' : '500'}
+            transition={
+              transition({
+                duration: 'fast',
+                ease: 'out',
+                properties: ['color'],
+              })
+            }
             style={isPrimitiveLabel ? { gridArea: '1 / 1' } : undefined}
           >
             {children}

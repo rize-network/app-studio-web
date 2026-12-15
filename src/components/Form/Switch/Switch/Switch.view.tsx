@@ -54,6 +54,7 @@ const SwitchView: React.FC<SwitchViewProps> = ({
   description,
   disableMotion = false,
   views = { slider: {}, circle: {}, label: {} },
+  explicitViews,
   ...props
 }) => {
   const generatedId = React.useId();
@@ -107,6 +108,17 @@ const SwitchView: React.FC<SwitchViewProps> = ({
   };
   const handleBlur = () => setIsFocused(false);
   const descriptionId = `${switchId}-description`;
+
+  const callerSliderViews = explicitViews ? explicitViews.slider : views.slider;
+  const resolvedSliderViews =
+    checked && !isDisabled && !callerSliderViews?.backgroundColor
+      ? {
+          ...views.slider,
+          backgroundColor: isHovered
+            ? ColorSchemes.states.hover.active
+            : ColorSchemes.default.active,
+        }
+      : views.slider;
 
   const knobScaleX = isPressed && !reduced ? 1.08 : 1;
   const knobScale = isHovered && canInteract && !reduced ? 1.02 : 1;
@@ -195,7 +207,7 @@ const SwitchView: React.FC<SwitchViewProps> = ({
         {...shadow}
         {...SliderPadding[size]}
         {...sliderDimensions}
-        {...views['slider']}
+        {...resolvedSliderViews}
         {...(isFocused ? ColorSchemes.states.focus : {})}
       >
         {/* Real control: a transparent input covering the whole track, so the

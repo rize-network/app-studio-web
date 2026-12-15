@@ -490,7 +490,16 @@ const SelectView: React.FC<SelectViewProps> = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const { transition } = useComponentMotion();
-  const isTopPlacement = relation?.space?.vertical === 'top';
+  const isTopPlacement = (() => {
+    if (triggerRef.current && typeof window !== 'undefined') {
+      const rect = triggerRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+      const estimatedHeight = Math.min(options.length * 40 + 16, 220);
+      return spaceBelow < estimatedHeight && spaceAbove > spaceBelow;
+    }
+    return relation?.space?.vertical === 'top';
+  })();
   const dropdownSide = isTopPlacement ? 'top' : 'bottom';
   const popoverMotion = useMemo(
     () => getPopoverMotion(dropdownSide, 5),

@@ -151,9 +151,15 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
       // Animation
       transition: transition('fast'),
 
-      // Apply shadow and custom styles
+      // Apply shadow and custom styles; apply design-system `_checked` overrides
+      // onto the visible box when selected/indeterminate so default unchecked
+      // `backgroundColor: 'color-white'` never hides the white checkmark.
       ...shadow,
       ...views['checkbox'],
+      ...(isActive && !error && !isDisabled
+        ? ((views['checkbox'] as Record<string, any> | undefined)?._checked ??
+            VariantStyles[variant])
+        : {}),
     },
   };
 

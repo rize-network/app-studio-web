@@ -135,6 +135,11 @@ export const TabHeader: React.FC<TabHeaderProps> = React.memo(
           <Text
             {...textStyles}
             fontWeight={isActive ? '600' : '500'}
+            transition={transition({
+              duration: 'fast',
+              ease: 'out',
+              properties: ['color'],
+            })}
             gridColumn="1"
             gridRow="1"
           >

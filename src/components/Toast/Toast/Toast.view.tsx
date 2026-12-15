@@ -5,7 +5,6 @@ import {
   Vertical,
   Horizontal,
   Presence,
-  SharedLayout,
 } from 'app-studio';
 import { InfoIcon, CheckIcon, CloseIcon } from '../../Icon/Icon';
 import { ToastProps, ToastContainerProps } from './Toast.props';
@@ -15,6 +14,7 @@ import { ToastPosition } from './Toast.type';
 import {
   getToastMotion,
   MotionScope,
+  MotionSharedLayout,
   useComponentMotion,
 } from 'src/design-system/motion';
 
@@ -251,9 +251,11 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
   const visibleToasts = toastsByPosition[position];
   return (
     <MotionScope disableMotion={disableMotion}>
-      <SharedLayout
+      <MotionSharedLayout
         duration="fast"
         ease="out"
+        axis="y"
+        disableMotion={disableMotion}
         position="fixed"
         zIndex={9999}
         display="flex"
@@ -295,7 +297,7 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
             />
           </View>
         ))}
-      </SharedLayout>
+      </MotionSharedLayout>
     </MotionScope>
   );
 };

@@ -1,9 +1,9 @@
 import React, { useCallback, useId } from 'react';
-import { SharedLayout, View } from 'app-studio';
+import { View } from 'app-studio';
 import { Toggle } from '../../Toggle/Toggle';
 import { ToggleGroupViewProps } from './ToggleGroup.props';
 import { ToggleShapes } from '../../Toggle/Toggle/Toggle.style';
-import { MotionScope } from 'src/design-system/motion';
+import { MotionScope, MotionSharedLayout } from 'src/design-system/motion';
 
 // ToggleGroupView component declaration with destructured properties from props.
 export const ToggleGroupView = ({
@@ -52,9 +52,10 @@ export const ToggleGroupView = ({
 
   return (
     <MotionScope disableMotion={disableMotion}>
-      <SharedLayout
+      <MotionSharedLayout
         duration="base"
         ease="spring"
+        disableMotion={disableMotion}
         role="ToggleGroup"
         display="flex"
         flexDirection="row"
@@ -118,7 +119,7 @@ export const ToggleGroupView = ({
             </View>
           );
         })}
-      </SharedLayout>
+      </MotionSharedLayout>
     </MotionScope>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useId } from 'react';
-import { View, Horizontal, Text, SharedLayout } from 'app-studio';
+import { View, Horizontal, Text } from 'app-studio';
 import { ChevronIcon } from '../../Icon/Icon';
 import { PaginationProps } from './Pagination.props';
 import {
@@ -9,7 +9,11 @@ import {
   ActivePageButtonStyles,
   DisabledButtonStyles,
 } from './Pagination.style';
-import { MotionScope, useComponentMotion } from '../../../design-system/motion';
+import {
+  MotionScope,
+  MotionSharedLayout,
+  useComponentMotion,
+} from '../../../design-system/motion';
 // Defines the PaginationView functional component, which is responsible for rendering the visual structure and interactive elements of the pagination UI. It accepts various props to configure its behavior and appearance.
 export const PaginationView: React.FC<PaginationProps> = ({
   currentPage,
@@ -90,7 +94,7 @@ export const PaginationView: React.FC<PaginationProps> = ({
                 color: ActivePageButtonStyles.color,
                 backgroundColor: 'transparent',
                 ...(variant === 'outline'
-                  ? { borderColor: 'theme-primary' }
+                  ? { borderColor: 'transparent' }
                   : {}),
                 _hover: { backgroundColor: 'transparent', opacity: 0.92 },
               }
@@ -109,17 +113,25 @@ export const PaginationView: React.FC<PaginationProps> = ({
             aria-hidden="true"
             data-pagination-indicator=""
             position="absolute"
-            top={0}
-            right={0}
-            bottom={0}
-            left={0}
+            top={variant === 'outline' ? -1 : 0}
+            right={variant === 'outline' ? -1 : 0}
+            bottom={variant === 'outline' ? -1 : 0}
+            left={variant === 'outline' ? -1 : 0}
             backgroundColor="theme-primary"
             pointerEvents="none"
             zIndex={0}
             {...PaginationShapes[shape]}
           />
         )}
-        <View position="relative" zIndex={1}>
+        <View
+          position="relative"
+          zIndex={1}
+          transition={transition({
+            duration: 'fast',
+            ease: 'out',
+            properties: ['color'],
+          })}
+        >
           {pageNumber}
         </View>
       </View>
@@ -175,9 +187,11 @@ export const PaginationView: React.FC<PaginationProps> = ({
         >
           <ChevronIcon orientation="left" widthHeight={16} />
         </View>
-        <SharedLayout
+        <MotionSharedLayout
           duration="base"
           ease="spring"
+          axis="x"
+          disableMotion={disableMotion}
           display="flex"
           flexDirection="row"
           alignItems="center"
@@ -188,7 +202,7 @@ export const PaginationView: React.FC<PaginationProps> = ({
             (pageNumber: string | number, index: number) =>
               renderPageButton(pageNumber as number, index)
           )}
-        </SharedLayout>
+        </MotionSharedLayout>
         <View
           as="button"
           display="flex"

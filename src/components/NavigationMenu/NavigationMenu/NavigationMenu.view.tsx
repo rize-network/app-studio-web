@@ -13,7 +13,6 @@ import {
   Vertical,
   ViewProps,
   Presence,
-  SharedLayout,
 } from 'app-studio';
 import {
   NavigationMenuContextType,
@@ -38,6 +37,7 @@ import { ChevronIcon } from '../../Icon/Icon';
 import {
   getPopoverMotion,
   getPopoverTransformOrigin,
+  MotionSharedLayout,
   OverlaySide,
   useComponentMotion,
 } from '../../../design-system/motion';
@@ -88,9 +88,11 @@ export const NavigationMenuList: React.FC<NavigationMenuListProps> = ({
   const { transition } = useComponentMotion(disableMotion);
   const Container = orientation === 'horizontal' ? Horizontal : Vertical;
   return (
-    <SharedLayout
+    <MotionSharedLayout
       duration="base"
-      ease="spring"
+      ease="out"
+      axis={orientation === 'vertical' ? 'y' : 'x'}
+      disableMotion={disableMotion}
       data-active-item={activeItemId ?? undefined}
     >
       <Container
@@ -102,7 +104,7 @@ export const NavigationMenuList: React.FC<NavigationMenuListProps> = ({
       >
         {children}
       </Container>
-    </SharedLayout>
+    </MotionSharedLayout>
   );
 };
 const NavigationMenuItemContext = createContext<{

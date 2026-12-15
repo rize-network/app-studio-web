@@ -9,7 +9,13 @@ const SwitchComponent: React.FC<SwitchProps> = (props) => {
   // Invokes useSwitchState hook to obtain state for this component, passing props to it.
   const switchStates = useSwitchState(mergedProps);
   // Renders the SwitchView component, spreading the switchStates and props to pass all necessary data.
-  return <SwitchView {...switchStates} {...mergedProps} />;
+  return (
+    <SwitchView
+      {...switchStates}
+      {...mergedProps}
+      explicitViews={props.views ?? {}}
+    />
+  );
 };
 // Exports the SwitchComponent as 'Switch' for use in other parts of the application.
 export const Switch = SwitchComponent;

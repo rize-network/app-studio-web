@@ -13,7 +13,6 @@ import {
   Horizontal,
   Vertical,
   Presence,
-  SharedLayout,
 } from 'app-studio';
 import {
   MenubarContextType,
@@ -39,6 +38,7 @@ import {
 import {
   getPopoverMotion,
   getPopoverTransformOrigin,
+  MotionSharedLayout,
   OverlaySide,
   useComponentMotion,
 } from '../../../design-system/motion';
@@ -81,13 +81,15 @@ export const MenubarRoot: React.FC<MenubarRootProps> = ({
   views,
   ...props
 }) => {
-  const { activeMenuId } = useMenubarContext();
+  const { activeMenuId, disableMotion } = useMenubarContext();
   // Dynamically selects the layout container (Horizontal or Vertical) based on the menubar's specified orientation.
   const Container = orientation === 'horizontal' ? Horizontal : Vertical;
   return (
-    <SharedLayout
+    <MotionSharedLayout
       duration="fast"
-      ease="spring"
+      ease="out"
+      axis={orientation === 'horizontal' ? 'x' : 'y'}
+      disableMotion={disableMotion}
       data-active-menu={activeMenuId ?? undefined}
     >
       <Container
@@ -100,7 +102,7 @@ export const MenubarRoot: React.FC<MenubarRootProps> = ({
       >
         {children}
       </Container>
-    </SharedLayout>
+    </MotionSharedLayout>
   );
 };
 export const MenubarMenu: React.FC<MenubarMenuProps> = ({

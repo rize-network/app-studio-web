@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import * as AppStudio from 'app-studio';
 import type {
   EnterConfig,
@@ -6,6 +6,7 @@ import type {
   MotionContextValue,
   MotionTokens,
   TransitionProp,
+  ViewProps,
 } from 'app-studio';
 
 function readAppStudioExport<K extends keyof typeof AppStudio>(
@@ -115,12 +116,12 @@ export const OVERLAY_MOTION = {
     ease: 'out' as const,
   },
   tabContentEnter: {
-    from: { opacity: 0, y: 2 },
+    from: { opacity: 0.001, y: 2 },
     duration: 'fast' as const,
     ease: 'out' as const,
   },
   feedbackEnter: {
-    from: { opacity: 0, y: -3, scale: 0.985 },
+    from: { opacity: 0.001, y: -3, scale: 0.985 },
     duration: 'fast' as const,
     ease: 'out' as const,
   },
@@ -322,3 +323,254 @@ export const MotionScope: React.FC<{
   }
   return <>{children}</>;
 };
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+interface LayoutBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Computes an element's untransformed layout box in document coordinates using
+ * offsetLeft/offsetTop/offsetWidth/offsetHeight so in-flight WAAPI transforms,
+ * CSS `interactive="press"` scales, and viewport scroll never corrupt FLIP math.
+ */
+function measureUntransformedDocBox(node: HTMLElement): LayoutBox {
+  let left = 0;
+  let top = 0;
+  let cur: HTMLElement | null = node;
+  while (cur) {
+    left += cur.offsetLeft;
+    top += cur.offsetTop;
+    if (cur !== node) {
+      left += cur.clientLeft - cur.scrollLeft;
+      top += cur.clientTop - cur.scrollTop;
+    }
+    cur = cur.offsetParent as HTMLElement | null;
+  }
+  return {
+    left,
+    top,
+    width: node.offsetWidth,
+    height: node.offsetHeight,
+  };
+}
+
+export interface MotionSharedLayoutProps extends ViewProps {
+  /** FLIP animation duration token or ms. Default `'base'`. */
+  duration?: 'fast' | 'base' | 'slow' | number;
+  /** FLIP easing curve token or CSS timing function. Default `'spring'`. */
+  ease?: 'spring' | 'out' | 'inOut' | string;
+  /** Constrain FLIP glide to a single axis when appropriate. Default `'both'`. */
+  axis?: 'both' | 'x' | 'y';
+  /** Disable FLIP animations inside this container. */
+  disableMotion?: boolean;
+  children?: React.ReactNode;
+}
+
+/**
+ * Hardened SharedLayout FLIP container for interactive UI indicators and lists.
+ *
+ * Unlike a naive `getBoundingClientRect()` FLIP loop, this component:
+ * 1. Measures pure untransformed layout geometry (`offsetLeft/Top/Width/Height`
+ *    relative to the container) so hover re-renders, `:active` press scales, and
+ *    in-flight WAAPI transforms never compound into runaway off-screen layers.
+ * 2. Skips re-animating when the same DOM node remains at its committed target.
+ * 3. Cancels any superseded WAAPI animation cleanly before starting a new glide.
+ * 4. Guards against degenerate rects or extreme scale jumps (e.g. rail collapse).
+ */
+export const MotionSharedLayout = React.forwardRef<
+  HTMLElement,
+  MotionSharedLayoutProps
+>(
+  (
+    {
+      duration = 'base',
+      ease = 'spring',
+      axis = 'both',
+      disableMotion,
+      children,
+      ...rest
+    },
+    forwardedRef
+  ) => {
+    const containerRef = useRef<HTMLElement | null>(null);
+    const committedRectsRef = useRef<Map<string, LayoutBox>>(new Map());
+    const lastNodesRef = useRef<Map<string, HTMLElement>>(new Map());
+    const activeAnimsRef = useRef<Map<string, Animation>>(new Map());
+    const { reduced, tokens } = useComponentMotion(disableMotion);
+
+    const setContainerRef = React.useCallback(
+      (node: HTMLElement | null) => {
+        containerRef.current = node;
+        if (typeof forwardedRef === 'function') {
+          forwardedRef(node);
+        } else if (forwardedRef && 'current' in forwardedRef) {
+          (forwardedRef as React.MutableRefObject<HTMLElement | null>).current =
+            node;
+        }
+      },
+      [forwardedRef]
+    );
+
+    useIsomorphicLayoutEffect(() => {
+      const container = containerRef.current;
+      if (!container || typeof container.querySelectorAll !== 'function') {
+        return;
+      }
+
+      const nodes = container.querySelectorAll<HTMLElement>(
+        '[data-as-layout-id]'
+      );
+      const containerBox = measureUntransformedDocBox(container);
+      const prevRects = committedRectsRef.current;
+      const prevNodes = lastNodesRef.current;
+      const nextRects = new Map<string, LayoutBox>();
+      const nextNodes = new Map<string, HTMLElement>();
+
+      const durationMs =
+        typeof duration === 'number'
+          ? duration
+          : tokens.duration?.[duration] ??
+            (duration === 'fast' ? 150 : duration === 'slow' ? 360 : 240);
+
+      const easing =
+        ease === 'spring'
+          ? tokens.ease?.spring ?? MOTION_EASE_SPRING
+          : ease === 'out'
+          ? tokens.ease?.out ?? MOTION_EASE_OUT
+          : ease === 'inOut'
+          ? tokens.ease?.inOut ?? MOTION_EASE_IN_OUT
+          : ease;
+
+      nodes.forEach((el) => {
+        const id = el.getAttribute('data-as-layout-id');
+        if (!id) return;
+
+        const docBox = measureUntransformedDocBox(el);
+        const next: LayoutBox = {
+          left: docBox.left - containerBox.left,
+          top: docBox.top - containerBox.top,
+          width: docBox.width,
+          height: docBox.height,
+        };
+
+        const prev = prevRects.get(id);
+        const prevNode = prevNodes.get(id);
+
+        nextRects.set(id, next);
+        nextNodes.set(id, el);
+
+        // If the same DOM element is still at the exact same committed layout
+        // position, do NOT interrupt any in-flight glide or restart FLIP on
+        // unrelated hover/state re-renders.
+        if (
+          prev &&
+          prevNode === el &&
+          Math.abs(next.left - prev.left) < 0.5 &&
+          Math.abs(next.top - prev.top) < 0.5 &&
+          Math.abs(next.width - prev.width) < 0.5 &&
+          Math.abs(next.height - prev.height) < 0.5
+        ) {
+          return;
+        }
+
+        // Cancel any superseded WAAPI animation for this layoutId cleanly.
+        const runningAnim = activeAnimsRef.current.get(id);
+        if (runningAnim) {
+          runningAnim.cancel();
+          activeAnimsRef.current.delete(id);
+        }
+
+        if (!prev || reduced || typeof el.animate !== 'function') {
+          return;
+        }
+
+        if (
+          next.width < 1 ||
+          next.height < 1 ||
+          prev.width < 1 ||
+          prev.height < 1
+        ) {
+          return;
+        }
+
+        const dx = axis === 'y' ? 0 : prev.left - next.left;
+        const dy = axis === 'x' ? 0 : prev.top - next.top;
+        const sx = axis === 'y' ? 1 : prev.width / next.width;
+        const sy = axis === 'x' ? 1 : prev.height / next.height;
+
+        // Guard against extreme scale warping (e.g. sidebar rail collapse) or
+        // out-of-bounds jumps that could fly outside the container.
+        if (
+          sx < 0.25 ||
+          sx > 4 ||
+          sy < 0.25 ||
+          sy > 4 ||
+          (containerBox.width > 0 && Math.abs(dx) > containerBox.width * 1.25) ||
+          (containerBox.height > 0 && Math.abs(dy) > containerBox.height * 1.25)
+        ) {
+          return;
+        }
+
+        const moved =
+          Math.abs(dx) > 0.5 ||
+          Math.abs(dy) > 0.5 ||
+          Math.abs(sx - 1) > 0.01 ||
+          Math.abs(sy - 1) > 0.01;
+        if (!moved) return;
+
+        const anim = el.animate(
+          [
+            {
+              transformOrigin: 'top left',
+              transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(
+                2
+              )}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`,
+            },
+            {
+              transformOrigin: 'top left',
+              transform: 'translate3d(0px, 0px, 0) scale(1, 1)',
+            },
+          ],
+          {
+            duration: durationMs,
+            easing,
+          }
+        );
+
+        activeAnimsRef.current.set(id, anim);
+        const cleanup = () => {
+          if (activeAnimsRef.current.get(id) === anim) {
+            activeAnimsRef.current.delete(id);
+          }
+        };
+        anim.onfinish = cleanup;
+        anim.oncancel = cleanup;
+      });
+
+      // Clean up animations for any layoutId that unmounted.
+      activeAnimsRef.current.forEach((anim, id) => {
+        if (!nextNodes.has(id)) {
+          anim.cancel();
+          activeAnimsRef.current.delete(id);
+        }
+      });
+
+      committedRectsRef.current = nextRects;
+      lastNodesRef.current = nextNodes;
+    });
+
+    const ElementComp = readAppStudioExport('Element') as React.ElementType;
+    return (
+      <ElementComp ref={setContainerRef} {...rest}>
+        {children}
+      </ElementComp>
+    );
+  }
+);
+MotionSharedLayout.displayName = 'MotionSharedLayout';
