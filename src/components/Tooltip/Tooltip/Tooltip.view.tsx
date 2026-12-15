@@ -149,10 +149,8 @@ export const TooltipView: React.FC<
   const computePosition = () => {
     if (!triggerRef?.current) return null;
     const triggerRect = triggerRef.current.getBoundingClientRect();
-    const viewportW =
-      typeof window !== 'undefined' ? window.innerWidth : 1024;
-    const viewportH =
-      typeof window !== 'undefined' ? window.innerHeight : 768;
+    const viewportW = typeof window !== 'undefined' ? window.innerWidth : 1024;
+    const viewportH = typeof window !== 'undefined' ? window.innerHeight : 768;
     const minSpaceV = 56;
     const minSpaceH = 140;
     let placement = position;

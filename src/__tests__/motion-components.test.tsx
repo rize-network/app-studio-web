@@ -732,7 +732,8 @@ describe('Refined spring physics, overlay sync & border stability guarantees', (
         </Tooltip>
       </DesignSystemProvider>
     );
-    const triggerWrap = screen.getByText('Hover me').parentElement as HTMLElement;
+    const triggerWrap = screen.getByText('Hover me')
+      .parentElement as HTMLElement;
     vi.spyOn(triggerWrap, 'getBoundingClientRect').mockReturnValue({
       top: 240,
       bottom: 276,
@@ -763,7 +764,12 @@ describe('Refined spring physics, overlay sync & border stability guarantees', (
 
     function LayoutHarness({ active, tick }: { active: number; tick: number }) {
       return (
-        <MotionSharedLayout duration="base" ease="out" axis="x" data-tick={tick}>
+        <MotionSharedLayout
+          duration="base"
+          ease="out"
+          axis="x"
+          data-tick={tick}
+        >
           {[0, 1].map((idx) => (
             <div key={idx} style={{ position: 'relative' }}>
               {active === idx && (
@@ -779,7 +785,10 @@ describe('Refined spring physics, overlay sync & border stability guarantees', (
       <LayoutHarness active={0} tick={0} />
     );
     const pill0 = getByTestId('pill-0');
-    Object.defineProperty(pill0, 'offsetLeft', { configurable: true, value: 0 });
+    Object.defineProperty(pill0, 'offsetLeft', {
+      configurable: true,
+      value: 0,
+    });
     Object.defineProperty(pill0, 'offsetWidth', {
       configurable: true,
       value: 80,

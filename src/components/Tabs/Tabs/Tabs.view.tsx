@@ -777,13 +777,11 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
           <View
             as="span"
             fontWeight={isActive ? '600' : '500'}
-            transition={
-              transition({
-                duration: 'fast',
-                ease: 'out',
-                properties: ['color'],
-              })
-            }
+            transition={transition({
+              duration: 'fast',
+              ease: 'out',
+              properties: ['color'],
+            })}
             style={isPrimitiveLabel ? { gridArea: '1 / 1' } : undefined}
           >
             {children}

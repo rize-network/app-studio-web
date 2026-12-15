@@ -511,7 +511,8 @@ export const MotionSharedLayout = React.forwardRef<
           sx > 4 ||
           sy < 0.25 ||
           sy > 4 ||
-          (containerBox.width > 0 && Math.abs(dx) > containerBox.width * 1.25) ||
+          (containerBox.width > 0 &&
+            Math.abs(dx) > containerBox.width * 1.25) ||
           (containerBox.height > 0 && Math.abs(dy) > containerBox.height * 1.25)
         ) {
           return;

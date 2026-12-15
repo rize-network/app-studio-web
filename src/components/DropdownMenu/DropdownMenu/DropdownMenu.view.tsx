@@ -112,10 +112,8 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
   const computePosition = () => {
     if (!triggerRef.current) return null;
     const triggerRect = triggerRef.current.getBoundingClientRect();
-    const viewportW =
-      typeof window !== 'undefined' ? window.innerWidth : 1024;
-    const viewportH =
-      typeof window !== 'undefined' ? window.innerHeight : 768;
+    const viewportW = typeof window !== 'undefined' ? window.innerWidth : 1024;
+    const viewportH = typeof window !== 'undefined' ? window.innerHeight : 768;
     const menuH = contentRef.current?.offsetHeight || 160;
     const menuW = contentRef.current?.offsetWidth || 180;
     let placement = side;

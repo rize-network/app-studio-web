@@ -1,11 +1,5 @@
 import React, { useMemo } from 'react';
-import {
-  View,
-  Text,
-  Vertical,
-  Horizontal,
-  Presence,
-} from 'app-studio';
+import { View, Text, Vertical, Horizontal, Presence } from 'app-studio';
 import { InfoIcon, CheckIcon, CloseIcon } from '../../Icon/Icon';
 import { ToastProps, ToastContainerProps } from './Toast.props';
 import { Themes, ToastPositions } from './Toast.style';

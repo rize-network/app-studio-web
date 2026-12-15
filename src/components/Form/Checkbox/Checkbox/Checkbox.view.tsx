@@ -157,8 +157,8 @@ const CheckboxView: React.FC<CheckboxViewProps> = ({
       ...shadow,
       ...views['checkbox'],
       ...(isActive && !error && !isDisabled
-        ? ((views['checkbox'] as Record<string, any> | undefined)?._checked ??
-            VariantStyles[variant])
+        ? (views['checkbox'] as Record<string, any> | undefined)?._checked ??
+          VariantStyles[variant]
         : {}),
     },
   };

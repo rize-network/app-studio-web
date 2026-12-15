@@ -7,13 +7,7 @@ import React, {
   useLayoutEffect,
   useMemo,
 } from 'react';
-import {
-  View,
-  ViewProps,
-  Horizontal,
-  Vertical,
-  Presence,
-} from 'app-studio';
+import { View, ViewProps, Horizontal, Vertical, Presence } from 'app-studio';
 import {
   MenubarContextType,
   MenubarItem as MenubarItemType,

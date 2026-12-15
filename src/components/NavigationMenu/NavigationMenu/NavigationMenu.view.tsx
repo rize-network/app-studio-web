@@ -7,13 +7,7 @@ import React, {
   useLayoutEffect,
   useMemo,
 } from 'react';
-import {
-  View,
-  Horizontal,
-  Vertical,
-  ViewProps,
-  Presence,
-} from 'app-studio';
+import { View, Horizontal, Vertical, ViewProps, Presence } from 'app-studio';
 import {
   NavigationMenuContextType,
   NavigationItem,
