@@ -109,6 +109,33 @@ describe('ComboBox', () => {
   });
 });
 
+test('selects by keyboard, submits the value and follows item updates', () => {
+  const view = (items: typeof mockItems) => (
+    <form>
+      <ComboBox
+        items={items}
+        name="fruit"
+        defaultValue="2"
+        searchPlaceholder="Find"
+      />
+    </form>
+  );
+  const { container, rerender } = render(view(mockItems));
+  const box = screen.getByRole('combobox');
+  expect(box).toHaveTextContent('Option 2');
+  fireEvent.click(box);
+  const search = screen.getByRole('searchbox');
+  expect(search).toHaveValue('');
+  fireEvent.keyDown(search, { key: 'ArrowDown' });
+  fireEvent.keyDown(search, { key: 'ArrowDown' });
+  fireEvent.keyDown(search, { key: 'Enter' });
+  expect(new FormData(container.querySelector('form')!).get('fruit')).toBe('3');
+  rerender(view([{ label: 'Updated', value: '3' }]));
+  expect(box).toHaveTextContent('Updated');
+  rerender(view([]));
+  expect(box).toBeInTheDocument();
+});
+
 test('Checkbox to match snapshot', () => {
   const tree = renderer
     .create(<ComboBox id="combo" items={mockItems} showTick={false} />)

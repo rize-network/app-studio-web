@@ -36,6 +36,21 @@ export default defineConfig(({ mode }) => {
   const umd = mode === 'umd';
   return {
     plugins: [
+      {
+        name: 'preserve-library-chunking',
+        enforce: 'pre',
+        async resolveId(source, importer, options) {
+          const resolved = await this.resolve(source, importer, {
+            ...options,
+            skipSelf: true,
+          });
+          if (!resolved || resolved.external) return resolved;
+          if (resolved.moduleSideEffects === false) {
+            return { ...resolved, moduleSideEffects: true };
+          }
+          return resolved;
+        },
+      },
       react(),
       ...(!umd
         ? [
@@ -77,13 +92,11 @@ export default defineConfig(({ mode }) => {
         external: [
           'react',
           'react-dom',
-          'react-router-dom',
           'react/jsx-runtime',
           'app-studio',
           'formik',
           'zustand',
           'lucide-react',
-          'lucide-react/dynamicIconImports.mjs',
         ],
         output: (umd ? ['umd'] : ['es', 'cjs']).map((format) => ({
           format: format as 'umd' | 'es' | 'cjs',
@@ -97,13 +110,10 @@ export default defineConfig(({ mode }) => {
             react: 'React',
             'react-dom': 'ReactDOM',
             'react/jsx-runtime': 'jsxRuntime',
-            'react-router-dom': 'ReactRouterDOM',
             'app-studio': 'appStudio',
             formik: 'Formik',
             zustand: 'zustand',
             'lucide-react': 'lucideReact',
-            'lucide-react/dynamicIconImports.mjs':
-              'lucideReactDynamicIconImports',
           },
         })),
       },

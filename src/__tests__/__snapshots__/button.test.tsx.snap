@@ -81,7 +81,32 @@ exports[`Button with an icon on the left to match snapshot 1`] = `
         <div
           className="wh-24px ht-24px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
           ref={null}
-        />
+        >
+          <svg
+            aria-hidden="true"
+            className="lucide lucide-trash"
+            fill="none"
+            height={24}
+            ref={null}
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1}
+            viewBox="0 0 24 24"
+            width={24}
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"
+            />
+            <path
+              d="M3 6h18"
+            />
+            <path
+              d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+            />
+          </svg>
+        </div>
       </div>
     </div>
     Delete
@@ -135,7 +160,32 @@ exports[`Button with an icon on the right to match snapshot 1`] = `
         <div
           className="wh-24px ht-24px fsk-0 cr-currentColor dy-flex ais-center jct-center tm-rotate0deg"
           ref={null}
-        />
+        >
+          <svg
+            aria-hidden="true"
+            className="lucide lucide-trash"
+            fill="none"
+            height={24}
+            ref={null}
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1}
+            viewBox="0 0 24 24"
+            width={24}
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"
+            />
+            <path
+              d="M3 6h18"
+            />
+            <path
+              d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+            />
+          </svg>
+        </div>
       </div>
     </div>
   </div>

@@ -91,6 +91,96 @@ interface EditableInputProps {
     mentionItem?: any;
   };
 }
+// Reads plain text from a contentEditable element while preserving line breaks
+// across text-node `\n` (plaintext-only), `<br>`, and block elements (`<div>`, `<p>`, `<li>`).
+const BLOCK_TAGS = new Set([
+  'ADDRESS',
+  'ARTICLE',
+  'ASIDE',
+  'BLOCKQUOTE',
+  'DIV',
+  'FOOTER',
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+  'HEADER',
+  'LI',
+  'P',
+  'PRE',
+  'SECTION',
+]);
+
+function readNodeText(node: Node, isBlockRoot = false): string {
+  if (node.nodeType === Node.TEXT_NODE) {
+    return (node.nodeValue ?? '').replace(/\r\n?/g, '\n');
+  }
+  if (node.nodeType !== Node.ELEMENT_NODE) {
+    return '';
+  }
+  const el = node as HTMLElement;
+  if (el.tagName === 'BR') {
+    return '\n';
+  }
+  const children = Array.from(el.childNodes);
+  // An empty line represented as `<div><br></div>` already gets its newline from
+  // the block boundary; avoid turning its lone sentinel `<br>` into a second `\n`.
+  if (
+    isBlockRoot &&
+    children.length === 1 &&
+    children[0].nodeType === Node.ELEMENT_NODE &&
+    (children[0] as HTMLElement).tagName === 'BR'
+  ) {
+    return '';
+  }
+
+  let result = '';
+  let previousWasBlock = false;
+  for (let i = 0; i < children.length; i++) {
+    const child = children[i];
+    const isChildBlock =
+      child.nodeType === Node.ELEMENT_NODE &&
+      BLOCK_TAGS.has((child as HTMLElement).tagName);
+    if (isChildBlock) {
+      if ((result.length > 0 && !result.endsWith('\n')) || previousWasBlock) {
+        result += '\n';
+      }
+      result += readNodeText(child, true);
+      previousWasBlock = true;
+    } else {
+      if (previousWasBlock && !result.endsWith('\n')) {
+        result += '\n';
+      }
+      // Ignore a trailing sentinel `<br>` at the very end of the root contentEditable
+      // if it directly follows text and there is nothing after it? Keep `<br>` when
+      // inside text (`a<br>b`) or empty-line double-`<br>` (`a<br><br>`).
+      if (
+        !isBlockRoot &&
+        i === children.length - 1 &&
+        children.length === 1 &&
+        child.nodeType === Node.ELEMENT_NODE &&
+        (child as HTMLElement).tagName === 'BR'
+      ) {
+        previousWasBlock = false;
+        continue;
+      }
+      result += readNodeText(child, false);
+      previousWasBlock = false;
+    }
+  }
+  return result;
+}
+
+export function readEditableText(element: HTMLElement | null): string {
+  if (!element) return '';
+  if (element.childElementCount === 0) {
+    return (element.textContent ?? '').replace(/\r\n?/g, '\n');
+  }
+  return readNodeText(element, false);
+}
+
 // Defines the `EditableInput` functional component, which is wrapped with `forwardRef` to allow parent components to get a direct reference to the DOM element.
 export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
   (
@@ -137,8 +227,22 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
     // The forwarded ref, allowing a parent component to access the underlying `HTMLDivElement`.
     ref
   ) => {
-    // A mutable ref object to store the last known `value` prop, used to track changes and prevent unnecessary DOM updates when the prop is identical.
-    const lastValueRef = useRef(value);
+    // A mutable ref to the contentEditable element itself, merged with any forwarded `ref` (object, callback, or omitted).
+    const localEditableRef = useRef<HTMLDivElement | null>(null);
+    const setEditableRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        localEditableRef.current = node;
+        if (typeof ref === 'function') {
+          ref(node);
+        } else if (ref) {
+          (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+        }
+      },
+      [ref]
+    );
+    // A mutable ref object to store the last known DOM/value text, initialized empty so initial non-empty hydration always runs.
+    const lastValueRef = useRef('');
+    const hasSyncedRef = useRef(false);
     // State variable to keep track of the currently highlighted suggestion's index for keyboard navigation.
     const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
     // State variable to control the visibility of the placeholder text based on whether the input has content.
@@ -195,28 +299,35 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
     }, []);
     // An effect hook that synchronizes the `textContent` of the content-editable div and the hidden mirror with the component's `value` prop, and updates placeholder visibility.
     useIsomorphicLayoutEffect(() => {
-      const editableDiv = ref as React.RefObject<HTMLDivElement> | null;
-      if (editableDiv?.current && value !== lastValueRef.current) {
-        editableDiv.current.textContent = value;
+      const editableDiv = localEditableRef.current;
+      if (
+        editableDiv &&
+        (!hasSyncedRef.current || value !== lastValueRef.current)
+      ) {
+        if (readEditableText(editableDiv) !== value) {
+          editableDiv.textContent = value;
+        }
         lastValueRef.current = value;
+        hasSyncedRef.current = true;
         setShowPlaceholder(!value);
       }
       syncMirror(value);
-    }, [value, ref, syncMirror]);
+    }, [value, syncMirror]);
     // Applies a value that originated outside the content-editable area — a write to the hidden mirror, or an imperative `setValue` call — keeping the DOM, the placeholder and the `value` prop in sync.
     const applyExternalValue = useCallback(
       (next: string) => {
         if (next === lastValueRef.current) return;
-        const editableDiv = ref as React.RefObject<HTMLDivElement> | null;
-        if (editableDiv?.current && editableDiv.current.textContent !== next) {
-          editableDiv.current.textContent = next;
+        const editableDiv = localEditableRef.current;
+        if (editableDiv && readEditableText(editableDiv) !== next) {
+          editableDiv.textContent = next;
         }
         lastValueRef.current = next;
+        hasSyncedRef.current = true;
         setShowPlaceholder(!next);
         syncMirror(next);
         onChange(next);
       },
-      [onChange, ref, syncMirror]
+      [onChange, syncMirror]
     );
     // An effect hook that listens for native `input`/`change` events on the hidden mirror. A native listener is used rather than React's synthetic `onChange` because React's value tracker swallows the common automation sequence `element.value = '…'` followed by `dispatchEvent(new Event('input', { bubbles: true }))`. Attached during the commit so the mirror is never live in the DOM without a listener behind it.
     useIsomorphicLayoutEffect(() => {
@@ -232,10 +343,10 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
     }, [applyExternalValue, hiddenInput]);
     // An effect hook to automatically focus the content-editable input element if the `autoFocus` prop is true when the component mounts or `autoFocus` changes.
     useEffect(() => {
-      if (autoFocus && ref && typeof ref === 'object' && ref.current) {
-        ref.current.focus();
+      if (autoFocus && localEditableRef.current) {
+        localEditableRef.current.focus();
       }
-    }, [autoFocus, ref]);
+    }, [autoFocus]);
     // A utility function to accurately determine the current cursor (caret) position within the content-editable div.
     const getCursorPosition = () => {
       const selection = window.getSelection();
@@ -243,9 +354,7 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
       const range = selection.getRangeAt(0);
       const preCaretRange = range.cloneRange();
       preCaretRange.selectNodeContents(
-        ref && typeof ref === 'object' && ref.current
-          ? ref.current
-          : document.body
+        localEditableRef.current ?? document.body
       );
       preCaretRange.setEnd(range.endContainer, range.endOffset);
       return preCaretRange.toString().length;
@@ -332,21 +441,55 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
     }, []);
     // Handles the `onInput` event for the content-editable div, updating the component's value, placeholder, and checking for mentions.
     const handleInput = (e: React.FormEvent<HTMLDivElement>) => {
-      const newValue = e.currentTarget.textContent || '';
+      const newValue = readEditableText(e.currentTarget);
       if (newValue !== lastValueRef.current) {
         onChange(newValue);
         lastValueRef.current = newValue;
+        hasSyncedRef.current = true;
         syncMirror(newValue);
+        // Notify native form listeners only for user edits. The mirror listener
+        // ignores the already committed value, preventing an onChange loop.
+        mirrorRef.current?.dispatchEvent(new Event('input', { bubbles: true }));
         setShowPlaceholder(!newValue);
         const cursorPos = getCursorPosition();
         checkForMentions(newValue, cursorPos);
       }
     };
+    // Fallback for browsers that coerce `contentEditable="plaintext-only"` to `"true"`:
+    // ensure pasted content inserts plain text rather than rich HTML markup.
+    const handlePaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
+      if (e.currentTarget.contentEditable === 'plaintext-only') return;
+      const text = e.clipboardData?.getData('text/plain');
+      if (text == null) return;
+      e.preventDefault();
+      const selection = window.getSelection();
+      if (selection && selection.rangeCount > 0) {
+        const range = selection.getRangeAt(0);
+        range.deleteContents();
+        const textNode = document.createTextNode(text);
+        range.insertNode(textNode);
+        range.setStartAfter(textNode);
+        range.collapse(true);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      } else {
+        e.currentTarget.textContent = readEditableText(e.currentTarget) + text;
+      }
+      const next = readEditableText(e.currentTarget);
+      if (next !== lastValueRef.current) {
+        onChange(next);
+        lastValueRef.current = next;
+        hasSyncedRef.current = true;
+        syncMirror(next);
+        mirrorRef.current?.dispatchEvent(new Event('input', { bubbles: true }));
+        setShowPlaceholder(!next);
+      }
+    };
     // A memoized callback function responsible for inserting a selected mention into the input text, updating the value, and repositioning the cursor.
     const handleMentionSelect = useCallback(
       (mention: MentionData) => {
-        if (ref && typeof ref === 'object' && ref.current) {
-          const currentText = ref.current.textContent || '';
+        if (localEditableRef.current) {
+          const currentText = readEditableText(localEditableRef.current);
           const beforeMention = currentText.substring(0, mentionStartPos);
           const afterMention = currentText.substring(
             mentionStartPos + mentionTrigger.length + mentionQuery.length
@@ -355,18 +498,19 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
             beforeMention + mentionTrigger + mention.name + ' ' + afterMention;
           onChange(newText);
           lastValueRef.current = newText;
+          hasSyncedRef.current = true;
           syncMirror(newText);
-          ref.current.textContent = newText;
+          localEditableRef.current.textContent = newText;
           const newCursorPos =
             beforeMention.length +
             mentionTrigger.length +
             mention.name.length +
             1;
           setTimeout(() => {
-            if (ref.current) {
+            if (localEditableRef.current) {
               const range = document.createRange();
               const selection = window.getSelection();
-              const textNode = ref.current.firstChild;
+              const textNode = localEditableRef.current.firstChild;
               if (textNode && selection) {
                 range.setStart(
                   textNode,
@@ -393,7 +537,6 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
         mentionQuery,
         onChange,
         onMentionSelect,
-        ref,
         syncMirror,
       ]
     );
@@ -504,10 +647,11 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
           {}
           <View
             as="div"
-            ref={ref}
-            contentEditable={!disabled}
+            ref={setEditableRef}
+            contentEditable={disabled ? false : 'plaintext-only'}
             suppressContentEditableWarning={true}
             onInput={handleInput}
+            onPaste={handlePaste}
             onKeyDown={handleKeyDown}
             onFocus={handleFocus}
             onBlur={handleBlur}
@@ -515,6 +659,7 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
             aria-multiline="true"
             aria-placeholder={placeholder}
             width="100%"
+            boxSizing="border-box"
             minHeight="24px"
             padding="8px"
             outline="none"

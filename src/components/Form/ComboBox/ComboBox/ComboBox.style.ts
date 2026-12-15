@@ -60,6 +60,7 @@ import { getPopoverMotion } from 'src/design-system/motion';
 export const dropdownAnimation = getPopoverMotion('bottom', 5);
 
 /**
+
  * Search field container styles
  */
 export const searchContainerStyles: ViewProps = {

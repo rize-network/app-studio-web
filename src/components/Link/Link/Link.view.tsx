@@ -1,14 +1,28 @@
 import React from 'react';
-import { useHref, useInRouterContext, useNavigate } from 'react-router-dom';
 import { Element } from 'app-studio';
 import { ExternalLinkIcon } from '../../Icon/Icon';
+import { useLinkAdapter, type LinkAdapter } from './Link.adapter';
 import { LinkViewProps } from './Link.props';
 import { IconSizes, LinkActiveStyles } from './Link.style';
 
-// URLs react-router cannot navigate to client-side (scheme or protocol-relative).
+// URLs a client-side router cannot navigate to (scheme or protocol-relative).
 const ABSOLUTE_URL_REGEX = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
 
 type AnchorViewProps = LinkViewProps & { href: string };
+
+const shouldInterceptClick = (
+  event: React.MouseEvent,
+  target?: string
+): boolean =>
+  !(
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    (target && target !== '_self') ||
+    event.metaKey ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.shiftKey
+  );
 
 // The anchor itself is the styled app-studio element, so every View prop,
 // state prop (_hover, _focusVisible, ...), event handler, ref, and DOM
@@ -24,6 +38,8 @@ const Anchor = React.forwardRef<HTMLAnchorElement, AnchorViewProps>(
       isActive = false,
       views = {},
       to,
+      adapter: _adapter,
+      onNavigate: _onNavigate,
       isHovered,
       setIsHovered,
       _hover,
@@ -60,48 +76,173 @@ const Anchor = React.forwardRef<HTMLAnchorElement, AnchorViewProps>(
 );
 Anchor.displayName = 'LinkAnchor';
 
-// In-router variant: resolves `to` against the router and intercepts plain
-// left-clicks for client-side navigation, mirroring react-router's Link.
-const RouterAnchor = React.forwardRef<HTMLAnchorElement, LinkViewProps>(
-  ({ to = '/', onClick, ...props }, ref) => {
-    const href = useHref(to);
-    const navigate = useNavigate();
+// Hook-driven adapter inner component: called only when `inRouter` is true so
+// router hooks like `useHref` / `useNavigate` stay guarded against out-of-router renders.
+const ActiveHookRouterAnchor = React.forwardRef<
+  HTMLAnchorElement,
+  LinkViewProps & { adapter: LinkAdapter }
+>(({ adapter, to = '/', onClick, onNavigate, ...props }, ref) => {
+  const resolvedHref = adapter.useHref
+    ? adapter.useHref(to)
+    : adapter.resolveHref
+    ? adapter.resolveHref(to)
+    : to;
+  const hookNavigate = adapter.useNavigate ? adapter.useNavigate() : undefined;
 
-    const handleClick = (event: React.MouseEvent) => {
-      onClick?.(event);
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        (props.target && props.target !== '_self') ||
-        event.metaKey ||
-        event.altKey ||
-        event.ctrlKey ||
-        event.shiftKey
-      ) {
-        return;
-      }
+  const handleClick = (event: React.MouseEvent) => {
+    onClick?.(event);
+    if (!shouldInterceptClick(event, props.target)) return;
+    if (onNavigate) {
       event.preventDefault();
-      navigate(to);
-    };
+      onNavigate(to, event);
+    } else if (hookNavigate) {
+      event.preventDefault();
+      hookNavigate(to);
+    } else if (adapter.navigate) {
+      event.preventDefault();
+      adapter.navigate(to, event);
+    }
+  };
+
+  return (
+    <Anchor
+      {...props}
+      to={to}
+      href={resolvedHref}
+      onClick={handleClick}
+      ref={ref}
+    />
+  );
+});
+ActiveHookRouterAnchor.displayName = 'ActiveHookRouterAnchor';
+
+const HookRouterAnchor = React.forwardRef<
+  HTMLAnchorElement,
+  LinkViewProps & { adapter: LinkAdapter }
+>(({ adapter, ...props }, ref) => {
+  const inRouter = adapter.useInRouterContext
+    ? adapter.useInRouterContext()
+    : true;
+  if (!inRouter) {
+    return <Anchor {...props} href={props.href ?? props.to ?? '/'} ref={ref} />;
+  }
+  return <ActiveHookRouterAnchor adapter={adapter} {...props} ref={ref} />;
+});
+HookRouterAnchor.displayName = 'HookRouterAnchor';
+
+const CustomComponentAnchor = React.forwardRef<
+  HTMLAnchorElement,
+  LinkViewProps & { component: React.ComponentType<any> }
+>(
+  (
+    {
+      component: LinkImpl,
+      children,
+      to = '/',
+      iconSize = 'sm',
+      underline = 'default',
+      isExternal = false,
+      isActive = false,
+      views = {},
+      adapter: _adapter,
+      onNavigate,
+      onClick,
+      isHovered,
+      setIsHovered,
+      _hover,
+      ...props
+    },
+    ref
+  ) => {
+    const handleClick = onNavigate
+      ? (event: React.MouseEvent) => {
+          onClick?.(event);
+          if (shouldInterceptClick(event, props.target)) {
+            onNavigate(to, event);
+          }
+        }
+      : onClick;
 
     return (
-      <Anchor {...props} to={to} href={href} onClick={handleClick} ref={ref} />
+      <Element
+        as={LinkImpl as any}
+        ref={ref}
+        to={to}
+        onClick={handleClick}
+        display="inline-flex"
+        gap={3}
+        alignItems="center"
+        flexWrap="nowrap"
+        color="inherit"
+        textDecoration={underline === 'underline' ? 'underline' : 'none'}
+        _hover={
+          underline === 'hover'
+            ? { textDecoration: 'underline', ...(_hover as object) }
+            : _hover
+        }
+        {...(isActive
+          ? { 'aria-current': 'page', ...LinkActiveStyles, ...views.active }
+          : {})}
+        {...views.text}
+        {...props}
+      >
+        {children}
+      </Element>
     );
   }
 );
-RouterAnchor.displayName = 'RouterLinkAnchor';
+CustomComponentAnchor.displayName = 'CustomComponentAnchor';
 
 const LinkView = React.forwardRef<HTMLAnchorElement, LinkViewProps>(
   (props, ref) => {
-    const inRouter = useInRouterContext();
-    const { href, to = '/', isExternal } = props;
-    const useRouter =
-      inRouter && !isExternal && href == null && !ABSOLUTE_URL_REGEX.test(to);
+    const contextAdapter = useLinkAdapter();
+    const adapter = props.adapter ?? contextAdapter;
+    const { href, to = '/', isExternal, onNavigate, onClick } = props;
+    const isInternalTarget =
+      !isExternal && href == null && !ABSOLUTE_URL_REGEX.test(to);
 
-    return useRouter ? (
-      <RouterAnchor {...props} ref={ref} />
-    ) : (
-      <Anchor {...props} href={href ?? to} ref={ref} />
+    if (isInternalTarget && adapter?.component) {
+      return (
+        <CustomComponentAnchor
+          component={adapter.component}
+          {...props}
+          ref={ref}
+        />
+      );
+    }
+
+    if (
+      isInternalTarget &&
+      (adapter?.useInRouterContext || adapter?.useHref || adapter?.useNavigate)
+    ) {
+      return <HookRouterAnchor adapter={adapter} {...props} ref={ref} />;
+    }
+
+    const clientNavigate =
+      isInternalTarget && (onNavigate || adapter?.navigate)
+        ? (event: React.MouseEvent) => {
+            onClick?.(event);
+            if (!shouldInterceptClick(event, props.target)) return;
+            event.preventDefault();
+            if (onNavigate) {
+              onNavigate(to, event);
+            } else {
+              adapter?.navigate?.(to, event);
+            }
+          }
+        : onClick;
+
+    const resolvedHref =
+      href ??
+      (isInternalTarget && adapter?.resolveHref ? adapter.resolveHref(to) : to);
+
+    return (
+      <Anchor
+        {...props}
+        href={resolvedHref}
+        onClick={clientNavigate}
+        ref={ref}
+      />
     );
   }
 );

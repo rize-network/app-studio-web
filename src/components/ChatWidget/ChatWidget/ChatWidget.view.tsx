@@ -82,7 +82,12 @@ const ChatWidgetView: React.FC<ChatWidgetViewProps> = ({
   // Manages key-down events within the input textarea, specifically preventing the default 'Enter' key behavior for new lines and instead triggering message submission, unless 'Shift + Enter' is pressed.
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
+      if (
+        e.key === 'Enter' &&
+        !e.shiftKey &&
+        !e.nativeEvent.isComposing &&
+        e.keyCode !== 229
+      ) {
         e.preventDefault();
         handleSubmit();
       }
@@ -91,7 +96,7 @@ const ChatWidgetView: React.FC<ChatWidgetViewProps> = ({
   );
   // A boolean flag indicating whether the internal input value contains any non-whitespace characters, used to determine if the send button should be enabled.
   const hasText = internalInputValue.trim().length > 0;
-  const { onSubmit: _, ...viewProps } = props;
+  const { onSubmit: _, onSubmitError: _onSubmitError, ...viewProps } = props;
   return (
     <View {...containerStyles} {...viewProps}>
       {}

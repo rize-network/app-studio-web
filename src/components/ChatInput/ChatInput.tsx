@@ -3,6 +3,7 @@ import React, { forwardRef, useImperativeHandle } from 'react';
 import { ChatInputHandle, ChatInputProps } from './ChatInput/ChatInput.props';
 import { useChatInputState } from './ChatInput/ChatInput.state';
 import ChatInputView from './ChatInput/ChatInput.view';
+import { readEditableText } from './EditableInput';
 export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(
   (rawProps, ref) => {
     // `isWorkerRunning` and `onStopWorker` are documented as aliases of
@@ -24,7 +25,9 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(
     useImperativeHandle(ref, () => ({
       getValue: () =>
         state.hiddenInputRef.current?.value ??
-        state.editableRef.current?.textContent ??
+        (state.editableRef.current
+          ? readEditableText(state.editableRef.current)
+          : undefined) ??
         state.value ??
         '',
       setValue: state.setValue,

@@ -1,6 +1,7 @@
 {
   "name": "@app-studio/components",
   "version": "1.0.3",
+  "sideEffects": false,
   "main": "dist/web.cjs.js",
   "module": "dist/web.esm.mjs",
   "react-native": "dist/native/components/index.native.js",
@@ -343,6 +344,21 @@
       },
       "default": "./dist/link.esm.mjs"
     },
+    "./icon": {
+      "react-native": {
+        "types": "./dist/native/components/Icon/Icon.d.ts",
+        "default": "./dist/native/components/Icon/Icon.js"
+      },
+      "import": {
+        "types": "./dist/icon.esm.d.mts",
+        "default": "./dist/icon.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/Icon/Icon.d.ts",
+        "default": "./dist/icon.cjs.js"
+      },
+      "default": "./dist/icon.esm.mjs"
+    },
     "./design-system-preview": {
       "react-native": {
         "types": "./dist/native/pages/designSystem.page.d.ts",
@@ -519,14 +535,14 @@
     "metro": "0.84.4",
     "openai": "^4.91.1",
     "prettier": "^2.8.8",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-native": "^0.85.3",
     "react-native-linear-gradient": "^2.8.3",
     "react-native-reanimated": "^4.3.1",
     "react-native-svg": "^15.15.5",
     "react-router-dom": "^6.11.1",
-    "react-test-renderer": "^19.0.0",
+    "react-test-renderer": "^19.3.1",
     "refractor": "^5.0.0",
     "release-it": "^16.2.1",
     "replicate": "^1.0.1",
@@ -557,7 +573,6 @@
     "react-native-linear-gradient": ">= 2.6",
     "react-native-reanimated": ">= 3",
     "react-native-svg": ">= 13",
-    "react-router-dom": ">= 6",
     "typescript": ">=4",
     "zustand": ">=4"
   },
@@ -581,9 +596,6 @@
       "optional": true
     },
     "react-native-svg": {
-      "optional": true
-    },
-    "react-router-dom": {
       "optional": true
     },
     "formik": {
@@ -612,6 +624,7 @@
   ],
   "unpkg": "dist/web.umd.js",
   "dependencies": {
-    "react-helmet-async": "^3.0.0"
+    "react-helmet-async": "^3.0.0",
+    "semver": "^7.8.6"
   }
 }

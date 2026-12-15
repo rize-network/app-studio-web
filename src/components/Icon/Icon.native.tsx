@@ -11,10 +11,30 @@ import { useTheme, ViewProps, View } from 'app-studio';
 import React, { useMemo } from 'react';
 import * as LucideIcons from 'lucide-react-native';
 import type { LucideProps } from 'lucide-react-native';
+import {
+  clearRegisteredIcons,
+  getRegisteredIcon,
+  normalizeIconName,
+  registerIconLoader,
+  registerIcons,
+  resolveIconFromMap,
+  type IconComponent,
+  type IconLoader,
+  type IconMap,
+} from './Icon.frame';
+
+export {
+  clearRegisteredIcons,
+  registerIconLoader,
+  registerIcons,
+  type IconComponent,
+  type IconLoader,
+  type IconMap,
+};
 
 // IconName: accept any string here – consumers using TS will still get
 // autocomplete from the web-side type definition.
-export type IconName = keyof typeof LucideIcons | string;
+export type IconName = keyof typeof LucideIcons | (string & {});
 
 export interface IconProps
   extends Omit<ViewProps, 'orientation' | 'name' | 'size'> {
@@ -22,13 +42,15 @@ export interface IconProps
   filled?: boolean;
   orientation?: 'left' | 'right' | 'up' | 'down';
   name?: IconName;
+  icon?: IconComponent | React.ReactElement;
+  icons?: IconMap;
   strokeWidth?: ViewProps['strokeWidth'];
   size?: number | string;
   fallback?: React.ReactNode;
 }
 
 const toPascalCase = (s: string) =>
-  s
+  normalizeIconName(s)
     .split(/[-_ ]+/)
     .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
     .join('');
@@ -67,7 +89,9 @@ const IconWrapper: React.FC<IconProps> = React.memo(
 
 export const Icon: React.FC<IconProps> = React.memo(
   ({
-    name = 'circle',
+    name,
+    icon,
+    icons,
     widthHeight = 24,
     color = 'currentColor',
     filled = false,
@@ -98,12 +122,40 @@ export const Icon: React.FC<IconProps> = React.memo(
         strokeWidth: strokeWidth as any,
         size: typeof iconSize === 'number' ? iconSize : 24,
       };
-    }, [filled, color, strokeWidth, iconSize, getColor]);
+    }, [filled, resolvedColorToken, strokeWidth, iconSize, getColor]);
+
+    if (icon) {
+      if (React.isValidElement(icon)) {
+        return (
+          <IconWrapper widthHeight={iconSize} color={color} {...props}>
+            {icon}
+          </IconWrapper>
+        );
+      }
+      const ExplicitIcon = icon as IconComponent;
+      return (
+        <IconWrapper widthHeight={iconSize} color={color} {...props}>
+          <ExplicitIcon {...lucideProps} />
+        </IconWrapper>
+      );
+    }
 
     if (!name) {
       return (
         <IconWrapper widthHeight={widthHeight} color={color} {...props}>
-          {children}
+          {children ?? fallback ?? null}
+        </IconWrapper>
+      );
+    }
+
+    const mapped =
+      resolveIconFromMap(icons, String(name)) ??
+      getRegisteredIcon(String(name));
+    if (mapped) {
+      const MappedIcon = mapped;
+      return (
+        <IconWrapper widthHeight={iconSize} color={color} {...props}>
+          <MappedIcon {...lucideProps} />
         </IconWrapper>
       );
     }
@@ -238,3 +290,9 @@ export const DragHandleLinesIcon = createIcon('grip-horizontal', {
 export const MousePointerIcon = createIcon('mouse-pointer-2', {
   filled: false,
 });
+export const UndoIcon = createIcon('undo-2', { filled: false });
+export const RedoIcon = createIcon('redo-2', { filled: false });
+export const ImagePlusIcon = createIcon('image-plus', { filled: false });
+export const FileCodeIcon = createIcon('file-code', { filled: false });
+export const SparklesIcon = createIcon('sparkles', { filled: false });
+export const SmileIcon = createIcon('smile', { filled: false });

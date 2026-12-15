@@ -113,7 +113,12 @@ export const MessageInput = forwardRef<HTMLTextAreaElement, MessageInputProps>(
     };
     // Handles keyboard events in the textarea, specifically preventing new lines on 'Enter' and triggering form submission when 'Enter' is pressed without 'Shift'.
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
+      if (
+        e.key === 'Enter' &&
+        !e.shiftKey &&
+        !e.nativeEvent.isComposing &&
+        e.keyCode !== 229
+      ) {
         e.preventDefault();
         onSubmit(e as unknown as React.FormEvent);
       }

@@ -1,5 +1,11 @@
 import React from 'react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from '@testing-library/react';
 import { vi } from 'vitest';
 import { BlockEditorView } from '../components/BlockEditor/BlockEditor/BlockEditor.view.native';
 import { useBlockEditorState } from '../components/BlockEditor/BlockEditor/BlockEditor.state';
@@ -41,11 +47,15 @@ vi.mock('../components/ActionSheet/ActionSheet', () => ({
     ) : null,
 }));
 vi.mock('../components/BlockEditor/BlockEditor/BlockEditor.controls', () => ({
-  BlockEditorControls: ({ state }: any) => (
-    <>
+  BlockEditorControls: ({ state, formatting }: any) => (
+    <div
+      data-testid={
+        formatting ? 'native-selection-actions' : 'native-top-toolbar'
+      }
+    >
       <button onClick={() => state.format('bold')}>Bold</button>
       <button onClick={state.openMedia}>Media</button>
-    </>
+    </div>
   ),
   BlockEditorPanels: ({ uploadEnabled }: any) => (
     <span data-testid="native-upload-policy">
@@ -67,6 +77,8 @@ vi.mock('../components/Form/TextArea/TextArea', () => ({
     isDisabled,
     isReadOnly,
     views,
+    onFocus,
+    onBlur,
   }: any) => (
     <textarea
       ref={inputRef}
@@ -75,6 +87,8 @@ vi.mock('../components/Form/TextArea/TextArea', () => ({
       disabled={isDisabled}
       readOnly={isReadOnly}
       style={{ fontFamily: views?.field?.fontFamily }}
+      onFocus={onFocus}
+      onBlur={onBlur}
       onChange={(event) => onChange(event.target.value)}
       onKeyDown={(event) => onKeyPress?.({ nativeEvent: { key: event.key } })}
       onSelect={(event) =>
@@ -96,6 +110,24 @@ function NativeHost(props: BlockEditorProps) {
   return <BlockEditorView {...props} state={useBlockEditorState(props)} />;
 }
 
+test('native top toolbar follows input focus and can be hidden independently of selection controls', () => {
+  const { rerender } = render(
+    <NativeHost defaultValue="Text" toolbarMode="focus" />
+  );
+  const toolbar = () => screen.queryByTestId('native-top-toolbar');
+  expect(toolbar()).toBeNull();
+  fireEvent.click(screen.getByText('Text'));
+  const input = screen.getByRole('textbox', { name: 'Paragraph' });
+  fireEvent.focus(input);
+  expect(toolbar()).toBeInTheDocument();
+  fireEvent.blur(input);
+  expect(toolbar()).toBeNull();
+  fireEvent.focus(input);
+  rerender(<NativeHost defaultValue="Text" toolbarMode="hidden" />);
+  expect(toolbar()).toBeNull();
+  expect(screen.getByTestId('native-selection-actions')).toBeInTheDocument();
+});
+
 test('native activation edits only its block and tracks source selection for formatting', () => {
   const onChange = vi.fn();
   render(<NativeHost defaultValue={'# Title\n\nBody'} onChange={onChange} />);
@@ -103,8 +135,10 @@ test('native activation edits only its block and tracks source selection for for
   const input = screen.getByRole('textbox', {
     name: 'Paragraph',
   }) as HTMLTextAreaElement;
-  input.setSelectionRange(0, 4);
-  fireEvent.select(input);
+  act(() => {
+    input.setSelectionRange(0, 4);
+    fireEvent.select(input);
+  });
   fireEvent.click(screen.getAllByText('Bold')[0]);
   expect(onChange).toHaveBeenLastCalledWith('# Title\n\n**Body**');
   expect(screen.getByRole('textbox', { name: 'Paragraph' })).toHaveValue(
@@ -160,8 +194,10 @@ test('native Enter splits prose and Backspace at the start merges it in one tran
     name: 'Paragraph',
   }) as HTMLTextAreaElement;
   expect(second).toHaveValue(' world');
-  second.setSelectionRange(0, 0);
-  fireEvent.select(second);
+  act(() => {
+    second.setSelectionRange(0, 0);
+    fireEvent.select(second);
+  });
   fireEvent.keyDown(second, { key: 'Backspace' });
   expect(change).toHaveBeenLastCalledWith('Hello world');
   expect(change).toHaveBeenCalledTimes(2);

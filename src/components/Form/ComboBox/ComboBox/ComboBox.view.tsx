@@ -1,12 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Portal } from '../../../Portal/Portal';
-import {
-  Presence,
-  View,
-  Horizontal,
-  Vertical,
-  useElementPosition,
-} from 'app-studio';
+import { createPortal } from 'react-dom';
+import { Presence, View, Horizontal, Vertical } from 'app-studio';
+
 import { ComboBoxItem, ComboBoxViewProps } from './ComboBox.props';
 import { Text } from 'app-studio';
 import TextField from '../../../Form/TextField/TextField/TextField.view';
@@ -41,9 +36,16 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
   left,
   right,
   label,
+  name,
+  value,
+  defaultValue,
+  selectProps,
+  ariaLabel,
+  emptyText,
+  disabled,
   filteredItems,
   setSelectedItem,
-  selectedItem,
+  selectedItem: currentItem,
   selectedItems,
   setSelectedItems,
   highlightedIndex,
@@ -61,45 +63,111 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
   ...props
 }) => {
   const { transition } = useComponentMotion();
+  const nativeRef = useRef<HTMLSelectElement>(null);
+  const fallback =
+    placeholder || !items.length
+      ? { value: '', label: placeholder ?? '' }
+      : items[0];
+  const selectedItem =
+    items.find((item) => item.value === (value ?? currentItem.value)) ??
+    fallback;
+  useEffect(() => {
+    setFilteredItems(
+      items.filter((item) =>
+        item.label.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    );
+    setHighlightedIndex(0);
+  }, [items, searchQuery, setFilteredItems, setHighlightedIndex]);
+  useEffect(() => {
+    const form = nativeRef.current?.form;
+    const reset = () =>
+      setSelectedItem(
+        items.find((item) => item.value === defaultValue) ?? fallback
+      );
+    form?.addEventListener('reset', reset);
+    return () => form?.removeEventListener('reset', reset);
+  }, [items, defaultValue, fallback, setSelectedItem]);
+
   const generatedId = React.useId();
   const comboId = (props as { id?: string }).id ?? generatedId;
   const dropdownId = `${comboId}-dropdown`;
   const labelId = `${comboId}-label`;
-  const { ref: triggerRef, relation } = useElementPosition({
-    trackChanges: true,
-    trackOnScroll: true,
-    trackOnResize: true,
-    throttleMs: 10,
-  });
-
+  const triggerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
-  const isTopPlacement = relation?.space?.vertical === 'top';
-  const dropdownSide = isTopPlacement ? 'top' : 'bottom';
-  const popoverMotion = useMemo(
-    () => getPopoverMotion(dropdownSide, 5),
-    [dropdownSide]
-  );
-  const dropdownOrigin = useMemo(
-    () => getPopoverTransformOrigin(dropdownSide, 'center'),
-    [dropdownSide]
+  const popoverMotions = useMemo(
+    () => ({
+      top: getPopoverMotion('top', 5),
+      bottom: getPopoverMotion('bottom', 5),
+    }),
+    []
   );
 
-  // Get optimal positioning style based on available space
+  // The trigger can move while a parent animates or loads content.
+  // Track only the open portal, including mobile keyboard viewport changes.
+  const [, reposition] = React.useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!isDropdownVisible || typeof requestAnimationFrame === 'undefined')
+      return;
+    let previous = '';
+    let frame: number;
+    const track = () => {
+      const rect = triggerRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const viewport = window.visualViewport;
+      const next = [
+        rect.left,
+        rect.top,
+        rect.width,
+        rect.height,
+        window.innerWidth,
+        window.innerHeight,
+        viewport?.height,
+        viewport?.offsetTop,
+      ].join(',');
+      if (previous !== next) reposition();
+      previous = next;
+      frame = requestAnimationFrame(track);
+    };
+    frame = requestAnimationFrame(track);
+    return () => cancelAnimationFrame(frame);
+  }, [isDropdownVisible]);
+  const getPopoverSide = (): 'top' | 'bottom' => {
+    const style = getDropdownStyle();
+    if ('bottom' in style) return 'top';
+    if ('top' in style) return 'bottom';
+    return 'bottom';
+  };
   const getDropdownStyle = () => {
-    if (!triggerRef.current) return { transformOrigin: dropdownOrigin };
+    if (!triggerRef.current) return {};
 
     const rect = triggerRef.current.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const top = rect.top - (viewport?.offsetTop ?? 0);
+    const bottom = (viewport?.height ?? window.innerHeight) - top - rect.height;
     const baseStyle: React.CSSProperties = {
+      fontFamily: window.getComputedStyle(triggerRef.current).fontFamily,
+      boxSizing: 'border-box',
       position: 'fixed',
-      left: rect.left,
-      width: rect.width,
+      left: Math.max(
+        8,
+        Math.min(rect.left, window.innerWidth - Math.max(200, rect.width) - 8)
+      ),
+      width: Math.min(window.innerWidth - 16, Math.max(200, rect.width)),
+      maxHeight: Math.min(320, Math.max(0, top - 16, bottom - 16)),
+      overflowY: 'auto',
       zIndex: 10000,
-      transformOrigin: dropdownOrigin,
+      transformOrigin: getPopoverTransformOrigin(
+        top > bottom ? 'top' : 'bottom',
+        'center'
+      ),
     };
 
-    if (isTopPlacement) {
+    const isTop = top > bottom;
+
+    if (isTop) {
       return {
         ...baseStyle,
         bottom: window.innerHeight - rect.top + 6, // 6px gap
@@ -111,6 +179,7 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
       };
     }
   };
+  const dropdownSide = getPopoverSide();
 
   // Sets up an effect to handle clicking outside the dropdown to close it.
   useEffect(() => {
@@ -134,15 +203,6 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
   // Defines 'handleSearch' to filter items based on the user's query.
   const handleSearch = (query: string) => {
     setSearchQuery(query);
-    if (query === '') {
-      setFilteredItems(items);
-    } else {
-      const filtered = items.filter((item) =>
-        item.label.toLowerCase().includes(query.toLowerCase())
-      );
-      setFilteredItems(filtered);
-    }
-    setHighlightedIndex(0);
   };
   // Defines 'handleSelect' to handle item selection and close the dropdown.
   const handleSelect = (item: ComboBoxItem) => {
@@ -164,8 +224,15 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
       // Don't close dropdown in multi-select mode
     } else {
       setSelectedItem(item);
-      onSelect?.(item);
       setIsDropdownVisible(false);
+      triggerRef.current?.focus();
+      const native = nativeRef.current;
+      if (native && native.value !== item.value) {
+        native.value = item.value;
+        native.dispatchEvent(new Event('input', { bubbles: true }));
+        native.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      onSelect?.(item);
     }
   };
 
@@ -189,6 +256,41 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
     }
     return item.value === selectedItem.value;
   };
+  useEffect(() => {
+    if (!isDropdownVisible) setSearchQuery('');
+  }, [isDropdownVisible, setSearchQuery]);
+
+  const navigate = (event: React.KeyboardEvent) => {
+    if (disabled || event.nativeEvent.isComposing) return;
+    if (event.key === 'Tab') {
+      setIsDropdownVisible(false);
+      return;
+    }
+    if (!['ArrowDown', 'ArrowUp', 'Enter', 'Escape', ' '].includes(event.key))
+      return;
+    if (event.key === ' ' && event.target !== triggerRef.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === 'Escape') {
+      setIsDropdownVisible(false);
+      triggerRef.current?.focus();
+    } else if (!isDropdownVisible) {
+      setIsDropdownVisible(true);
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      if (filteredItems[highlightedIndex])
+        handleSelect(filteredItems[highlightedIndex]);
+    } else if (filteredItems.length) {
+      const count = filteredItems.length;
+      const next =
+        (highlightedIndex + (event.key === 'ArrowDown' ? 1 : -1) + count) %
+        count;
+      setHighlightedIndex(next);
+      dropdownRef.current
+        ?.querySelectorAll('[role=option]')
+        [next]?.scrollIntoView?.({ block: 'nearest' });
+    }
+  };
+
   // Starts the JSX returned by the component representing the combobox.
   return (
     <Horizontal
@@ -198,6 +300,41 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
       width="100%"
       {...props}
     >
+      {!isMulti && (name || selectProps) && (
+        <select
+          {...selectProps}
+          hidden
+          tabIndex={-1}
+          aria-hidden="true"
+          ref={nativeRef}
+          name={name}
+          disabled={disabled}
+          value={selectedItem.value}
+          onInput={(event) => {
+            const item = items.find(
+              (option) => option.value === event.currentTarget.value
+            );
+            if (item) setSelectedItem(item);
+            selectProps?.onInput?.(event);
+          }}
+          onChange={(event) => {
+            const item = items.find(
+              (option) => option.value === event.target.value
+            );
+            if (item) setSelectedItem(item);
+            selectProps?.onChange?.(event);
+          }}
+        >
+          {placeholder && !items.some((item) => item.value === '') && (
+            <option value="">{placeholder}</option>
+          )}
+          {items.map((item) => (
+            <option key={item.value} value={item.value}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      )}
       {label && (
         <Text id={labelId} views={views?.label}>
           {label}
@@ -210,24 +347,20 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
         <div
           ref={triggerRef as React.RefObject<HTMLDivElement>}
           role="combobox"
-          tabIndex={0}
+          tabIndex={disabled ? -1 : 0}
+          aria-label={ariaLabel}
+          aria-disabled={disabled}
+          aria-activedescendant={
+            isDropdownVisible && filteredItems.length
+              ? dropdownId + '-' + highlightedIndex
+              : undefined
+          }
           aria-expanded={isDropdownVisible}
           aria-haspopup="listbox"
           aria-controls={isDropdownVisible ? dropdownId : undefined}
           aria-labelledby={label ? labelId : undefined}
-          onClick={() => setIsDropdownVisible(!isDropdownVisible)}
-          onKeyDown={(event) => {
-            if (
-              event.key === 'Enter' ||
-              event.key === ' ' ||
-              event.key === 'ArrowDown'
-            ) {
-              event.preventDefault();
-              setIsDropdownVisible(true);
-            } else if (event.key === 'Escape') {
-              setIsDropdownVisible(false);
-            }
-          }}
+          onClick={() => !disabled && setIsDropdownVisible(!isDropdownVisible)}
+          onKeyDown={navigate}
           style={{ width: '100%' }}
         >
           <FieldContent
@@ -340,121 +473,124 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
             </Horizontal>
           </FieldContent>
         </div>
-        <Portal>
-          <Presence
-            show={isDropdownVisible}
-            enter={popoverMotion.enter}
-            exit={popoverMotion.exit}
-            unmountOnExit
-          >
-            <View
-              ref={dropdownRef}
-              id={dropdownId}
-              role="listbox"
-              aria-hidden={!isDropdownVisible || undefined}
-              aria-labelledby={label ? labelId : undefined}
-              data-state={isDropdownVisible ? 'open' : 'closed'}
-              data-side={dropdownSide}
-              {...dropdownStyles}
-              style={getDropdownStyle()}
-              {...views?.dropdown}
+        {typeof document !== 'undefined' &&
+          createPortal(
+            <Presence
+              show={isDropdownVisible}
+              enter={popoverMotions[dropdownSide].enter}
+              exit={popoverMotions[dropdownSide].exit}
+              unmountOnExit
             >
-              {searchEnabled && (
-                <View {...searchContainerStyles}>
-                  <TextField
-                    id={`${comboId}-search`}
-                    name={`${
-                      (props as { name?: string }).name ?? comboId
-                    }-search`}
-                    width="100%"
-                    type="search"
-                    autoFocus
-                    value={searchQuery}
-                    onChange={(value) => handleSearch(value)}
-                    hint={searchPlaceholder || placeholder || 'Search...'}
-                    // TextField spreads rest props onto its <input>, so this
-                    // names a field that otherwise only has a placeholder.
-                    aria-label={searchPlaceholder || 'Search'}
-                    isClearable={false}
-                    left={
-                      <SearchIcon widthHeight={14} color="color-gray-400" />
-                    }
-                    views={{
-                      container: {
-                        width: '100%',
-                        padding: '0',
-                        backgroundColor: 'transparent',
-                        borderColor: 'color-gray-200',
-                        ...views?.text,
-                      },
-                      field: {
-                        fontSize: '13px',
-                      },
-                    }}
-                  />
-                </View>
-              )}
-              {filteredItems.length > 0 && (
-                <View margin={0} padding="4px">
-                  {filteredItems.map((item, index) => {
-                    const isSelected = isItemSelected(item);
-                    const isHighlighted = index === highlightedIndex;
+              <View
+                ref={dropdownRef}
+                onKeyDown={navigate}
+                id={dropdownId}
+                role="listbox"
+                aria-hidden={!isDropdownVisible || undefined}
+                aria-labelledby={label ? labelId : undefined}
+                data-state={isDropdownVisible ? 'open' : 'closed'}
+                data-side={dropdownSide}
+                {...dropdownStyles}
+                style={getDropdownStyle()}
+                {...views?.dropdown}
+              >
+                {searchEnabled && (
+                  <View {...searchContainerStyles}>
+                    <TextField
+                      id={`${comboId}-search`}
+                      name={`${
+                        (props as { name?: string }).name ?? comboId
+                      }-search`}
+                      width="100%"
+                      type="search"
+                      autoFocus
+                      value={searchQuery}
+                      onChange={(value) => handleSearch(value)}
+                      hint={searchPlaceholder || placeholder || 'Search...'}
+                      // TextField spreads rest props onto its <input>, so this
+                      // names a field that otherwise only has a placeholder.
+                      aria-label={searchPlaceholder || 'Search'}
+                      isClearable={false}
+                      left={
+                        <SearchIcon widthHeight={14} color="color-gray-400" />
+                      }
+                      views={{
+                        container: {
+                          width: '100%',
+                          padding: '0',
+                          backgroundColor: 'transparent',
+                          borderColor: 'color-gray-200',
+                          ...views?.text,
+                        },
+                        field: {
+                          fontSize: '13px',
+                        },
+                      }}
+                    />
+                  </View>
+                )}
+                {filteredItems.length > 0 && (
+                  <View margin={0} padding="4px">
+                    {filteredItems.map((item, index) => {
+                      const isSelected = isItemSelected(item);
+                      const isHighlighted = index === highlightedIndex;
 
-                    return (
-                      <Horizontal
-                        role="option"
-                        aria-selected={isSelected}
-                        justifyContent="space-between"
-                        alignItems="center"
-                        key={item.value}
-                        {...optionStyles}
-                        backgroundColor={
-                          isSelected && isHighlighted
-                            ? 'color-blue-100'
-                            : isSelected
-                            ? 'color-blue-50'
-                            : isHighlighted
-                            ? 'color-gray-100'
-                            : 'transparent'
-                        }
-                        onMouseEnter={() => setHighlightedIndex(index)}
-                        onClick={() => handleSelect(item)}
-                        {...views?.item}
-                      >
-                        <Horizontal gap={8} alignItems="center">
-                          {item.icon && <View flexShrink={0}>{item.icon}</View>}
-                          <Text
-                            size="sm"
-                            color={
-                              isSelected ? 'theme-primary' : 'color-gray-800'
-                            }
-                            weight={isSelected ? 'medium' : 'normal'}
-                          >
-                            {item.label}
-                          </Text>
+                      return (
+                        <Horizontal
+                          role="option"
+                          id={dropdownId + '-' + index}
+                          aria-selected={isSelected}
+                          justifyContent="space-between"
+                          alignItems="center"
+                          key={item.value}
+                          {...optionStyles}
+                          backgroundColor={
+                            isSelected && isHighlighted
+                              ? 'color-blue-100'
+                              : isSelected
+                              ? 'color-blue-50'
+                              : isHighlighted
+                              ? 'color-gray-100'
+                              : 'transparent'
+                          }
+                          onMouseEnter={() => setHighlightedIndex(index)}
+                          onClick={() => handleSelect(item)}
+                          {...views?.item}
+                        >
+                          <Horizontal gap={8} alignItems="center">
+                            {item.icon && (
+                              <View flexShrink={0}>{item.icon}</View>
+                            )}
+                            <Text
+                              size="sm"
+                              color={
+                                isSelected ? 'theme-primary' : 'color-gray-800'
+                              }
+                              weight={isSelected ? 'medium' : 'normal'}
+                            >
+                              {item.label}
+                            </Text>
+                          </Horizontal>
+                          {isSelected && showTick && (
+                            <TickIcon widthHeight={16} color="theme-primary" />
+                          )}
                         </Horizontal>
-                        {isSelected && showTick && (
-                          <TickIcon widthHeight={16} color="theme-primary" />
-                        )}
-                      </Horizontal>
-                    );
-                  })}
-                </View>
-              )}
-              {filteredItems.length === 0 && (
-                <Vertical {...emptyStateStyles}>
-                  <SearchIcon widthHeight={24} color="color-gray-300" />
-                  <Text color="color-gray-500" size="sm" align="center">
-                    No results found
-                  </Text>
-                  <Text color="color-gray-400" size="xs" align="center">
-                    Try a different search term
-                  </Text>
-                </Vertical>
-              )}
-            </View>
-          </Presence>
-        </Portal>
+                      );
+                    })}
+                  </View>
+                )}
+                {filteredItems.length === 0 && (
+                  <Vertical {...emptyStateStyles}>
+                    <SearchIcon widthHeight={24} color="color-gray-300" />
+                    <Text color="color-gray-500" size="sm" align="center">
+                      {emptyText ?? 'No results found'}
+                    </Text>
+                  </Vertical>
+                )}
+              </View>
+            </Presence>,
+            triggerRef.current?.closest('dialog') ?? document.body
+          )}
       </View>
     </Horizontal>
   );
