@@ -9,13 +9,8 @@ exports[`Button will a pill shape to match snapshot 1`] = `
   type="button"
 >
   <div
-    className="dy-inline-grid ais-center jct-center"
+    className="pn-relative dy-inline-flex ais-center jct-center"
     ref={null}
-    style={
-      {
-        "placeItems": "center",
-      }
-    }
   >
     <div
       className="gp-8px ais-center jct-center fse-14px fwt-500 lht-20px lsg--0p01em wse-nowrap cr-var--color-white dy-flex fdn-row"
@@ -23,7 +18,6 @@ exports[`Button will a pill shape to match snapshot 1`] = `
       ref={null}
       style={
         {
-          "gridArea": "1 / 1",
           "opacity": 1,
           "scale": "1",
           "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
@@ -57,13 +51,8 @@ exports[`Button with an icon on the left to match snapshot 1`] = `
     }
   >
     <div
-      className="dy-inline-grid ais-center jct-center cr-var--color-white"
+      className="pn-relative dy-inline-flex ais-center jct-center cr-var--color-white"
       ref={null}
-      style={
-        {
-          "placeItems": "center",
-        }
-      }
     >
       <div
         className="dy-inline-flex ais-center jct-center"
@@ -71,7 +60,6 @@ exports[`Button with an icon on the left to match snapshot 1`] = `
         ref={null}
         style={
           {
-            "gridArea": "1 / 1",
             "opacity": 1,
             "scale": "1",
             "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",
@@ -136,13 +124,8 @@ exports[`Button with an icon on the right to match snapshot 1`] = `
   >
     Delete
     <div
-      className="dy-inline-grid ais-center jct-center cr-var--color-white"
+      className="pn-relative dy-inline-flex ais-center jct-center cr-var--color-white"
       ref={null}
-      style={
-        {
-          "placeItems": "center",
-        }
-      }
     >
       <div
         className="dy-inline-flex ais-center jct-center"
@@ -150,7 +133,6 @@ exports[`Button with an icon on the right to match snapshot 1`] = `
         ref={null}
         style={
           {
-            "gridArea": "1 / 1",
             "opacity": 1,
             "scale": "1",
             "transition": "opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), translate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), scale var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), rotate var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), color var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), stroke-dashoffset var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), filter var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)), clip-path var(--motion-duration-fast, 180ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1))",

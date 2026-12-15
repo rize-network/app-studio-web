@@ -71,6 +71,8 @@ export interface TabsProps {
 export interface TabsViewProps {
   id: string;
   themeViews?: TabsStyles;
+  /** Caller-provided views before design-system defaults are merged. */
+  explicitViews?: TabsStyles;
   'aria-label'?: string;
   'aria-labelledby'?: string;
   variant?: TabsVariant;

@@ -17,7 +17,7 @@ const MockSelect = ({ label, value, options }: any) => (
       borderRadius="8px"
       alignItems="center"
       backgroundColor="white"
-      transition="border-color 0.2s ease, background-color 0.2s ease"
+      transition="fast"
     >
       <Text color="color-gray-900">{value || options[0]?.label}</Text>
       <ChevronIcon orientation="down" size={16} />

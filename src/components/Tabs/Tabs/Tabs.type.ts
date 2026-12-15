@@ -27,6 +27,8 @@ export interface TabsContextType {
   id: string;
   views?: TabsStyles;
   themeViews?: TabsStyles;
+  /** Caller-provided views before design-system defaults are merged. */
+  explicitViews?: TabsStyles;
   /** Currently active tab value */
   activeValue: string | number | null;
   /** Function to set the active tab */

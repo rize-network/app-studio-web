@@ -11,7 +11,7 @@ exports[`ToggleGroup Component > ToggleGroup to match snapshot 1`] = `
     ref={null}
   >
     <div
-      className="as-interactive-press as-tr-1amlazq pn-relative pg-8px wh-fit-content cror-pointer brs-8px bcr-transparent cr-var--theme-primary bwh-0px bsee-none bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active zix-1 dy-flex jct-center ais-center"
+      className="as-interactive-press as-tr-1amlazq pn-relative pg-8px wh-fit-content cror-pointer brs-8px bcr-transparent cr-var--theme-primary bwh-1px bsee-solid bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active zix-1 dy-flex jct-center ais-center"
       data-as-motion=""
       data-state="off"
       onClick={[Function]}
@@ -64,7 +64,7 @@ exports[`ToggleGroup Component > ToggleGroup to match snapshot 1`] = `
     ref={null}
   >
     <div
-      className="as-tr-1amlazq pn-relative pg-8px wh-fit-content cror-not-allowed brs-8px bcr-transparent cr-var--theme-disabled bwh-0px bsee-none bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active zix-1 dy-flex jct-center ais-center"
+      className="as-tr-1amlazq pn-relative pg-8px wh-fit-content cror-not-allowed brs-8px bcr-transparent cr-var--theme-disabled bwh-1px bsee-solid bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active zix-1 dy-flex jct-center ais-center"
       data-as-motion=""
       data-state="off"
       onClick={[Function]}

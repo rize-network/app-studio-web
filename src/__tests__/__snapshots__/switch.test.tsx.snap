@@ -46,7 +46,7 @@ exports[`Switch to match snapshot 1`] = `
       type="checkbox"
     />
     <div
-      className="as-tr-aljnph wh-26px ht-26px pn-absolute tp-50 lt-5px brs-50 bcr-blue bsw-0-1px-3px-rgba15-23-42-0p2 zix-1 ht-26px wh-26px"
+      className="as-tr-157wx1h wh-26px ht-26px pn-absolute tp-50 lt-5px brs-50 bcr-blue bsw-0-1px-3px-rgba15-23-42-0p2 zix-1 ht-26px wh-26px"
       data-as-motion=""
       data-state="unchecked"
       data-switch-thumb=""

@@ -9,7 +9,7 @@ exports[`Modal Overlay to match snapshot 1`] = `
   ref={[Function]}
   style={
     {
-      "opacity": 0,
+      "opacity": 0.001,
       "transition": "none",
     }
   }
@@ -36,8 +36,8 @@ exports[`Modal Overlay to match snapshot 1`] = `
       ref={[Function]}
       style={
         {
-          "opacity": 0,
-          "scale": "0.96",
+          "opacity": 0.001,
+          "scale": "0.97",
           "transition": "none",
           "translate": "0px 6px",
         }

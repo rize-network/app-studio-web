@@ -290,6 +290,7 @@ export const TabsView: React.FC<TabsViewProps> = ({
   handleTabClick,
   views: instanceViews = {},
   themeViews,
+  explicitViews,
   renderTab,
   renderContent,
   variant = 'underline',
@@ -304,6 +305,7 @@ export const TabsView: React.FC<TabsViewProps> = ({
     themeMode,
     Boolean(themeViews)
   );
+  const callerViews = explicitViews ?? instanceViews;
   const views = themeViews
     ? mergeDesignSystemViews<TabsStyles>(
         themeViews,
@@ -372,13 +374,13 @@ export const TabsView: React.FC<TabsViewProps> = ({
 
             const hasExplicitBgOverride = Boolean(
               variant !== 'underline' &&
-                (isOpaqueBg(instanceViews?.tab?.backgroundColor) ||
-                  isOpaqueBg(instanceViews?.activeTab?.backgroundColor) ||
+                (isOpaqueBg(callerViews?.tab?.backgroundColor) ||
+                  isOpaqueBg(callerViews?.activeTab?.backgroundColor) ||
                   isOpaqueBg(
-                    (instanceViews?.tab?.style as any)?.backgroundColor
+                    (callerViews?.tab?.style as any)?.backgroundColor
                   ) ||
                   isOpaqueBg(
-                    (instanceViews?.activeTab?.style as any)?.backgroundColor
+                    (callerViews?.activeTab?.style as any)?.backgroundColor
                   ))
             );
             const useSlidingIndicator = isActive && !hasExplicitBgOverride;
@@ -393,21 +395,21 @@ export const TabsView: React.FC<TabsViewProps> = ({
               ? variant === 'segmented'
                 ? {
                     borderColor:
-                      instanceViews?.activeTab?.borderColor ?? 'transparent',
-                    color: instanceViews?.activeTab?.color ?? 'color-gray-900',
+                      callerViews?.activeTab?.borderColor ?? 'transparent',
+                    color: callerViews?.activeTab?.color ?? 'color-gray-900',
                   }
                 : variant === 'pill'
                 ? {
                     backgroundColor: 'transparent',
                     borderColor:
-                      instanceViews?.activeTab?.borderColor ?? 'transparent',
-                    color: instanceViews?.activeTab?.color ?? 'color-white',
+                      callerViews?.activeTab?.borderColor ?? 'transparent',
+                    color: callerViews?.activeTab?.color ?? 'color-white',
                   }
                 : {
                     borderColor:
-                      instanceViews?.activeTab?.borderColor ?? 'transparent',
+                      callerViews?.activeTab?.borderColor ?? 'transparent',
                     borderBottomColor:
-                      instanceViews?.activeTab?.borderBottomColor ??
+                      callerViews?.activeTab?.borderBottomColor ??
                       'transparent',
                   }
               : {};
@@ -425,16 +427,16 @@ export const TabsView: React.FC<TabsViewProps> = ({
                 ? {
                     ...baseTextStyles,
                     color:
-                      instanceViews?.activeText?.color ??
-                      instanceViews?.activeTab?.color ??
+                      callerViews?.activeText?.color ??
+                      callerViews?.activeTab?.color ??
                       'color-white',
                   }
                 : useSlidingIndicator && variant === 'segmented'
                 ? {
                     ...baseTextStyles,
                     color:
-                      instanceViews?.activeText?.color ??
-                      instanceViews?.activeTab?.color ??
+                      callerViews?.activeText?.color ??
+                      callerViews?.activeTab?.color ??
                       'color-gray-900',
                   }
                 : baseTextStyles;
@@ -533,8 +535,10 @@ export const TabsList: React.FC<TabsListProps> = React.memo(
       variant = 'underline',
       views: rootViews,
       themeViews,
+      explicitViews,
       disableMotion,
     } = useTabsContext();
+    const callerRootViews = explicitViews ?? rootViews;
     const variantStyles = getTabsVariantStyles(
       variant,
       themeMode,
@@ -593,8 +597,10 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
       variant = 'underline',
       views: rootViews,
       themeViews,
+      explicitViews,
       disableMotion,
     } = useTabsContext();
+    const callerRootViews = explicitViews ?? rootViews;
     const { transition } = useComponentMotion(disableMotion);
     const isActive = activeValue === value;
     const ids = getIds(id, value);
@@ -631,12 +637,14 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
 
     const hasExplicitBgOverride = Boolean(
       variant !== 'underline' &&
-        (isOpaqueBg(rootViews?.tab?.backgroundColor) ||
-          isOpaqueBg(rootViews?.activeTab?.backgroundColor) ||
+        (isOpaqueBg(callerRootViews?.tab?.backgroundColor) ||
+          isOpaqueBg(callerRootViews?.activeTab?.backgroundColor) ||
           isOpaqueBg(views?.trigger?.backgroundColor) ||
           isOpaqueBg(views?.activeState?.backgroundColor) ||
-          isOpaqueBg((rootViews?.tab?.style as any)?.backgroundColor) ||
-          isOpaqueBg((rootViews?.activeTab?.style as any)?.backgroundColor))
+          isOpaqueBg((callerRootViews?.tab?.style as any)?.backgroundColor) ||
+          isOpaqueBg(
+            (callerRootViews?.activeTab?.style as any)?.backgroundColor
+          ))
     );
 
     const useSlidingIndicator = isActive && !hasExplicitBgOverride;
@@ -645,11 +653,11 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
         ? {
             borderColor:
               views?.activeState?.borderColor ??
-              rootViews?.activeTab?.borderColor ??
+              callerRootViews?.activeTab?.borderColor ??
               'transparent',
             color:
               views?.activeState?.color ??
-              rootViews?.activeTab?.color ??
+              callerRootViews?.activeTab?.color ??
               'color-gray-900',
           }
         : variant === 'pill'
@@ -657,21 +665,21 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
             backgroundColor: 'transparent',
             borderColor:
               views?.activeState?.borderColor ??
-              rootViews?.activeTab?.borderColor ??
+              callerRootViews?.activeTab?.borderColor ??
               'transparent',
             color:
               views?.activeState?.color ??
-              rootViews?.activeTab?.color ??
+              callerRootViews?.activeTab?.color ??
               'color-white',
           }
         : {
             borderColor:
               views?.activeState?.borderColor ??
-              rootViews?.activeTab?.borderColor ??
+              callerRootViews?.activeTab?.borderColor ??
               'transparent',
             borderBottomColor:
               views?.activeState?.borderBottomColor ??
-              rootViews?.activeTab?.borderBottomColor ??
+              callerRootViews?.activeTab?.borderBottomColor ??
               'transparent',
           }
       : {};
@@ -688,7 +696,8 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
             ...triggerTextStyles,
             color:
               views?.activeState?.color ??
-              rootViews?.activeText?.color ??
+              callerRootViews?.activeText?.color ??
+              callerRootViews?.activeTab?.color ??
               'color-white',
           }
         : useSlidingIndicator && variant === 'segmented'
@@ -696,7 +705,8 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = React.memo(
             ...triggerTextStyles,
             color:
               views?.activeState?.color ??
-              rootViews?.activeText?.color ??
+              callerRootViews?.activeText?.color ??
+              callerRootViews?.activeTab?.color ??
               'color-gray-900',
           }
         : triggerTextStyles;

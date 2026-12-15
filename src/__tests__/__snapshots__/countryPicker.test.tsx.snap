@@ -26,7 +26,7 @@ exports[`CountryPicker component > CountryPicker to match snapshot 1`] = `
         aria-expanded={false}
         aria-haspopup="listbox"
         autoFocus={true}
-        className="as-tr-1erp5eo plt-0px prt-0px ptp-0px pbm-0px wh-100 ht-100 mn-0px wh-100 ht-100 br-none oe-none--focus fse-20px bcr-transparent cr-var--color-gray-900 cror-pointer"
+        className="as-tr-1amlazq plt-0px prt-0px ptp-0px pbm-0px wh-100 ht-100 mn-0px wh-100 ht-100 br-none oe-none--focus fse-20px bcr-transparent cr-var--color-gray-900 cror-pointer"
         data-as-motion=""
         disabled={false}
         id="_r_0_"
@@ -78,7 +78,7 @@ exports[`CountryPicker component > CountryPicker to match snapshot 1`] = `
     </div>
   </div>
   <span
-    className="as-tr-1amlazq as-enter-1g5bbck mlt-0px mrt-0px fsee-normal tdn-none fse-11px lht-16px mtp-0px fwt-500 cr-var--theme-error"
+    className="as-tr-1amlazq as-enter-y89m8x mlt-0px mrt-0px fsee-normal tdn-none fse-11px lht-16px mtp-0px fwt-500 cr-var--theme-error"
     data-as-motion=""
     ref={null}
     style={{}}

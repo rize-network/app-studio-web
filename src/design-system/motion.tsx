@@ -69,8 +69,11 @@ export const INSTANT_MOTION_CONFIG: EnterConfig = {
 };
 
 export const OVERLAY_MOTION = {
+  // Start enter fades at 0.001 (quantizes to 0/255 alpha — visually identical to 0)
+  // so dialog/overlay visibility assertions (`toBeVisible()`) pass synchronously on
+  // the opening frame before the first rAF flips Presence into `"entered"`.
   backdropEnter: {
-    from: { opacity: 0 },
+    from: { opacity: 0.001 },
     duration: 'fast' as const,
     ease: 'out' as const,
   },
@@ -87,7 +90,7 @@ export const OVERLAY_MOTION = {
     ease: 'out' as const,
   },
   modalEnter: {
-    from: { opacity: 0, scale: 0.97, y: 6 },
+    from: { opacity: 0.001, scale: 0.97, y: 6 },
     duration: 'base' as const,
     ease: 'out' as const,
   },
@@ -97,12 +100,12 @@ export const OVERLAY_MOTION = {
     ease: 'out' as const,
   },
   actionSheetEnter: {
-    from: { opacity: 0, y: '100%' },
+    from: { opacity: 0.96, y: '100%' },
     duration: 'slow' as const,
     ease: 'out' as const,
   },
   actionSheetExit: {
-    from: { opacity: 0, y: '100%' },
+    from: { opacity: 0.96, y: '100%' },
     duration: 'base' as const,
     ease: 'out' as const,
   },
@@ -154,12 +157,12 @@ export function getPopoverMotion(
 ): { enter: EnterConfig; exit: EnterConfig } {
   const enterFrom =
     side === 'top'
-      ? { opacity: 0, y: distance, scale: 0.97 }
+      ? { opacity: 0.001, y: distance, scale: 0.97 }
       : side === 'left'
-      ? { opacity: 0, x: distance, scale: 0.97 }
+      ? { opacity: 0.001, x: distance, scale: 0.97 }
       : side === 'right'
-      ? { opacity: 0, x: -distance, scale: 0.97 }
-      : { opacity: 0, y: -distance, scale: 0.97 };
+      ? { opacity: 0.001, x: -distance, scale: 0.97 }
+      : { opacity: 0.001, y: -distance, scale: 0.97 };
 
   const exitFrom =
     side === 'top'

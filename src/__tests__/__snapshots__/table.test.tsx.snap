@@ -11,8 +11,7 @@ exports[`Table to match snapshot 1`] = `
   }
 >
   <table
-    className="as-tr-104umwm wh-100 cr-inherit brs-8px ow-hidden bsw-0px-1px-3px-rgba0-0-0-0p06-0px-1px-2px-rgba0-0-0-0p04 br-1px-solid bcrr-var--color-gray-200 mobile--ox-auto mobile--dy-block mobile--brs-4px mwh-560px"
-    data-as-motion=""
+    className="wh-100 cr-inherit brs-8px ow-hidden bsw-0px-1px-3px-rgba0-0-0-0p06-0px-1px-2px-rgba0-0-0-0p04 br-1px-solid bcrr-var--color-gray-200 mobile--ox-auto mobile--dy-block mobile--brs-4px mwh-560px"
     ref={null}
     role="Table"
     style={
@@ -26,7 +25,7 @@ exports[`Table to match snapshot 1`] = `
       ref={null}
     >
       <tr
-        className="as-tr-11lqsn4 fdn-row ais-stretch wh-100 bcr-var--color-gray-50--hover oe-none--focus bcr-var--color-gray-100--focus"
+        className="as-tr-1amlazq fdn-row ais-stretch wh-100 bcr-var--color-gray-50--hover oe-none--focus bcr-var--color-gray-100--focus"
         data-as-motion=""
         ref={null}
       >
@@ -60,7 +59,7 @@ exports[`Table to match snapshot 1`] = `
       ref={null}
     >
       <tr
-        className="as-tr-11lqsn4 fdn-row ais-stretch wh-100 bcr-var--color-gray-50--hover oe-none--focus bcr-var--color-gray-100--focus"
+        className="as-tr-1amlazq fdn-row ais-stretch wh-100 bcr-var--color-gray-50--hover oe-none--focus bcr-var--color-gray-100--focus"
         data-as-motion=""
         ref={null}
       >

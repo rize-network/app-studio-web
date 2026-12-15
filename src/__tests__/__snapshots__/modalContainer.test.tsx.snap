@@ -10,8 +10,8 @@ exports[`Modal Container to match snapshot 1`] = `
   role="container"
   style={
     {
-      "opacity": 0,
-      "scale": "0.96",
+      "opacity": 0.001,
+      "scale": "0.97",
       "transition": "none",
       "translate": "0px 6px",
     }

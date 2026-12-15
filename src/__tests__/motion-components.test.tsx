@@ -11,17 +11,27 @@ import { MotionProvider, useMotion } from 'app-studio';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   Accordion,
+  ActionSheet,
+  Button,
   Checkbox,
   DesignSystemProvider,
   Drawer,
   Loader,
   Modal,
+  ShareButton,
+  Slider,
   StatusIndicator,
   Switch,
   Tabs,
   Title,
   Toast,
+  Toggle,
+  ToggleGroup,
 } from 'src/components';
+import {
+  DESIGN_SYSTEM_MOTION_TOKENS,
+  OVERLAY_MOTION,
+} from 'src/design-system/motion';
 import { useToastStore } from 'src/components/Toast/Toast/Toast.store';
 
 afterEach(() => {
@@ -504,5 +514,183 @@ describe('Looping feedback & Accordion motion integration', () => {
     expect(trigger).toHaveAttribute('data-state', 'open');
     const region = screen.getByRole('region', { hidden: true });
     expect(region).toHaveAttribute('data-state', 'open');
+  });
+});
+
+describe('Refined spring physics, overlay sync & border stability guarantees', () => {
+  it('uses a restrained low-overshoot linear() spring curve and synchronized panel exit duration', () => {
+    const spring = DESIGN_SYSTEM_MOTION_TOKENS.ease?.spring ?? '';
+    expect(spring.startsWith('linear(')).toBe(true);
+    const values = spring
+      .slice('linear('.length, -1)
+      .split(',')
+      .map((entry) => parseFloat(entry.trim()))
+      .filter(Number.isFinite);
+    const maxOvershoot = Math.max(...values);
+    expect(maxOvershoot).toBeGreaterThan(1);
+    expect(maxOvershoot).toBeLessThanOrEqual(1.03);
+    expect(OVERLAY_MOTION.panelBackdropExit.duration).toBe('base');
+    expect(OVERLAY_MOTION.actionSheetExit.duration).toBe('base');
+  });
+
+  it('keeps constant 1px border width on ghost Toggle and ToggleGroup items across active/inactive transitions', () => {
+    const { container } = render(
+      <DesignSystemProvider>
+        <Toggle variant="ghost">Bold</Toggle>
+        <ToggleGroup
+          variant="ghost"
+          items={[
+            { id: 'a', value: 'A' },
+            { id: 'b', value: 'B' },
+          ]}
+        />
+      </DesignSystemProvider>
+    );
+
+    const singleToggle = screen.getByRole('Toggle');
+    expect(singleToggle.className).toContain('bwh-1px');
+    expect(singleToggle.className).toContain('bsee-solid');
+    expect(singleToggle.className).toContain('bcrr-transparent');
+
+    fireEvent.click(singleToggle);
+    expect(singleToggle).toHaveAttribute('data-state', 'on');
+    expect(singleToggle.className).toContain('bwh-1px');
+
+    const groupToggleA = container.querySelector(
+      '[role="toggle-a"]'
+    ) as HTMLElement;
+    expect(groupToggleA.className).toContain('bwh-1px');
+    fireEvent.click(groupToggleA);
+    expect(groupToggleA.className).toContain('bwh-1px');
+  });
+
+  it('renders ActionSheet docked to the bottom in column flex without leaking isOpen onto DOM', () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    try {
+      render(
+        <ReducedMotionWrapper>
+          <ActionSheet
+            isOpen={true}
+            onClose={() => {}}
+            title="Actions"
+            items={[{ id: 'share', value: 'share', label: 'Share' }]}
+            showCancel
+          />
+        </ReducedMotionWrapper>
+      );
+
+      const dialog = screen.getByRole('dialog');
+      expect(dialog.className).toContain('fdn-column');
+      expect(dialog.className).toContain('jct-flex-end');
+      expect(dialog.querySelector('[isopen]')).toBeNull();
+      const leakedWarning = consoleErrorSpy.mock.calls.some((args) =>
+        String(args[0]).includes('isOpen')
+      );
+      expect(leakedWarning).toBe(false);
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
+  });
+
+  it('preserves clean indicator borders & readable white active label across Tabs variants under DesignSystemProvider', () => {
+    const { rerender } = render(
+      <DesignSystemProvider>
+        <Tabs
+          variant="segmented"
+          tabs={[
+            { title: 'One', content: 'P1' },
+            { title: 'Two', content: 'P2' },
+          ]}
+        />
+      </DesignSystemProvider>
+    );
+    const segTab = screen.getByRole('tab', { name: 'One' });
+    expect(segTab.className).toContain('bcrr-transparent');
+
+    rerender(
+      <DesignSystemProvider>
+        <Tabs
+          variant="underline"
+          tabs={[
+            { title: 'One', content: 'P1' },
+            { title: 'Two', content: 'P2' },
+          ]}
+        />
+      </DesignSystemProvider>
+    );
+    const underlineTab = screen.getByRole('tab', { name: 'One' });
+    expect(underlineTab.className).toContain('bcrr-transparent');
+
+    rerender(
+      <DesignSystemProvider>
+        <Tabs
+          variant="pill"
+          tabs={[
+            { title: 'One', content: 'P1' },
+            { title: 'Two', content: 'P2' },
+          ]}
+        />
+      </DesignSystemProvider>
+    );
+    const pillTab = screen.getByRole('tab', { name: 'One' });
+    expect(pillTab.className).toContain('cr-var--color-white');
+    expect(pillTab.className).toContain('bcrr-transparent');
+
+    rerender(
+      <DesignSystemProvider>
+        <Tabs key="compound-pill" variant="pill" defaultValue="one">
+          <Tabs.List>
+            <Tabs.Trigger value="one">One</Tabs.Trigger>
+            <Tabs.Trigger value="two">Two</Tabs.Trigger>
+          </Tabs.List>
+          <Tabs.Content value="one">P1</Tabs.Content>
+          <Tabs.Content value="two">P2</Tabs.Content>
+        </Tabs>
+      </DesignSystemProvider>
+    );
+    const compoundPillTab = screen.getByRole('tab', {
+      name: 'One',
+      selected: true,
+    });
+    expect(compoundPillTab.className).toContain('cr-var--color-white');
+    expect(compoundPillTab.className).toContain('bcrr-transparent');
+  });
+
+  it('mounts absolute zero-shift loader overlay in Button and ShareButton when loading', () => {
+    const { container } = render(
+      <ReducedMotionWrapper>
+        <Button isLoading>Save</Button>
+        <ShareButton
+          label="Share"
+          shareData={{ title: 'Demo', url: 'https://example.com' }}
+          isLoading
+          disableWhenUnsupported={false}
+        />
+      </ReducedMotionWrapper>
+    );
+
+    const statusLoaders = container.querySelectorAll('[role="status"]');
+    expect(statusLoaders.length).toBeGreaterThanOrEqual(2);
+    // Loaders sit inside an absolute wrapper so button dimensions never expand.
+    statusLoaders.forEach((loader) => {
+      const parent = loader.parentElement as HTMLElement;
+      expect(parent.className).toContain('pn-absolute');
+    });
+  });
+
+  it('renders GPU translate3d thumb rail synced with Slider track', () => {
+    const { container } = render(
+      <DesignSystemProvider>
+        <Slider value={40} onChange={() => {}} />
+      </DesignSystemProvider>
+    );
+
+    const track = container.querySelector('[data-slider-track]');
+    expect(track).toBeInTheDocument();
+    const thumb = screen.getByRole('slider');
+    const rail = thumb.parentElement as HTMLElement;
+    expect(rail.style.transform).toBe('translate3d(40%, 0, 0)');
   });
 });

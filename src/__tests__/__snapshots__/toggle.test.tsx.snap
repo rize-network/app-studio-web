@@ -2,7 +2,7 @@
 
 exports[`Toggle to match snapshot 1`] = `
 <div
-  className="as-interactive-press as-tr-1amlazq pn-relative pg-8px wh-fit-content cror-pointer brs-8px bcr-transparent cr-var--theme-primary bwh-0px bsee-none bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active dy-flex jct-center ais-center"
+  className="as-interactive-press as-tr-1amlazq pn-relative pg-8px wh-fit-content cror-pointer brs-8px bcr-transparent cr-var--theme-primary bwh-1px bsee-solid bcrr-transparent bcr-var--color-gray-50--hover bcr-var--color-gray-100--active dy-flex jct-center ais-center"
   data-as-motion=""
   data-state="off"
   onClick={[Function]}

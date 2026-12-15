@@ -14,7 +14,7 @@ exports[`Tabs matches snapshot 1`] = `
     <div
       aria-controls="_r_0_-panel-0"
       aria-selected={true}
-      className="as-tr-1amlazq pn-relative dy-flex ais-center jct-center cror-pointer mht-44px pg-0-4px brs-0px cr-var--theme-primary bbm-3px-solid-transparent fdn-row gp-8px"
+      className="as-tr-1amlazq pn-relative dy-flex ais-center jct-center cror-pointer mht-44px pg-0-4px brs-0px cr-var--theme-primary bbm-3px-solid-transparent bcrr-transparent bbcr-transparent fdn-row gp-8px"
       data-as-motion=""
       data-state="active"
       id="_r_0_-tab-0"
@@ -30,7 +30,7 @@ exports[`Tabs matches snapshot 1`] = `
     >
       <div
         aria-hidden="true"
-        className="pn-absolute lt-0px rt-0px bm-0px ht-3px brs-999px bcr-var--theme-primary pes-none zix-0"
+        className="pn-absolute lt-0px rt-0px bm--3px ht-3px brs-999px bcr-var--theme-primary pes-none zix-0"
         data-as-layout-id="tabs-indicator-_r_0_"
         data-tabs-indicator="underline"
         ref={null}

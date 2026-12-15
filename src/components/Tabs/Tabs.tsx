@@ -42,6 +42,7 @@ const TabsComponent: React.FC<TabsProps> = (props) => {
     'aria-label': label,
     'aria-labelledby': labelledBy,
   } = mergedProps;
+  const explicitViews = props.views ?? {};
   // For compound component pattern
   const compoundState = useTabsCompoundState(
     defaultValue,
@@ -62,6 +63,7 @@ const TabsComponent: React.FC<TabsProps> = (props) => {
           id,
           views,
           themeViews,
+          explicitViews,
           disableMotion,
         }}
       >
@@ -96,6 +98,7 @@ const TabsComponent: React.FC<TabsProps> = (props) => {
         tabs={tabs}
         views={views}
         themeViews={themeViews}
+        explicitViews={explicitViews}
         activeTab={dataState.activeTab} // Pass the activeTab object from state
         handleTabClick={handleTabClick} // Pass the click handler
         renderTab={renderTab}
