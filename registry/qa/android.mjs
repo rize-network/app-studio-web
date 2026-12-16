@@ -66,7 +66,11 @@ export async function openAndroid(android, directory) {
   await command('npx', ['--no-install', 'expo', 'prebuild', '--platform', 'android', '--no-install'], { cwd: directory });
   await command('./gradlew', [':app:assembleRelease', `-PreactNativeArchitectures=${abi}`], {
     cwd: join(directory, 'android'),
-    env: { ...process.env, EXPO_PUBLIC_PILOT_START: 'settings' },
+    env: {
+      ...process.env,
+      EXPO_PUBLIC_PILOT_START: 'settings',
+      EXPO_PUBLIC_PILOT_REMINDERS: '1',
+    },
   });
   await command(adb, ['-s', serial, 'install', '--no-incremental', '-r', join(directory, 'android/app/build/outputs/apk/release/app-release.apk')]);
 

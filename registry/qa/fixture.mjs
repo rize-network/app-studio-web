@@ -30,7 +30,7 @@ export async function registryItem(root, name) {
 
 async function installPanel(directory, platform, registryRoot) {
   const entries = {};
-  for (const ref of platform === 'android' ? ['settings-panel', 'sign-in', 'theme'] : ['settings-panel', 'theme']) {
+  for (const ref of ['settings-panel', 'sign-in', 'theme']) {
     await runInstall({
       directory,
       ref,
@@ -60,26 +60,22 @@ export async function createFixture(platform, registryRoot) {
     if (platform === 'web') {
       await writeFile(join(directory, 'package.json'), await readFile(new URL('./package.json', import.meta.url)));
       await symlink(dependencies, join(directory, 'node_modules'), 'dir');
-      const entries = await installPanel(directory, platform, registryRoot);
       await writeFile(join(directory, 'index.html'), '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Registry settings QA</title><link rel="icon" href="data:,"></head><body><div id="root"></div><script type="module" src="/App.tsx"></script></body></html>\n');
-      const app = await readFile(new URL('./WebApp.tsx', import.meta.url), 'utf8');
-      await writeFile(
-        join(directory, 'App.tsx'),
-        app.replace('"@app-studio/components/settings-panel"', entries['settings-panel'])
-          .replace('"@app-studio/components/theme"', entries.theme)
-      );
     } else {
       for (const name of ['package.json', 'app.json', 'Pilot.tsx', 'with-scene-lifecycle.cjs']) {
         await cp(join(pilotDirectory, name), join(directory, name));
       }
       await command('npm', ['install', '--legacy-peer-deps', '--no-audit', '--no-fund', '--ignore-scripts'], { cwd: directory });
-      const entries = await installPanel(directory, platform, registryRoot);
-      const app = await readFile(join(pilotDirectory, 'App.tsx'), 'utf8');
-      await writeFile(
-        join(directory, 'App.tsx'),
-        app.replace(/(['"])@app-studio\/components\/(settings-panel|sign-in|theme)\1/g, (_match, _quote, ref) => entries[ref])
-      );
     }
+    const entries = await installPanel(directory, platform, registryRoot);
+    const app = await readFile(
+      platform === 'web' ? new URL('./WebApp.tsx', import.meta.url) : join(pilotDirectory, 'App.tsx'),
+      'utf8'
+    );
+    await writeFile(
+      join(directory, 'App.tsx'),
+      app.replace(/(['"])@app-studio\/components\/(settings-panel|sign-in|theme)\1/g, (_match, _quote, ref) => entries[ref])
+    );
     return { directory, cleanup };
   } catch (error) {
     await cleanup();
