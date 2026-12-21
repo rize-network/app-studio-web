@@ -1,5 +1,11 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
-import * as AppStudio from 'app-studio';
+import {
+  DEFAULT_MOTION_TOKENS,
+  Element as AppStudioElement,
+  MotionProvider,
+  useMotion,
+  useReducedMotion,
+} from 'app-studio';
 import type {
   EnterConfig,
   EnterProp,
@@ -9,13 +15,12 @@ import type {
   ViewProps,
 } from 'app-studio';
 
-function readAppStudioExport<K extends keyof typeof AppStudio>(
-  key: K
-): (typeof AppStudio)[K] | undefined {
+// Named imports keep app-studio tree-shakable (a namespace import read by key
+// pulls in every export). The thunk + catch still tolerates partial
+// vi.mock('app-studio') factories, which throw on a missing export.
+export function readAppStudioExport<T>(read: () => T): T | undefined {
   try {
-    return Object.prototype.hasOwnProperty.call(AppStudio, key)
-      ? AppStudio[key]
-      : undefined;
+    return read();
   } catch {
     return undefined;
   }
@@ -29,7 +34,7 @@ const REFINED_SPRING_LINEAR_CSS =
 const RESOLVED_SPRING_LINEAR_CSS = REFINED_SPRING_LINEAR_CSS;
 
 const RESOLVED_SCENE_DURATION =
-  readAppStudioExport('DEFAULT_MOTION_TOKENS')?.duration?.scene ?? 800;
+  readAppStudioExport(() => DEFAULT_MOTION_TOKENS)?.duration?.scene ?? 800;
 
 /**
  * Unified Design System motion tokens bridged into app-studio's MotionProvider.
@@ -285,8 +290,8 @@ const FALLBACK_MOTION_CONTEXT: MotionContextValue = {
  * OS `prefers-reduced-motion`, tab visibility, and optional per-component `disableMotion`.
  */
 export function useComponentMotion(disableMotion?: boolean) {
-  const useMotionHook = readAppStudioExport('useMotion');
-  const useReducedMotionHook = readAppStudioExport('useReducedMotion');
+  const useMotionHook = readAppStudioExport(() => useMotion);
+  const useReducedMotionHook = readAppStudioExport(() => useReducedMotion);
   const motion =
     typeof useMotionHook === 'function'
       ? useMotionHook()
@@ -317,7 +322,7 @@ export const MotionScope: React.FC<{
   disableMotion?: boolean;
   children: React.ReactNode;
 }> = ({ disableMotion, children }) => {
-  const Provider = readAppStudioExport('MotionProvider');
+  const Provider = readAppStudioExport(() => MotionProvider);
   if (disableMotion && Provider) {
     return <Provider motion={{ reducedMotion: 'always' }}>{children}</Provider>;
   }
@@ -566,7 +571,9 @@ export const MotionSharedLayout = React.forwardRef<
       lastNodesRef.current = nextNodes;
     });
 
-    const ElementComp = readAppStudioExport('Element') as React.ElementType;
+    const ElementComp = readAppStudioExport(
+      () => AppStudioElement
+    ) as React.ElementType;
     return (
       <ElementComp ref={setContainerRef} {...rest}>
         {children}

@@ -5,11 +5,11 @@ import React, {
   useContext,
   useMemo,
 } from 'react';
-import * as AppStudio from 'app-studio';
+import { ThemeProvider, useMotion, useTheme } from 'app-studio';
 import type { MotionTokens } from 'app-studio';
 import defaultConfig from './configs/default.json';
 import { DesignSystemScope } from './DesignSystemScope';
-import { DESIGN_SYSTEM_MOTION_TOKENS } from './motion';
+import { DESIGN_SYSTEM_MOTION_TOKENS, readAppStudioExport } from './motion';
 import {
   DesignSystemAppearance,
   DesignSystemComponentConfigFor,
@@ -88,18 +88,8 @@ export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
   // the design system. An explicit `mode` prop pins the subtree; otherwise we
   // inherit the surrounding ThemeProvider's mode and fall back to the config's
   // declared default appearance when no provider is present.
-  const useThemeHook = Object.prototype.hasOwnProperty.call(
-    AppStudio,
-    'useTheme'
-  )
-    ? AppStudio.useTheme
-    : undefined;
-  const useMotionHook = Object.prototype.hasOwnProperty.call(
-    AppStudio,
-    'useMotion'
-  )
-    ? AppStudio.useMotion
-    : undefined;
+  const useThemeHook = readAppStudioExport(() => useTheme);
+  const useMotionHook = readAppStudioExport(() => useMotion);
   const { themeMode } =
     typeof useThemeHook === 'function'
       ? useThemeHook()
@@ -178,12 +168,7 @@ export const DesignSystemProvider: React.FC<DesignSystemProviderProps> = ({
     </DesignSystemScope>
   );
 
-  const Provider = Object.prototype.hasOwnProperty.call(
-    AppStudio,
-    'ThemeProvider'
-  )
-    ? AppStudio.ThemeProvider
-    : undefined;
+  const Provider = readAppStudioExport(() => ThemeProvider);
   if (inheritTheme || !Provider) {
     return (
       <DesignSystemContext.Provider value={value}>
