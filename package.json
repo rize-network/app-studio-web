@@ -1,6 +1,6 @@
 {
   "name": "@app-studio/components",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "sideEffects": false,
   "main": "dist/web.cjs.js",
   "module": "dist/web.esm.mjs",
@@ -44,6 +44,10 @@
     "./native/AudioInput": {
       "types": "./dist/native/components/AudioInput/AudioInput.d.ts",
       "default": "./dist/native/components/AudioInput/AudioInput.js"
+    },
+    "./native/ChatComposer": {
+      "types": "./dist/native/components/ChatComposer/index.native.d.ts",
+      "default": "./dist/native/components/ChatComposer/index.native.js"
     },
     "./native/ChatInput": {
       "types": "./dist/native/components/ChatInput/ChatInput.d.ts",
@@ -268,6 +272,31 @@
         "default": "./dist/settings-panel.cjs.js"
       },
       "default": "./dist/settings-panel.esm.mjs"
+    },
+    "./chat-composer": {
+      "react-native": {
+        "types": "./dist/native/components/ChatComposer/index.native.d.ts",
+        "default": "./dist/native/components/ChatComposer/index.native.js"
+      },
+      "browser": {
+        "import": {
+          "types": "./dist/chat-composer.esm.d.mts",
+          "default": "./dist/chat-composer.esm.mjs"
+        },
+        "require": {
+          "types": "./dist/types/components/pilot/chat-composer.d.ts",
+          "default": "./dist/chat-composer.cjs.js"
+        }
+      },
+      "import": {
+        "types": "./dist/chat-composer.esm.d.mts",
+        "default": "./dist/chat-composer.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/chat-composer.d.ts",
+        "default": "./dist/chat-composer.cjs.js"
+      },
+      "default": "./dist/chat-composer.esm.mjs"
     },
     "./theme": {
       "react-native": {

@@ -28,6 +28,8 @@ const root = resolve(dirname(new URL(import.meta.url).pathname), '..');
 const slimEntries = [
   'dist/native/components/pilot/sign-in.js',
   'dist/native/components/pilot/settings-panel.js',
+  'dist/native/components/pilot/chat-composer.js',
+  'dist/native/components/ChatComposer/index.native.js',
 ];
 const entries = process.argv.slice(2);
 if (entries.length === 0)

@@ -4,6 +4,7 @@
 // `@app-studio/components/native/<Name>` (see package.json `exports`).
 export * from './index.shared';
 export * from './AudioInput/AudioInput';
+export * from './ChatComposer';
 export * from './ChatInput/ChatInput';
 export * from './Drawer/Drawer';
 export * from './Form/DatePicker/DatePicker';

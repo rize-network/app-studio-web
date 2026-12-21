@@ -157,6 +157,7 @@ export * from './Resizable/Resizable/Resizable.props';
 export * from './Toast/Toast/Toast.props';
 export * from './Command/Command/Command.props';
 export * from './Tooltip/Tooltip/Tooltip.props';
+export * from './ChatComposer/ChatComposer.props';
 export * from './ChatInput/ChatInput/ChatInput.props';
 export * from './Background/Background/Background.props';
 export * from './ChatWidget/ChatWidget/ChatWidget.props';
