@@ -1,0 +1,821 @@
+{
+  "name": "Chart",
+  "exportName": "Chart",
+  "packageName": "@app-studio/components",
+  "description": "A comprehensive charting component for visualizing data in various formats including bar, line, area, pie, and donut charts.",
+  "source": "src/components/Chart/Chart.tsx",
+  "groups": [
+    {
+      "name": "Chart",
+      "props": [
+        {
+          "name": "type",
+          "type": "\"area\" | \"line\" | \"bar\" | \"pie\" | \"donut\"",
+          "required": true,
+          "description": "",
+          "values": [
+            "\"area\"",
+            "\"line\"",
+            "\"bar\"",
+            "\"pie\"",
+            "\"donut\""
+          ],
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 11
+        },
+        {
+          "name": "data",
+          "type": "ChartData",
+          "required": false,
+          "description": "Data to render.",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 13
+        },
+        {
+          "name": "dataPoints",
+          "type": "ChartDataPoint[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 15
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Main title displayed by the component.",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 17
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 19
+        },
+        {
+          "name": "legendPosition",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"bottom\"",
+            "\"left\"",
+            "\"right\"",
+            "\"top\""
+          ],
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 21
+        },
+        {
+          "name": "showGrid",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 23
+        },
+        {
+          "name": "showTooltips",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 25
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 27
+        },
+        {
+          "name": "animationDuration",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 29
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 31
+        },
+        {
+          "name": "formatValue",
+          "type": "((value: number) => string)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 33
+        },
+        {
+          "name": "responsive",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 35
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since September 2021.\n\n**Syntax**: `auto || <ratio>`\n\n**Initial value**: `auto`\n\n| Chrome | Firefox | Safari |  Edge  | IE  |\n| :----: | :-----: | :----: | :----: | :-: |\n| **88** | **89**  | **15** | **88** | No  |",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 37
+        },
+        {
+          "name": "width",
+          "type": "string | number",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.\n\n**Syntax**: `auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content(<length-percentage [0,∞]>) | <calc-size()> | <anchor-size()>`\n\n**Initial value**: `auto`\n\n| Chrome | Firefox | Safari |  Edge  |  IE   |\n| :----: | :-----: | :----: | :----: | :---: |\n| **1**  |  **1**  | **1**  | **12** | **4** |",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 39
+        },
+        {
+          "name": "height",
+          "type": "string | number",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.\n\n**Syntax**: `auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content(<length-percentage [0,∞]>) | <calc-size()> | <anchor-size()>`\n\n**Initial value**: `auto`\n\n| Chrome | Firefox | Safari |  Edge  |  IE   |\n| :----: | :-----: | :----: | :----: | :---: |\n| **1**  |  **1**  | **1**  | **12** | **4** |",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 41
+        },
+        {
+          "name": "views",
+          "type": "ChartStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 43
+        },
+        {
+          "name": "onDataPointClick",
+          "type": "((dataPoint: ChartDataPoint | null, index: number) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 45
+        },
+        {
+          "name": "onSeriesClick",
+          "type": "((seriesName: string, index: number) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 47
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "description": "Displays the loading state.",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 49
+        },
+        {
+          "name": "error",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Validation error displayed for the field.",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 51
+        },
+        {
+          "name": "noData",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 53
+        },
+        {
+          "name": "loadingIndicator",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 55
+        },
+        {
+          "name": "errorIndicator",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 57
+        },
+        {
+          "name": "noDataIndicator",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 59
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Defines a string value that labels the current element.",
+          "source": "src/components/Chart/Chart/Chart.props.ts",
+          "line": 61
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Chart/examples/area.tsx",
+      "exportName": "AreaChartDemo",
+      "code": "import React from 'react';\nimport { Chart } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { CHART_COLORS } from '@app-studio/components';\n\nexport const AreaChartDemo = () => {\n  const data = {\n    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],\n    series: [\n      {\n        name: 'This Week',\n        data: [10, 15, 12, 20, 18, 25, 22],\n        color: CHART_COLORS.blue,\n      },\n      {\n        name: 'Last Week',\n        data: [8, 12, 10, 15, 14, 20, 17],\n        color: CHART_COLORS.green,\n      },\n      {\n        name: 'Two Weeks Ago',\n        data: [6, 10, 8, 12, 10, 16, 14],\n        color: CHART_COLORS.purple,\n      },\n    ],\n  };\n\n  return (\n    <View height=\"300px\" width=\"100%\">\n      <Chart\n        type=\"area\"\n        data={data}\n        title=\"Weekly Performance\"\n        showGrid\n        animated\n      />\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Chart/examples/bar.tsx",
+      "exportName": "BarChartDemo",
+      "code": "import React from 'react';\nimport { Chart } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { CHART_COLORS } from '@app-studio/components';\n\nexport const BarChartDemo = () => {\n  const data = {\n    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],\n    series: [\n      {\n        name: 'Revenue',\n        data: [30, 40, 35, 50, 49, 60],\n        color: CHART_COLORS.blue,\n      },\n      {\n        name: 'Expenses',\n        data: [20, 25, 30, 35, 30, 40],\n        color: CHART_COLORS.green,\n      },\n      {\n        name: 'Profit',\n        data: [10, 15, 5, 15, 19, 20],\n        color: CHART_COLORS.purple,\n      },\n    ],\n  };\n\n  return (\n    <View height=\"300px\" width=\"100%\">\n      <Chart\n        type=\"bar\"\n        data={data}\n        title=\"Monthly Revenue vs Expenses\"\n        showGrid\n        animated\n        onSeriesClick={(seriesName, index) => {\n          console.log(`Clicked on ${seriesName} at index ${index}`);\n        }}\n      />\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Chart/examples/donut.tsx",
+      "exportName": "DonutChartDemo",
+      "code": "import React from 'react';\nimport { Chart } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { CHART_COLORS } from '@app-studio/components';\n\nexport const DonutChartDemo = () => {\n  const dataPoints = [\n    { label: 'Completed', value: 65, color: CHART_COLORS.green },\n    { label: 'In Progress', value: 25, color: CHART_COLORS.blue },\n    { label: 'Pending', value: 10, color: CHART_COLORS.orange },\n  ];\n\n  return (\n    <View height=\"300px\" width=\"100%\">\n      <Chart\n        type=\"donut\"\n        dataPoints={dataPoints}\n        title=\"Task Status\"\n        animated\n      />\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Chart/examples/line.tsx",
+      "exportName": "LineChartDemo",
+      "code": "import React from 'react';\nimport { Chart } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { CHART_COLORS } from '@app-studio/components';\n\nexport const LineChartDemo = () => {\n  const data = {\n    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],\n    series: [\n      {\n        name: 'Users',\n        data: [500, 800, 1200, 1800, 2500, 3000],\n        color: CHART_COLORS.blue,\n      },\n      {\n        name: 'Sessions',\n        data: [1000, 1600, 2400, 3600, 5000, 6000],\n        color: CHART_COLORS.green,\n      },\n      {\n        name: 'Page Views',\n        data: [1500, 2400, 3600, 5400, 7500, 9000],\n        color: CHART_COLORS.purple,\n      },\n      {\n        name: 'Conversions',\n        data: [50, 80, 120, 180, 250, 300],\n        color: CHART_COLORS.orange,\n      },\n    ],\n  };\n\n  return (\n    <View height=\"300px\" width=\"100%\">\n      <Chart\n        type=\"line\"\n        data={data}\n        title=\"Website Traffic\"\n        showGrid\n        animated\n        legendPosition=\"top\"\n      />\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Chart/examples/pie.tsx",
+      "exportName": "PieChartDemo",
+      "code": "import React from 'react';\nimport { Chart } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { CHART_COLORS } from '@app-studio/components';\n\nexport const PieChartDemo = () => {\n  const dataPoints = [\n    { label: 'Mobile', value: 45, color: CHART_COLORS.blue },\n    { label: 'Desktop', value: 30, color: CHART_COLORS.green },\n    { label: 'Tablet', value: 15, color: CHART_COLORS.purple },\n    { label: 'Other', value: 10, color: CHART_COLORS.orange },\n  ];\n\n  return (\n    <View height=\"300px\" width=\"100%\">\n      <Chart\n        type=\"pie\"\n        dataPoints={dataPoints}\n        title=\"Device Distribution\"\n        animated\n        onDataPointClick={(dataPoint, index) => {\n          console.log(`Clicked on ${dataPoint?.label} at index ${index}`);\n        }}\n      />\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Chart/examples/states.tsx",
+      "exportName": "ChartStatesDemo",
+      "code": "import React, { useState, useEffect } from 'react';\nimport { Chart } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Horizontal } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { CHART_COLORS } from '@app-studio/components';\n\nexport const ChartStatesDemo = () => {\n  // State for loading example\n  const [isLoading, setIsLoading] = useState(true);\n  const [data, setData] = useState<any>(null);\n  const [hasError, setHasError] = useState(false);\n  const [showNoData, setShowNoData] = useState(false);\n\n  // Sample data\n  const sampleData = {\n    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],\n    series: [\n      {\n        name: 'Revenue',\n        data: [30, 40, 35, 50, 49, 60],\n        color: CHART_COLORS.blue,\n      },\n      {\n        name: 'Expenses',\n        data: [20, 25, 30, 35, 30, 40],\n        color: CHART_COLORS.green,\n      },\n    ],\n  };\n\n  // Empty data for no-data state\n  const emptyData = {\n    labels: [],\n    series: [],\n  };\n\n  // Simulate loading data\n  useEffect(() => {\n    const timer = setTimeout(() => {\n      setIsLoading(false);\n      setData(sampleData);\n    }, 2000);\n\n    return () => clearTimeout(timer);\n  }, []);\n\n  // Toggle error state\n  const toggleError = () => {\n    setHasError(!hasError);\n    setShowNoData(false);\n    // Make sure data is available when not in error state\n    if (hasError) {\n      setData(sampleData);\n    }\n  };\n\n  // Toggle no data state\n  const toggleNoData = () => {\n    setShowNoData(!showNoData);\n    setHasError(false);\n    // Make sure data is available when not in no-data state\n    if (showNoData) {\n      setData(sampleData);\n    } else {\n      setData(emptyData);\n    }\n  };\n\n  // Reset to normal state\n  const resetChart = () => {\n    setHasError(false);\n    setShowNoData(false);\n    setData(sampleData);\n  };\n\n  return (\n    <Vertical gap={20}>\n      <Horizontal gap={20} alignItems=\"flex-start\">\n        {/* Loading State */}\n        <View width=\"300px\" height=\"300px\">\n          <Chart\n            type=\"bar\"\n            data={sampleData}\n            title=\"Loading Example\"\n            isLoading={true}\n            aria-label=\"Loading chart example\"\n          />\n        </View>\n\n        {/* Error State */}\n        <View width=\"300px\" height=\"300px\">\n          <Chart\n            type=\"line\"\n            data={sampleData}\n            title=\"Error Example\"\n            error=\"Failed to load chart data\"\n            aria-label=\"Error chart example\"\n          />\n        </View>\n\n        {/* No Data State */}\n        <View width=\"300px\" height=\"300px\">\n          <Chart\n            type=\"bar\"\n            data={emptyData}\n            title=\"No Data Example\"\n            noData=\"No data available for this time period\"\n            aria-label=\"No data chart example\"\n          />\n        </View>\n      </Horizontal>\n\n      {/* Interactive Example */}\n      <View\n        padding={16}\n        borderWidth={1}\n        borderColor=\"color-gray-200\"\n        borderRadius={8}\n      >\n        <Vertical gap={16}>\n          <Text fontWeight=\"bold\">Interactive State Example</Text>\n\n          <Horizontal gap={10}>\n            <Button\n              onClick={toggleError}\n              variant={hasError ? 'filled' : 'outline'}\n            >\n              {hasError ? 'Hide Error' : 'Show Error'}\n            </Button>\n            <Button\n              onClick={toggleNoData}\n              variant={showNoData ? 'filled' : 'outline'}\n            >\n              {showNoData ? 'Hide No Data' : 'Show No Data'}\n            </Button>\n            <Button onClick={resetChart} variant=\"outline\">\n              Reset\n            </Button>\n          </Horizontal>\n\n          <View height=\"300px\">\n            <Chart\n              type=\"bar\"\n              data={data}\n              title=\"Interactive State Demo\"\n              isLoading={isLoading}\n              error={\n                hasError ? 'An error occurred while fetching data' : undefined\n              }\n              noData={\n                showNoData\n                  ? 'No data available for the selected period'\n                  : undefined\n              }\n              showGrid\n              animated\n            />\n          </View>\n        </Vertical>\n      </View>\n\n      {/* Custom Indicators Example */}\n      <View width=\"300px\" height=\"300px\">\n        <Chart\n          type=\"pie\"\n          dataPoints={[\n            { label: 'A', value: 30, color: CHART_COLORS.blue },\n            { label: 'B', value: 40, color: CHART_COLORS.green },\n            { label: 'C', value: 30, color: CHART_COLORS.purple },\n          ]}\n          title=\"Custom Loading Indicator\"\n          isLoading={true}\n          loadingIndicator={\n            <Vertical alignItems=\"center\" gap={10}>\n              <Text color=\"color-blue\">Custom Loading...</Text>\n              <Text color=\"color-gray-500\">\n                Please wait while we prepare your data\n              </Text>\n            </Vertical>\n          }\n        />\n      </View>\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Chart",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Chart"
+    ],
+    "tag": [
+      737,
+      742
+    ],
+    "insert": 851,
+    "attributes": [
+      {
+        "name": "type",
+        "start": 751,
+        "end": 762
+      },
+      {
+        "name": "data",
+        "start": 771,
+        "end": 782
+      },
+      {
+        "name": "title",
+        "start": 791,
+        "end": 817
+      },
+      {
+        "name": "showGrid",
+        "start": 826,
+        "end": 834
+      },
+      {
+        "name": "animated",
+        "start": 843,
+        "end": 851
+      }
+    ],
+    "controls": [
+      {
+        "name": "isLoading",
+        "kind": "boolean"
+      },
+      {
+        "name": "title",
+        "kind": "string",
+        "initial": "Weekly Performance"
+      },
+      {
+        "name": "type",
+        "kind": "enum",
+        "initial": "area",
+        "options": [
+          "area",
+          "line",
+          "bar",
+          "pie",
+          "donut"
+        ]
+      },
+      {
+        "name": "showLegend",
+        "kind": "boolean"
+      },
+      {
+        "name": "legendPosition",
+        "kind": "enum",
+        "options": [
+          "bottom",
+          "left",
+          "right",
+          "top"
+        ]
+      },
+      {
+        "name": "showGrid",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "showTooltips",
+        "kind": "boolean"
+      },
+      {
+        "name": "animated",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "animationDuration",
+        "kind": "number"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      },
+      {
+        "name": "responsive",
+        "kind": "boolean"
+      },
+      {
+        "name": "aspectRatio",
+        "kind": "number"
+      },
+      {
+        "name": "width",
+        "kind": "length"
+      },
+      {
+        "name": "height",
+        "kind": "length"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "aria-label",
+        "kind": "string"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/Chart/examples/area.tsx",
+      "exportName": "AreaChartDemo",
+      "code": "import React from 'react';\nimport { Chart } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { CHART_COLORS } from '@app-studio/components';\n\nexport const AreaChartDemo = () => {\n  const data = {\n    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],\n    series: [\n      {\n        name: 'This Week',\n        data: [10, 15, 12, 20, 18, 25, 22],\n        color: CHART_COLORS.blue,\n      },\n      {\n        name: 'Last Week',\n        data: [8, 12, 10, 15, 14, 20, 17],\n        color: CHART_COLORS.green,\n      },\n      {\n        name: 'Two Weeks Ago',\n        data: [6, 10, 8, 12, 10, 16, 14],\n        color: CHART_COLORS.purple,\n      },\n    ],\n  };\n\n  return (\n    <View height=\"300px\" width=\"100%\">\n      <Chart\n        type=\"area\"\n        data={data}\n        title=\"Weekly Performance\"\n        showGrid\n        animated\n      />\n    </View>\n  );\n};"
+    }
+  }
+}

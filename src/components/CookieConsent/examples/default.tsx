@@ -22,19 +22,14 @@ export const DefaultCookieConsent = () => {
 
   return (
     <View width="100%" maxWidth={600}>
-      <Text marginBottom={16}>
-        Cliquez sur le bouton ci-dessous pour afficher la bannière de
-        consentement des cookies
-      </Text>
+      <Text marginBottom={16}>The banner opens at the bottom of the page.</Text>
 
-      <Button onClick={handleShowConsent}>
-        Afficher le consentement des cookies
-      </Button>
+      <Button onClick={handleShowConsent}>Show the cookie banner</Button>
 
       {showConsent && (
         <CookieConsent
           onAccept={() => setShowConsent(false)}
-          onCustomize={() => alert('Préférences de personnalisation cliquées')}
+          onCustomize={() => alert('Open your preferences here')}
         />
       )}
     </View>

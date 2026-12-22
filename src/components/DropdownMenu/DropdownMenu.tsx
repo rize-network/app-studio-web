@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useId } from 'react';
 import {
   DropdownMenuProps,
   DropdownMenuType,
@@ -24,9 +24,9 @@ const DropdownMenuComponent: React.FC<DropdownMenuProps> = ({
   views,
   ...props
 }) => {
-  const { isOpen, setIsOpen, activeSubmenuId, setActiveSubmenuId } =
+  const { isOpen, setIsOpen, activeSubmenuId, setActiveSubmenuId, triggerRef } =
     useDropdownMenuState(defaultOpen);
-  const triggerRef = useRef<HTMLElement>(null);
+  const menuId = useId();
   return (
     <DropdownMenuProvider
       value={{
@@ -37,6 +37,7 @@ const DropdownMenuComponent: React.FC<DropdownMenuProps> = ({
         size,
         variant,
         triggerRef,
+        menuId,
       }}
     >
       <DropdownMenuView

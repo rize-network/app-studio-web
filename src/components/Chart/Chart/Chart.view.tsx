@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'app-studio';
+import { View, type ViewProps } from 'app-studio';
 import { Text } from 'app-studio';
 import { Horizontal } from 'app-studio';
 import { Center } from 'app-studio';
@@ -21,22 +21,33 @@ import { BarChart } from './BarChart';
 import { LineChart } from './LineChart';
 import { PieChart } from './PieChart';
 import { ChartTooltip } from './ChartTooltip';
+import { FALLBACK_CHART_WIDTH } from './Chart.geometry';
+// React Native draws its own charts from plain views and sizes them by number.
+const IS_REACT_NATIVE =
+  typeof navigator !== 'undefined' && navigator.product === 'ReactNative';
+const NATIVE_CHART_HEIGHT = 200;
+
+const isPixels = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value) && value > 0;
+
 // Defines the main ChartView functional component, responsible for rendering different chart types, legends, and various status indicators based on its provided properties.
 export const ChartView: React.FC<ChartProps> = ({
   type,
   data,
   dataPoints,
   title,
-  showLegend = true,
+  showLegend,
   legendPosition = 'bottom',
   showGrid = true,
   showTooltips = true,
   animated = true,
   animationDuration = 500,
+  disableMotion,
   responsive = true,
   aspectRatio = 16 / 9,
-  width: propWidth = 200,
-  height: propHeight = 200,
+  width: propWidth,
+  height: propHeight,
+  formatValue,
   views,
   onDataPointClick,
   onSeriesClick,
@@ -47,18 +58,17 @@ export const ChartView: React.FC<ChartProps> = ({
   errorIndicator,
   noDataIndicator,
   'aria-label': ariaLabel,
-  themeMode: elementMode,
   ...props
 }) => {
-  // Destructures state variables and utility functions from the `useChartState` hook, managing animation progress, tooltip visibility, container references, and processed data for the chart.
+  // Destructures state variables and utility functions from the `useChartState` hook, managing animation progress, tooltip visibility, the measured plot size, and processed data for the chart.
   const {
     animationProgress,
     tooltip,
-    containerRef,
-    processedData,
+    plotRef,
+    plotSize,
+    processedData: chartData,
     showTooltip: showTooltipState,
     hideTooltip: hideTooltipState,
-    getChartDimensions,
     toggleSeries,
   } = useChartState({
     data,
@@ -66,38 +76,62 @@ export const ChartView: React.FC<ChartProps> = ({
     animated,
     animationDuration,
     showTooltips,
+    disableMotion,
   });
-  // Retrieves the processed and formatted chart data from the state hook, which is then used by the specific chart components for rendering.
-  const chartData = processedData();
-  // Destructures the dynamically calculated width and height of the chart's containing element.
-  const { width: containerWidth, height: containerHeight } =
-    getChartDimensions();
-  // Determines the effective width of the chart, prioritizing the `propWidth` if provided, otherwise using the calculated `containerWidth`.
-  const width = propWidth || containerWidth;
-  // Calculates the effective height of the chart, considering `propHeight`, responsive behavior based on aspect ratio, or falling back to `containerHeight`.
+  const effectiveAriaLabel =
+    ariaLabel ?? (typeof title === 'string' ? title : 'Chart');
+
+  // Numbers size the plot itself. Anything else is a CSS length for the whole
+  // chart, and the plot then follows the space that is left.
+  const fixedWidth = isPixels(propWidth)
+    ? propWidth
+    : responsive
+    ? undefined
+    : FALLBACK_CHART_WIDTH;
+  const fixedHeight = isPixels(propHeight)
+    ? propHeight
+    : !responsive && fixedWidth
+    ? fixedWidth / aspectRatio
+    : undefined;
+  const width = fixedWidth ?? plotSize?.width ?? FALLBACK_CHART_WIDTH;
   const height =
-    propHeight || (responsive ? containerWidth / aspectRatio : containerHeight);
+    fixedHeight ??
+    (IS_REACT_NATIVE
+      ? NATIVE_CHART_HEIGHT
+      : plotSize?.height ?? Math.round(width / aspectRatio));
+  const plotSizeProps: ViewProps = IS_REACT_NATIVE
+    ? { flex: 1 }
+    : {
+        // Fills a parent with a height; otherwise the ratio gives it one.
+        flex: fixedHeight ? '0 0 auto' : '1 1 auto',
+        minHeight: fixedHeight ? undefined : '80px',
+        minWidth: 0,
+        width: fixedWidth ? `${fixedWidth}px` : '100%',
+        maxWidth: '100%',
+        height: fixedHeight ? `${fixedHeight}px` : undefined,
+        style: fixedHeight ? undefined : { aspectRatio },
+      };
+  const containerSizeProps: ViewProps = {
+    ...(typeof propWidth === 'string' ? { width: propWidth } : null),
+    ...(typeof propHeight === 'string' ? { height: propHeight } : null),
+  };
+
+  const isRound = type === 'pie' || type === 'donut';
+  const isSideLegend = legendPosition === 'left' || legendPosition === 'right';
   // A utility function to render the chart legend, which displays color-coded labels for data series or points and supports interactive toggling of series visibility.
   const renderLegend = () => {
-    if (!showLegend || !chartData) return null;
-    let items: any[] = [];
-    if (type === 'pie' || type === 'donut') {
-      if (Array.isArray(chartData)) {
-        items = chartData as any[];
-      }
-    } else {
-      if (chartData && (chartData as any).series) {
-        items = (chartData as any).series;
-      }
-    }
-    if (!items || items.length === 0) return null;
+    if (!chartData) return null;
+    const items: any[] = Array.isArray(chartData)
+      ? chartData
+      : chartData.series;
+    // One series is already named by the title.
+    if (!(showLegend ?? items.length > 1) || items.length === 0) return null;
     return (
       <Horizontal
-        flexWrap="wrap"
-        justifyContent="flex-start"
-        marginTop={legendPosition === 'bottom' ? '16px' : 0}
-        marginBottom={legendPosition === 'top' ? '16px' : 0}
         {...ChartLegendStyles}
+        {...(isSideLegend
+          ? { flexDirection: 'column', flexWrap: 'nowrap', flexShrink: 0 }
+          : null)}
         {...views?.legend}
       >
         {items.map((item: any, index: number) => {
@@ -106,16 +140,15 @@ export const ChartView: React.FC<ChartProps> = ({
           return (
             <View
               key={`legend-${index}`}
+              as="button"
+              type="button"
+              aria-pressed={!isHidden}
               {...LegendItemStyles}
               onClick={() => toggleSeries(label)}
-              opacity={isHidden ? 0.4 : 1}
+              opacity={isHidden ? 0.5 : 1}
               {...views?.legendItem}
             >
-              <View
-                backgroundColor={item.color}
-                {...LegendColorStyles}
-                opacity={isHidden ? 0.3 : 1}
-              />
+              <View backgroundColor={item.color} {...LegendColorStyles} />
               <Text
                 {...LegendTextStyles}
                 textDecoration={isHidden ? 'line-through' : 'none'}
@@ -130,54 +163,43 @@ export const ChartView: React.FC<ChartProps> = ({
   };
   const renderChart = () => {
     if (!chartData) return null;
-    switch (type) {
-      case 'bar':
-        return (
-          <BarChart
-            data={chartData as any}
-            width={width as number}
-            height={height as number}
-            animationProgress={animationProgress}
-            showGrid={showGrid}
-            onBarClick={onSeriesClick}
-            showTooltip={showTooltipState}
-            hideTooltip={hideTooltipState}
-            views={views}
-          />
-        );
-      case 'line':
-      case 'area':
-        return (
-          <LineChart
-            data={chartData as any}
-            width={width as number}
-            height={height as number}
-            animationProgress={animationProgress}
-            showGrid={showGrid}
-            onPointClick={onSeriesClick}
-            showTooltip={showTooltipState}
-            hideTooltip={hideTooltipState}
-            views={views}
-          />
-        );
-      case 'pie':
-      case 'donut':
-        return (
-          <PieChart
-            dataPoints={chartData as any}
-            width={width as number}
-            height={height as number}
-            animationProgress={animationProgress}
-            isDonut={type === 'donut'}
-            onSliceClick={onDataPointClick}
-            showTooltip={showTooltipState}
-            hideTooltip={hideTooltipState}
-            views={views}
-          />
-        );
-      default:
-        return null;
+    const shared = {
+      width,
+      height,
+      animationProgress,
+      label: effectiveAriaLabel,
+      formatValue,
+      showTooltip: showTooltipState,
+      hideTooltip: hideTooltipState,
+      views,
+    };
+    if (isRound) {
+      return Array.isArray(chartData) ? (
+        <PieChart
+          {...shared}
+          dataPoints={chartData}
+          isDonut={type === 'donut'}
+          onSliceClick={onDataPointClick}
+        />
+      ) : null;
     }
+    if (Array.isArray(chartData)) return null;
+    return type === 'bar' ? (
+      <BarChart
+        {...shared}
+        data={chartData}
+        showGrid={showGrid}
+        onBarClick={onSeriesClick}
+      />
+    ) : (
+      <LineChart
+        {...shared}
+        data={chartData}
+        filled={type === 'area'}
+        showGrid={showGrid}
+        onPointClick={onSeriesClick}
+      />
+    );
   };
   const renderLoadingIndicator = () => {
     if (!isLoading) return null;
@@ -215,39 +237,59 @@ export const ChartView: React.FC<ChartProps> = ({
       </View>
     );
   };
-  const effectiveAriaLabel =
-    ariaLabel ?? (typeof title === 'string' ? title : 'Chart');
   const showChartContent = !error && !isLoading && !noData;
+  const legend = showChartContent ? renderLegend() : null;
+  const legendFirst = legendPosition === 'top' || legendPosition === 'left';
+  const plot = (
+    <View
+      ref={plotRef}
+      position="relative"
+      {...plotSizeProps}
+      {...views?.chart}
+    >
+      {showChartContent && renderChart()}
+      {renderLoadingIndicator()}
+      {renderErrorIndicator()}
+      {renderNoDataIndicator()}
+      <ChartTooltip
+        visible={showTooltips && tooltip.visible}
+        x={tooltip.x}
+        y={tooltip.y}
+        content={tooltip.content}
+        views={views}
+      />
+    </View>
+  );
   return (
     <View
-      ref={containerRef}
       role="region"
       aria-label={effectiveAriaLabel}
       aria-busy={isLoading}
       {...ChartContainerStyles}
+      {...containerSizeProps}
       {...views?.container}
       {...props}
     >
       {title && <Text {...ChartTitleStyles}>{title}</Text>}
-      {}
-      {showChartContent && legendPosition === 'top' && renderLegend()}
-      <View flex={1} width="100%" position="relative" {...views?.chart}>
-        {showChartContent && renderChart()}
-        {}
-        {renderLoadingIndicator()}
-        {renderErrorIndicator()}
-        {renderNoDataIndicator()}
-        <ChartTooltip
-          visible={showTooltips && tooltip.visible}
-          x={tooltip.x}
-          y={tooltip.y}
-          content={tooltip.content}
-          maxDistance={100}
-          views={views}
-        />
-      </View>
-      {}
-      {showChartContent && legendPosition === 'bottom' && renderLegend()}
+      {isSideLegend ? (
+        <Horizontal
+          flex="1 1 auto"
+          minHeight={0}
+          width="100%"
+          gap="24px"
+          alignItems="center"
+        >
+          {legendFirst && legend}
+          {plot}
+          {!legendFirst && legend}
+        </Horizontal>
+      ) : (
+        <>
+          {legendFirst && legend}
+          {plot}
+          {!legendFirst && legend}
+        </>
+      )}
     </View>
   );
 };

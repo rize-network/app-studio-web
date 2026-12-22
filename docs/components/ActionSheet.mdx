@@ -1,0 +1,101 @@
+# ActionSheet
+
+A panel that slides up from the bottom of the screen with a short list of choices or actions.
+
+### **Import**
+
+```tsx
+import { ActionSheet } from '@app-studio/components';
+```
+
+### **When to use it**
+
+Use it on small screens for the actions of one item, such as a photo or a message, or for a short choice. On a wide screen, a DropdownMenu next to its button is easier to reach. To ask for a confirmation or show a form, use a Modal.
+
+### **Default**
+
+```tsx
+import React, { useState } from 'react';
+import { ActionSheet, Button } from '@app-studio/components';
+
+export const DefaultDemo = () => {
+  const [open, setOpen] = useState(false);
+  const [order, setOrder] = useState('recent');
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Sort files</Button>
+      <ActionSheet
+        isOpen={open}
+        onOpenChange={setOpen}
+        title="Sort files by"
+        items={[
+          { value: 'recent', label: 'Most recent' },
+          { value: 'name', label: 'Name' },
+        ]}
+        value={order}
+        onSelect={setOrder}
+      />
+    </>
+  );
+};
+```
+
+### **Actions**
+
+An item with a `value` is a choice: it keeps a tick once it is selected. For an action, leave `value` and `id` out and use `onPress`. `destructive` shows the label in red. An item with `divider: true` draws a line.
+
+```tsx
+import React, { useState } from 'react';
+import { ActionSheet, Button } from '@app-studio/components';
+
+export const DestructiveDemo = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Photo options</Button>
+      <ActionSheet
+        isOpen={open}
+        onOpenChange={setOpen}
+        title="beach.jpg"
+        showCancel
+        items={[
+          { label: 'Copy the link', onPress: () => console.log('Copy') },
+          { divider: true },
+          {
+            label: 'Delete the photo',
+            destructive: true,
+            onPress: () => console.log('Delete'),
+          },
+        ]}
+      />
+    </>
+  );
+};
+```
+
+### **Interaction**
+
+- **Mouse and touch:** a click or a tap on an item selects it and closes the sheet. A click outside of the sheet closes it, unless `dismissOnBackdropPress` is `false`.
+- **Keyboard:** on the web, the items and the cancel button are real buttons. The sheet takes the focus when it opens, Tab stays inside it, Escape closes it, and the focus returns to what opened it. The dialog is named by `title`.
+- **Staying open:** with `isMulti`, the sheet stays open so people can choose several items. `closeOnSelect` changes this for the whole sheet or for one item.
+- **Preventing the close:** with `isClosePrevented`, no click or key closes the sheet. Your code closes it with `isOpen`.
+
+An item with `disabled` is shown in grey and does not react.
+
+### **What the callbacks return**
+
+- `onSelect(value, item)`: the `value` of the item, or its `id` if it has no `value`, then the item itself.
+- `onChange(value, item)`: the new selection. It is a string, or a list of strings with `isMulti`.
+- `onPress(item)`, on an item: the item itself. It is called for every item, even without a `value`.
+- `onOpenChange(isOpen)`: `true` or `false`. The sheet calls it with `false` when it wants to close.
+- `onClose()` and `onCancel()`: nothing. `onCancel` is for the cancel button, which appears with `showCancel`.
+
+You can leave `isOpen` and `value` out and use `defaultOpen` and `defaultValue`. The sheet then keeps its own state.
+
+### **Labels**
+
+You write all the texts: `title`, `description`, and the `label` and `description` of each item. The cancel button says "Cancel" by default. Change it with `cancelLabel`.
+
+### **Platform support**
+
+Web and React Native, with the same import. On React Native, the Android back button also closes the sheet, and `animationType` can be `slide`, `fade` or `none`. The web version ignores `animationType`. On both, `disableMotion` turns the animation off.

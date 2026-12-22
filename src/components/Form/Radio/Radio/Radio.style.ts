@@ -43,7 +43,7 @@ export const DotStyles: Record<Variant, ViewProps> = {
 export const StateStyles = {
   hover: {
     selected: {
-      borderColor: 'color-blue-600',
+      borderColor: 'theme-primary',
     },
     unselected: {
       borderColor: 'color-gray-400',
@@ -72,7 +72,7 @@ export const StateStyles = {
 export const DotStateStyles = {
   hover: {
     selected: {
-      backgroundColor: 'color-blue-600',
+      backgroundColor: 'theme-primary',
     },
     unselected: {
       style: { backgroundColor: 'transparent' },

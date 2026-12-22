@@ -83,7 +83,6 @@ export const UploadView: React.FC<UploadViewProps & UploadStateProps> = ({
     );
   },
   renderImage = ({ previewUrl, imageProps }) => {
-    console.log('Rendering image with URL:', previewUrl);
     return (
       <View width="100%" height="100%" position="relative" {...views?.view}>
         <Image

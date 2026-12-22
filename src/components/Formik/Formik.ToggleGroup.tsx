@@ -10,6 +10,8 @@ const ToggleGroupComponent: React.FC<ToggleGroupProps> = ({
   shape,
   variant,
   onToggleChange,
+  views,
+  disableMotion,
   ...props
 }) => {
   const formProps = useFormikInput(props);
@@ -24,7 +26,6 @@ const ToggleGroupComponent: React.FC<ToggleGroupProps> = ({
 
   // Handle toggle change
   const handleToggleChange = (activeIds: string[]) => {
-    setActiveToggles(activeIds);
     formProps.onChange(activeIds);
     onToggleChange?.(activeIds);
   };
@@ -37,7 +38,9 @@ const ToggleGroupComponent: React.FC<ToggleGroupProps> = ({
       activeToggles={activeToggles}
       setActiveToggles={setActiveToggles}
       onToggleChange={handleToggleChange}
-      {...props}
+      aria-label={props['aria-label']}
+      views={views}
+      disableMotion={disableMotion}
     />
   );
 };

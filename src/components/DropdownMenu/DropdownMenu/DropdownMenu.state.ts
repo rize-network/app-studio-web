@@ -1,15 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 // This file defines the `useDropdownMenuState` custom hook, which encapsulates the entire state management and interaction logic for a dropdown menu component, including its open/closed state, active submenu tracking, and event listeners for closing the dropdown on outside clicks, window resize, or 'Escape' key press.
 export const useDropdownMenuState = (defaultOpen: boolean = false) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const triggerRef = useRef<HTMLElement>(null);
   const [activeSubmenuId, setActiveSubmenuId] = useState<string | null>(null);
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      const path = event.composedPath();
-      const isOutside = !path.some(
-        (element: any) =>
-          element?.id === 'dropdown-menu' || element?.id === 'dropdown-trigger'
-      );
+      // The trigger and the menu share a container.
+      const root = triggerRef.current?.parentElement;
+      const isOutside = !root || !event.composedPath().includes(root);
       if (isOutside && isOpen) {
         setIsOpen(false);
         setActiveSubmenuId(null);
@@ -43,6 +42,7 @@ export const useDropdownMenuState = (defaultOpen: boolean = false) => {
     };
   }, [isOpen]);
   return {
+    triggerRef,
     isOpen,
     setIsOpen,
     activeSubmenuId,

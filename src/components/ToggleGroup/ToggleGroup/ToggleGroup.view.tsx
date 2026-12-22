@@ -21,33 +21,24 @@ export const ToggleGroupView = ({
   variant = 'ghost',
   views,
   disableMotion = false,
+  ...props
 }: ToggleGroupViewProps) => {
   const groupId = useId();
   const indicatorLayoutId = `toggle-group-indicator-${groupId}`;
 
-  // handleToggle is a memoized callback that handles the toggle state changes.
   const handleToggle = useCallback(
     (id: string, isActive: boolean) => {
-      setActiveToggles((prevActiveToggles) => {
-        let newActiveToggles;
-        if (isActive) {
-          newActiveToggles = prevActiveToggles.includes(id)
-            ? prevActiveToggles
-            : [...prevActiveToggles, id];
-        } else {
-          newActiveToggles = prevActiveToggles.filter(
-            (toggleId) => toggleId !== id
-          );
-        }
-        onToggleChange?.(newActiveToggles);
-        return newActiveToggles;
-      });
+      const next = isActive
+        ? [...activeToggles.filter((toggleId) => toggleId !== id), id]
+        : activeToggles.filter((toggleId) => toggleId !== id);
+      setActiveToggles(next);
+      onToggleChange?.(next);
     },
-    [onToggleChange, setActiveToggles]
+    [activeToggles, onToggleChange, setActiveToggles]
   );
   const activeIds = items
-    .filter((item: any) => activeToggles.includes(item.id) || item.isActive)
-    .map((item: any) => item.id);
+    .filter((item) => activeToggles.includes(item.id))
+    .map((item) => item.id);
   const singleActiveId = activeIds.length === 1 ? activeIds[0] : undefined;
 
   return (
@@ -56,15 +47,16 @@ export const ToggleGroupView = ({
         duration="base"
         ease="spring"
         disableMotion={disableMotion}
-        role="ToggleGroup"
+        role="group"
         display="flex"
         flexDirection="row"
         gap={8}
         flexWrap="wrap"
+        {...props}
         {...views?.container}
       >
-        {items.map((item: any) => {
-          const isActive = activeToggles.includes(item.id) || item.isActive;
+        {items.map((item) => {
+          const isActive = activeToggles.includes(item.id);
           const showSlidingIndicator =
             isActive && singleActiveId === item.id && variant !== 'link';
           return (
@@ -80,16 +72,16 @@ export const ToggleGroupView = ({
                   bottom={0}
                   left={0}
                   borderRadius={ToggleShapes[shape]}
-                  backgroundColor="color-blue-50"
+                  backgroundColor="theme-primary-100"
                   borderWidth={1}
                   borderStyle="solid"
-                  borderColor="color-blue-200"
+                  borderColor="theme-primary-280"
                   pointerEvents="none"
                   zIndex={0}
                 />
               )}
               <Toggle
-                role={`toggle-${item.id}`}
+                data-toggle={item.id}
                 shape={shape}
                 variant={variant}
                 isToggled={isActive}

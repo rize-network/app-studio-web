@@ -1,0 +1,863 @@
+{
+  "name": "Formik",
+  "exportName": "FormikTextField",
+  "packageName": "@app-studio/components",
+  "description": "Formik bindings for App Studio fields. Keep validation and submission in Formik while reusing the same labels, variants, and styling props.",
+  "source": "src/components/Formik/Formik.TextField.tsx",
+  "groups": [
+    {
+      "name": "FormikTextField",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 12
+        },
+        {
+          "name": "error",
+          "type": "any",
+          "required": false,
+          "description": "Error state — usually a string for the error message, or a boolean toggle.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 14
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "required": false,
+          "description": "Helper text rendered below the input (hint / error / explanation).",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 16
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Field name used by forms and Formik bindings.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 18
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Visible label rendered alongside the input. Form-library wrappers (Switch,\nTextField, Checkbox, …) consume this. Not a native HTML attribute on\n<input>, but conventionally part of the form-control prop surface.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 20
+        },
+        {
+          "name": "left",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 22
+        },
+        {
+          "name": "right",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 24
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint displayed while the field is empty.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 26
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Keeps the value visible without allowing edits.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 28
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 30
+        },
+        {
+          "name": "isClearable",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 32
+        },
+        {
+          "name": "isAutoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 34
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks this field as required.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 36
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 38
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 40
+        },
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 42
+        },
+        {
+          "name": "labelProps",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 44
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "Called when the value changes, with the **value itself** — not the DOM\nevent. TextField follows the value-first convention this package already\nexposes through `onChangeText`, so there is no `event.target` to read:\n\n    onChange={(value) => setQuery(value)}                  // ✅\n    onChange={(e) => setQuery(e.target.value)}             // ❌ compile error\n\nThe parameter is deliberately typed `string` rather than `any`: a\nDOM-shaped handler is an API mistake, and typing it makes that mistake a\ncompile error instead of an input that silently never updates. If you\nneed the event, use `onChangeText` for the value and reach for the native\n`<input>` through `inputRef`.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 59
+        },
+        {
+          "name": "onChangeText",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 61
+        },
+        {
+          "name": "onBlur",
+          "type": "((event: any) => void)",
+          "required": false,
+          "description": "Called when the field loses focus, with the blur **event** (not the\nvalue). Clearing the field via the clear button synthesises a minimal\n`{ target: { name } }` so form libraries can mark the field touched.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 67
+        },
+        {
+          "name": "onClick",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 69
+        },
+        {
+          "name": "onFocus",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 71
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\""
+          ],
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 73
+        },
+        {
+          "name": "shadow",
+          "type": "ViewProps | Shadow | Elevation",
+          "required": false,
+          "description": "Shadow or elevation styling.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 75
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "values": [
+            "\"square\"",
+            "\"rounded\"",
+            "\"pill\"",
+            "\"default\""
+          ],
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 77
+        },
+        {
+          "name": "views",
+          "type": "TextFieldStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 79
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 81
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"none\"",
+            "\"default\""
+          ],
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 83
+        },
+        {
+          "name": "isMultiline",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 86
+        },
+        {
+          "name": "multiline",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 88
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 90
+        },
+        {
+          "name": "inputRef",
+          "type": "((node: { focus: () => void; } | null) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 95
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/pages/docs/examples/Formik.tsx",
+      "exportName": "FormikExample",
+      "code": "import React, { useState } from 'react';\nimport { Formik } from 'formik';\nimport { FormikForm, FormikTextField, FormikCheckbox } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\n\nexport function FormikExample() {\n  const [message, setMessage] = useState('');\n  return (\n    <Formik\n      initialValues={{ project: '', updates: true }}\n      validate={(values) =>\n        values.project.trim() ? {} : { project: 'Enter a project name.' }\n      }\n      onSubmit={(values, actions) => {\n        setMessage(`Created: ${values.project}`);\n        actions.setSubmitting(false);\n      }}\n    >\n      {({ isSubmitting }) => (\n        <FormikForm>\n          <Vertical gap={16} maxWidth={360}>\n            <FormikTextField name=\"project\" label=\"Project name\" />\n            <FormikCheckbox name=\"updates\" label=\"Receive updates\" />\n            <Button type=\"submit\" isLoading={isSubmitting}>\n              Create project\n            </Button>\n            <Text role=\"status\">\n              {message || 'Complete the form to create a project.'}\n            </Text>\n          </Vertical>\n        </FormikForm>\n      )}\n    </Formik>\n  );\n}"
+    },
+    {
+      "file": "/src/components/Formik/examples/FormikAutoFocus.tsx",
+      "exportName": "FormikAutoFocusExample",
+      "code": "import React, { useState } from 'react';\nimport { Formik } from 'formik';\nimport { Button, Vertical, Text } from 'app-studio';\nimport { FormikForm } from '@app-studio/components';\nimport { FormikTextField } from '@app-studio/components';\nimport { FormikPassword } from '@app-studio/components';\n\n/**\n * Demonstrates the cross-platform focus chain. With `autoFocus`, pressing\n * Return / Next advances to the next field and submits on the last one —\n * identically on web (Enter) and native (returnKeyType + onSubmitEditing).\n */\nexport const FormikAutoFocusExample = () => {\n  const initialValues = { firstName: '', lastName: '', password: '' };\n  const [submitted, setSubmitted] = useState<string | null>(null);\n\n  return (\n    <Formik\n      initialValues={initialValues}\n      onSubmit={(values) => setSubmitted(JSON.stringify(values))}\n    >\n      {({ handleSubmit }) => (\n        <FormikForm autoFocus initFocus=\"firstName\">\n          <Vertical gap={12} maxWidth={360}>\n            <Text>Press Enter/Next to move through the fields.</Text>\n            <FormikTextField name=\"firstName\" label=\"First name\" />\n            <FormikTextField name=\"lastName\" label=\"Last name\" />\n            <FormikPassword name=\"password\" label=\"Password\" />\n            <Button onClick={handleSubmit}>Submit</Button>\n            {submitted && (\n              <Text color=\"color-green-600\">Submitted: {submitted}</Text>\n            )}\n          </Vertical>\n        </FormikForm>\n      )}\n    </Formik>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Formik/examples/FormikChatInput.tsx",
+      "exportName": "FormikChatInputExample",
+      "code": "import React from 'react';\nimport { Formik } from 'formik';\nimport { Button, Vertical, Text } from 'app-studio';\nimport { FormikChatInput } from '@app-studio/components';\nimport { FormikForm } from '@app-studio/components';\n\nexport const FormikChatInputExample = () => {\n  const initialValues = {\n    message: '',\n    chatHistory: [] as string[],\n  };\n\n  const mentionData = [\n    { id: '1', name: 'John Doe', avatar: '', email: 'john@example.com' },\n    { id: '2', name: 'Jane Smith', avatar: '', email: 'jane@example.com' },\n    { id: '3', name: 'Bob Johnson', avatar: '', email: 'bob@example.com' },\n  ];\n\n  const promptExamples = [\n    { id: '1', text: 'Hello, how can I help you today?' },\n    { id: '2', text: 'What would you like to know about our product?' },\n    { id: '3', text: 'Can you tell me more about your requirements?' },\n  ];\n\n  const handleSubmit = (values: any, { setFieldValue }: any) => {\n    console.log('Form submitted with values:', values);\n\n    // Add message to chat history\n    if (values.message.trim()) {\n      const newHistory = [...values.chatHistory, values.message];\n      setFieldValue('chatHistory', newHistory);\n      setFieldValue('message', ''); // Clear the input after submit\n    }\n  };\n\n  const handleChatSubmit = (message: string, options?: any) => {\n    console.log('Chat message submitted:', message, options);\n    // This will be handled by the form's onSubmit\n  };\n\n  return (\n    <Vertical gap={16} padding={16}>\n      <Text fontSize=\"lg\" fontWeight=\"bold\">\n        Formik ChatInput Example\n      </Text>\n\n      <Formik initialValues={initialValues} onSubmit={handleSubmit}>\n        {(formikProps: any) => (\n          <FormikForm\n            onChange={() => {\n              console.log('FormikChatInput onChange', formikProps.values);\n            }}\n          >\n            <Vertical gap={16}>\n              {/* Display chat history */}\n              {formikProps.values.chatHistory.length > 0 && (\n                <Vertical gap={8}>\n                  <Text fontSize=\"md\" fontWeight=\"semibold\">\n                    Chat History:\n                  </Text>\n                  {formikProps.values.chatHistory.map(\n                    (msg: string, index: number) => (\n                      <Text\n                        key={index}\n                        padding={8}\n                        backgroundColor=\"color-gray-100\"\n                        borderRadius={8}\n                      >\n                        {msg}\n                      </Text>\n                    )\n                  )}\n                </Vertical>\n              )}\n\n              {/* ChatInput with Formik integration */}\n              <FormikChatInput\n                name=\"message\"\n                placeholder=\"Type your message here... Use @ to mention someone\"\n                onSubmit={handleChatSubmit}\n                mentionData={mentionData}\n                mentionTrigger=\"@\"\n                promptExamples={promptExamples}\n                autoFocus={true}\n                hideAttachments={false}\n                onMentionSelect={(mention) => {\n                  console.log('Mention selected:', mention);\n                }}\n              />\n\n              <Button\n                onClick={formikProps.handleSubmit}\n                disabled={!formikProps.values.message?.trim()}\n              >\n                Send Message\n              </Button>\n            </Vertical>\n          </FormikForm>\n        )}\n      </Formik>\n    </Vertical>\n  );\n};\n\nexport const FormikChatInputSimpleExample = () => {\n  const initialValues = {\n    feedback: '',\n  };\n\n  return (\n    <Vertical gap={16} padding={16}>\n      <Text fontSize=\"lg\" fontWeight=\"bold\">\n        Simple Formik ChatInput Example\n      </Text>\n\n      <Formik\n        initialValues={initialValues}\n        onSubmit={(values) => console.log('Simple form submitted:', values)}\n      >\n        {(props: any) => (\n          <FormikForm>\n            <Vertical gap={16}>\n              <FormikChatInput\n                name=\"feedback\"\n                placeholder=\"Share your feedback...\"\n                hideAttachments={true}\n                size=\"sm\"\n                shape=\"rounded\"\n              />\n\n              <Button onClick={props.handleSubmit}>Submit Feedback</Button>\n            </Vertical>\n          </FormikForm>\n        )}\n      </Formik>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Formik/examples/FormikCheckbox.tsx",
+      "exportName": "FormCheckboxExemple",
+      "code": "import React from 'react';\nimport { Button } from '@app-studio/components';\nimport { FormikForm } from '@app-studio/components';\nimport { FormikCheckbox } from '@app-studio/components';\nimport { Formik } from 'formik';\nimport * as Yup from 'yup';\nimport { Vertical } from 'app-studio';\n\nexport const FormCheckboxExemple = () => {\n  const validationSchema = Yup.object().shape({\n    acceptTerms: Yup.boolean().oneOf(\n      [true],\n      'You must accept the terms and conditions.'\n    ),\n  });\n  return (\n    <Formik\n      initialValues={{ acceptTerms: false }}\n      validationSchema={validationSchema}\n      onSubmit={console.log}\n    >\n      {(props: any) => (\n        <FormikForm margin={10}>\n          <Vertical gap={10}>\n            <FormikCheckbox name=\"acceptTerms\" label=\"Terms and conditions\" />\n            <Button onClick={props.handleSubmit}>Submit</Button>\n          </Vertical>\n        </FormikForm>\n      )}\n    </Formik>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Formik/examples/FormikColorInput.tsx",
+      "exportName": "FormikColorInputExample",
+      "code": "import React from 'react';\nimport { Formik } from 'formik';\nimport * as Yup from 'yup';\nimport { Vertical, Horizontal } from 'app-studio';\nimport { FormikForm } from '@app-studio/components';\nimport { FormikColorInput } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\n\nconst validationSchema = Yup.object({\n  backgroundColor: Yup.string().required('Background color is required'),\n  textColor: Yup.string().required('Text color is required'),\n  accentColor: Yup.string().required('Accent color is required'),\n});\n\nexport const FormikColorInputExample = () => {\n  return (\n    <Formik\n      initialValues={{\n        backgroundColor: 'color-blue-500',\n        textColor: 'color-white',\n        accentColor: 'color-orange-500',\n      }}\n      validationSchema={validationSchema}\n      onSubmit={(values, { setSubmitting }) => {\n        setTimeout(() => {\n          alert(JSON.stringify(values, null, 2));\n          setSubmitting(false);\n        }, 400);\n      }}\n    >\n      {({ values, isSubmitting, handleSubmit, handleReset }) => (\n        <FormikForm>\n          <Vertical gap={16} width=\"400px\">\n            <FormikColorInput\n              name=\"backgroundColor\"\n              label=\"Background Color\"\n              helperText=\"Choose the main background color\"\n            />\n\n            <FormikColorInput\n              name=\"textColor\"\n              label=\"Text Color\"\n              helperText=\"Choose the primary text color\"\n            />\n\n            <FormikColorInput\n              name=\"accentColor\"\n              label=\"Accent Color\"\n              helperText=\"Choose an accent color for highlights\"\n              showCustomInput={false}\n            />\n\n            {/* Preview */}\n            <Vertical\n              gap={8}\n              padding=\"16px\"\n              borderRadius=\"8px\"\n              backgroundColor={values.backgroundColor}\n              color={values.textColor}\n              borderWidth=\"2px\"\n              borderStyle=\"solid\"\n              borderColor={values.accentColor}\n            >\n              <Text fontWeight=\"bold\">Live Preview</Text>\n              <Text>This preview updates as you change the colors above</Text>\n              <Text color={values.accentColor} fontWeight=\"500\">\n                This text uses the accent color\n              </Text>\n            </Vertical>\n\n            <Horizontal gap={8}>\n              <Button\n                variant=\"filled\"\n                isDisabled={isSubmitting}\n                onClick={handleSubmit}\n              >\n                {isSubmitting ? 'Saving...' : 'Save Theme'}\n              </Button>\n              <Button type=\"reset\" variant=\"outline\" onClick={handleReset}>\n                Reset\n              </Button>\n            </Horizontal>\n          </Vertical>\n        </FormikForm>\n      )}\n    </Formik>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Formik/examples/FormikComboBox.tsx",
+      "exportName": "FormikComboBoxDemo",
+      "code": "import React from 'react';\nimport { Formik } from 'formik';\n\nimport { Button } from '@app-studio/components';\nimport { Vertical } from 'app-studio';\n\nimport { FormikForm } from '@app-studio/components';\nimport { FormikComboBox } from '@app-studio/components';\n\nexport const FormikComboBoxDemo = () => {\n  const languages = [\n    { label: 'English', value: 'en' },\n    { label: 'French', value: 'fr' },\n    { label: 'German', value: 'de' },\n    { label: 'Spanish', value: 'es' },\n    { label: 'Portuguese', value: 'pt' },\n    { label: 'Russian', value: 'ru' },\n    { label: 'Japanese', value: 'ja' },\n    { label: 'Korean', value: 'ko' },\n    { label: 'Chinese', value: 'zh' },\n  ];\n\n  return (\n    <Formik\n      initialValues={{ language: { label: '', value: '' } }}\n      onSubmit={console.log}\n    >\n      {(props: any) => (\n        <FormikForm margin={10}>\n          <Vertical gap={10}>\n            <FormikComboBox\n              id=\"language\"\n              name=\"language\"\n              label=\"Language\"\n              placeholder=\"Select Language\"\n              searchEnabled={false}\n              items={languages}\n            />\n            <Button onClick={props.handleSubmit}>Submit</Button>\n          </Vertical>\n        </FormikForm>\n      )}\n    </Formik>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "FormikTextField",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "FormikTextField"
+    ],
+    "tag": [
+      773,
+      788
+    ],
+    "insert": 824,
+    "attributes": [
+      {
+        "name": "name",
+        "start": 789,
+        "end": 803
+      },
+      {
+        "name": "label",
+        "start": 804,
+        "end": 824
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "outline",
+          "none",
+          "default"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "shape",
+        "kind": "enum",
+        "options": [
+          "square",
+          "rounded",
+          "pill",
+          "default"
+        ]
+      },
+      {
+        "name": "isDisabled",
+        "kind": "boolean"
+      },
+      {
+        "name": "label",
+        "kind": "string",
+        "initial": "Project name"
+      },
+      {
+        "name": "placeholder",
+        "kind": "string"
+      },
+      {
+        "name": "id",
+        "kind": "string"
+      },
+      {
+        "name": "helperText",
+        "kind": "string"
+      },
+      {
+        "name": "name",
+        "kind": "string",
+        "initial": "project"
+      },
+      {
+        "name": "isReadOnly",
+        "kind": "boolean"
+      },
+      {
+        "name": "isClearable",
+        "kind": "boolean"
+      },
+      {
+        "name": "isRequired",
+        "kind": "boolean"
+      },
+      {
+        "name": "required",
+        "kind": "boolean"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "value",
+        "kind": "string"
+      },
+      {
+        "name": "isMultiline",
+        "kind": "boolean"
+      },
+      {
+        "name": "multiline",
+        "kind": "boolean"
+      },
+      {
+        "name": "rows",
+        "kind": "number"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/pages/docs/examples/Formik.tsx",
+      "exportName": "FormikExample",
+      "code": "import React, { useState } from 'react';\nimport { Formik } from 'formik';\nimport { FormikForm, FormikTextField, FormikCheckbox } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\n\nexport function FormikExample() {\n  const [message, setMessage] = useState('');\n  return (\n    <Formik\n      initialValues={{ project: '', updates: true }}\n      validate={(values) =>\n        values.project.trim() ? {} : { project: 'Enter a project name.' }\n      }\n      onSubmit={(values, actions) => {\n        setMessage(`Created: ${values.project}`);\n        actions.setSubmitting(false);\n      }}\n    >\n      {({ isSubmitting }) => (\n        <FormikForm>\n          <Vertical gap={16} maxWidth={360}>\n            <FormikTextField name=\"project\" label=\"Project name\" />\n            <FormikCheckbox name=\"updates\" label=\"Receive updates\" />\n            <Button type=\"submit\" isLoading={isSubmitting}>\n              Create project\n            </Button>\n            <Text role=\"status\">\n              {message || 'Complete the form to create a project.'}\n            </Text>\n          </Vertical>\n        </FormikForm>\n      )}\n    </Formik>\n  );\n}"
+    }
+  }
+}

@@ -15,7 +15,7 @@ export interface ChartProps extends Omit<ViewProps, 'animationDuration'> {
   dataPoints?: ChartDataPoint[];
   // Optional title to display above the chart.
   title?: string;
-  // Determines whether the chart legend should be visible.
+  // Determines whether the chart legend should be visible. Defaults to true when there is more than one series.
   showLegend?: boolean;
   // Specifies the position of the chart legend when `showLegend` is true.
   legendPosition?: 'top' | 'right' | 'bottom' | 'left';
@@ -27,13 +27,17 @@ export interface ChartProps extends Omit<ViewProps, 'animationDuration'> {
   animated?: boolean;
   // Sets the duration of chart animations in milliseconds.
   animationDuration?: number;
+  // Turns off the entrance for this chart, as `prefers-reduced-motion` does everywhere.
+  disableMotion?: boolean;
+  // Formats values in tooltips, in the donut total and for screen readers, for example as a currency.
+  formatValue?: (value: number) => string;
   // Determines if the chart should resize automatically to fit its container.
   responsive?: boolean;
   // Defines the aspect ratio (width / height) of the chart when `responsive` is true.
   aspectRatio?: number;
-  // Specifies the fixed width of the chart. Can be a number (pixels) or a string (e.g., '100%').
+  // A number fixes the width of the plot in pixels. A string (e.g., '50%') sizes the whole chart.
   width?: number | string;
-  // Specifies the fixed height of the chart. Can be a number (pixels) or a string (e.g., '100%').
+  // A number fixes the height of the plot in pixels. A string (e.g., '20rem') sizes the whole chart. By default the chart fills its parent, or follows `aspectRatio`.
   height?: number | string;
   // Optional styles object to customize the appearance of different chart elements.
   views?: ChartStyles;

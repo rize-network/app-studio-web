@@ -7,7 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { View } from 'app-studio';
+import { View, type ViewProps } from 'app-studio';
 import type { ContextItem } from '../ContextPicker';
 import {
   closestEntity,
@@ -32,15 +32,14 @@ export interface ContextSelectorLabels {
 const LABELS: ContextSelectorLabels = {
   selected: (count) =>
     count === 0
-      ? 'Aucun élément sélectionné'
+      ? 'No element selected'
       : count === 1
-      ? '1 élément sélectionné'
-      : `${count} éléments sélectionnés`,
-  picking: 'Cliquez un élément. Échap pour quitter.',
+      ? '1 element selected'
+      : `${count} elements selected`,
+  picking: 'Click an element. Press Escape to leave.',
 };
 
-export interface ContextSelectorProps
-  extends Omit<React.ComponentProps<typeof View>, 'onChange'> {
+export interface ContextSelectorProps extends Omit<ViewProps, 'onChange'> {
   /** Ids of the selected entities, the last one chosen at the end. */
   value: ReadonlyArray<string>;
   onChange: (ids: string[], items: ContextItem[]) => void;
@@ -131,6 +130,7 @@ export const ContextSelector = React.forwardRef<
   const rootRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(forwarded, () => rootRef.current!, []);
   const [hovered, setHovered] = useState<string | null>(null);
+  const hoveredRef = useRef<string | null>(null);
   const [boxes, setBoxes] = useState<Record<string, OutlineBox>>({});
   const [drag, setDrag] = useState<OutlineBox | null>(null);
   const start = useRef<{ x: number; y: number; lasso: boolean } | null>(null);
@@ -234,10 +234,10 @@ export const ContextSelector = React.forwardRef<
 
   const hover = useCallback(
     (id: string | null) => {
-      setHovered((prev) => {
-        if (prev !== id) onHover?.(id);
-        return id;
-      });
+      if (hoveredRef.current === id) return;
+      hoveredRef.current = id;
+      setHovered(id);
+      onHover?.(id);
     },
     [onHover]
   );
@@ -279,11 +279,13 @@ export const ContextSelector = React.forwardRef<
       ref={rootRef}
       position="relative"
       outline="none"
+      _focusVisible={{ outline: '2px solid', outlineOffset: '2px' }}
       tabIndex={disabled ? undefined : 0}
       data-studio-selector={picking ? 'picking' : 'ready'}
       {...props}
       style={{ ...style, cursor: picking ? 'crosshair' : style?.cursor }}
       onPointerDown={(event: React.PointerEvent) => {
+        props.onPointerDown?.(event as never);
         dragged.current = false;
         if (skips(event.target) || event.button !== 0) return;
         const target = event.target as Element;
@@ -301,6 +303,7 @@ export const ContextSelector = React.forwardRef<
         if (start.current.lasso) event.preventDefault();
       }}
       onPointerMove={(event: React.PointerEvent) => {
+        props.onPointerMove?.(event as never);
         const root = rootRef.current;
         if (!root || skips(event.target)) {
           if (!start.current) hover(null);
@@ -337,6 +340,7 @@ export const ContextSelector = React.forwardRef<
         );
       }}
       onPointerUp={(event: React.PointerEvent) => {
+        props.onPointerUp?.(event as never);
         const from = start.current;
         start.current = null;
         if (dragged.current !== 'lasso' || !from) return;
@@ -349,13 +353,18 @@ export const ContextSelector = React.forwardRef<
         });
         select(event.shiftKey ? [...new Set([...value, ...taken])] : taken);
       }}
-      onPointerCancel={() => {
+      onPointerCancel={(event: React.PointerEvent) => {
+        props.onPointerCancel?.(event as never);
         start.current = null;
         dragged.current = false;
         setDrag(null);
       }}
-      onPointerLeave={() => hover(null)}
+      onPointerLeave={(event: React.PointerEvent) => {
+        props.onPointerLeave?.(event as never);
+        hover(null);
+      }}
       onClickCapture={(event: React.MouseEvent) => {
+        props.onClickCapture?.(event as never);
         if (dragged.current) {
           // The click that ends a drag is not one. Only ours is kept from the page.
           if (dragged.current === 'lasso') {
@@ -378,11 +387,13 @@ export const ContextSelector = React.forwardRef<
         if (!picking) rootRef.current?.focus({ preventScroll: true });
       }}
       onDoubleClick={(event: React.MouseEvent) => {
+        props.onDoubleClick?.(event as never);
         if (picking || skips(event.target)) return;
         const element = closestEntity(event.target, rootRef.current!);
         if (element) onEdit?.(element.getAttribute(ENTITY_ATTRIBUTE)!);
       }}
       onWheel={(event: React.WheelEvent) => {
+        props.onWheel?.(event as never);
         if (disabled || !event.altKey || !value.length || !event.deltaY) return;
         const next = moveEntity(
           rootRef.current!,
@@ -392,6 +403,7 @@ export const ContextSelector = React.forwardRef<
         if (next) select([...value.slice(0, -1), next]);
       }}
       onKeyDown={(event: React.KeyboardEvent) => {
+        props.onKeyDown?.(event as never);
         if (
           disabled ||
           event.defaultPrevented ||

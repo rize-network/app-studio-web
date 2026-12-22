@@ -7,7 +7,7 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import { Presence, View, ViewProps, useElementPosition } from 'app-studio';
+import { Presence, View, ViewProps } from 'app-studio';
 import {
   ContextMenuContextType,
   Size,
@@ -32,8 +32,13 @@ import {
   getPopoverTransformOrigin,
   OverlayAlign,
   OverlaySide,
-  useComponentMotion,
 } from 'src/design-system/motion';
+import {
+  handleMenuKey,
+  MenuFocus,
+  useOpenedLater,
+} from 'src/design-system/menuKeyboard';
+import { holdsItem, Submenu } from '../../DropdownMenu/DropdownMenu/Submenu';
 
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -130,9 +135,11 @@ export const ContextMenuContent: React.FC<ContextMenuContentProps> = ({
     contentRef,
     contentId,
     variant,
+    closeMenu,
   } = useContextMenuContext();
   const menuRef = useRef<HTMLDivElement>(null);
   const ref = contentRef || menuRef;
+  const openedLater = useOpenedLater(isOpen);
   const targetPos = position || contextPosition;
   const [menuPosition, setMenuPosition] = useState(targetPos);
   const lastTargetRef = useRef(targetPos);
@@ -204,29 +211,138 @@ export const ContextMenuContent: React.FC<ContextMenuContentProps> = ({
         data-state={isOpen ? 'open' : 'closed'}
         data-side={placementSide}
         tabIndex={-1}
+        outline="none"
+        padding={4}
+        onKeyDown={(event: React.KeyboardEvent<HTMLElement>) =>
+          handleMenuKey(event, { onClose: () => closeMenu?.() })
+        }
         borderRadius={8}
         boxShadow="0px 4px 16px rgba(0, 0, 0, 0.14)"
-        overflow="hidden"
         style={{ ...positionStyles, ...style }}
         {...ContextMenuVariants[variant]}
         {...views?.menu}
         {...views?.content}
         {...props}
       >
-        {items &&
-          items.map((item, index) => {
-            if (item.divider) {
-              return (
-                <ContextMenuDivider key={`divider-${index}`} views={views} />
-              );
-            }
-            return <ContextMenuItem key={item.id} item={item} views={views} />;
-          })}
+        <MenuFocus menu={ref} isOpen={isOpen} enabled={openedLater} />
+        {items && <ContextMenuItems items={items} views={views} />}
         {children}
       </View>
     </Presence>
   );
 };
+/** An item described by data, with its submenu if it has one. */
+const ContextMenuDataItem: React.FC<
+  ViewProps & {
+    item: ContextMenuItemType;
+    parentId?: string | null;
+    isDisabled?: boolean;
+    views?: ContextMenuItemProps['views'] & ContextMenuContentProps['views'];
+  }
+> = ({ item, parentId = null, isDisabled, views, ...props }) => {
+  const { activeSubmenuId, setActiveSubmenuId, size, variant, closeMenu } =
+    useContextMenuContext();
+  const itemRef = useRef<HTMLDivElement>(null);
+  const hasSubmenu = Boolean(item.items?.length);
+  const disabled = item.disabled || isDisabled;
+  const isSubmenuOpen =
+    hasSubmenu && !disabled && holdsItem(item, activeSubmenuId);
+  const handleClick = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    if (disabled) return;
+    if (hasSubmenu) {
+      setActiveSubmenuId(item.id);
+    } else {
+      item.onClick?.();
+      closeMenu?.();
+    }
+  };
+  return (
+    <View
+      ref={itemRef}
+      role="menuitem"
+      tabIndex={-1}
+      display="flex"
+      alignItems="center"
+      cursor={disabled ? 'not-allowed' : 'pointer'}
+      opacity={disabled ? 0.5 : 1}
+      position="relative"
+      borderRadius={5}
+      outline="none"
+      aria-disabled={disabled || undefined}
+      aria-haspopup={hasSubmenu ? 'menu' : undefined}
+      aria-expanded={hasSubmenu ? isSubmenuOpen : undefined}
+      data-disabled={disabled ? '' : undefined}
+      {...ContextMenuSizes[size]}
+      backgroundColor={isSubmenuOpen ? 'color-gray-100' : 'transparent'}
+      _hover={!disabled ? ContextMenuItemStates.hover : {}}
+      _focus={!disabled ? ContextMenuItemStates.hover : {}}
+      // Another item closes the submenu that was open.
+      onMouseEnter={() =>
+        setActiveSubmenuId(hasSubmenu && !disabled ? item.id : parentId)
+      }
+      onClick={handleClick}
+      {...views?.item}
+      {...props}
+    >
+      {item.icon && (
+        <View marginRight={8} {...views?.icon}>
+          {item.icon}
+        </View>
+      )}
+      <View flexGrow={1}>{item.label}</View>
+      {hasSubmenu && (
+        <View marginLeft={8} {...views?.submenuIndicator}>
+          <ChevronIcon
+            orientation="right"
+            widthHeight={16}
+            color="currentColor"
+            filled={true}
+          />
+        </View>
+      )}
+      {isSubmenuOpen && (
+        <Submenu
+          aria-label={item.label}
+          onClose={() => closeMenu?.()}
+          onBack={() => {
+            setActiveSubmenuId(parentId);
+            itemRef.current?.focus({ preventScroll: true });
+          }}
+          {...ContextMenuVariants[variant]}
+          {...views?.menu}
+          {...views?.content}
+        >
+          <ContextMenuItems
+            items={item.items ?? []}
+            parentId={item.id}
+            views={views}
+          />
+        </Submenu>
+      )}
+    </View>
+  );
+};
+const ContextMenuItems: React.FC<{
+  items: ContextMenuItemType[];
+  parentId?: string | null;
+  views?: ContextMenuContentProps['views'];
+}> = ({ items, parentId, views }) => (
+  <>
+    {items.map((item, index) =>
+      item.divider ? (
+        <ContextMenuDivider key={`divider-${index}`} views={views} />
+      ) : (
+        <ContextMenuDataItem
+          key={item.id}
+          item={item}
+          parentId={parentId}
+          views={views}
+        />
+      )
+    )}
+  </>
+);
 export const ContextMenuItem: React.FC<ContextMenuItemProps> = ({
   item,
   children,
@@ -258,101 +374,16 @@ export const ContextMenuItem: React.FC<ContextMenuItemProps> = ({
   config,
   ...props
 }) => {
-  const { activeSubmenuId, setActiveSubmenuId, size, closeMenu } =
-    useContextMenuContext();
-  if (item) {
-    const [isHovered, setIsHovered] = useState(false);
-    const hasSubmenu = item.items && item.items.length > 0;
-    const isSubmenuActive = activeSubmenuId === item.id;
-    const [submenuPosition, setSubmenuPosition] = useState({ x: 0, y: 0 });
-    const disabled = item.disabled || isDisabled;
-    const handleMouseEnter = () => {
-      setIsHovered(true);
-      if (hasSubmenu) {
-        setActiveSubmenuId(item.id);
-      }
-    };
-    const handleMouseLeave = () => {
-      setIsHovered(false);
-    };
-    const handleClick = () => {
-      if (disabled) return;
-      if (!hasSubmenu && item.onClick) {
-        item.onClick();
-        if (closeMenu) closeMenu();
-      }
-    };
-    const { ref: itemRef, relation: submenuRelation } = useElementPosition({});
-    useEffect(() => {
-      if (isSubmenuActive && itemRef.current) {
-        const rect = itemRef.current.getBoundingClientRect();
-        const viewportWidth = window.innerWidth;
-        const estimatedSubmenuWidth = 200;
-        let useLeftSide = false;
-        if (submenuRelation) {
-          useLeftSide = submenuRelation.space.horizontal === 'left';
-        } else {
-          const rightSpace = viewportWidth - rect.right;
-          const leftSpace = rect.left;
-          useLeftSide =
-            rightSpace < estimatedSubmenuWidth && leftSpace > rightSpace;
-        }
-        setSubmenuPosition({
-          x: useLeftSide ? rect.left - estimatedSubmenuWidth : rect.right,
-          y: rect.top,
-        });
-      }
-    }, [isSubmenuActive, item.items, submenuRelation]);
+  const { size, closeMenu } = useContextMenuContext();
+  if (item)
     return (
-      <View
-        ref={itemRef}
-        role="menuitem"
-        display="flex"
-        alignItems="center"
-        cursor={disabled ? 'not-allowed' : 'pointer'}
-        opacity={disabled ? 0.5 : 1}
-        position="relative"
-        aria-disabled={disabled}
-        data-disabled={disabled ? '' : undefined}
-        {...ContextMenuSizes[size]}
-        _hover={!disabled ? ContextMenuItemStates.hover : {}}
-        backgroundColor={
-          isHovered && !disabled ? 'color-gray-100' : 'transparent'
-        }
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onClick={handleClick}
-        {...views?.item}
+      <ContextMenuDataItem
+        item={item}
+        isDisabled={isDisabled}
+        views={views}
         {...props}
-      >
-        {item.icon && (
-          <View marginRight={8} {...views?.icon}>
-            {item.icon}
-          </View>
-        )}
-        <View flexGrow={1}>{item.label}</View>
-        {hasSubmenu && (
-          <View marginLeft={8} {...views?.submenuIndicator}>
-            <ChevronIcon
-              orientation="right"
-              widthHeight={16}
-              color="currentColor"
-              filled={true}
-            />
-          </View>
-        )}
-        {isSubmenuActive && hasSubmenu && (
-          <ContextMenuContent
-            items={item.items || []}
-            position={submenuPosition}
-            side="right"
-            align="start"
-            views={views}
-          />
-        )}
-      </View>
+      />
     );
-  }
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (!isDisabled) {
       onSelect?.(event);
@@ -373,6 +404,9 @@ export const ContextMenuItem: React.FC<ContextMenuItemProps> = ({
   return (
     <View
       role="menuitem"
+      tabIndex={-1}
+      borderRadius={5}
+      outline="none"
       onClick={handleClick}
       cursor={isDisabled ? 'not-allowed' : 'pointer'}
       opacity={isDisabled ? 0.5 : 1}
@@ -380,6 +414,7 @@ export const ContextMenuItem: React.FC<ContextMenuItemProps> = ({
       data-disabled={isDisabled ? '' : undefined}
       {...ContextMenuSizes[size]}
       _hover={!isDisabled ? ContextMenuItemStates.hover : {}}
+      _focus={!isDisabled ? ContextMenuItemStates.hover : {}}
       {...linkProps}
       {...views?.item}
       {...props}

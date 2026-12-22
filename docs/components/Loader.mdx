@@ -21,8 +21,8 @@ export const DefaultLoader = () => (
 Defines the type of the loader.
 
 - **Type:** `LoaderType`
-- **Default:** `'spinner'`
-- **Possible Values:** `'spinner' | 'dotted' | 'quarter' | 'pulse' | 'bars'`
+- **Default:** `'default'`
+- **Possible Values:** `'default' | 'dotted' | 'quarter'`
 
 ```tsx
 import React from 'react';
@@ -31,11 +31,9 @@ import { Horizontal } from 'app-studio';
 
 export const LoaderTypes = () => (
   <Horizontal gap={30}>
-    <Loader type="spinner" />
+    <Loader type="default" />
     <Loader type="dotted" />
     <Loader type="quarter" />
-    <Loader type="pulse" />
-    <Loader type="bars" />
   </Horizontal>
 );
 ```
@@ -141,7 +139,7 @@ export const LoaderWithText = () => (
 Determines the position of the text relative to the loader.
 
 - **Type:** `TextPosition`
-- **Default:** `'bottom'`
+- **Default:** `'right'`
 - **Possible Values:** `'top' | 'bottom' | 'left' | 'right'`
 
 ```tsx
@@ -183,8 +181,8 @@ Common loading state patterns.
 
 ```tsx
 import React, { useState } from 'react';
-import { Loader } from '@app-studio/components';
-import { Button, Vertical } from 'app-studio';
+import { Button, Loader } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 
 export const LoadingStates = () => {
   const [loading, setLoading] = useState(false);
@@ -262,8 +260,8 @@ Loader integrated with button.
 
 ```tsx
 import React, { useState } from 'react';
-import { Loader } from '@app-studio/components';
-import { Button, Horizontal } from 'app-studio';
+import { Button, Loader } from '@app-studio/components';
+import { Horizontal } from 'app-studio';
 
 export const ButtonLoader = () => {
   const [loading, setLoading] = useState(false);
@@ -296,11 +294,11 @@ import { Vertical, Horizontal, Text } from 'app-studio';
 export const LoaderShowcase = () => (
   <Vertical gap={30}>
     <Vertical gap={15}>
-      <Text fontWeight="bold">Spinner Variants</Text>
+      <Text fontWeight="bold">Default Variants</Text>
       <Horizontal gap={20}>
-        <Loader type="spinner" size="sm" loaderColor="color-blue-500" />
-        <Loader type="spinner" size="md" loaderColor="color-emerald-500" />
-        <Loader type="spinner" size="lg" loaderColor="color-red-500" />
+        <Loader type="default" size="sm" loaderColor="color-blue-500" />
+        <Loader type="default" size="md" loaderColor="color-emerald-500" />
+        <Loader type="default" size="lg" loaderColor="color-red-500" />
       </Horizontal>
     </Vertical>
     
@@ -316,7 +314,7 @@ export const LoaderShowcase = () => (
     <Vertical gap={15}>
       <Text fontWeight="bold">With Text</Text>
       <Horizontal gap={30}>
-        <Loader type="spinner" loaderColor="color-blue-500" textColor="color-blue-500">
+        <Loader type="default" loaderColor="color-blue-500" textColor="color-blue-500">
           Loading...
         </Loader>
         <Loader 

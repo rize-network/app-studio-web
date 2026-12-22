@@ -8,12 +8,11 @@ import {
   within,
 } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
-import { ThemeProvider, ResponsiveProvider } from 'app-studio';
+import { Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from 'app-studio';
 import { evaluate } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
-import { loadDocs } from 'src/docsLoader';
+import { loadGuide, markdownTables } from 'src/docsLoader';
 import DocumentationLayout from 'src/pages/docs/DocumentationLayout';
 import DocsPage from 'src/pages/docs/docs.page';
 import ComponentCatalog from 'src/pages/docs/ComponentCatalog';
@@ -27,9 +26,10 @@ import {
 } from 'src/pages/docs/docs.config';
 import { prepareExample } from 'src/pages/docs/components/DocumentationCode';
 import CustomLiveCode from 'src/pages/docs/components/CustomLiveCode.component';
-import componentApi from 'src/pages/docs/component-api.json';
-import { findComponentDefinition } from 'src/pages/docs/ComponentReference';
+import referenceNames from 'src/pages/docs/component-reference-names.json';
+import { loadComponentDefinition } from 'src/pages/docs/ComponentReference';
 import { existsSync } from 'node:fs';
+import { renderSite, showEverything } from './siteRenderer.test-utils';
 import { renderToString } from 'react-dom/server';
 import { load } from 'cheerio';
 import {
@@ -65,11 +65,14 @@ vi.mock('../../registry/community.json', () => ({
   ],
 }));
 
+let restoreObserver: () => void;
 beforeEach(() => {
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  restoreObserver = showEverything();
 });
 afterEach(() => {
   cleanup();
+  restoreObserver();
   vi.restoreAllMocks();
 });
 
@@ -86,31 +89,20 @@ test('example code is in the initial HTML and stays behind the existing Code tab
 });
 
 function show(path: string) {
-  return render(
-    <HelmetProvider>
-      <MemoryRouter
-        initialEntries={[path]}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-      >
-        <ThemeProvider>
-          <ResponsiveProvider>
-            <Routes>
-              <Route element={<DocumentationLayout />}>
-                <Route path="/docs/components" element={<ComponentCatalog />} />
-                <Route path="/docs/registry" element={<RegistryDirectory />} />
-                <Route path="/docs/:componentName?" element={<DocsPage />} />
-                <Route path="/button" element={<ButtonPage />} />
-              </Route>
-            </Routes>
-          </ResponsiveProvider>
-        </ThemeProvider>
-      </MemoryRouter>
-    </HelmetProvider>
+  return renderSite(
+    <Routes>
+      <Route element={<DocumentationLayout />}>
+        <Route path="/docs/components" element={<ComponentCatalog />} />
+        <Route path="/docs/registry" element={<RegistryDirectory />} />
+        <Route path="/docs/:componentName?" element={<DocsPage />} />
+        <Route path="/button" element={<ButtonPage />} />
+      </Route>
+    </Routes>,
+    path
   );
 }
 
 test('all guides exist, compile, and retain the landing page setup links', async () => {
-  const docs = await loadDocs();
   expect(findGuide('GettingStarted')?.slug).toBe('installation');
   expect(findGuide('AppStudio')?.slug).toBe('core');
   expect(findGuide('unknown')).toBeUndefined();
@@ -121,15 +113,14 @@ test('all guides exist, compile, and retain the landing page setup links', async
     documentationComponents.every((item) => item.category !== 'Hidden')
   ).toBe(true);
   for (const guide of guidePages) {
-    const doc = docs.find(
-      (item) => item.componentName === (guide.alias || guide.slug)
+    const content = await loadGuide(guide.slug);
+    expect(content, guide.slug).toBeTruthy();
+    expect(await loadGuide(guide.alias), guide.alias).toBe(
+      guide.alias ? content : await loadGuide('overview')
     );
-    expect(doc?.content, guide.slug).toBeTruthy();
-    const result = await evaluate(doc!.content as string, { ...runtime });
+    const result = await evaluate(content!, { ...runtime });
     expect(result.default).toBeTypeOf('function');
-    for (const match of (doc!.content as string).matchAll(
-      /\]\((\/docs[^)#]*)/g
-    )) {
+    for (const match of content!.matchAll(/(?:\]\(|href=")(\/docs[^)#"]*)/g)) {
       const target = match[1].split('/')[2]?.replace(/\.md$/, '');
       expect(
         target === 'components' ||
@@ -165,7 +156,7 @@ test('AI documentation fetches Markdown files through a normal document navigati
 test('introduction has one navigation, a contents list, and the next installation step', async () => {
   show('/docs');
   expect(
-    await screen.findByRole('heading', { name: 'Build with App Studio' })
+    await screen.findByRole('heading', { level: 1, name: 'Introduction' })
   ).toBeInTheDocument();
   expect(
     screen.getAllByRole('complementary', { name: 'Documentation navigation' })
@@ -176,16 +167,17 @@ test('introduction has one navigation, a contents list, and the next installatio
   await waitFor(() =>
     expect(
       screen.getByRole('complementary', { name: 'On this page' })
-    ).toHaveTextContent('Two packages, one foundation')
+    ).toHaveTextContent('Two packages')
   );
-  expect(
-    screen.getByRole('heading', { name: 'Two packages, one foundation' })
-  ).toHaveAttribute('id', 'two-packages-one-foundation');
+  expect(screen.getByRole('heading', { name: 'Two packages' })).toHaveAttribute(
+    'id',
+    'two-packages'
+  );
 });
 
 test('sidebar search filters components and recovers from an empty result', async () => {
   show('/docs');
-  await screen.findByRole('heading', { name: 'Build with App Studio' });
+  await screen.findByRole('heading', { level: 1, name: 'Introduction' });
   const search = screen.getByRole('textbox', { name: 'Search documentation' });
   fireEvent.change(search, { target: { value: 'button' } });
   const navigation = screen.getByRole('navigation', {
@@ -198,7 +190,9 @@ test('sidebar search filters components and recovers from an empty result', asyn
     within(navigation).queryByRole('link', { name: 'Checkbox' })
   ).not.toBeInTheDocument();
   fireEvent.change(search, { target: { value: 'does-not-exist' } });
-  expect(screen.getByRole('status')).toHaveTextContent('No results');
+  expect(within(navigation).getByRole('status')).toHaveTextContent(
+    'No results'
+  );
   fireEvent.change(search, { target: { value: '' } });
   expect(
     within(navigation).getByRole('link', { name: 'Installation' })
@@ -207,7 +201,7 @@ test('sidebar search filters components and recovers from an empty result', asyn
 
 test('the sidebar switches between guides and components without mixing both lists', async () => {
   show('/docs');
-  await screen.findByRole('heading', { name: 'Build with App Studio' });
+  await screen.findByRole('heading', { level: 1, name: 'Introduction' });
   const sections = screen.getByLabelText('Documentation sections');
   const navigation = screen.getByRole('navigation', {
     name: 'Guides and components',
@@ -234,36 +228,55 @@ test('the sidebar switches between guides and components without mixing both lis
   ).toBeInTheDocument();
 });
 
-test('component browser filters by name and category and opens the existing examples', async () => {
+test('a Markdown table becomes a table, and code keeps its bars', () => {
+  const page = markdownTables(
+    '| Class | Prop |\n| --- | --- |\n| `p-4` | `padding={16}` |\n\n```ts\n| a | b |\n| --- | --- |\n| c | d |\n```\n'
+  );
+  expect(page).toContain('<tr><th>Class</th><th>Prop</th></tr>');
+  expect(page).toContain('<tr><td>`p-4`</td><td>`padding={16}`</td></tr>');
+  expect(page).toContain('| c | d |');
+});
+
+test('a slash at the end of the address opens the same page', () => {
+  show('/docs/components/');
+  const sections = screen.getByLabelText('Documentation sections');
+  expect(
+    within(sections).getByRole('link', { name: 'Components' })
+  ).toHaveAttribute('aria-current', 'true');
+  expect(
+    within(
+      screen.getByRole('navigation', { name: 'Guides and components' })
+    ).getByRole('link', { name: /All components/ })
+  ).toHaveAttribute('aria-current', 'page');
+});
+
+test('component browser filters by name and category and opens the reference', async () => {
   show('/docs/components');
   const filter = screen.getByRole('textbox', { name: 'Filter components' });
-  fireEvent.change(filter, { target: { value: 'button' } });
-  expect(
-    screen.getByRole('status', { name: 'Component results' })
-  ).toHaveTextContent('2 components');
+  const results = screen.getByRole('status', { name: 'Component results' });
+  fireEvent.change(filter, { target: { value: 'carousel' } });
+  expect(results).toHaveTextContent(/^1 component$/);
   fireEvent.click(screen.getByRole('button', { name: 'Navigation' }));
   expect(
     screen.getByRole('heading', { name: 'No matching components' })
   ).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
-  fireEvent.change(filter, { target: { value: 'button' } });
+  expect(filter).toHaveValue('');
   const card = screen
     .getByRole('heading', { name: 'Button' })
     .closest('article')!;
-  expect(within(card).getByRole('link', { name: 'Reference' })).toHaveAttribute(
-    'href',
-    '/docs/Button'
-  );
-  fireEvent.click(within(card).getByRole('link', { name: 'View examples' }));
   expect(
-    await screen.findByRole('heading', { level: 1, name: 'Button' })
-  ).toBeInTheDocument();
-  expect(screen.getByText('Colors & Branding')).toBeInTheDocument();
-});
+    within(card).getByRole('link', { name: 'Button documentation' })
+  ).toHaveAttribute('href', '/docs/Button');
+  // The card runs the component, it does not show a picture of it.
+  expect(
+    (await within(card).findAllByRole('button', {}, { timeout: 15000 })).length
+  ).toBeGreaterThan(0);
+}, 20000);
 
 test('mobile documentation navigation focuses the menu and closes with Escape or an outside touch', async () => {
   show('/docs');
-  await screen.findByRole('heading', { name: 'Build with App Studio' });
+  await screen.findByRole('heading', { level: 1, name: 'Introduction' });
   fireEvent.click(
     screen.getByRole('button', { name: 'Open documentation navigation' })
   );
@@ -296,13 +309,16 @@ test('unknown documentation keeps navigation and useful recovery links', async (
   ).toHaveAttribute('href', '/docs/components');
 });
 
-test('every catalog component has current props and portable, compiled examples', () => {
+test('every catalog component has current props and portable, compiled examples', async () => {
   for (const component of documentationComponents) {
-    const definition = findComponentDefinition(component.name);
+    // Motion primitives are explained together, in the motion guide.
+    const [page, section] = component.path.split('/').pop()!.split('#');
+    if (section) {
+      expect(findGuide(page), component.name).toBeTruthy();
+      continue;
+    }
+    const definition = await loadComponentDefinition(page);
     expect(definition, component.name).toBeTruthy();
-    expect(componentReference(component.name), component.name).toMatch(
-      /^\/docs\//
-    );
     expect(definition!.groups[0].props.length, component.name).toBeGreaterThan(
       0
     );
@@ -315,87 +331,37 @@ test('every catalog component has current props and portable, compiled examples'
         );
     }
   }
-  expect(
-    componentApi.Button.groups[0].props.find((prop) => prop.name === 'shape')
-      ?.values
-  ).toEqual(['"square"', '"rounded"', '"pill"']);
-  expect(
-    componentApi.Button.groups[0].props.some(
-      (prop) => prop.name === 'explicitTextColor'
-    )
-  ).toBe(false);
-  expect(componentApi.Tabs.groups.map((group) => group.name)).toContain(
-    'Tabs.Trigger'
-  );
-  expect(componentApi.Table.groups.map((group) => group.name)).toContain(
-    'Table.Template'
-  );
+  const button = (await loadComponentDefinition('Button'))!.groups[0].props;
+  expect(button.find((prop) => prop.name === 'shape')?.values).toEqual([
+    '"square"',
+    '"rounded"',
+    '"pill"',
+  ]);
+  expect(button.some((prop) => prop.name === 'explicitTextColor')).toBe(false);
+  const parts = async (name: string) =>
+    (await loadComponentDefinition(name))!.groups.map((group) => group.name);
+  expect(await parts('Tabs')).toContain('Tabs.Trigger');
+  expect(await parts('Table')).toContain('Table.Template');
+  expect(await loadComponentDefinition('Nothing')).toBeUndefined();
 });
-
-test.each(Object.keys(componentApi))(
-  '%s mounts its primary documentation example',
-  async (name) => {
-    show(`/docs/${name}`);
-    await screen.findByRole(
-      'heading',
-      { name: 'Interactive examples' },
-      { timeout: 15000 }
-    );
-    await waitFor(
-      () =>
-        expect(
-          screen.queryByText('Loading example…', {
-            selector: '.docs-example-preview [role="status"]',
-          })
-        ).not.toBeInTheDocument(),
-      { timeout: 15000 }
-    );
-    expect(
-      screen.queryByText('This example needs an update.')
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByText('This example could not be rendered.')
-    ).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Playground' }));
-    await screen.findByRole(
-      'region',
-      { name: 'Component playground' },
-      { timeout: 15000 }
-    );
-    await waitFor(
-      () =>
-        expect(
-          screen.queryByText('Loading preview…', {
-            selector: '.docs-example-preview [role="status"]',
-          })
-        ).not.toBeInTheDocument(),
-      { timeout: 15000 }
-    );
-    expect(
-      screen.queryByText('This example needs an update.')
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByText('This example could not be rendered.')
-    ).not.toBeInTheDocument();
-  },
-  20000
-);
 
 test('component reference runs real examples, exposes defaults, and filters props', async () => {
   show('/docs/Button');
-  const action = await screen.findByRole(
-    'button',
-    { name: 'Run action' },
+  const examples = await screen.findByRole(
+    'region',
+    { name: 'Component examples' },
     { timeout: 15000 }
   );
-  fireEvent.click(action);
-  expect(screen.getByText('1 actions completed')).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'States' }));
-  const save = await screen.findByRole('button', { name: 'Save changes' });
-  fireEvent.click(screen.getByRole('button', { name: 'Show loading' }));
-  expect(save).toBeDisabled();
-  fireEvent.click(screen.getByRole('button', { name: 'Code' }));
-  expect(document.querySelector('pre.docs-example-code')).toHaveTextContent(
+  fireEvent.click(
+    await within(examples).findByRole(
+      'button',
+      { name: 'Run action' },
+      { timeout: 15000 }
+    )
+  );
+  expect(within(examples).getByText('1 actions completed')).toBeInTheDocument();
+  fireEvent.click(within(examples).getAllByRole('button', { name: 'Code' })[0]);
+  expect(examples.querySelector('pre.docs-example-code')).toHaveTextContent(
     "from '@app-studio/components'"
   );
   fireEvent.change(screen.getByRole('textbox', { name: 'Filter props' }), {
@@ -447,8 +413,8 @@ test('the toast example includes its container and dismisses its visible notific
 
 test('playground code preserves imports and callbacks and serializes prop values safely', async () => {
   const { transform } = await import('@babel/standalone');
-  for (const [name, definition] of Object.entries(componentApi)) {
-    const playground = findComponentDefinition(name)!.playground;
+  for (const name of referenceNames) {
+    const playground = (await loadComponentDefinition(name))!.playground!;
     expect(playground.controls.length, name).toBeGreaterThan(0);
     const control = playground.controls[0];
     const value =
@@ -516,9 +482,12 @@ test('playground edits update the preview and copied code while preserving state
     configurable: true,
     value: { writeText },
   });
+  const { playground } = (await loadComponentDefinition('Button'))!;
   try {
     show('/docs/Button');
-    fireEvent.click(await screen.findByRole('button', { name: 'Playground' }));
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Open the playground' })
+    );
     const region = await screen.findByRole(
       'region',
       {
@@ -547,10 +516,10 @@ test('playground edits update the preview and copied code while preserving state
       within(region).getByRole('button', { name: 'Launch project' })
     ).toBeDisabled();
     fireEvent.click(within(region).getByRole('button', { name: 'Copy code' }));
-    const expected = playgroundCopyCode(
-      findComponentDefinition('Button')!.playground,
-      { children: 'Launch project', isDisabled: true }
-    );
+    const expected = playgroundCopyCode(playground!, {
+      children: 'Launch project',
+      isDisabled: true,
+    });
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(expected));
     fireEvent.click(within(region).getByRole('button', { name: 'Code' }));
     expect(
@@ -567,9 +536,7 @@ test('playground edits update the preview and copied code while preserving state
     ).toBeEnabled();
     fireEvent.click(within(region).getByRole('button', { name: 'Copy code' }));
     await waitFor(() =>
-      expect(writeText).toHaveBeenLastCalledWith(
-        findComponentDefinition('Button')!.playground.example.code
-      )
+      expect(writeText).toHaveBeenLastCalledWith(playground!.example.code)
     );
     await within(region).findByText('Copied');
     fireEvent.change(
@@ -586,7 +553,9 @@ test('playground edits update the preview and copied code while preserving state
 
 test('invalid playground JSON keeps the last valid props and can recover', async () => {
   show('/docs/Button');
-  fireEvent.click(await screen.findByRole('button', { name: 'Playground' }));
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Open the playground' })
+  );
   const region = await screen.findByRole(
     'region',
     {

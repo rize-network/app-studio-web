@@ -10,9 +10,14 @@ A segmented control UI component for selecting from a limited list of options, t
 | label            | string        | Label for the selector group, displayed with an icon.                                                                                                                |         |
 | id               | string        | ID for the form field.                                                                                                                                    |         |
 | name             | string        | Name attribute for the form field.                                                                                                                        |         |
-| value            | string        | The currently selected value.                                                                                                                             |         |
-| onChange         | (value: any) => void | Callback function when selection changes.                                                                                                        |         |
-| views            | SelectorStyles | Custom styles for internal sub-components (container, item, etc.).                                                                                       |         |
+| value            | string        | The selected value, when your state holds it.                                                                                                             |         |
+| defaultValue     | string        | The value selected at first, when the component holds it.                                                                                                 | first option |
+| helperText       | string        | Text shown below the options.                                                                                                                             |         |
+| error            | boolean       | Shows the helper text as an error.                                                                                                                        | false   |
+| isDisabled       | boolean       | The options cannot be chosen.                                                                                                                             | false   |
+| isReadOnly       | boolean       | The choice cannot change.                                                                                                                                 | false   |
+| onChange         | (value: string) => void | Callback function when selection changes.                                                                                                        |         |
+| views            | SelectorStyles | Custom styles for the parts, such as `item` and `helperText`.                                                                                             |         |
 
 ### **Import**
   ```tsx
@@ -56,7 +61,7 @@ export const ComplexitySelector = () => (
 ```
 
 ### **Custom Styling**
-Apply custom styles to the container or items using the `views` prop.
+Style the options with `views.item`. Pass style props to `Selector` to style its container.
 
 ```tsx
 import React from 'react';
@@ -65,8 +70,8 @@ import { Selector } from '@app-studio/components';
 export const CustomStyleSelector = () => (
   <Selector
     label="Custom Styled"
+    backgroundColor="color-gray-50"
     views={{
-      container: { backgroundColor: 'color-gray-50' },
       item: { fontSize: '14px', fontStyle: 'italic' }
     }}
     options={[

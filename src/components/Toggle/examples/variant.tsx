@@ -1,12 +1,11 @@
 import React from 'react';
 import { Toggle } from '../Toggle';
 import { Vertical } from 'app-studio';
-import { Variant } from '../Toggle/Toggle.type';
 
 export const VariantDemo = () => (
   <Vertical gap={15}>
-    {['outline', 'link', 'ghost'].map((variant, index) => (
-      <Toggle key={index} variant={variant as Variant}>
+    {(['outline', 'link', 'ghost'] as const).map((variant, index) => (
+      <Toggle key={index} variant={variant}>
         {variant}
       </Toggle>
     ))}

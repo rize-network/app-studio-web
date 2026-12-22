@@ -15,7 +15,7 @@ exports[`Modal to match snapshot 1`] = `
   }
 >
   <div
-    aria-label="Dialog"
+    aria-labelledby="_r_0_"
     aria-modal={true}
     className="pn-absolute tp-0px lt-0px zix-1000 wh-100vw ht-100vh dy-flex bcr-color-mixin-srgb-var--color-dark-50-36-transparent bfr-blur10px jct-flex-start ais-center"
     data-state="open"
@@ -52,7 +52,7 @@ exports[`Modal to match snapshot 1`] = `
       >
         <button
           aria-label="Close dialog"
-          className="as-interactive-subtle dy-inline-flex ais-center jct-center pg-4px br-0 brs-6px bcr-transparent cror-pointer"
+          className="as-interactive-subtle ffy-inherit dy-inline-flex ais-center jct-center pg-4px br-0 brs-6px bcr-transparent cror-pointer"
           data-as-motion=""
           onClick={[Function]}
           ref={null}
@@ -85,7 +85,13 @@ exports[`Modal to match snapshot 1`] = `
             </svg>
           </div>
         </button>
-        Modal Container
+        <div
+          className="dy-contents"
+          id="_r_0_"
+          ref={null}
+        >
+          Modal Container
+        </div>
       </div>
       <div
         className="plt-24px prt-24px ptp-16px pbm-16px fse-16px fwt-400 cr-var--color-gray-700 mobile--ptp-12px mobile--pbm-12px mobile--plt-16px mobile--prt-16px mobile--fse-14px ht-200px"
@@ -98,7 +104,7 @@ exports[`Modal to match snapshot 1`] = `
         ref={null}
       >
         <button
-          className="as-interactive-press as-tr-1amlazq plt-20px prt-20px ptp-9px pbm-9px mht-40px fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-8px cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
+          className="as-interactive-press as-tr-1amlazq plt-20px prt-20px ptp-9px pbm-9px ffy-inherit mht-40px fse-14px fwt-500 lht-20px lsg--0p01em dy-inline-flex ais-center jct-center wh-fit-content brs-8px cror-pointer bcr-var--theme-primary cr-var--color-white bwh-1px bsee-solid bcrr-var--theme-primary oy-0p92--hover oy-0p96--active oe-2px-solid-var--theme-primary--focus-visible oot-2px--focus-visible bsw-0-0-0-2px-var--color-white-0-0-0-4px-var--theme-primary--focus-visible"
           data-as-motion=""
           disabled={false}
           ref={[Function]}

@@ -51,6 +51,8 @@ export const ActiveIndicatorStyles: Record<IndicatorVariant, ViewProps> = {
 export const NavigationButtonStyles: ViewProps = {
   width: '40px',
   height: '40px',
+  padding: 0,
+  borderWidth: 0,
   borderRadius: '50%',
   backgroundColor: 'color-white',
   color: 'color-gray-800',

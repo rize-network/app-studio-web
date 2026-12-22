@@ -2,7 +2,6 @@ import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useRef,
 } from 'react';
@@ -35,6 +34,13 @@ import {
   OVERLAY_MOTION,
   useComponentMotion,
 } from 'src/design-system/motion';
+import {
+  DialogFocus,
+  DialogTitleContext,
+  keepTabInside,
+  useDialogName,
+  useDialogTitleId,
+} from 'src/design-system/dialogFocus';
 
 interface ModalMotionContextValue {
   isOpen: boolean;
@@ -42,21 +48,6 @@ interface ModalMotionContextValue {
 }
 
 const ModalMotionContext = createContext<ModalMotionContextValue | null>(null);
-
-function getFocusableElements(node: HTMLElement) {
-  return Array.from(
-    node.querySelectorAll<HTMLElement>(
-      'a[href], button, input, select, textarea, [tabindex], [contenteditable=true]'
-    )
-  ).filter(
-    (element) =>
-      element.tabIndex >= 0 &&
-      !element.matches(':disabled, input[type=hidden]') &&
-      !element.closest('[hidden], [inert], [aria-hidden=true]') &&
-      element.ownerDocument.defaultView?.getComputedStyle(element)
-        .visibility !== 'hidden'
-  );
-}
 
 // Defines the properties available for configuring the ModalOverlay component, enabling customization of its appearance and behavior.
 export interface OverlayProps {
@@ -113,26 +104,12 @@ const ModalDialogSurface = React.forwardRef<
     },
     ref
   ) => {
-    const dialog = useRef<HTMLDivElement>(null);
-    const triggerRef = useRef<HTMLElement | null>(null);
-
     const handleClose = useCallback(() => {
       if (!isClosePrevented) onClose();
     }, [isClosePrevented, onClose]);
 
-    useEffect(() => {
-      const node = dialog.current;
-      if (!isOpen || !node) return;
-      triggerRef.current = node.ownerDocument
-        .activeElement as HTMLElement | null;
-      (getFocusableElements(node)[0] ?? node).focus();
-      return () => {
-        if (triggerRef.current?.isConnected) {
-          triggerRef.current.focus();
-        }
-        triggerRef.current = null;
-      };
-    }, [isOpen]);
+    const { title, nameProps } = useDialogName('Dialog');
+    const dialog = useRef<HTMLDivElement>(null);
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
       if (event.defaultPrevented) return;
@@ -141,17 +118,7 @@ const ModalDialogSurface = React.forwardRef<
         event.stopPropagation();
         handleClose();
       }
-      if (event.key !== 'Tab') return;
-      const node = event.currentTarget;
-      const elements = getFocusableElements(node);
-      const active = node.ownerDocument.activeElement;
-      const atEdge =
-        active === node ||
-        active === (event.shiftKey ? elements[0] : elements.at(-1));
-      if (!elements.length || atEdge) {
-        event.preventDefault();
-        (elements.at(event.shiftKey ? -1 : 0) ?? node).focus();
-      }
+      keepTabInside(event);
     }
 
     return (
@@ -177,7 +144,7 @@ const ModalDialogSurface = React.forwardRef<
           role="dialog"
           aria-modal={isOpen || undefined}
           aria-hidden={!isOpen || undefined}
-          aria-label="Dialog"
+          {...(dialogProps['aria-label'] ? {} : nameProps)}
           data-state={isOpen ? 'open' : 'closed'}
           onKeyDown={handleKeyDown}
           position="absolute"
@@ -193,7 +160,10 @@ const ModalDialogSurface = React.forwardRef<
           {...dialogProps}
           {...views?.view}
         >
-          {children}
+          <DialogFocus dialog={dialog} isOpen={isOpen} />
+          <DialogTitleContext.Provider value={title}>
+            {children}
+          </DialogTitleContext.Provider>
         </Element>
       </Center>
     );
@@ -319,9 +289,11 @@ export const ModalHeader: React.FC<HeaderProps> = React.memo(
   }) => {
     const { reduced } = useComponentMotion();
     const onClose = onCloseProp ? onCloseProp : hideModal;
+    const titleId = useDialogTitleId();
     const buttonIcon = (
       <Element
         as="button"
+        fontFamily="inherit"
         type="button"
         aria-label={closeButtonLabel}
         display="inline-flex"
@@ -359,7 +331,13 @@ export const ModalHeader: React.FC<HeaderProps> = React.memo(
         {...views?.header}
       >
         {buttonPosition === 'left' && buttonIcon}
-        {children}
+        {titleId ? (
+          <View id={titleId} display="contents">
+            {children}
+          </View>
+        ) : (
+          children
+        )}
         {buttonPosition === 'right' && buttonIcon}
       </Horizontal>
     );

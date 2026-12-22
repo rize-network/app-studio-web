@@ -1,0 +1,1421 @@
+{
+  "name": "Carousel",
+  "exportName": "Carousel",
+  "packageName": "@app-studio/components",
+  "description": "A versatile component for displaying a collection of content in a rotating sequence with navigation.",
+  "source": "src/components/Carousel/Carousel.tsx",
+  "groups": [
+    {
+      "name": "Carousel",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode[]",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 17
+        },
+        {
+          "name": "defaultActiveIndex",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 18
+        },
+        {
+          "name": "activeIndex",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 20
+        },
+        {
+          "name": "onChange",
+          "type": "((index: number) => void)",
+          "required": false,
+          "description": "Called with the new field value. Check the signature for the exact payload.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 22
+        },
+        {
+          "name": "showNavigation",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 24
+        },
+        {
+          "name": "navigationPosition",
+          "type": "NavigationPosition",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"inside\"",
+            "\"outside\""
+          ],
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 26
+        },
+        {
+          "name": "prevButton",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 28
+        },
+        {
+          "name": "nextButton",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 30
+        },
+        {
+          "name": "showIndicators",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 32
+        },
+        {
+          "name": "indicatorPosition",
+          "type": "IndicatorPosition",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"bottom\"",
+            "\"top\""
+          ],
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 34
+        },
+        {
+          "name": "indicatorVariant",
+          "type": "IndicatorVariant",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"number\"",
+            "\"line\"",
+            "\"dot\""
+          ],
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 36
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 38
+        },
+        {
+          "name": "autoPlayInterval",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 40
+        },
+        {
+          "name": "pauseOnHover",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 42
+        },
+        {
+          "name": "infinite",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 44
+        },
+        {
+          "name": "direction",
+          "type": "SlideDirection",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"horizontal\"",
+            "\"vertical\""
+          ],
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 46
+        },
+        {
+          "name": "transitionDuration",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 48
+        },
+        {
+          "name": "stepIndices",
+          "type": "number[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 50
+        },
+        {
+          "name": "views",
+          "type": "CarouselStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 52
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 54
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    },
+    {
+      "name": "Carousel.Slide",
+      "props": [
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 59
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 61
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 63
+        },
+        {
+          "name": "views",
+          "type": "ViewProps",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 65
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Carousel.Content",
+      "props": [
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 70
+        },
+        {
+          "name": "views",
+          "type": "Pick<CarouselStyles, \"content\" | \"innerContainer\">",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 72
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Carousel.Item",
+      "props": [
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 77
+        },
+        {
+          "name": "views",
+          "type": "Pick<CarouselStyles, \"item\">",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 79
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Carousel.Previous",
+      "props": [
+        {
+          "name": "views",
+          "type": "Pick<CarouselStyles, \"prevButton\">",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 84
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.\n\n**Syntax**: `<color>`\n\n**Initial value**: `canvastext`\n\n| Chrome | Firefox | Safari |  Edge  |  IE   |\n| :----: | :-----: | :----: | :----: | :---: |\n| **1**  |  **1**  | **1**  | **12** | **3** |",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 62
+        },
+        {
+          "name": "animation",
+          "type": "Animation",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since September 2015.\n\n**Syntax**: `<single-animation>#`\n\n| Chrome  | Firefox | Safari  |  Edge  |   IE   |\n| :-----: | :-----: | :-----: | :----: | :----: |\n| **43**  | **16**  |  **9**  | **12** | **10** |\n| 3 _-x-_ | 5 _-x-_ | 4 _-x-_ |        |        |",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 59
+        },
+        {
+          "name": "shadow",
+          "type": "ViewProps | Shadow | Elevation",
+          "required": false,
+          "description": "Shadow or elevation styling.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 49
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 19
+        },
+        {
+          "name": "onClick",
+          "type": "((...args: any) => any)",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 41
+        },
+        {
+          "name": "reversed",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 75
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Destination URL or application route.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 21
+        },
+        {
+          "name": "keys",
+          "type": "any[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 97
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label describing this control.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 99
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 51
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 47
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon rendered alongside the content.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 29
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 56
+        },
+        {
+          "name": "isAuto",
+          "type": "boolean",
+          "required": false,
+          "description": "Sizes the component to fit its content.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 37
+        },
+        {
+          "name": "config",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 95
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 109
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/ariaLabel)",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 53
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "description": "Displays the loading state.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 23
+        },
+        {
+          "name": "loaderProps",
+          "type": "LoaderProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 25
+        },
+        {
+          "name": "loaderPosition",
+          "type": "LoaderPosition",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 27
+        },
+        {
+          "name": "iconPosition",
+          "type": "IconPosition",
+          "required": false,
+          "description": "Position of the icon relative to the content.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 31
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 33
+        },
+        {
+          "name": "isFilled",
+          "type": "boolean",
+          "required": false,
+          "description": "Expands the component to the available width.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 35
+        },
+        {
+          "name": "isIconRounded",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 39
+        },
+        {
+          "name": "isExternal",
+          "type": "boolean",
+          "required": false,
+          "description": "Opens an external link in a new browsing context.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 43
+        },
+        {
+          "name": "isIcon",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 45
+        },
+        {
+          "name": "textColor",
+          "type": "string",
+          "required": false,
+          "description": "Explicit foreground color for the text.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 65
+        },
+        {
+          "name": "borderMovingDuration",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 78
+        },
+        {
+          "name": "borderMovingGradientColors",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 79
+        },
+        {
+          "name": "animatedStrokeAccentColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 85
+        },
+        {
+          "name": "animatedStrokeTextColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 86
+        },
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 101
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 103
+        },
+        {
+          "name": "startIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 105
+        },
+        {
+          "name": "endIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 107
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Carousel.Next",
+      "props": [
+        {
+          "name": "views",
+          "type": "Pick<CarouselStyles, \"nextButton\">",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Carousel/Carousel/Carousel.props.ts",
+          "line": 89
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.\n\n**Syntax**: `<color>`\n\n**Initial value**: `canvastext`\n\n| Chrome | Firefox | Safari |  Edge  |  IE   |\n| :----: | :-----: | :----: | :----: | :---: |\n| **1**  |  **1**  | **1**  | **12** | **3** |",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 62
+        },
+        {
+          "name": "animation",
+          "type": "Animation",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since September 2015.\n\n**Syntax**: `<single-animation>#`\n\n| Chrome  | Firefox | Safari  |  Edge  |   IE   |\n| :-----: | :-----: | :-----: | :----: | :----: |\n| **43**  | **16**  |  **9**  | **12** | **10** |\n| 3 _-x-_ | 5 _-x-_ | 4 _-x-_ |        |        |",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 59
+        },
+        {
+          "name": "shadow",
+          "type": "ViewProps | Shadow | Elevation",
+          "required": false,
+          "description": "Shadow or elevation styling.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 49
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 19
+        },
+        {
+          "name": "onClick",
+          "type": "((...args: any) => any)",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 41
+        },
+        {
+          "name": "reversed",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 75
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Destination URL or application route.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 21
+        },
+        {
+          "name": "keys",
+          "type": "any[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 97
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label describing this control.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 99
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 51
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 47
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon rendered alongside the content.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 29
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 56
+        },
+        {
+          "name": "isAuto",
+          "type": "boolean",
+          "required": false,
+          "description": "Sizes the component to fit its content.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 37
+        },
+        {
+          "name": "config",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 95
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 109
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/ariaLabel)",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 53
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "description": "Displays the loading state.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 23
+        },
+        {
+          "name": "loaderProps",
+          "type": "LoaderProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 25
+        },
+        {
+          "name": "loaderPosition",
+          "type": "LoaderPosition",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 27
+        },
+        {
+          "name": "iconPosition",
+          "type": "IconPosition",
+          "required": false,
+          "description": "Position of the icon relative to the content.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 31
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 33
+        },
+        {
+          "name": "isFilled",
+          "type": "boolean",
+          "required": false,
+          "description": "Expands the component to the available width.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 35
+        },
+        {
+          "name": "isIconRounded",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 39
+        },
+        {
+          "name": "isExternal",
+          "type": "boolean",
+          "required": false,
+          "description": "Opens an external link in a new browsing context.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 43
+        },
+        {
+          "name": "isIcon",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 45
+        },
+        {
+          "name": "textColor",
+          "type": "string",
+          "required": false,
+          "description": "Explicit foreground color for the text.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 65
+        },
+        {
+          "name": "borderMovingDuration",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 78
+        },
+        {
+          "name": "borderMovingGradientColors",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 79
+        },
+        {
+          "name": "animatedStrokeAccentColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 85
+        },
+        {
+          "name": "animatedStrokeTextColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 86
+        },
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 101
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 103
+        },
+        {
+          "name": "startIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 105
+        },
+        {
+          "name": "endIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 107
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Carousel/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React from 'react';\nimport { Carousel } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const DefaultDemo = () => {\n  // Create an array of slides with different background colors\n  const slides = [\n    { color: 'color-blue-500', text: 'Slide 1' },\n    { color: 'color-green-500', text: 'Slide 2' },\n    { color: 'color-purple-500', text: 'Slide 3' },\n    { color: 'color-orange-500', text: 'Slide 4' },\n  ];\n\n  return (\n    <View height=\"300px\" width=\"100%\">\n      <Carousel>\n        {slides.map((slide, index) => (\n          <View\n            key={index}\n            backgroundColor={slide.color}\n            width=\"100%\"\n            height=\"100%\"\n            display=\"flex\"\n            alignItems=\"center\"\n            justifyContent=\"center\"\n          >\n            <Text color=\"white\" fontSize=\"24px\" fontWeight=\"bold\">\n              {slide.text}\n            </Text>\n          </View>\n        ))}\n      </Carousel>\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Carousel/examples/autoplay.tsx",
+      "exportName": "AutoPlayDemo",
+      "code": "import React from 'react';\nimport { Carousel } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\n\nexport const AutoPlayDemo = () => {\n  // Create an array of slides with different background colors\n  const slides = [\n    { color: 'color-red-500', text: 'Auto-play Slide 1' },\n    { color: 'color-yellow-500', text: 'Auto-play Slide 2' },\n    { color: 'color-teal-500', text: 'Auto-play Slide 3' },\n    { color: 'color-pink-500', text: 'Auto-play Slide 4' },\n  ];\n\n  return (\n    <View height=\"300px\" width=\"100%\">\n      <Carousel autoPlay autoPlayInterval={2000} pauseOnHover>\n        {slides.map((slide, index) => (\n          <Vertical\n            key={index}\n            backgroundColor={slide.color}\n            width=\"100%\"\n            height=\"100%\"\n            display=\"flex\"\n            alignItems=\"center\"\n            justifyContent=\"center\"\n          >\n            <Text color=\"white\" fontSize=\"24px\" fontWeight=\"bold\">\n              {slide.text}\n            </Text>\n            <Text color=\"white\" fontSize=\"16px\" marginTop=\"10px\">\n              Auto-advances every 2 seconds. Hover to pause.\n            </Text>\n          </Vertical>\n        ))}\n      </Carousel>\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Carousel/examples/compound.tsx",
+      "exportName": "CompoundDemo",
+      "code": "import React from 'react';\nimport { Carousel } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Button } from '@app-studio/components';\n\nexport const CompoundDemo = () => {\n  const slides = [\n    { color: 'color-blue-500', text: 'Slide 1' },\n    { color: 'color-green-500', text: 'Slide 2' },\n    { color: 'color-purple-500', text: 'Slide 3' },\n  ];\n\n  return (\n    <View height=\"300px\" width=\"100%\">\n      <Text fontWeight=\"bold\" marginBottom={2}>\n        Compound Component Pattern\n      </Text>\n      <Carousel\n        aria-label=\"Compound Carousel Example\"\n        views={{\n          container: {\n            borderRadius: '8px',\n            overflow: 'hidden',\n            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',\n          },\n        }}\n      >\n        <Carousel.Content>\n          {slides.map((slide, index) => (\n            <Carousel.Item key={index}>\n              <View\n                backgroundColor={slide.color}\n                width=\"100%\"\n                height=\"100%\"\n                display=\"flex\"\n                alignItems=\"center\"\n                justifyContent=\"center\"\n              >\n                <Text color=\"white\" fontSize=\"24px\" fontWeight=\"bold\">\n                  {slide.text}\n                </Text>\n              </View>\n            </Carousel.Item>\n          ))}\n        </Carousel.Content>\n\n        <Carousel.Previous />\n        <Carousel.Next />\n      </Carousel>\n    </View>\n  );\n};\n\nexport const CustomCompoundDemo = () => {\n  const slides = [\n    { color: 'color-red-500', text: 'Custom 1' },\n    { color: 'color-yellow-500', text: 'Custom 2' },\n    { color: 'color-teal-500', text: 'Custom 3' },\n  ];\n\n  return (\n    <View height=\"300px\" width=\"100%\" marginTop={8}>\n      <Text fontWeight=\"bold\" marginBottom={2}>\n        Custom Compound Components\n      </Text>\n      <Carousel\n        aria-label=\"Custom Compound Carousel\"\n        views={{\n          // Global styles for all parts\n          container: {\n            borderRadius: '16px',\n            overflow: 'hidden',\n          },\n          // Styles for the inner container that moves\n          innerContainer: {\n            transitionDuration: '500ms', // Slower transition\n            transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)', // Custom easing\n          },\n        }}\n      >\n        <Carousel.Content>\n          {slides.map((slide, index) => (\n            <Carousel.Item key={index}>\n              <View\n                backgroundColor={slide.color}\n                width=\"100%\"\n                height=\"100%\"\n                display=\"flex\"\n                alignItems=\"center\"\n                justifyContent=\"center\"\n                flexDirection=\"column\"\n                gap={4}\n              >\n                <Text color=\"white\" fontSize=\"24px\" fontWeight=\"bold\">\n                  {slide.text}\n                </Text>\n                <Button\n                  size=\"sm\"\n                  variant=\"outline\"\n                  backgroundColor=\"color-white\"\n                >\n                  Learn More\n                </Button>\n              </View>\n            </Carousel.Item>\n          ))}\n        </Carousel.Content>\n\n        {/* Custom navigation buttons */}\n        <Carousel.Previous>Previous</Carousel.Previous>\n        <Carousel.Next>Next</Carousel.Next>\n      </Carousel>\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Carousel/examples/indicators.tsx",
+      "exportName": "IndicatorsDemo",
+      "code": "import React from 'react';\nimport { Carousel } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\n\nexport const IndicatorsDemo = () => {\n  // Create an array of slides with different background colors\n  const slides = [\n    { color: 'color-indigo-500', text: 'Slide 1' },\n    { color: 'color-cyan-500', text: 'Slide 2' },\n    { color: 'color-amber-500', text: 'Slide 3' },\n  ];\n\n  // Different indicator variants\n  const indicatorVariants = ['dot', 'line', 'number'] as const;\n\n  return (\n    <Vertical gap={40}>\n      {indicatorVariants.map((variant) => (\n        <View key={variant} height=\"200px\" width=\"100%\">\n          <Text marginBottom=\"10px\" fontWeight=\"bold\">\n            {variant.charAt(0).toUpperCase() + variant.slice(1)} Indicators\n          </Text>\n          <Carousel indicatorVariant={variant} indicatorPosition=\"bottom\">\n            {slides.map((slide, index) => (\n              <View\n                key={index}\n                backgroundColor={slide.color}\n                width=\"100%\"\n                height=\"100%\"\n                display=\"flex\"\n                alignItems=\"center\"\n                justifyContent=\"center\"\n              >\n                <Text color=\"white\" fontSize=\"24px\" fontWeight=\"bold\">\n                  {slide.text}\n                </Text>\n              </View>\n            ))}\n          </Carousel>\n        </View>\n      ))}\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Carousel/examples/navigation.tsx",
+      "exportName": "NavigationDemo",
+      "code": "import React from 'react';\nimport { Carousel } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Button } from '@app-studio/components';\n\nexport const NavigationDemo = () => {\n  // Create an array of slides with different background colors\n  const slides = [\n    { color: 'color-blue-500', text: 'Slide 1' },\n    { color: 'color-green-500', text: 'Slide 2' },\n    { color: 'color-purple-500', text: 'Slide 3' },\n  ];\n\n  return (\n    <Vertical gap={40}>\n      <View height=\"200px\" width=\"100%\">\n        <Text marginBottom=\"10px\" fontWeight=\"bold\">\n          Inside Navigation\n        </Text>\n        <Carousel navigationPosition=\"inside\" showIndicators={false}>\n          {slides.map((slide, index) => (\n            <View\n              key={index}\n              backgroundColor={slide.color}\n              width=\"100%\"\n              height=\"100%\"\n              display=\"flex\"\n              alignItems=\"center\"\n              justifyContent=\"center\"\n            >\n              <Text color=\"white\" fontSize=\"24px\" fontWeight=\"bold\">\n                {slide.text}\n              </Text>\n            </View>\n          ))}\n        </Carousel>\n      </View>\n\n      <View height=\"200px\" width=\"100%\">\n        <Text marginBottom=\"10px\" fontWeight=\"bold\">\n          Custom Navigation Buttons\n        </Text>\n        <Carousel\n          showIndicators={false}\n          prevButton={\n            <Button size=\"sm\" variant=\"outline\">\n              Previous\n            </Button>\n          }\n          nextButton={\n            <Button size=\"sm\" variant=\"outline\">\n              Next\n            </Button>\n          }\n        >\n          {slides.map((slide, index) => (\n            <View\n              key={index}\n              backgroundColor={slide.color}\n              width=\"100%\"\n              height=\"100%\"\n              display=\"flex\"\n              alignItems=\"center\"\n              justifyContent=\"center\"\n            >\n              <Text color=\"white\" fontSize=\"24px\" fontWeight=\"bold\">\n                {slide.text}\n              </Text>\n            </View>\n          ))}\n        </Carousel>\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Carousel/examples/stepIndices.tsx",
+      "exportName": "StepIndicesDemo",
+      "code": "import React, { useState } from 'react';\nimport { Carousel } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Horizontal } from 'app-studio';\nimport { Button } from '@app-studio/components';\n\nexport const StepIndicesDemo = () => {\n  const [activeIndex, setActiveIndex] = useState(0);\n\n  // Create an array of slides\n  const slides = [\n    { color: 'color-blue-500', text: 'Introduction', id: 0 },\n    { color: 'color-gray-400', text: 'Step 1', id: 1 },\n    { color: 'color-gray-400', text: 'Step 2', id: 2 },\n    { color: 'color-gray-400', text: 'Step 3', id: 3 },\n    { color: 'color-gray-400', text: 'Step 4', id: 4 },\n    { color: 'color-green-500', text: 'Summary', id: 5 },\n  ];\n\n  // Only allow navigation to specific slides (introduction, steps 2 & 4, summary)\n  const stepIndices = [0, 2, 4, 5];\n\n  return (\n    <View>\n      <Text fontWeight=\"bold\" marginBottom={2}>\n        Step Navigation (Only specific slides)\n      </Text>\n      <View height=\"300px\" width=\"100%\">\n        <Carousel\n          activeIndex={activeIndex}\n          onChange={setActiveIndex}\n          stepIndices={stepIndices}\n          showIndicators={false}\n        >\n          {slides.map((slide, index) => (\n            <View\n              key={index}\n              backgroundColor={\n                stepIndices.includes(index) ? slide.color : 'color-gray-400'\n              }\n              width=\"100%\"\n              height=\"100%\"\n              display=\"flex\"\n              alignItems=\"center\"\n              justifyContent=\"center\"\n              flexDirection=\"column\"\n              gap={4}\n            >\n              <Text color=\"white\" fontSize=\"24px\" fontWeight=\"bold\">\n                {slide.text}\n              </Text>\n              <Text color=\"white\" fontSize=\"16px\">\n                {stepIndices.includes(index)\n                  ? 'This is an allowed step'\n                  : 'This slide is skipped in navigation'}\n              </Text>\n            </View>\n          ))}\n        </Carousel>\n      </View>\n\n      <Horizontal justifyContent=\"center\" gap={4} marginTop={4}>\n        {stepIndices.map((index) => (\n          <Button\n            key={index}\n            onClick={() => setActiveIndex(index)}\n            variant={activeIndex === index ? 'filled' : 'outline'}\n          >\n            {slides[index].text}\n          </Button>\n        ))}\n      </Horizontal>\n    </View>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Carousel",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Carousel"
+    ],
+    "tag": [
+      535,
+      543
+    ],
+    "closeTag": [
+      977,
+      985
+    ],
+    "insert": 543,
+    "attributes": [],
+    "controls": [
+      {
+        "name": "defaultActiveIndex",
+        "kind": "number"
+      },
+      {
+        "name": "activeIndex",
+        "kind": "number"
+      },
+      {
+        "name": "showNavigation",
+        "kind": "boolean"
+      },
+      {
+        "name": "navigationPosition",
+        "kind": "enum",
+        "options": [
+          "inside",
+          "outside"
+        ]
+      },
+      {
+        "name": "showIndicators",
+        "kind": "boolean"
+      },
+      {
+        "name": "indicatorPosition",
+        "kind": "enum",
+        "options": [
+          "bottom",
+          "top"
+        ]
+      },
+      {
+        "name": "indicatorVariant",
+        "kind": "enum",
+        "options": [
+          "number",
+          "line",
+          "dot"
+        ]
+      },
+      {
+        "name": "autoPlay",
+        "kind": "boolean"
+      },
+      {
+        "name": "autoPlayInterval",
+        "kind": "number"
+      },
+      {
+        "name": "pauseOnHover",
+        "kind": "boolean"
+      },
+      {
+        "name": "infinite",
+        "kind": "boolean"
+      },
+      {
+        "name": "direction",
+        "kind": "enum",
+        "options": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      {
+        "name": "transitionDuration",
+        "kind": "number"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/Carousel/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React from 'react';\nimport { Carousel } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const DefaultDemo = () => {\n  // Create an array of slides with different background colors\n  const slides = [\n    { color: 'color-blue-500', text: 'Slide 1' },\n    { color: 'color-green-500', text: 'Slide 2' },\n    { color: 'color-purple-500', text: 'Slide 3' },\n    { color: 'color-orange-500', text: 'Slide 4' },\n  ];\n\n  return (\n    <View height=\"300px\" width=\"100%\">\n      <Carousel>\n        {slides.map((slide, index) => (\n          <View\n            key={index}\n            backgroundColor={slide.color}\n            width=\"100%\"\n            height=\"100%\"\n            display=\"flex\"\n            alignItems=\"center\"\n            justifyContent=\"center\"\n          >\n            <Text color=\"white\" fontSize=\"24px\" fontWeight=\"bold\">\n              {slide.text}\n            </Text>\n          </View>\n        ))}\n      </Carousel>\n    </View>\n  );\n};"
+    }
+  }
+}

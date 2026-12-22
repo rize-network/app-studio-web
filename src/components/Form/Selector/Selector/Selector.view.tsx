@@ -55,6 +55,34 @@ const SelectorView: React.FC<SelectorViewProps> = ({
     [setValue, onChange, isDisabled, isReadOnly]
   );
 
+  // A radio group is one tab stop, and the arrows move the choice inside it.
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLElement>,
+    index: number
+  ) => {
+    const last = options.length - 1;
+    const next =
+      event.key === 'ArrowRight' || event.key === 'ArrowDown'
+        ? (index + 1) % options.length
+        : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+        ? (index + last) % options.length
+        : event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+        ? last
+        : -1;
+    if (next === -1) return;
+    event.preventDefault();
+    handleCallback(options[next]);
+    event.currentTarget.parentElement
+      ?.querySelectorAll<HTMLElement>('[role="radio"]')
+      [next]?.focus();
+  };
+  const focusableIndex = Math.max(
+    0,
+    options.findIndex((option) => option.value === value)
+  );
+
   return (
     <FieldContainer id={selectorId} width="100%" views={views} {...props}>
       {label && (
@@ -94,11 +122,16 @@ const SelectorView: React.FC<SelectorViewProps> = ({
             <View
               key={option.value}
               as="button"
+              fontFamily="inherit"
               type="button"
               role="radio"
               aria-checked={isSelected}
               disabled={isDisabled}
+              tabIndex={index === focusableIndex ? 0 : -1}
               onClick={() => handleCallback(option)}
+              onKeyDown={(event: React.KeyboardEvent<HTMLElement>) =>
+                handleKeyDown(event, index)
+              }
               flex={1}
               // Segments stay on one line and ellipsise. Without this a long
               // option label wrapped word-by-word inside its segment, turning a

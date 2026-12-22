@@ -1,10 +1,9 @@
 import React from 'react';
 import { Vertical } from 'app-studio';
 import { Slider } from '../Slider';
-import { Shape } from '../Slider/Slider.type';
 
 export const ShapesDemo = () => {
-  const shapes: Shape[] = ['square', 'rounded', 'pill'];
+  const shapes = ['square', 'rounded', 'pill'] as const;
 
   return (
     <Vertical gap={30} width="100%" maxWidth={400}>

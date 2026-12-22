@@ -2,10 +2,9 @@ import React from 'react';
 import { Card } from '../Card';
 import { Text } from 'app-studio';
 import { Vertical } from 'app-studio';
-import { Shape } from '../Card/Card.type';
 
 export const ShapesDemo = () => {
-  const shapes: Shape[] = ['square', 'rounded', 'pill'];
+  const shapes = ['square', 'rounded', 'pill'] as const;
 
   return (
     <Vertical gap={20}>

@@ -1,0 +1,171 @@
+{
+  "name": "HoverCard",
+  "exportName": "HoverCard",
+  "packageName": "@app-studio/components",
+  "description": "Displays rich content on hover, with customizable trigger and content presentation.",
+  "source": "src/components/HoverCard/HoverCard.tsx",
+  "groups": [
+    {
+      "name": "HoverCard",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 6
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; content?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 8
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 15
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 17
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "HoverCard.Trigger",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 22
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 24
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 29
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "HoverCard.Content",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 36
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 38
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "required": false,
+          "description": "",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 43
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false,
+          "description": "",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 45
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/HoverCard/HoverCard/HoverCard.props.ts",
+          "line": 47
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/HoverCard/examples/default.tsx",
+      "exportName": "DefaultHoverCard",
+      "code": "import React from 'react';\nimport { HoverCard } from '@app-studio/components';\nimport { Text, Vertical, View } from 'app-studio';\nimport { Button } from '@app-studio/components';\n\nexport const DefaultHoverCard = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <View>\n        <Text marginBottom={10}>Default HoverCard</Text>\n        <HoverCard>\n          <HoverCard.Trigger>\n            <Button>Hover Me</Button>\n          </HoverCard.Trigger>\n          <HoverCard.Content>\n            <Text>\n              The React Framework – created and maintained by @vercel.\n            </Text>\n          </HoverCard.Content>\n        </HoverCard>\n      </View>\n\n      <View>\n        <Text marginBottom={10}>HoverCard with different positions</Text>\n        <HoverCard>\n          <HoverCard.Trigger>\n            <Button>Hover for Top Position</Button>\n          </HoverCard.Trigger>\n          <HoverCard.Content side=\"top\">\n            <Text>This content appears above the trigger.</Text>\n          </HoverCard.Content>\n        </HoverCard>\n      </View>\n\n      <View>\n        <Text marginBottom={10}>HoverCard with custom styling</Text>\n        <HoverCard>\n          <HoverCard.Trigger>\n            <Button variant=\"outline\">Custom Styled HoverCard</Button>\n          </HoverCard.Trigger>\n          <HoverCard.Content\n            views={{\n              container: {\n                backgroundColor: 'color-blue',\n                color: 'color-white',\n                borderRadius: '8px',\n                padding: '16px',\n              },\n            }}\n          >\n            <Text color=\"white\">\n              This HoverCard has custom styling with a primary background color-\n            </Text>\n          </HoverCard.Content>\n        </HoverCard>\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/HoverCard/examples/delays.tsx",
+      "exportName": "DelaysHoverCard",
+      "code": "import React from 'react';\nimport { HoverCard } from '@app-studio/components';\nimport { Text, Vertical, View, Horizontal } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { Link } from '@app-studio/components';\n\nexport const DelaysHoverCard = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <View>\n        <Text marginBottom={10}>HoverCard with Quick Open (100ms)</Text>\n        <HoverCard openDelay={100} closeDelay={300}>\n          <HoverCard.Trigger>\n            <Button>Quick Open (100ms)</Button>\n          </HoverCard.Trigger>\n          <HoverCard.Content>\n            <Text>\n              This card opens quickly (100ms) after hovering, but has a standard\n              close delay (300ms).\n            </Text>\n          </HoverCard.Content>\n        </HoverCard>\n      </View>\n\n      <View>\n        <Text marginBottom={10}>HoverCard with Slow Close (1000ms)</Text>\n        <HoverCard openDelay={200} closeDelay={1000}>\n          <HoverCard.Trigger>\n            <Button>Slow Close (1000ms)</Button>\n          </HoverCard.Trigger>\n          <HoverCard.Content>\n            <Text>\n              This card has a standard open delay (200ms), but stays open longer\n              (1000ms) after you move away.\n            </Text>\n          </HoverCard.Content>\n        </HoverCard>\n      </View>\n\n      <View>\n        <Text marginBottom={10}>HoverCard with Link Trigger</Text>\n        <Horizontal alignItems=\"center\" gap={5}>\n          <Text>Visit</Text>\n          <HoverCard>\n            <HoverCard.Trigger asChild>\n              <Link to=\"https://example.com\">example.com</Link>\n            </HoverCard.Trigger>\n            <HoverCard.Content side=\"top\">\n              <Text>\n                This card uses the asChild prop to apply hover behavior directly\n                to the Link component.\n              </Text>\n            </HoverCard.Content>\n          </HoverCard>\n          <Text>for more information.</Text>\n        </Horizontal>\n      </View>\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "HoverCard",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "HoverCard"
+    ],
+    "tag": [
+      362,
+      371
+    ],
+    "closeTag": [
+      653,
+      662
+    ],
+    "insert": 371,
+    "attributes": [],
+    "controls": [
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "openDelay",
+        "kind": "number"
+      },
+      {
+        "name": "closeDelay",
+        "kind": "number"
+      }
+    ],
+    "example": {
+      "file": "/src/components/HoverCard/examples/default.tsx",
+      "exportName": "DefaultHoverCard",
+      "code": "import React from 'react';\nimport { HoverCard } from '@app-studio/components';\nimport { Text, Vertical, View } from 'app-studio';\nimport { Button } from '@app-studio/components';\n\nexport const DefaultHoverCard = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <View>\n        <Text marginBottom={10}>Default HoverCard</Text>\n        <HoverCard>\n          <HoverCard.Trigger>\n            <Button>Hover Me</Button>\n          </HoverCard.Trigger>\n          <HoverCard.Content>\n            <Text>\n              The React Framework – created and maintained by @vercel.\n            </Text>\n          </HoverCard.Content>\n        </HoverCard>\n      </View>\n\n      <View>\n        <Text marginBottom={10}>HoverCard with different positions</Text>\n        <HoverCard>\n          <HoverCard.Trigger>\n            <Button>Hover for Top Position</Button>\n          </HoverCard.Trigger>\n          <HoverCard.Content side=\"top\">\n            <Text>This content appears above the trigger.</Text>\n          </HoverCard.Content>\n        </HoverCard>\n      </View>\n\n      <View>\n        <Text marginBottom={10}>HoverCard with custom styling</Text>\n        <HoverCard>\n          <HoverCard.Trigger>\n            <Button variant=\"outline\">Custom Styled HoverCard</Button>\n          </HoverCard.Trigger>\n          <HoverCard.Content\n            views={{\n              container: {\n                backgroundColor: 'color-blue',\n                color: 'color-white',\n                borderRadius: '8px',\n                padding: '16px',\n              },\n            }}\n          >\n            <Text color=\"white\">\n              This HoverCard has custom styling with a primary background color-\n            </Text>\n          </HoverCard.Content>\n        </HoverCard>\n      </View>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

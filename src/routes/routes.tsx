@@ -3,11 +3,23 @@ import { Navigate } from 'react-router-dom';
 import AppLayout from 'src/layouts/AppLayout';
 import { componentList } from 'src/configs/componentList';
 
-// Both landing pages are eager for server prerendering and hydration.
-import HomePage from 'src/pages/home.page';
-import AppStudioPage from 'src/pages/appStudio.page';
+// The landing page is eager for server prerendering and hydration.
+import LandingPage from 'src/pages/landing.page';
 
 // Lazy-load heavy page components to reduce initial bundle size
+const ComponentsPage = lazy(() => import('src/pages/components.page'));
+const AppStudioPage = lazy(() => import('src/pages/appStudio.page'));
+const CompareShadcnPage = lazy(() =>
+  import('src/pages/compare/ComparePage').then((module) => ({
+    default: module.CompareShadcnPage,
+  }))
+);
+const CompareTailwindPage = lazy(() =>
+  import('src/pages/compare/ComparePage').then((module) => ({
+    default: module.CompareTailwindPage,
+  }))
+);
+const NotFoundPage = lazy(() => import('src/pages/notFound.page'));
 const DocsPage = lazy(() => import('src/pages/docs/docs.page'));
 const RegistryDirectory = lazy(
   () => import('src/pages/docs/RegistryDirectory')
@@ -20,9 +32,12 @@ const DesignSystemPage = lazy(() => import('src/pages/designSystem.page'));
 
 export const ComponentRouter = [
   // Marketing pages have their own layout, outside the documentation shell.
-  { path: '/', element: <AppStudioPage /> },
-  { path: '/components', element: <HomePage /> },
-  { path: '/app-studio', element: <Navigate to="/" replace /> },
+  { path: '/', element: <LandingPage /> },
+  { path: '/components', element: <ComponentsPage /> },
+  { path: '/app-studio', element: <AppStudioPage /> },
+  { path: '/compare', element: <Navigate to="/compare/shadcn-ui" replace /> },
+  { path: '/compare/shadcn-ui', element: <CompareShadcnPage /> },
+  { path: '/compare/tailwind-css', element: <CompareTailwindPage /> },
   { path: '/home', element: <Navigate to="/" replace /> },
   {
     path: '/gallery-live',
@@ -41,4 +56,5 @@ export const ComponentRouter = [
       ...componentList.filter((item) => item.name !== 'Home'), // Home is handled separately
     ],
   },
+  { path: '*', element: <NotFoundPage /> },
 ];

@@ -10,6 +10,8 @@ interface BarChartProps {
   width: number;
   height: number;
   animationProgress: number;
+  label?: string;
+  formatValue?: (value: number) => string;
   showGrid?: boolean;
   onBarClick?: (seriesName: string, index: number) => void;
   showTooltip: (x: number, y: number, content: React.ReactNode) => void;

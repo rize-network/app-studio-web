@@ -1,11 +1,11 @@
 import React from 'react';
 import { ContextMenu } from '../ContextMenu';
+import { ContextMenuProps } from '../ContextMenu/ContextMenu.props';
 import { Text, Vertical, View, Horizontal } from 'app-studio';
 import { CopyIcon, EditIcon, DeleteIcon } from '../../Icon/Icon';
-import { ContextMenuItem } from '../ContextMenu/ContextMenu.type';
 
 export const ContextMenuVariants = () => {
-  const items: ContextMenuItem[] = [
+  const items: ContextMenuProps['items'] = [
     {
       id: 'copy',
       label: 'Copy',

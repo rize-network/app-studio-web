@@ -1,18 +1,24 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Vertical, View } from 'app-studio';
 import type { ContextRange } from '../ContextPicker';
-import { MediaCompare } from './MediaCompare';
+import { MediaCompare, type MediaCompareLabels } from './MediaCompare';
 import {
   RevisionBar,
   type CompareView,
+  type RevisionBarLabels,
   type RevisionBarProps,
   type RevisionVariant,
 } from './RevisionBar';
-import { SplitCompare, useHoldBefore } from './SplitCompare';
+import {
+  SplitCompare,
+  useHoldBefore,
+  type SplitCompareLabels,
+} from './SplitCompare';
 import {
   TextCompare,
   type BlockDecision,
   type TextBlock,
+  type TextCompareLabels,
   type TextCompareProps,
 } from './TextCompare';
 
@@ -26,11 +32,18 @@ export interface CompareResult {
   acceptedBlocks?: string[];
 }
 
+/** Every word it can show. `before`, `after` and `keep` are said in several places. */
+export type BeforeAfterCompareLabels = RevisionBarLabels &
+  SplitCompareLabels &
+  TextCompareLabels &
+  MediaCompareLabels;
+
 interface CommonProps
   extends Pick<
     RevisionBarProps,
-    'stale' | 'onRebase' | 'onAnother' | 'busy' | 'notice' | 'labels'
+    'stale' | 'onRebase' | 'onAnother' | 'busy' | 'notice'
   > {
+  labels?: Partial<BeforeAfterCompareLabels>;
   selectedId?: string;
   onSelectVariant?: (id: string) => void;
   onApply: (result: CompareResult) => void;
@@ -116,9 +129,12 @@ export const BeforeAfterCompare: React.FC<BeforeAfterCompareProps> = (
   >({});
   const variant =
     variants.find((entry) => entry.id === (selectedId ?? ownId)) ?? variants[0];
-  const held = useHoldBefore(kind === 'custom' || kind === 'video');
+  const root = useRef<HTMLDivElement>(null);
+  const held = useHoldBefore(kind === 'custom' || kind === 'video', root);
 
-  useEffect(() => setDecisions({}), [variant?.id, props.before]);
+  // The words, not the array: a parent often writes it again on each render.
+  const original = props.kind === 'text' ? JSON.stringify(props.before) : '';
+  useEffect(() => setDecisions({}), [variant?.id, original]);
 
   const changed = useMemo(() => {
     if (props.kind !== 'text' || !variant) return [];
@@ -139,6 +155,7 @@ export const BeforeAfterCompare: React.FC<BeforeAfterCompareProps> = (
         return (
           <SplitCompare
             view={view}
+            labels={labels}
             before={<Picture src={props.before} alt={props.alt ?? ''} />}
             after={
               <Picture src={variant.value as string} alt={props.alt ?? ''} />
@@ -155,6 +172,7 @@ export const BeforeAfterCompare: React.FC<BeforeAfterCompareProps> = (
               setDecisions((prev) => ({ ...prev, [id]: decision }))
             }
             renderBlock={props.renderBlock}
+            labels={labels}
           />
         );
       case 'audio':
@@ -167,6 +185,7 @@ export const BeforeAfterCompare: React.FC<BeforeAfterCompareProps> = (
             side={held || view === 'before' ? 'before' : 'after'}
             range={props.range}
             afterStart={props.afterStart}
+            labels={labels}
           />
         );
       case 'custom': {
@@ -189,7 +208,7 @@ export const BeforeAfterCompare: React.FC<BeforeAfterCompareProps> = (
   };
 
   return (
-    <Vertical data-before-after={kind} gap={10} minWidth={0}>
+    <Vertical ref={root} data-before-after={kind} gap={10} minWidth={0}>
       {body()}
       <RevisionBar
         variants={variants}

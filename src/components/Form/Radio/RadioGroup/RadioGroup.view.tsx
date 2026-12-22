@@ -28,12 +28,14 @@ const RadioGroupView: React.FC<RadioGroupViewProps> = ({
 }) => {
   const { reduced, transition } = useComponentMotion(disableMotion);
   // Dynamically selects the layout container (`Vertical` or `Horizontal`) based on the `direction` prop to arrange the radio buttons within the group.
+  const generatedId = React.useId();
   const Container = direction === 'vertical' ? Vertical : Horizontal;
   // Processes each child element (expected to be `Radio` components) to inject common props such as `name`, `isChecked`, `isDisabled`, `isReadOnly`, and a unified `onChange` handler, ensuring proper group functionality.
   const processedChildren = React.Children.map(children, (child) => {
     if (React.isValidElement<RadioProps>(child)) {
       const radioProps: Partial<RadioProps> = {
-        name,
+        // The arrow keys move between radios that share a name.
+        name: name ?? child.props.name ?? generatedId,
         isChecked: child.props.value === selectedValue,
         isDisabled: isDisabled || child.props.isDisabled,
         isReadOnly: isReadOnly || child.props.isReadOnly,
@@ -49,7 +51,6 @@ const RadioGroupView: React.FC<RadioGroupViewProps> = ({
     }
     return child;
   });
-  const generatedId = React.useId();
   const labelId = `${generatedId}-label`;
   const helperTextId = `${generatedId}-helper`;
   const hasHelper = Boolean(helperText || error);

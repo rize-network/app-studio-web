@@ -225,7 +225,7 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
                       paddingHorizontal={10}
                       borderRadius={6}
                       backgroundColor={
-                        isSelected ? 'color-blue-50' : 'transparent'
+                        isSelected ? 'theme-primary-100' : 'transparent'
                       }
                       onPress={() => handleSelect(item)}
                       onClick={() => handleSelect(item)}

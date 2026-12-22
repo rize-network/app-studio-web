@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-  TableContainer,
-  TableCaption,
-  TableHead,
-  TableRow,
-  TableHeadCell,
-  TableBody,
-  TableCell,
-} from '../Table/Table.view';
+import { Table } from '../Table';
 
 export const DefaultDemo = () => {
   interface DataRow {
@@ -68,26 +60,26 @@ export const DefaultDemo = () => {
     },
   ];
   return (
-    <TableContainer>
-      <TableCaption>A list of your recent invoices.</TableCaption>
-      <TableHead>
-        <TableRow>
+    <Table.Container>
+      <Table.Caption>A list of your recent invoices.</Table.Caption>
+      <Table.Head>
+        <Table.Row>
           {columns.map((column) => (
-            <TableHeadCell key={column.field}>{column.title}</TableHeadCell>
+            <Table.HeadCell key={column.field}>{column.title}</Table.HeadCell>
           ))}
-        </TableRow>
-      </TableHead>
-      <TableBody>
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
         {data.map((row, index) => (
-          <TableRow key={index}>
+          <Table.Row key={index}>
             {columns.map((column, columnIndex) => (
-              <TableCell key={column.field} isFirstColumn={columnIndex === 0}>
+              <Table.Cell key={column.field} isFirstColumn={columnIndex === 0}>
                 {row[column.field as keyof DataRow]}
-              </TableCell>
+              </Table.Cell>
             ))}
-          </TableRow>
+          </Table.Row>
         ))}
-      </TableBody>
-    </TableContainer>
+      </Table.Body>
+    </Table.Container>
   );
 };

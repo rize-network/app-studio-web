@@ -187,10 +187,8 @@ export const ItemPropsDragAndDrop = () => {
 };
 ```
 
-### **views**
-Custom styles for container and items.
-
-- **Type:** `{ container?: ViewProps; item?: ViewProps }`
+### **Custom styles**
+Style the container with `containerProps` and the items with `itemProps`.
 
 ```tsx
 import React, { useState } from 'react';
@@ -205,19 +203,17 @@ export const StyledDragAndDrop = () => {
       items={items}
       onChange={setItems}
       renderItem={(item) => <Text>{item}</Text>}
-      views={{
-        container: {
-          backgroundColor: 'color-coolGray-800',
-          padding: 20,
-          borderRadius: 16,
-        },
-        item: {
-          backgroundColor: 'color-coolGray-700',
-          color: 'white',
-          padding: 16,
-          borderRadius: 8,
-          marginBottom: 8,
-        }
+      containerProps={{
+        backgroundColor: 'color-coolGray-800',
+        padding: 20,
+        borderRadius: 16,
+      }}
+      itemProps={{
+        backgroundColor: 'color-coolGray-700',
+        color: 'white',
+        padding: 16,
+        borderRadius: 8,
+        marginBottom: 8,
       }}
     />
   );
@@ -308,18 +304,16 @@ export const TaskListDragAndDrop = () => {
           </Horizontal>
         </View>
       )}
-      views={{
-        container: {
-          gap: 12,
+      containerProps={{
+        gap: 12,
+      }}
+      itemProps={{
+        cursor: 'grab',
+        transition: 'all 0.2s ease',
+        _hover: {
+          transform: 'translateX(4px)',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
         },
-        item: {
-          cursor: 'grab',
-          transition: 'all 0.2s ease',
-          hover: {
-            transform: 'translateX(4px)',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-          }
-        }
       }}
     />
   );

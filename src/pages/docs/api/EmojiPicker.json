@@ -1,0 +1,953 @@
+{
+  "name": "EmojiPicker",
+  "exportName": "EmojiPicker",
+  "packageName": "@app-studio/components",
+  "description": "A user-friendly tool for selecting and inserting emojis into text inputs or forms.",
+  "source": "src/components/EmojiPicker/EmojiPicker.tsx",
+  "groups": [
+    {
+      "name": "EmojiPicker",
+      "props": [
+        {
+          "name": "mode",
+          "type": "\"picker\" | \"reaction\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"picker\"",
+            "\"reaction\""
+          ],
+          "defaultValue": "'picker'",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 12
+        },
+        {
+          "name": "trigger",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 13
+        },
+        {
+          "name": "quickEmojis",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 14
+        },
+        {
+          "name": "selectedEmojis",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "defaultValue": "[]",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 15
+        },
+        {
+          "name": "labels",
+          "type": "Partial<{ select: string; reaction: string; search: string; more: string; empty: string; categoryEmpty: string; recent: string; smileys: string; people: string; animals: string; food: string; activities: string; travel: string; objects: string; symbols: string; flags: string; }>",
+          "required": false,
+          "description": "",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 16
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 18
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Field name used by forms and Formik bindings.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 20
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Visible label describing this control.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 22
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint displayed while the field is empty.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 24
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "required": false,
+          "description": "Additional guidance displayed with the field.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 26
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 28
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initial value for uncontrolled usage.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 30
+        },
+        {
+          "name": "onChange",
+          "type": "((emoji: string) => void)",
+          "required": false,
+          "description": "Called with the new field value. Check the signature for the exact payload.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 32
+        },
+        {
+          "name": "onEmojiSelect",
+          "type": "((emoji: Emoji) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 34
+        },
+        {
+          "name": "views",
+          "type": "EmojiPickerStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "defaultValue": "{}",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 36
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\""
+          ],
+          "defaultValue": "'md'",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 38
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "values": [
+            "\"square\"",
+            "\"rounded\"",
+            "\"pill\"",
+            "\"default\""
+          ],
+          "defaultValue": "'default'",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 40
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"default\"",
+            "\"filled\""
+          ],
+          "defaultValue": "'default'",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 42
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "description": "Validation error displayed for the field.",
+          "defaultValue": "false",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 44
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "defaultValue": "false",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 46
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Keeps the value visible without allowing edits.",
+          "defaultValue": "false",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 48
+        },
+        {
+          "name": "showSearch",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 50
+        },
+        {
+          "name": "showCategories",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 52
+        },
+        {
+          "name": "showRecentEmojis",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 54
+        },
+        {
+          "name": "maxRecentEmojis",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 56
+        },
+        {
+          "name": "enabledCategories",
+          "type": "EmojiCategory[]",
+          "required": false,
+          "description": "",
+          "defaultValue": "[\n    'recent',\n    'smileys',\n    'people',\n    'animals',\n    'food',\n    'activities',\n    'travel',\n    'objects',\n    'symbols',\n    'flags',\n  ]",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 58
+        },
+        {
+          "name": "customEmojis",
+          "type": "Emoji[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 60
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Controls whether the component is open.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 62
+        },
+        {
+          "name": "onOpen",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 64
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user requests dismissal.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 66
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 68
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Defines a string value that labels the current element.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 70
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string",
+          "required": false,
+          "description": "Identifies the element (or elements) that describes the object.",
+          "source": "src/components/EmojiPicker/EmojiPicker/EmojiPicker.props.ts",
+          "line": 72
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/EmojiPicker/examples/controlled.tsx",
+      "exportName": "ControlledEmojiPicker",
+      "code": "import React, { useState } from 'react';\nimport { Vertical, Horizontal } from 'app-studio';\nimport { EmojiPicker } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\n\nexport const ControlledEmojiPicker = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  const [selectedEmoji, setSelectedEmoji] = useState('🎉');\n\n  return (\n    <Vertical gap={16}>\n      <Text fontWeight=\"bold\">Controlled EmojiPicker</Text>\n\n      <EmojiPicker\n        label=\"Controlled Emoji Picker\"\n        value={selectedEmoji}\n        isOpen={isOpen}\n        onChange={setSelectedEmoji}\n        onOpen={() => setIsOpen(true)}\n        onClose={() => setIsOpen(false)}\n        closeOnSelect={false}\n        placeholder=\"Controlled picker\"\n      />\n\n      <Horizontal gap={8}>\n        <Button variant=\"outline\" onClick={() => setIsOpen(!isOpen)}>\n          {isOpen ? 'Close' : 'Open'} Picker\n        </Button>\n\n        <Button variant=\"outline\" onClick={() => setSelectedEmoji('😀')}>\n          Set Happy\n        </Button>\n\n        <Button variant=\"outline\" onClick={() => setSelectedEmoji('❤️')}>\n          Set Heart\n        </Button>\n\n        <Button variant=\"outline\" onClick={() => setSelectedEmoji('🚀')}>\n          Set Rocket\n        </Button>\n      </Horizontal>\n\n      <Text fontSize=\"14px\" color=\"color-gray-600\">\n        Selected emoji: {selectedEmoji}\n      </Text>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/EmojiPicker/examples/default.tsx",
+      "exportName": "DefaultEmojiPicker",
+      "code": "import React from 'react';\nimport { EmojiPicker } from '@app-studio/components';\n\nexport const DefaultEmojiPicker = () => (\n  <EmojiPicker\n    label=\"Choose an emoji\"\n    placeholder=\"Select an emoji\"\n    onChange={(emoji) => console.log('Selected emoji:', emoji)}\n    onEmojiSelect={(emoji) => console.log('Selected emoji object:', emoji)}\n  />\n);"
+    },
+    {
+      "file": "/src/components/EmojiPicker/examples/variants.tsx",
+      "exportName": "EmojiPickerVariants",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { EmojiPicker } from '@app-studio/components';\n\nexport const EmojiPickerVariants = () => (\n  <Vertical gap={16}>\n    <EmojiPicker\n      label=\"Default variant\"\n      variant=\"default\"\n      placeholder=\"Default style\"\n    />\n    <EmojiPicker\n      label=\"Outline variant\"\n      variant=\"outline\"\n      placeholder=\"Outline style\"\n    />\n    <EmojiPicker\n      label=\"Filled variant\"\n      variant=\"filled\"\n      placeholder=\"Filled style\"\n    />\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/EmojiPicker/examples/sizes.tsx",
+      "exportName": "EmojiPickerSizes",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { EmojiPicker } from '@app-studio/components';\n\nexport const EmojiPickerSizes = () => (\n  <Vertical gap={16}>\n    <EmojiPicker label=\"Extra small\" size=\"xs\" placeholder=\"XS size\" />\n    <EmojiPicker label=\"Small\" size=\"sm\" placeholder=\"SM size\" />\n    <EmojiPicker label=\"Medium\" size=\"md\" placeholder=\"MD size\" />\n    <EmojiPicker label=\"Large\" size=\"lg\" placeholder=\"LG size\" />\n    <EmojiPicker label=\"Extra large\" size=\"xl\" placeholder=\"XL size\" />\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/EmojiPicker/examples/shapes.tsx",
+      "exportName": "EmojiPickerShapes",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { EmojiPicker } from '@app-studio/components';\n\nexport const EmojiPickerShapes = () => (\n  <Vertical gap={16}>\n    <EmojiPicker\n      label=\"Default shape\"\n      shape=\"default\"\n      placeholder=\"Default corners\"\n    />\n    <EmojiPicker\n      label=\"square shape\"\n      shape=\"square\"\n      placeholder=\"square corners\"\n    />\n    <EmojiPicker\n      label=\"Rounded shape\"\n      shape=\"rounded\"\n      placeholder=\"Rounded corners\"\n    />\n    <EmojiPicker label=\"Pill shaped\" shape=\"pill\" placeholder=\"Pill shaped\" />\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/EmojiPicker/examples/formIntegration.tsx",
+      "exportName": "FormIntegrationEmojiPicker",
+      "code": "import React, { useState } from 'react';\nimport { Vertical, Horizontal, View } from 'app-studio';\nimport { EmojiPicker } from '@app-studio/components';\nimport { TextField } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\n\nexport const FormIntegrationEmojiPicker = () => {\n  const [title, setTitle] = useState('');\n  const [emoji, setEmoji] = useState('');\n  const [description, setDescription] = useState('');\n\n  const handleSubmit = () => {\n    if (typeof alert !== 'undefined') {\n      alert(`Title: ${emoji} ${title}\\nDescription: ${description}`);\n    } else {\n      console.log(`Title: ${emoji} ${title}\\nDescription: ${description}`);\n    }\n  };\n\n  return (\n    <View>\n      <Vertical gap={16} width=\"400px\">\n        <Horizontal gap={12} alignItems=\"end\">\n          <EmojiPicker\n            label=\"Icon\"\n            value={emoji}\n            onChange={setEmoji}\n            size=\"md\"\n            placeholder=\"Pick an icon\"\n          />\n\n          <TextField\n            label=\"Title\"\n            value={title}\n            onChange={setTitle}\n            placeholder=\"Enter title\"\n            style={{ flex: 1 }}\n          />\n        </Horizontal>\n\n        <TextField\n          label=\"Description\"\n          value={description}\n          onChange={setDescription}\n          placeholder=\"Enter description\"\n          helperText=\"Add a description for your item\"\n        />\n\n        {/* Preview */}\n        {(emoji || title || description) && (\n          <Vertical\n            gap={8}\n            padding=\"16px\"\n            borderRadius=\"8px\"\n            backgroundColor=\"color-gray-50\"\n            borderWidth=\"1px\"\n            borderStyle=\"solid\"\n            borderColor=\"color-gray-200\"\n          >\n            <Text fontWeight=\"bold\">Preview</Text>\n            <Text fontSize=\"18px\" fontWeight=\"600\">\n              {emoji} {title || 'Untitled'}\n            </Text>\n            {description && <Text color=\"color-gray-600\">{description}</Text>}\n          </Vertical>\n        )}\n\n        <Horizontal gap={8}>\n          <Button type=\"button\" variant=\"filled\" onClick={handleSubmit}>\n            Create Item\n          </Button>\n          <Button\n            type=\"button\"\n            variant=\"outline\"\n            onClick={() => {\n              setTitle('');\n              setEmoji('');\n              setDescription('');\n            }}\n          >\n            Clear\n          </Button>\n        </Horizontal>\n      </Vertical>\n    </View>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "EmojiPicker",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "EmojiPicker"
+    ],
+    "tag": [
+      487,
+      498
+    ],
+    "insert": 778,
+    "attributes": [
+      {
+        "name": "label",
+        "start": 507,
+        "end": 538
+      },
+      {
+        "name": "value",
+        "start": 547,
+        "end": 568
+      },
+      {
+        "name": "isOpen",
+        "start": 577,
+        "end": 592
+      },
+      {
+        "name": "onChange",
+        "start": 601,
+        "end": 628
+      },
+      {
+        "name": "onOpen",
+        "start": 637,
+        "end": 667
+      },
+      {
+        "name": "onClose",
+        "start": 676,
+        "end": 708
+      },
+      {
+        "name": "closeOnSelect",
+        "start": 717,
+        "end": 738
+      },
+      {
+        "name": "placeholder",
+        "start": 747,
+        "end": 778
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "initial": "default",
+        "options": [
+          "outline",
+          "default",
+          "filled"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "initial": "md",
+        "options": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "shape",
+        "kind": "enum",
+        "initial": "default",
+        "options": [
+          "square",
+          "rounded",
+          "pill",
+          "default"
+        ]
+      },
+      {
+        "name": "isDisabled",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "label",
+        "kind": "string",
+        "initial": "Controlled Emoji Picker"
+      },
+      {
+        "name": "placeholder",
+        "kind": "string",
+        "initial": "Controlled picker"
+      },
+      {
+        "name": "mode",
+        "kind": "enum",
+        "initial": "picker",
+        "options": [
+          "picker",
+          "reaction"
+        ]
+      },
+      {
+        "name": "id",
+        "kind": "string"
+      },
+      {
+        "name": "name",
+        "kind": "string"
+      },
+      {
+        "name": "helperText",
+        "kind": "string"
+      },
+      {
+        "name": "defaultValue",
+        "kind": "string"
+      },
+      {
+        "name": "views",
+        "kind": "json",
+        "initial": {}
+      },
+      {
+        "name": "error",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "isReadOnly",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "showSearch",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "showCategories",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "showRecentEmojis",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "maxRecentEmojis",
+        "kind": "number"
+      },
+      {
+        "name": "closeOnSelect",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "aria-label",
+        "kind": "string"
+      },
+      {
+        "name": "aria-describedby",
+        "kind": "string"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/EmojiPicker/examples/controlled.tsx",
+      "exportName": "ControlledEmojiPicker",
+      "code": "import React, { useState } from 'react';\nimport { Vertical, Horizontal } from 'app-studio';\nimport { EmojiPicker } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\n\nexport const ControlledEmojiPicker = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  const [selectedEmoji, setSelectedEmoji] = useState('🎉');\n\n  return (\n    <Vertical gap={16}>\n      <Text fontWeight=\"bold\">Controlled EmojiPicker</Text>\n\n      <EmojiPicker\n        label=\"Controlled Emoji Picker\"\n        value={selectedEmoji}\n        isOpen={isOpen}\n        onChange={setSelectedEmoji}\n        onOpen={() => setIsOpen(true)}\n        onClose={() => setIsOpen(false)}\n        closeOnSelect={false}\n        placeholder=\"Controlled picker\"\n      />\n\n      <Horizontal gap={8}>\n        <Button variant=\"outline\" onClick={() => setIsOpen(!isOpen)}>\n          {isOpen ? 'Close' : 'Open'} Picker\n        </Button>\n\n        <Button variant=\"outline\" onClick={() => setSelectedEmoji('😀')}>\n          Set Happy\n        </Button>\n\n        <Button variant=\"outline\" onClick={() => setSelectedEmoji('❤️')}>\n          Set Heart\n        </Button>\n\n        <Button variant=\"outline\" onClick={() => setSelectedEmoji('🚀')}>\n          Set Rocket\n        </Button>\n      </Horizontal>\n\n      <Text fontSize=\"14px\" color=\"color-gray-600\">\n        Selected emoji: {selectedEmoji}\n      </Text>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

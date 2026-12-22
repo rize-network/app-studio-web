@@ -30,11 +30,12 @@ export const BasicUsage = () => {
 The `size` prop controls the size of the trigger and the icons.
 - **Type:** `Size`
 - **Default:** `md`
-- **Possible Values:** `xs, sm, md, lg`
+- **Possible Values:** `xs, sm, md, lg, xl`
 
 ```tsx
 import React from 'react';
-import { IconPicker, Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
+import { IconPicker } from '@app-studio/components';
 
 export const SizeDemo = () => (
   <Vertical gap={10}>
@@ -53,7 +54,8 @@ The `variant` prop controls the visual style of the trigger.
 
 ```tsx
 import React from 'react';
-import { IconPicker, Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
+import { IconPicker } from '@app-studio/components';
 
 export const VariantDemo = () => (
   <Vertical gap={10}>
@@ -72,7 +74,8 @@ The `shape` prop controls the border radius of the trigger.
 
 ```tsx
 import React from 'react';
-import { IconPicker, Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
+import { IconPicker } from '@app-studio/components';
 
 export const ShapeDemo = () => (
   <Vertical gap={10}>
@@ -89,7 +92,8 @@ The component supports various states like `disabled`, `readOnly`, and `error`.
 
 ```tsx
 import React from 'react';
-import { IconPicker, Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
+import { IconPicker } from '@app-studio/components';
 
 export const StatesDemo = () => (
   <Vertical gap={10}>
@@ -103,4 +107,23 @@ export const StatesDemo = () => (
 ### **Props**
 
 | Prop | Type | Default | Description |
-|Data to come here|
+| ---- | ---- | ------- | ----------- |
+| `value` | `IconName` | - | The selected icon, when your state holds it |
+| `defaultValue` | `IconName` | - | The icon selected at first, when the component holds it |
+| `onChange` | `(iconName: IconName) => void` | - | Called when an icon is chosen |
+| `label` | `string` | - | Label of the field |
+| `placeholder` | `string` | `'Select an icon'` | Text shown when no icon is selected |
+| `helperText` | `string` | - | Text below the field |
+| `error` | `boolean` | `false` | Shows the error state |
+| `isDisabled` | `boolean` | `false` | The picker cannot be used |
+| `isReadOnly` | `boolean` | `false` | The icon cannot change |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Size of the trigger and icons |
+| `variant` | `'default' \| 'outline' \| 'filled'` | `'default'` | Visual style of the trigger |
+| `shape` | `'default' \| 'square' \| 'rounded' \| 'pill'` | `'default'` | Border radius of the trigger |
+| `showSearch` | `boolean` | `true` | Shows the search field |
+| `closeOnSelect` | `boolean` | `true` | Closes the list after a choice |
+| `isOpen` | `boolean` | - | Opens or closes the list from outside |
+| `onOpen` / `onClose` | `() => void` | - | Called when the list opens or closes |
+| `views` | `IconPickerStyles` | - | Custom styles for the parts |
+
+The list shows up to 100 icons at a time. Search to find the others. The picker loads its own icons, so it needs no icon loader.

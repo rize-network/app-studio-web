@@ -1,0 +1,169 @@
+# ContextPicker
+
+Shows the list of things a person can mention, such as teammates, files or elements of the page.
+
+### **Import**
+
+```tsx
+import { ContextPicker, useContextOptions } from '@app-studio/components';
+```
+
+The same exports are also in the smaller entry `@app-studio/components/ai-editing`.
+
+### **When to use it**
+
+Use it to build your own mention menu next to a text field. It is only the list: the field that opens it keeps the focus and handles the keys. ChatComposer already contains this menu, so use its `contextSources` prop if you need a chat field. To choose a value in a form, use ComboBox or Select.
+
+### **Default**
+
+```tsx
+import React, { useState } from 'react';
+import { ContextPicker } from '@app-studio/components';
+
+const team = {
+  id: 'team',
+  label: 'Team',
+  items: [
+    { id: 'ada', kind: 'member', label: 'Ada Lovelace', detail: 'Engineering' },
+    { id: 'grace', kind: 'member', label: 'Grace Hopper', detail: 'Research' },
+  ],
+};
+
+export const DefaultDemo = () => {
+  const [active, setActive] = useState(0);
+  return (
+    <ContextPicker
+      listId="team-list"
+      sources={[team]}
+      groups={[team]}
+      activeIndex={active}
+      onActivate={setActive}
+      onSelect={(item) => console.log('Mention', item.label)}
+      labels={{ list: 'Team members', empty: 'No result' }}
+    />
+  );
+};
+```
+
+### **Interaction**
+
+- **Mouse:** moving over an item calls `onActivate` with its position, so you can highlight it. A click calls `onSelect`. The field keeps the focus.
+- **Touch:** a tap calls `onSelect`.
+- **Keyboard:** the list does not listen to the keys. Your field changes `activeIndex` with the arrow keys and selects the item with Enter, as in the next example.
+
+Each option has the id `listId-position`, such as `team-list-0`. Give it to `aria-activedescendant` on your field, so screen readers follow the highlight.
+
+### **Search**
+
+`useContextOptions` filters the sources with what the person types. It returns `groups` for the list, and `items`, the same items in the order of the arrow keys.
+
+```tsx
+import React, { useState } from 'react';
+import {
+  ContextPicker,
+  TextField,
+  useContextOptions,
+} from '@app-studio/components';
+
+const sources = [
+  {
+    id: 'team',
+    label: 'Team',
+    items: [
+      { id: 'ada', kind: 'member', label: 'Ada Lovelace' },
+      { id: 'grace', kind: 'member', label: 'Grace Hopper' },
+    ],
+  },
+];
+
+export const SearchDemo = () => {
+  const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
+  const { groups, items } = useContextOptions({ sources, query, open: true });
+  return (
+    <>
+      <TextField
+        label="Mention someone"
+        aria-controls="members"
+        aria-activedescendant={items.length ? `members-${active}` : undefined}
+        value={query}
+        onChange={(value) => {
+          setQuery(value);
+          setActive(0);
+        }}
+        onKeyDown={(event: React.KeyboardEvent) => {
+          const { key } = event;
+          const step = Number(key === 'ArrowDown') - Number(key === 'ArrowUp');
+          if (step) event.preventDefault();
+          if (items[active + step]) setActive(active + step);
+          if (key === 'Enter' && items[active])
+            console.log('Mention', items[active].label);
+        }}
+      />
+      <ContextPicker
+        listId="members"
+        sources={sources}
+        groups={groups}
+        activeIndex={active}
+        onActivate={setActive}
+        onSelect={(item) => console.log('Mention', item.label)}
+        labels={{ list: 'Team members', empty: 'No result' }}
+      />
+    </>
+  );
+};
+```
+
+Accents and capital letters do not matter. Each word typed must start a word of the label. One word alone also finds an item by its `detail`, its `kind`, its `keywords` or, from three letters, any part of its label.
+
+Keep `sources` in a constant or in `useMemo`. The items are read again each time it changes.
+
+### **Sources**
+
+A source has an `id`, a `label` and its items. `items` is a list, or a function that is called when the menu opens. For items on a server, give the source a `search` function. It receives the text and an object with `signal` and `limit`, and returns the items or a promise of them. Pass `loading` and `failed` from `useContextOptions` to ContextPicker to show the state of these requests.
+
+A source shows 6 items at most, unless you set its `limit`. With several sources, each group has a title. If you also pass `onFilter`, buttons above the list let people keep one source. Pass the chosen id as `filter` to ContextPicker and to `useContextOptions`.
+
+### **What onSelect returns**
+
+The chosen item, as you wrote it in the source:
+
+```ts
+{
+  id: string;
+  kind: string;
+  label: string;
+  detail?: string;
+  keywords?: ReadonlyArray<string>;
+  mono?: string;
+  thumbnail?: string;
+  range?: { start: number; end: number };
+  region?: { x: number; y: number; width: number; height: number };
+  data?: Readonly<Record<string, unknown>>;
+}
+```
+
+`kind` is free: use your own words. `data` is free too, for what your code needs later. Items show their `thumbnail`, or `mono`, or the first letter of the label.
+
+### **Labels**
+
+Pass `labels` to translate or change the texts. `failed` is a function that receives the names of the sources that did not answer. `range` is a function that writes the passage of an item that has one, from its start and end in seconds. `filter` names the group of filter buttons for screen readers.
+
+These are the defaults:
+
+```tsx
+const labels = {
+  filter: 'Filter',
+  all: 'All',
+  list: 'Items to mention',
+  empty: 'No results',
+  loading: 'Searching…',
+  failed: (sources: string) => `Unavailable for now: ${sources}`,
+  range: (start: number, end: number) =>
+    `${start.toFixed(1)} s to ${end.toFixed(1)} s`,
+};
+```
+
+### **Platform support**
+
+Web only. It is not part of the React Native entry.

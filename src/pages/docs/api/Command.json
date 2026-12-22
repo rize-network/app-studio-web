@@ -1,0 +1,362 @@
+{
+  "name": "Command",
+  "exportName": "Command",
+  "packageName": "@app-studio/components",
+  "description": "A versatile component for searching, filtering, and executing commands or actions.",
+  "source": "src/components/Command/Command.tsx",
+  "groups": [
+    {
+      "name": "Command",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 12
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 14
+        },
+        {
+          "name": "groups",
+          "type": "CommandGroup[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 16
+        },
+        {
+          "name": "commands",
+          "type": "CommandItem[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 18
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint displayed while the field is empty.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 20
+        },
+        {
+          "name": "size",
+          "type": "CommandSize",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\""
+          ],
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 22
+        },
+        {
+          "name": "variant",
+          "type": "CommandVariant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"default\"",
+            "\"filled\""
+          ],
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 24
+        },
+        {
+          "name": "filter",
+          "type": "((value: string, item: CommandItem) => boolean)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 26
+        },
+        {
+          "name": "emptyState",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 28
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 30
+        },
+        {
+          "name": "views",
+          "type": "CommandStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 32
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Command.Input",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 38
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "description": "Called when the selected value changes.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 40
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint displayed while the field is empty.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 42
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; input?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 44
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Command.List",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 51
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 53
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Command.Group",
+      "props": [
+        {
+          "name": "heading",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 59
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 61
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; heading?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 63
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Command.Item",
+      "props": [
+        {
+          "name": "item",
+          "type": "CommandItem",
+          "required": true,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 70
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 72
+        },
+        {
+          "name": "onSelect",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 74
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; icon?: ViewProps; content?: ViewProps; name?: ViewProps; description?: ViewProps; shortcut?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 76
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Command.Empty",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 87
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Command/Command/Command.props.ts",
+          "line": 89
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Command/examples/default.tsx",
+      "exportName": "DefaultCommand",
+      "code": "import React, { useState } from 'react';\nimport { Command } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { HomeIcon, SettingsIcon, UserIcon, InfoIcon, SearchIcon } from '@app-studio/components';\n\nexport const DefaultCommand = () => {\n  const [open, setOpen] = useState(false);\n\n  const commands = [\n    {\n      id: 'home',\n      name: 'Home',\n      description: 'Go to home page',\n      icon: <HomeIcon widthHeight={16} />,\n      shortcut: '⌘H',\n      onSelect: () => console.log('Home selected'),\n    },\n    {\n      id: 'settings',\n      name: 'Settings',\n      description: 'Open settings page',\n      icon: <SettingsIcon widthHeight={16} />,\n      shortcut: '⌘S',\n      onSelect: () => console.log('Settings selected'),\n    },\n    {\n      id: 'profile',\n      name: 'Profile',\n      description: 'View your profile',\n      icon: <UserIcon widthHeight={16} />,\n      shortcut: '⌘P',\n      onSelect: () => console.log('Profile selected'),\n    },\n    {\n      id: 'help',\n      name: 'Help',\n      description: 'Get help and support',\n      icon: <InfoIcon widthHeight={16} />,\n      shortcut: '⌘?',\n      onSelect: () => console.log('Help selected'),\n    },\n    {\n      id: 'search',\n      name: 'Search',\n      description: 'Search for content',\n      icon: <SearchIcon widthHeight={16} />,\n      shortcut: '⌘K',\n      onSelect: () => console.log('Search selected'),\n    },\n  ];\n\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Open Command Palette</Button>\n      <Command\n        open={open}\n        onOpenChange={setOpen}\n        commands={commands}\n        placeholder=\"Search commands...\"\n      />\n    </>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Command/examples/variants.tsx",
+      "exportName": "CommandVariants",
+      "code": "import React, { useState } from 'react';\nimport { Command } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Horizontal } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon } from '@app-studio/components';\n\nexport const CommandVariants = () => {\n  const [defaultOpen, setDefaultOpen] = useState(false);\n  const [filledOpen, setFilledOpen] = useState(false);\n  const [outlineOpen, setOutlineOpen] = useState(false);\n\n  const commands = [\n    {\n      id: 'home',\n      name: 'Home',\n      description: 'Go to home page',\n      icon: <HomeIcon widthHeight={16} />,\n      shortcut: '⌘H',\n      onSelect: () => console.log('Home selected'),\n    },\n    {\n      id: 'settings',\n      name: 'Settings',\n      description: 'Open settings page',\n      icon: <SettingsIcon widthHeight={16} />,\n      shortcut: '⌘S',\n      onSelect: () => console.log('Settings selected'),\n    },\n    {\n      id: 'profile',\n      name: 'Profile',\n      description: 'View your profile',\n      icon: <UserIcon widthHeight={16} />,\n      shortcut: '⌘P',\n      onSelect: () => console.log('Profile selected'),\n    },\n  ];\n\n  return (\n    <Horizontal gap={10}>\n      <Button onClick={() => setDefaultOpen(true)}>Default Variant</Button>\n      <Button onClick={() => setFilledOpen(true)}>Filled Variant</Button>\n      <Button onClick={() => setOutlineOpen(true)}>Outline Variant</Button>\n\n      <Command\n        open={defaultOpen}\n        onOpenChange={setDefaultOpen}\n        commands={commands}\n        variant=\"default\"\n        placeholder=\"Search commands...\"\n      />\n\n      <Command\n        open={filledOpen}\n        onOpenChange={setFilledOpen}\n        commands={commands}\n        variant=\"filled\"\n        placeholder=\"Search commands...\"\n      />\n\n      <Command\n        open={outlineOpen}\n        onOpenChange={setOutlineOpen}\n        commands={commands}\n        variant=\"outline\"\n        placeholder=\"Search commands...\"\n      />\n    </Horizontal>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Command/examples/sizes.tsx",
+      "exportName": "CommandSizes",
+      "code": "import React, { useState } from 'react';\nimport { Command } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Horizontal } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon } from '@app-studio/components';\n\nexport const CommandSizes = () => {\n  const [smallOpen, setSmallOpen] = useState(false);\n  const [mediumOpen, setMediumOpen] = useState(false);\n  const [largeOpen, setLargeOpen] = useState(false);\n\n  const commands = [\n    {\n      id: 'home',\n      name: 'Home',\n      description: 'Go to home page',\n      icon: <HomeIcon widthHeight={16} />,\n      shortcut: '⌘H',\n      onSelect: () => console.log('Home selected'),\n    },\n    {\n      id: 'settings',\n      name: 'Settings',\n      description: 'Open settings page',\n      icon: <SettingsIcon widthHeight={16} />,\n      shortcut: '⌘S',\n      onSelect: () => console.log('Settings selected'),\n    },\n    {\n      id: 'profile',\n      name: 'Profile',\n      description: 'View your profile',\n      icon: <UserIcon widthHeight={16} />,\n      shortcut: '⌘P',\n      onSelect: () => console.log('Profile selected'),\n    },\n  ];\n\n  return (\n    <Horizontal gap={10}>\n      <Button onClick={() => setSmallOpen(true)}>Small Size</Button>\n      <Button onClick={() => setMediumOpen(true)}>Medium Size</Button>\n      <Button onClick={() => setLargeOpen(true)}>Large Size</Button>\n\n      <Command\n        open={smallOpen}\n        onOpenChange={setSmallOpen}\n        commands={commands}\n        size=\"sm\"\n        placeholder=\"Search commands...\"\n      />\n\n      <Command\n        open={mediumOpen}\n        onOpenChange={setMediumOpen}\n        commands={commands}\n        size=\"md\"\n        placeholder=\"Search commands...\"\n      />\n\n      <Command\n        open={largeOpen}\n        onOpenChange={setLargeOpen}\n        commands={commands}\n        size=\"lg\"\n        placeholder=\"Search commands...\"\n      />\n    </Horizontal>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Command/examples/groups.tsx",
+      "exportName": "GroupedCommand",
+      "code": "import React, { useState } from 'react';\nimport { Command } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { HomeIcon, SettingsIcon, UserIcon, EditIcon, DustBinIcon, CopyIcon, PlayIcon, PauseIcon } from '@app-studio/components';\n\nexport const GroupedCommand = () => {\n  const [open, setOpen] = useState(false);\n\n  const groups = [\n    {\n      id: 'navigation',\n      name: 'Navigation',\n      commands: [\n        {\n          id: 'home',\n          name: 'Home',\n          description: 'Go to home page',\n          icon: <HomeIcon widthHeight={16} />,\n          shortcut: '⌘H',\n          onSelect: () => console.log('Home selected'),\n        },\n        {\n          id: 'settings',\n          name: 'Settings',\n          description: 'Open settings page',\n          icon: <SettingsIcon widthHeight={16} />,\n          shortcut: '⌘S',\n          onSelect: () => console.log('Settings selected'),\n        },\n        {\n          id: 'profile',\n          name: 'Profile',\n          description: 'View your profile',\n          icon: <UserIcon widthHeight={16} />,\n          shortcut: '⌘P',\n          onSelect: () => console.log('Profile selected'),\n        },\n      ],\n    },\n    {\n      id: 'actions',\n      name: 'Actions',\n      commands: [\n        {\n          id: 'edit',\n          name: 'Edit',\n          description: 'Edit current document',\n          icon: <EditIcon widthHeight={16} />,\n          shortcut: '⌘E',\n          onSelect: () => console.log('Edit selected'),\n        },\n        {\n          id: 'delete',\n          name: 'Delete',\n          description: 'Delete current document',\n          icon: <DustBinIcon widthHeight={16} />,\n          shortcut: '⌘⌫',\n          onSelect: () => console.log('Delete selected'),\n        },\n        {\n          id: 'copy',\n          name: 'Copy',\n          description: 'Copy to clipboard',\n          icon: <CopyIcon widthHeight={16} />,\n          shortcut: '⌘C',\n          onSelect: () => console.log('Copy selected'),\n        },\n      ],\n    },\n    {\n      id: 'media',\n      name: 'Media Controls',\n      commands: [\n        {\n          id: 'play',\n          name: 'Play',\n          description: 'Play media',\n          icon: <PlayIcon widthHeight={16} />,\n          shortcut: 'Space',\n          onSelect: () => console.log('Play selected'),\n        },\n        {\n          id: 'pause',\n          name: 'Pause',\n          description: 'Pause media',\n          icon: <PauseIcon widthHeight={16} />,\n          shortcut: 'Space',\n          onSelect: () => console.log('Pause selected'),\n        },\n      ],\n    },\n  ];\n\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>\n        Open Grouped Command Palette\n      </Button>\n      <Command\n        open={open}\n        onOpenChange={setOpen}\n        groups={groups}\n        placeholder=\"Search commands...\"\n      />\n    </>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Command/examples/customized.tsx",
+      "exportName": "CustomizedCommand",
+      "code": "import React, { useState } from 'react';\nimport { Command } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Horizontal } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon } from '@app-studio/components';\n\nexport const CustomizedCommand = () => {\n  const [open, setOpen] = useState(false);\n\n  const commands = [\n    {\n      id: 'home',\n      name: 'Home',\n      description: 'Go to home page',\n      icon: <HomeIcon widthHeight={16} />,\n      shortcut: '⌘H',\n      onSelect: () => console.log('Home selected'),\n    },\n    {\n      id: 'settings',\n      name: 'Settings',\n      description: 'Open settings page',\n      icon: <SettingsIcon widthHeight={16} />,\n      shortcut: '⌘S',\n      onSelect: () => console.log('Settings selected'),\n    },\n    {\n      id: 'profile',\n      name: 'Profile',\n      description: 'View your profile',\n      icon: <UserIcon widthHeight={16} />,\n      shortcut: '⌘P',\n      onSelect: () => console.log('Profile selected'),\n    },\n  ];\n\n  const customEmptyState = (\n    <Horizontal\n      alignItems=\"center\"\n      justifyContent=\"center\"\n      padding=\"24px\"\n      flexDirection=\"column\"\n    >\n      <Text fontSize=\"16px\" fontWeight=\"bold\" color=\"color-gray-600\">\n        No commands found\n      </Text>\n      <Text fontSize=\"14px\" color=\"color-gray-500\" marginTop=\"8px\">\n        Try a different search term\n      </Text>\n    </Horizontal>\n  );\n\n  const customFooter = (\n    <Horizontal justifyContent=\"space-between\" width=\"100%\">\n      <Text color=\"color-gray-500\">Press ↑↓ to navigate</Text>\n      <Text color=\"color-gray-500\">Press Enter to select</Text>\n      <Text color=\"color-gray-500\">Press Esc to close</Text>\n    </Horizontal>\n  );\n\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Open Customized Command</Button>\n      <Command\n        open={open}\n        onOpenChange={setOpen}\n        commands={commands}\n        placeholder=\"Search commands...\"\n        emptyState={customEmptyState}\n        footer={customFooter}\n        views={{\n          container: {\n            backgroundColor: 'color-blue-50',\n            borderColor: 'color-blue-200',\n            borderWidth: '2px',\n            borderRadius: '12px',\n          },\n          searchInput: {\n            container: {\n              backgroundColor: 'color-white',\n              borderBottomColor: 'color-blue-200',\n            },\n            input: {\n              color: 'color-blue-800',\n              fontWeight: 'medium',\n            },\n          },\n          item: {\n            backgroundColor: 'transparent',\n            borderRadius: '8px',\n            _hover: {\n              backgroundColor: 'color-blue-100',\n            },\n          },\n          selectedItem: {\n            backgroundColor: 'color-blue-200',\n            _hover: {\n              backgroundColor: 'color-blue-300',\n            },\n          },\n          name: {\n            color: 'color-blue-800',\n            fontWeight: 'bold',\n          },\n          description: {\n            color: 'color-blue-600',\n          },\n          shortcut: {\n            backgroundColor: 'color-white',\n            padding: '2px 6px',\n            borderRadius: '4px',\n            fontWeight: 'bold',\n          },\n          footer: {\n            backgroundColor: 'color-white',\n            borderTopColor: 'color-blue-200',\n          },\n        }}\n      />\n    </>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Command",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Command"
+    ],
+    "tag": [
+      1522,
+      1529
+    ],
+    "insert": 1649,
+    "attributes": [
+      {
+        "name": "open",
+        "start": 1538,
+        "end": 1549
+      },
+      {
+        "name": "onOpenChange",
+        "start": 1558,
+        "end": 1580
+      },
+      {
+        "name": "commands",
+        "start": 1589,
+        "end": 1608
+      },
+      {
+        "name": "placeholder",
+        "start": 1617,
+        "end": 1649
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "outline",
+          "default",
+          "filled"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      {
+        "name": "placeholder",
+        "kind": "string",
+        "initial": "Search commands..."
+      },
+      {
+        "name": "open",
+        "kind": "boolean"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      }
+    ],
+    "example": {
+      "file": "/src/components/Command/examples/default.tsx",
+      "exportName": "DefaultCommand",
+      "code": "import React, { useState } from 'react';\nimport { Command } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { HomeIcon, SettingsIcon, UserIcon, InfoIcon, SearchIcon } from '@app-studio/components';\n\nexport const DefaultCommand = () => {\n  const [open, setOpen] = useState(false);\n\n  const commands = [\n    {\n      id: 'home',\n      name: 'Home',\n      description: 'Go to home page',\n      icon: <HomeIcon widthHeight={16} />,\n      shortcut: '⌘H',\n      onSelect: () => console.log('Home selected'),\n    },\n    {\n      id: 'settings',\n      name: 'Settings',\n      description: 'Open settings page',\n      icon: <SettingsIcon widthHeight={16} />,\n      shortcut: '⌘S',\n      onSelect: () => console.log('Settings selected'),\n    },\n    {\n      id: 'profile',\n      name: 'Profile',\n      description: 'View your profile',\n      icon: <UserIcon widthHeight={16} />,\n      shortcut: '⌘P',\n      onSelect: () => console.log('Profile selected'),\n    },\n    {\n      id: 'help',\n      name: 'Help',\n      description: 'Get help and support',\n      icon: <InfoIcon widthHeight={16} />,\n      shortcut: '⌘?',\n      onSelect: () => console.log('Help selected'),\n    },\n    {\n      id: 'search',\n      name: 'Search',\n      description: 'Search for content',\n      icon: <SearchIcon widthHeight={16} />,\n      shortcut: '⌘K',\n      onSelect: () => console.log('Search selected'),\n    },\n  ];\n\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Open Command Palette</Button>\n      <Command\n        open={open}\n        onOpenChange={setOpen}\n        commands={commands}\n        placeholder=\"Search commands...\"\n      />\n    </>\n  );\n};"
+    }
+  }
+}

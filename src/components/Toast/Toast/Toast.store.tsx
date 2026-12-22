@@ -1,6 +1,7 @@
+import { useEffect, useId, useMemo } from 'react';
 import { create } from 'zustand';
 import { ToastState } from './Toast.props';
-import { ToastOptions, ToastVariant } from './Toast.type';
+import { ToastOptions, ToastPosition, ToastVariant } from './Toast.type';
 // Generates a unique identifier for each toast notification.
 const generateId = () => Math.random().toString(36).substring(2, 9);
 // Stores a map of toast IDs to their corresponding timeout IDs, used for clearing timers if a toast is dismissed manually.
@@ -88,6 +89,44 @@ export const useToastStore = create<ToastState>((set) => ({
     toasts.forEach(({ id }) => remove(id));
   },
 }));
+// The containers on screen, the latest last.
+const useToastContainers = create<{
+  containers: { id: string; position: ToastPosition }[];
+}>(() => ({ containers: [] }));
+/**
+ * The toasts a container shows, one stack per position. Each toast is shown
+ * once: by the latest container at its position, or by the latest one of all
+ * when it has no position or when nobody is there.
+ */
+export function useToastStacks(position: ToastPosition, limit: number) {
+  const id = useId();
+  const toasts = useToastStore((state) => state.toasts);
+  const containers = useToastContainers((state) => state.containers);
+  useEffect(() => {
+    useToastContainers.setState((state) => ({
+      containers: [...state.containers, { id, position }],
+    }));
+    return () =>
+      useToastContainers.setState((state) => ({
+        containers: state.containers.filter((item) => item.id !== id),
+      }));
+  }, [id, position]);
+  return useMemo(() => {
+    const latest = containers[containers.length - 1];
+    const stacks = new Map<ToastPosition, typeof toasts>([[position, []]]);
+    toasts.forEach((toast) => {
+      const place = toast.position ?? latest?.position;
+      const owner =
+        containers.filter((item) => item.position === place).pop() ?? latest;
+      if (!place || owner?.id !== id) return;
+      stacks.set(place, [...(stacks.get(place) ?? []), toast]);
+    });
+    return [...stacks].map(([place, items]) => ({
+      place,
+      toasts: items.slice(-limit),
+    }));
+  }, [toasts, containers, id, position, limit]);
+}
 // Public function to display a toast notification with a specified variant, title, description, and optional settings.
 export const showToast = (
   variant: ToastVariant,

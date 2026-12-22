@@ -10,8 +10,8 @@ The `EditComponent` is a versatile toolbar that positions itself relative to a t
 ## Usage
 
 ```tsx
-import { EditComponent } from 'app-studio';
-import { useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { EditComponent } from '@app-studio/components';
 
 const MyComponent = () => {
   const [target, setTarget] = useState<HTMLElement | null>(null);

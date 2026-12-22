@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Button } from '../../Button/Button';
 import { Drawer } from '../Drawer';
-import { Placement } from '../Drawer/Drawer.type';
 import { Horizontal, Vertical, Text } from 'app-studio';
+
+type Placement = React.ComponentProps<typeof Drawer>['placement'];
 
 export const DrawerPlacements = () => {
   const [isOpen, setIsOpen] = useState(false);

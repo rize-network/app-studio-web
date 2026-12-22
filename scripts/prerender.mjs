@@ -25,13 +25,15 @@ for (const route of publicPaths) {
   const output = template
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
+    // Functions: in a string, `$'` and `$&` from a code example are patterns.
     .replace(
       '</head>',
-      `${head}<style id="app-studio-ssr">${css}</style><style id="app-studio-theme">${themeCss}</style></head>`
+      () =>
+        `${head}<style id="app-studio-ssr">${css}</style><style id="app-studio-theme">${themeCss}</style></head>`
     )
     .replace(
       '<div id="root"></div>',
-      `<div id="root" data-prerendered-path="${route}">${html}</div>`
+      () => `<div id="root" data-prerendered-path="${route}">${html}</div>`
     );
   const directory = resolve(root, 'build', route.slice(1));
   mkdirSync(directory, { recursive: true });

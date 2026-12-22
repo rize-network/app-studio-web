@@ -1,0 +1,307 @@
+{
+  "name": "DropdownMenu",
+  "exportName": "DropdownMenu",
+  "packageName": "@app-studio/components",
+  "description": "A versatile component for displaying a list of interactive items in a popup, triggered by another element.",
+  "source": "src/components/DropdownMenu/DropdownMenu.tsx",
+  "groups": [
+    {
+      "name": "DropdownMenu",
+      "props": [
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "required": true,
+          "description": "",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 13
+        },
+        {
+          "name": "items",
+          "type": "DropdownMenuItem[]",
+          "required": true,
+          "description": "Items displayed by the component.",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 15
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\""
+          ],
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 17
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"default\"",
+            "\"filled\""
+          ],
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 19
+        },
+        {
+          "name": "side",
+          "type": "Position",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"bottom\"",
+            "\"left\"",
+            "\"right\"",
+            "\"top\""
+          ],
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 21
+        },
+        {
+          "name": "align",
+          "type": "Alignment",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"start\"",
+            "\"center\"",
+            "\"end\""
+          ],
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 23
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 24
+        },
+        {
+          "name": "views",
+          "type": "DropdownMenuStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 26
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "DropdownMenu.Trigger",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 32
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 34
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "DropdownMenu.Content",
+      "props": [
+        {
+          "name": "items",
+          "type": "DropdownMenuItem[]",
+          "required": true,
+          "description": "Items displayed by the component.",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 41
+        },
+        {
+          "name": "side",
+          "type": "Position",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 43
+        },
+        {
+          "name": "align",
+          "type": "Alignment",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 45
+        },
+        {
+          "name": "views",
+          "type": "{ menu?: ViewProps; item?: ViewProps; divider?: ViewProps; icon?: ViewProps; submenuIndicator?: ViewProps; submenu?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 47
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "DropdownMenu.Item",
+      "props": [
+        {
+          "name": "item",
+          "type": "DropdownMenuItem",
+          "required": true,
+          "description": "",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 64
+        },
+        {
+          "name": "parentId",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 66
+        },
+        {
+          "name": "views",
+          "type": "{ item?: ViewProps; icon?: ViewProps; submenuIndicator?: ViewProps; submenu?: ViewProps; menu?: ViewProps; divider?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 68
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "DropdownMenu.Divider",
+      "props": [
+        {
+          "name": "views",
+          "type": "{ divider?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/DropdownMenu/DropdownMenu/DropdownMenu.props.ts",
+          "line": 85
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/DropdownMenu/examples/default.tsx",
+      "exportName": "DefaultDropdownMenu",
+      "code": "import React from 'react';\nimport { DropdownMenu } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\nimport { Button, CopyIcon, EditIcon, DeleteIcon, DownloadIcon, ShareIcon } from '@app-studio/components';\n\nexport const DefaultDropdownMenu = () => {\n  const handleCopy = () => alert('Copy clicked');\n  const handleEdit = () => alert('Edit clicked');\n  const handleDelete = () => alert('Delete clicked');\n  const handleDownload = () => alert('Download clicked');\n  const handleShare = () => alert('Share clicked');\n\n  const items: any[] = [\n    {\n      id: 'copy',\n      label: 'Copy',\n      icon: <CopyIcon widthHeight={16} />,\n      onClick: handleCopy,\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      icon: <EditIcon widthHeight={16} />,\n      onClick: handleEdit,\n    },\n    {\n      id: 'divider-1',\n      divider: true,\n    },\n    {\n      id: 'delete',\n      label: 'Delete',\n      icon: <DeleteIcon widthHeight={16} />,\n      onClick: handleDelete,\n    },\n    {\n      id: 'more',\n      label: 'More Options',\n      items: [\n        {\n          id: 'download',\n          label: 'Download',\n          icon: <DownloadIcon widthHeight={16} />,\n          onClick: handleDownload,\n        },\n        {\n          id: 'share',\n          label: 'Share',\n          icon: <ShareIcon widthHeight={16} />,\n          onClick: handleShare,\n        },\n      ],\n    },\n    {\n      id: 'disabled',\n      label: 'Disabled Option',\n      disabled: true,\n    },\n  ];\n\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <Text marginBottom={10}>Default Dropdown Menu</Text>\n      <DropdownMenu trigger={<Button>Open Menu</Button>} items={items} />\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/DropdownMenu/examples/variants.tsx",
+      "exportName": "DropdownMenuVariants",
+      "code": "import React from 'react';\nimport { DropdownMenu } from '@app-studio/components';\nimport { Text, Vertical, Horizontal } from 'app-studio';\nimport { Button, CopyIcon, EditIcon, DeleteIcon } from '@app-studio/components';\n\nexport const DropdownMenuVariants = () => {\n  const items: any[] = [\n    {\n      id: 'copy',\n      label: 'Copy',\n      icon: <CopyIcon widthHeight={16} />,\n      onClick: () => alert('Copy clicked'),\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      icon: <EditIcon widthHeight={16} />,\n      onClick: () => alert('Edit clicked'),\n    },\n    {\n      id: 'divider-1',\n      divider: true,\n    },\n    {\n      id: 'delete',\n      label: 'Delete',\n      icon: <DeleteIcon widthHeight={16} />,\n      onClick: () => alert('Delete clicked'),\n    },\n  ];\n\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={600}>\n      <Horizontal gap={20}>\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Default Variant</Text>\n          <DropdownMenu\n            trigger={<Button>Default</Button>}\n            items={items}\n            variant=\"default\"\n          />\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Filled Variant</Text>\n          <DropdownMenu\n            trigger={<Button>Filled</Button>}\n            items={items}\n            variant=\"filled\"\n          />\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Outline Variant</Text>\n          <DropdownMenu\n            trigger={<Button>Outline</Button>}\n            items={items}\n            variant=\"outline\"\n          />\n        </Vertical>\n      </Horizontal>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/DropdownMenu/examples/sizes.tsx",
+      "exportName": "DropdownMenuSizes",
+      "code": "import React from 'react';\nimport { DropdownMenu } from '@app-studio/components';\nimport { Text, Vertical, Horizontal } from 'app-studio';\nimport { Button, CopyIcon, EditIcon, DeleteIcon } from '@app-studio/components';\n\nexport const DropdownMenuSizes = () => {\n  const items = [\n    {\n      id: 'copy',\n      label: 'Copy',\n      icon: <CopyIcon widthHeight={16} />,\n      onClick: () => alert('Copy clicked'),\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      icon: <EditIcon widthHeight={16} />,\n      onClick: () => alert('Edit clicked'),\n    },\n    {\n      id: 'delete',\n      label: 'Delete',\n      icon: <DeleteIcon widthHeight={16} />,\n      onClick: () => alert('Delete clicked'),\n    },\n  ];\n\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={600}>\n      <Horizontal gap={20}>\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Small Size</Text>\n          <DropdownMenu\n            trigger={<Button>Small</Button>}\n            items={items}\n            size=\"sm\"\n          />\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Medium Size (Default)</Text>\n          <DropdownMenu\n            trigger={<Button>Medium</Button>}\n            items={items}\n            size=\"md\"\n          />\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Large Size</Text>\n          <DropdownMenu\n            trigger={<Button>Large</Button>}\n            items={items}\n            size=\"lg\"\n          />\n        </Vertical>\n      </Horizontal>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/DropdownMenu/examples/positions.tsx",
+      "exportName": "DropdownMenuPositions",
+      "code": "import React from 'react';\nimport { DropdownMenu } from '@app-studio/components';\nimport { Text, Vertical, Horizontal } from 'app-studio';\nimport { Button, CopyIcon, EditIcon, DeleteIcon } from '@app-studio/components';\n\nexport const DropdownMenuPositions = () => {\n  const items = [\n    {\n      id: 'copy',\n      label: 'Copy',\n      icon: <CopyIcon widthHeight={16} />,\n      onClick: () => alert('Copy clicked'),\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      icon: <EditIcon widthHeight={16} />,\n      onClick: () => alert('Edit clicked'),\n    },\n    {\n      id: 'delete',\n      label: 'Delete',\n      icon: <DeleteIcon widthHeight={16} />,\n      onClick: () => alert('Delete clicked'),\n    },\n  ];\n\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={600}>\n      <Text fontWeight=\"bold\" marginBottom={10}>\n        Different Positions\n      </Text>\n\n      <Horizontal gap={20} flexWrap=\"wrap\">\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Bottom (Default)</Text>\n          <DropdownMenu\n            trigger={<Button>Bottom</Button>}\n            items={items}\n            side=\"bottom\"\n          />\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Top</Text>\n          <DropdownMenu\n            trigger={<Button>Top</Button>}\n            items={items}\n            side=\"top\"\n          />\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Left</Text>\n          <DropdownMenu\n            trigger={<Button>Left</Button>}\n            items={items}\n            side=\"left\"\n          />\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Right</Text>\n          <DropdownMenu\n            trigger={<Button>Right</Button>}\n            items={items}\n            side=\"right\"\n          />\n        </Vertical>\n      </Horizontal>\n\n      <Text fontWeight=\"bold\" marginBottom={10}>\n        Different Alignments\n      </Text>\n\n      <Horizontal gap={20} flexWrap=\"wrap\">\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Start (Default)</Text>\n          <DropdownMenu\n            trigger={<Button>Start</Button>}\n            items={items}\n            align=\"start\"\n          />\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Center</Text>\n          <DropdownMenu\n            trigger={<Button>Center</Button>}\n            items={items}\n            align=\"center\"\n          />\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>End</Text>\n          <DropdownMenu\n            trigger={<Button>End</Button>}\n            items={items}\n            align=\"end\"\n          />\n        </Vertical>\n      </Horizontal>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/DropdownMenu/examples/custom.tsx",
+      "exportName": "CustomDropdownMenu",
+      "code": "import React from 'react';\nimport { DropdownMenu } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\nimport { Button, CopyIcon, EditIcon, DeleteIcon } from '@app-studio/components';\n\nexport const CustomDropdownMenu = () => {\n  const items: any[] = [\n    {\n      id: 'copy',\n      label: 'Copy',\n      icon: <CopyIcon widthHeight={16} />,\n      onClick: () => alert('Copy clicked'),\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      icon: <EditIcon widthHeight={16} />,\n      onClick: () => alert('Edit clicked'),\n    },\n    {\n      id: 'divider-1',\n      divider: true,\n    },\n    {\n      id: 'delete',\n      label: 'Delete',\n      icon: <DeleteIcon widthHeight={16} />,\n      onClick: () => alert('Delete clicked'),\n    },\n  ];\n\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <Text marginBottom={10}>Custom Styled Dropdown Menu</Text>\n      <DropdownMenu\n        trigger={<Button variant=\"outline\">Custom Menu</Button>}\n        items={items}\n        views={{\n          menu: {\n            backgroundColor: 'color-blue',\n            color: 'color-white',\n            borderRadius: '8px',\n          },\n          item: {\n            _hover: {\n              backgroundColor: 'rgba(255, 255, 255, 0.1)',\n            },\n          },\n          divider: {\n            backgroundColor: 'rgba(255, 255, 255, 0.3)',\n          },\n        }}\n      />\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "DropdownMenu",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "DropdownMenu"
+    ],
+    "tag": [
+      1618,
+      1630
+    ],
+    "insert": 1681,
+    "attributes": [
+      {
+        "name": "trigger",
+        "start": 1631,
+        "end": 1667
+      },
+      {
+        "name": "items",
+        "start": 1668,
+        "end": 1681
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "outline",
+          "default",
+          "filled"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      {
+        "name": "side",
+        "kind": "enum",
+        "options": [
+          "bottom",
+          "left",
+          "right",
+          "top"
+        ]
+      },
+      {
+        "name": "align",
+        "kind": "enum",
+        "options": [
+          "start",
+          "center",
+          "end"
+        ]
+      },
+      {
+        "name": "defaultOpen",
+        "kind": "boolean"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      }
+    ],
+    "example": {
+      "file": "/src/components/DropdownMenu/examples/default.tsx",
+      "exportName": "DefaultDropdownMenu",
+      "code": "import React from 'react';\nimport { DropdownMenu } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\nimport { Button, CopyIcon, EditIcon, DeleteIcon, DownloadIcon, ShareIcon } from '@app-studio/components';\n\nexport const DefaultDropdownMenu = () => {\n  const handleCopy = () => alert('Copy clicked');\n  const handleEdit = () => alert('Edit clicked');\n  const handleDelete = () => alert('Delete clicked');\n  const handleDownload = () => alert('Download clicked');\n  const handleShare = () => alert('Share clicked');\n\n  const items: any[] = [\n    {\n      id: 'copy',\n      label: 'Copy',\n      icon: <CopyIcon widthHeight={16} />,\n      onClick: handleCopy,\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      icon: <EditIcon widthHeight={16} />,\n      onClick: handleEdit,\n    },\n    {\n      id: 'divider-1',\n      divider: true,\n    },\n    {\n      id: 'delete',\n      label: 'Delete',\n      icon: <DeleteIcon widthHeight={16} />,\n      onClick: handleDelete,\n    },\n    {\n      id: 'more',\n      label: 'More Options',\n      items: [\n        {\n          id: 'download',\n          label: 'Download',\n          icon: <DownloadIcon widthHeight={16} />,\n          onClick: handleDownload,\n        },\n        {\n          id: 'share',\n          label: 'Share',\n          icon: <ShareIcon widthHeight={16} />,\n          onClick: handleShare,\n        },\n      ],\n    },\n    {\n      id: 'disabled',\n      label: 'Disabled Option',\n      disabled: true,\n    },\n  ];\n\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <Text marginBottom={10}>Default Dropdown Menu</Text>\n      <DropdownMenu trigger={<Button>Open Menu</Button>} items={items} />\n    </Vertical>\n  );\n};"
+    }
+  }
+}

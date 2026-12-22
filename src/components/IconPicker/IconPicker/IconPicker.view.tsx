@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Horizontal, Text, useTheme } from 'app-studio';
+import { View, Horizontal, Text } from 'app-studio';
 import { IconPickerViewProps } from './IconPicker.props';
 import {
   DefaultIconPickerStyles,
@@ -9,6 +9,17 @@ import {
 } from './IconPicker.style';
 import { TextField } from '../../Form/TextField/TextField';
 import { Icon, ChevronIcon } from '../../Icon/Icon';
+import { getRegisteredIconLoader } from '../../Icon/Icon.frame';
+import { loadLucideIcon } from './IconPicker.loader';
+
+// Runs an action from the keys that activate a button.
+const onActivate =
+  (action: () => void) => (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    action();
+  };
+
 const IconPickerView: React.FC<IconPickerViewProps> = ({
   label,
   placeholder = 'Select an icon',
@@ -39,7 +50,8 @@ const IconPickerView: React.FC<IconPickerViewProps> = ({
   closeOnSelect,
   ...props
 }) => {
-  const { getColor } = useTheme();
+  const isInert = isDisabled || isReadOnly;
+  const loader = getRegisteredIconLoader().loader ?? loadLucideIcon;
   const containerStyles = {
     ...DefaultIconPickerStyles.container,
     ...views?.container,
@@ -82,13 +94,22 @@ const IconPickerView: React.FC<IconPickerViewProps> = ({
       )}
       <View
         ref={triggerRef}
-        onClick={isDisabled || isReadOnly ? undefined : handleToggle}
+        role="button"
+        tabIndex={isDisabled ? -1 : 0}
+        aria-label={
+          label ? `${label}: ${selectedIcon ?? placeholder}` : undefined
+        }
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-disabled={isDisabled || undefined}
+        onClick={isInert ? undefined : handleToggle}
+        onKeyDown={isInert ? undefined : onActivate(handleToggle)}
         {...triggerStyles}
       >
         <Horizontal alignItems="center" gap={8} width="100%">
           {selectedIcon ? (
             <Horizontal alignItems="center" gap={8} width="100%">
-              <Icon name={selectedIcon} widthHeight={16} />
+              <Icon name={selectedIcon} loader={loader} widthHeight={16} />
               <Text
                 color="color-gray-800"
                 fontSize="inherit"
@@ -117,7 +138,13 @@ const IconPickerView: React.FC<IconPickerViewProps> = ({
         )}
       </View>
       {isOpen && (
-        <View ref={dropdownRef} {...dropdownStyles}>
+        <View
+          ref={dropdownRef}
+          onKeyDown={(event: React.KeyboardEvent) => {
+            if (event.key === 'Escape') handleClose();
+          }}
+          {...dropdownStyles}
+        >
           {showSearch && (
             <View
               {...DefaultIconPickerStyles.searchInput}
@@ -132,30 +159,39 @@ const IconPickerView: React.FC<IconPickerViewProps> = ({
               />
             </View>
           )}
-          <View {...iconGridStyles}>
+          <View
+            role="listbox"
+            aria-label={label ?? placeholder}
+            {...iconGridStyles}
+          >
             {filteredIcons.length > 0 ? (
               filteredIcons.map((iconName) => (
                 <View
                   key={iconName}
                   {...DefaultIconPickerStyles.iconItem}
+                  role="option"
+                  tabIndex={0}
+                  aria-label={iconName}
+                  aria-selected={selectedIcon === iconName}
                   onClick={() => handleIconSelect(iconName)}
+                  onKeyDown={onActivate(() => handleIconSelect(iconName))}
                   title={iconName}
                   _hover={{
                     backgroundColor: 'color-gray-50',
                     transform: 'scale(1.05)',
                   }}
                   backgroundColor={
-                    selectedIcon === iconName ? '#EFF6FF' : 'transparent'
+                    selectedIcon === iconName ? 'color-blue-50' : 'transparent'
                   }
                   boxSizing="border-box"
                   borderWidth="1px"
                   borderStyle="solid"
                   borderColor={
-                    selectedIcon === iconName ? '#BFDBFE' : 'transparent'
+                    selectedIcon === iconName ? 'color-blue-200' : 'transparent'
                   }
                   {...views?.iconItem}
                 >
-                  <Icon name={iconName} widthHeight={20} />
+                  <Icon name={iconName} loader={loader} widthHeight={20} />
                 </View>
               ))
             ) : (

@@ -4,7 +4,7 @@ import { Center } from 'app-studio';
 import { PlusIcon } from '../../Icon/Icon';
 
 export const SubtleButtons = () => (
-  <Center gap={15}>
+  <Center gap={15} flexWrap="wrap">
     <Button variant="subtle" onClick={() => alert('Clicked!')}>
       <PlusIcon widthHeight={14} /> Manual Objective
     </Button>

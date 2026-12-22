@@ -61,7 +61,7 @@ exports[`Carousel matches snapshot 1`] = `
   >
     <button
       aria-label="Previous slide"
-      className="as-interactive-press as-tr-1amlazq wh-40px ht-40px wh-40px ht-40px brs-50 bcr-var--color-white cr-var--color-gray-800 dy-flex ais-center jct-center cror-pointer bsw-0-2px-5px-rgba0-0-0-0p1 zix-1 bcr-var--color-gray-100--hover"
+      className="as-interactive-press as-tr-1amlazq wh-40px ht-40px ffy-inherit wh-40px ht-40px pg-0px bwh-0px brs-50 bcr-var--color-white cr-var--color-gray-800 dy-flex ais-center jct-center cror-pointer bsw-0-2px-5px-rgba0-0-0-0p1 zix-1 bcr-var--color-gray-100--hover"
       data-as-motion=""
       ref={null}
       type="button"
@@ -76,7 +76,7 @@ exports[`Carousel matches snapshot 1`] = `
   >
     <button
       aria-label="Next slide"
-      className="as-interactive-press as-tr-1amlazq wh-40px ht-40px wh-40px ht-40px brs-50 bcr-var--color-white cr-var--color-gray-800 dy-flex ais-center jct-center cror-pointer bsw-0-2px-5px-rgba0-0-0-0p1 zix-1 bcr-var--color-gray-100--hover"
+      className="as-interactive-press as-tr-1amlazq wh-40px ht-40px ffy-inherit wh-40px ht-40px pg-0px bwh-0px brs-50 bcr-var--color-white cr-var--color-gray-800 dy-flex ais-center jct-center cror-pointer bsw-0-2px-5px-rgba0-0-0-0p1 zix-1 bcr-var--color-gray-100--hover"
       data-as-motion=""
       ref={null}
       type="button"

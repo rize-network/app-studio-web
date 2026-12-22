@@ -13,8 +13,8 @@ You can use the named exports for common icons or the generic `Icon` component f
 
 ```tsx
 import React from 'react';
+import { Horizontal } from 'app-studio';
 import { UploadIcon, EditIcon, DeleteIcon } from '@app-studio/components';
-import { Horizontal } from '@app-studio/components';
 
 export const BasicIcons = () => (
   <Horizontal gap={16}>
@@ -27,11 +27,16 @@ export const BasicIcons = () => (
 
 ### **Dynamic Usage (All Lucide Icons)**
 
-Access any icon from the [Lucide library](https://lucide.dev/icons) using the `name` prop.
+Use the `name` prop to draw any icon from the [Lucide library](https://lucide.dev/icons). The package does not bundle every icon, so register a loader once, when your app starts. Without a loader, a `name` that you did not register renders nothing and logs a warning in development.
 
 ```tsx
 import React from 'react';
-import { Icon } from '@app-studio/components';
+import { Icon, registerIconLoader } from '@app-studio/components';
+import dynamicIconImports from 'lucide-react/dynamicIconImports';
+
+registerIconLoader((name) =>
+  dynamicIconImports[name as keyof typeof dynamicIconImports]?.()
+);
 
 export const DynamicIcons = () => (
   <Icon name="camera" widthHeight={24} color="color-primary-500" />
@@ -41,8 +46,8 @@ export const DynamicIcons = () => (
 ### **Icon Sizes**
 ```tsx
 import React from 'react';
+import { Horizontal } from 'app-studio';
 import { StarIcon } from '@app-studio/components';
-import { Horizontal } from '@app-studio/components';
 
 export const IconSizes = () => (
   <Horizontal gap={16} alignItems="center">
@@ -58,8 +63,8 @@ export const IconSizes = () => (
 ### **Icon Colors**
 ```tsx
 import React from 'react';
+import { Horizontal } from 'app-studio';
 import { HeartIcon } from '@app-studio/components';
-import { Horizontal } from '@app-studio/components';
 
 export const IconColors = () => (
   <Horizontal gap={16}>
@@ -77,8 +82,8 @@ Since we use Lucide, `filled` creates a solid style where applicable, but genera
 
 ```tsx
 import React from 'react';
+import { Horizontal, Vertical, Text } from 'app-studio';
 import { StarIcon, HeartIcon } from '@app-studio/components';
-import { Horizontal, Vertical, Text } from '@app-studio/components';
 
 export const IconVariants = () => (
   <Vertical gap={16}>
@@ -100,8 +105,8 @@ export const IconVariants = () => (
 ### **Icon Orientations**
 ```tsx
 import React from 'react';
+import { Horizontal, Text } from 'app-studio';
 import { ArrowIcon } from '@app-studio/components';
-import { Horizontal, Text } from '@app-studio/components';
 
 export const IconOrientations = () => (
   <Horizontal gap={24} alignItems="center">
@@ -127,7 +132,7 @@ export const IconOrientations = () => (
 
 ### **Available Pre-exported Icons**
 
-We provide named exports for common icons for convenience and backward compatibility. For everything else, use `<Icon name="..." />`.
+We provide named exports for common icons for convenience and backward compatibility. For everything else, use `<Icon name="..." />` with a [registered loader](#dynamic-usage-all-lucide-icons), or pass the icon with `icon={...}`.
 
 - `ArrowIcon` (arrow-up)
 - `AttachmentIcon` (paperclip)
@@ -233,12 +238,13 @@ The `Icon` component accepts the following props:
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| name | string | 'circle' | **Required for generic component.** The name of the Lucide icon to render (kebab-case). |
+| name | string | - | Name of the icon (kebab-case). It must be registered or resolved by a loader. |
+| icon | component or element | - | The icon to draw, such as `icon={Rocket}` from `lucide-react`. No loader is needed. |
 | widthHeight | number | 24 | Size of the icon in pixels (sets both width and height) |
 | size | number | undefined | Alternative to widthHeight, consistent with Lucide props |
 | color | string | 'currentColor' | Color of the icon (supports theme colors) |
 | filled | boolean | false | Whether to fill the icon body with color- Note: applies to all line-art. |
-| strokeWidth | number | 1-2 | Stroke width for the icon lines |
+| strokeWidth | number | 1 | Stroke width for the icon lines |
 | orientation | `'left' \| 'right' \| 'up' \| 'down'` | 'up' | Rotates the icon |
 | transform | string | undefined | Custom CSS transform property |
 
@@ -255,24 +261,27 @@ All icons inherit from the base `IconWrapper` component which extends `ViewProps
 
 ### **Custom Icons**
 
-You generally don't need to create custom wrappers anymore, as you can use `<Icon name="..." />` directly. However, if you want to create a named export for a generic Lucide icon:
+To create a named export for a Lucide icon, pass the icon itself. This needs no loader:
 
 ```tsx
 import React from 'react';
-import { Icon } from '@app-studio/components';
+import { Icon, IconProps } from '@app-studio/components';
+import { Rocket } from 'lucide-react';
 
-export const MyNewIcon = (props) => <Icon name="rocket" {...props} />;
+export const MyNewIcon = (props: Omit<IconProps, 'name'>) => (
+  <Icon icon={Rocket} {...props} />
+);
 ```
 
 ### **Icon Grid Display**
 ```tsx
 import React from 'react';
+import { View, Text } from 'app-studio';
 import * as Icons from '@app-studio/components';
-import { View, Text } from '@app-studio/components';
 
 export const IconGrid = () => {
-  const iconNames = Object.keys(Icons).filter(name =>
-    name.endsWith('Icon') && name !== 'IconWrapper'
+  const iconNames = Object.keys(Icons).filter(
+    (name) => name.endsWith('Icon') && name !== 'Icon'
   );
 
   return (
@@ -282,7 +291,9 @@ export const IconGrid = () => {
       gap={16}
     >
       {iconNames.map((iconName) => {
-        const IconComponent = Icons[iconName as keyof typeof Icons];
+        const IconComponent = Icons[
+          iconName as keyof typeof Icons
+        ] as React.ComponentType<{ widthHeight?: number; color?: string }>;
         return (
           <View
             key={iconName}

@@ -1,0 +1,365 @@
+{
+  "name": "Uploader",
+  "exportName": "Uploader",
+  "packageName": "@app-studio/components",
+  "description": "A versatile file upload component with support for images, videos, and files, featuring drag-and-drop, preview, progress tracking, and validation.",
+  "source": "src/components/Uploader/Uploader.tsx",
+  "groups": [
+    {
+      "name": "Uploader",
+      "props": [
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "defaultValue": "'*/*'",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 6
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 8
+        },
+        {
+          "name": "onFileSelect",
+          "type": "((file: File) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 10
+        },
+        {
+          "name": "onMultipleFileSelect",
+          "type": "((files: File[]) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 12
+        },
+        {
+          "name": "validateFile",
+          "type": "((file: File) => string | null)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 14
+        },
+        {
+          "name": "onError",
+          "type": "((error: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 16
+        },
+        {
+          "name": "thumbnail",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 18
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 20
+        },
+        {
+          "name": "containerProps",
+          "type": "ViewProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 40
+        },
+        {
+          "name": "errorMessageProps",
+          "type": "TextProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 42
+        },
+        {
+          "name": "progressProps",
+          "type": "ViewProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 44
+        },
+        {
+          "name": "videoProps",
+          "type": "ViewProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 46
+        },
+        {
+          "name": "imageProps",
+          "type": "ImageProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 48
+        },
+        {
+          "name": "iconProps",
+          "type": "IconProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 50
+        },
+        {
+          "name": "textProps",
+          "type": "TextProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 52
+        },
+        {
+          "name": "renderVideo",
+          "type": "((props: any) => React.ReactNode)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 54
+        },
+        {
+          "name": "renderText",
+          "type": "((props: any) => React.ReactNode)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 56
+        },
+        {
+          "name": "renderImage",
+          "type": "((props: any) => React.ReactNode)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 58
+        },
+        {
+          "name": "renderError",
+          "type": "((props: any) => React.ReactNode)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 60
+        },
+        {
+          "name": "renderFile",
+          "type": "((props: any) => React.ReactNode)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 62
+        },
+        {
+          "name": "renderProgress",
+          "type": "((props: any) => React.ReactNode)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 64
+        },
+        {
+          "name": "previewUrl",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 66
+        },
+        {
+          "name": "thumbnailUrl",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 68
+        },
+        {
+          "name": "errorMessage",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 70
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "description": "Displays the loading state.",
+          "defaultValue": "false",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 72
+        },
+        {
+          "name": "icon",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Icon rendered alongside the content.",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 74
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 78
+        },
+        {
+          "name": "progress",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "defaultValue": "0",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 82
+        },
+        {
+          "name": "fileType",
+          "type": "\"video\" | \"image\" | \"file\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"video\"",
+            "\"image\"",
+            "\"file\""
+          ],
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 84
+        },
+        {
+          "name": "handleClick",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 86
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; view?: ViewProps; image?: ImageProps; horizontal?: ViewProps; text?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 96
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Uploader/examples/Default.tsx",
+      "exportName": "DefaultUploader",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { Uploader } from '@app-studio/components';\n\nexport const DefaultUploader = () => (\n  <Vertical gap={12} width=\"100%\">\n    <Uploader\n      text=\"Tap to choose a file\"\n      onFileSelect={(file) => console.log('selected', file?.name)}\n    />\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/Uploader/examples/WithProgress.tsx",
+      "exportName": "UploaderWithProgress",
+      "code": "import React from 'react';\nimport { Uploader } from '@app-studio/components';\n\nexport const UploaderWithProgress = () => (\n  <Uploader text=\"Uploading…\" isLoading progress={64} />\n);"
+    }
+  ],
+  "playground": {
+    "name": "Uploader",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Uploader"
+    ],
+    "tag": [
+      197,
+      205
+    ],
+    "insert": 306,
+    "attributes": [
+      {
+        "name": "text",
+        "start": 212,
+        "end": 239
+      },
+      {
+        "name": "onFileSelect",
+        "start": 246,
+        "end": 306
+      }
+    ],
+    "controls": [
+      {
+        "name": "isLoading",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "accept",
+        "kind": "string",
+        "initial": "*/*"
+      },
+      {
+        "name": "maxSize",
+        "kind": "number"
+      },
+      {
+        "name": "thumbnail",
+        "kind": "string"
+      },
+      {
+        "name": "multiple",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "containerProps",
+        "kind": "json"
+      },
+      {
+        "name": "text",
+        "kind": "string",
+        "initial": "Tap to choose a file"
+      },
+      {
+        "name": "progress",
+        "kind": "number",
+        "initial": 0
+      },
+      {
+        "name": "fileType",
+        "kind": "enum",
+        "options": [
+          "video",
+          "image",
+          "file"
+        ]
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      }
+    ],
+    "example": {
+      "file": "/src/components/Uploader/examples/Default.tsx",
+      "exportName": "DefaultUploader",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { Uploader } from '@app-studio/components';\n\nexport const DefaultUploader = () => (\n  <Vertical gap={12} width=\"100%\">\n    <Uploader\n      text=\"Tap to choose a file\"\n      onFileSelect={(file) => console.log('selected', file?.name)}\n    />\n  </Vertical>\n);"
+    }
+  }
+}

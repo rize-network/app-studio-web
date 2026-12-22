@@ -3,8 +3,7 @@ import { View, Text, Vertical, Horizontal, Presence } from 'app-studio';
 import { InfoIcon, CheckIcon, CloseIcon } from '../../Icon/Icon';
 import { ToastProps, ToastContainerProps } from './Toast.props';
 import { Themes, ToastPositions } from './Toast.style';
-import { registerToast, useToastStore } from './Toast.store';
-import { ToastPosition } from './Toast.type';
+import { registerToast, useToastStacks, useToastStore } from './Toast.store';
 import {
   getToastMotion,
   MotionScope,
@@ -185,6 +184,7 @@ export const ToastView: React.FC<ToastProps> = ({
           {isClosable && (
             <View
               as="button"
+              fontFamily="inherit"
               type="button"
               aria-label="Close toast"
               backgroundColor="transparent"
@@ -221,77 +221,58 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
   containerStyle,
   disableMotion,
 }) => {
-  const { toasts, remove, finalizeRemove } = useToastStore();
-  const toastsByPosition = React.useMemo(() => {
-    const grouped: Record<ToastPosition, typeof toasts> = {
-      top: [],
-      'top-right': [],
-      'top-left': [],
-      bottom: [],
-      'bottom-right': [],
-      'bottom-left': [],
-    };
-    toasts.forEach((toast: any) => {
-      const pos = toast.position || position;
-      grouped[pos as ToastPosition].push(toast);
-    });
-    Object.keys(grouped).forEach((pos) => {
-      grouped[pos as ToastPosition] = grouped[pos as ToastPosition].slice(
-        -limit
-      );
-    });
-    return grouped;
-  }, [toasts, position, limit]);
-  const visibleToasts = toastsByPosition[position];
+  const { remove, finalizeRemove } = useToastStore.getState();
+  const stacks = useToastStacks(position, limit);
   return (
     <MotionScope disableMotion={disableMotion}>
-      <MotionSharedLayout
-        duration="fast"
-        ease="out"
-        axis="y"
-        disableMotion={disableMotion}
-        position="fixed"
-        zIndex={9999}
-        display="flex"
-        flexDirection={
-          position.includes('bottom') ? 'column-reverse' : 'column'
-        }
-        gap={`${gap}px`}
-        width="fit-content"
-        maxWidth="100%"
-        pointerEvents="none"
-        {...ToastPositions[position as ToastPosition]}
-        style={containerStyle}
-      >
-        {visibleToasts.map((toast: any) => (
-          <View
-            key={toast.id}
-            layoutId={`toast-${toast.id}`}
-            pointerEvents="auto"
-          >
-            <ToastView
-              id={toast.id}
-              variant={toast.variant}
-              title={toast.title}
-              description={toast.description}
-              onClose={() => remove(toast.id)}
-              onExited={() => {
-                queueMicrotask(() => finalizeRemove(toast.id));
-              }}
-              isClosable={toast.isClosable}
-              action={toast.action}
-              actionText={toast.actionText}
-              showIcon={toast.showIcon}
-              views={toast.views}
-              render={toast.render}
-              icon={toast.icon}
-              isVisible={toast.isVisible}
-              position={toast.position || position}
-              disableMotion={disableMotion}
-            />
-          </View>
-        ))}
-      </MotionSharedLayout>
+      {stacks.map(({ place, toasts }) => (
+        <MotionSharedLayout
+          key={place}
+          duration="fast"
+          ease="out"
+          axis="y"
+          disableMotion={disableMotion}
+          position="fixed"
+          zIndex={9999}
+          display="flex"
+          flexDirection={place.includes('bottom') ? 'column-reverse' : 'column'}
+          gap={`${gap}px`}
+          width="fit-content"
+          maxWidth="100%"
+          pointerEvents="none"
+          {...ToastPositions[place]}
+          style={containerStyle}
+        >
+          {toasts.map((toast) => (
+            <View
+              key={toast.id}
+              layoutId={`toast-${toast.id}`}
+              pointerEvents="auto"
+            >
+              <ToastView
+                id={toast.id}
+                variant={toast.variant}
+                title={toast.title}
+                description={toast.description}
+                onClose={() => remove(toast.id)}
+                onExited={() => {
+                  queueMicrotask(() => finalizeRemove(toast.id));
+                }}
+                isClosable={toast.isClosable}
+                action={toast.action}
+                actionText={toast.actionText}
+                showIcon={toast.showIcon}
+                views={toast.views}
+                render={toast.render}
+                icon={toast.icon}
+                isVisible={toast.isVisible}
+                position={place}
+                disableMotion={disableMotion}
+              />
+            </View>
+          ))}
+        </MotionSharedLayout>
+      ))}
     </MotionScope>
   );
 };

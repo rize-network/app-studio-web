@@ -10,7 +10,8 @@ import { Chart, CHART_COLORS } from '@app-studio/components';
 ### **Quick Start (Bar Chart)**
 ```tsx
 import React from 'react';
-import { Chart, CHART_COLORS, View } from '@app-studio/components';
+import { View } from 'app-studio';
+import { Chart, CHART_COLORS } from '@app-studio/components';
 
 export const SimpleBarChart = () => (
     <View height="300px">
@@ -60,7 +61,7 @@ Useful for showing proportional data.
         dataPoints={[
             { label: 'Mobile', value: 60, color: CHART_COLORS.indigo },
             { label: 'Desktop', value: 30, color: CHART_COLORS.cyan },
-            { label: 'Tablet', value: 10, color: CHART_COLORS.gray }
+            { label: 'Tablet', value: 10, color: CHART_COLORS.teal }
         ]}
         onDataPointClick={(point, index) => alert(`Clicked ${point.label}`)}
     />
@@ -72,7 +73,8 @@ Handle various UI states gracefully with built-in props.
 
 ```tsx
 import React, { useState } from 'react';
-import { Chart, Button, Vertical, Horizontal } from '@app-studio/components';
+import { View, Vertical, Horizontal } from 'app-studio';
+import { Chart, Button } from '@app-studio/components';
 
 export const ChartStateDemo = () => {
     const [status, setStatus] = useState('normal'); 
@@ -122,14 +124,21 @@ export const ChartStateDemo = () => {
 | `data` | `ChartData` | - | Data for multi-series charts (bar, line, area) |
 | `dataPoints` | `ChartDataPoint[]` | - | Data points for single series charts (pie, donut) |
 | `title` | `string` | - | The title of the chart |
-| `showLegend` | `boolean` | `true` | Whether to show the legend |
+| `showLegend` | `boolean` | more than one series | Whether to show the legend. When not set, it shows if there are two or more series or data points |
+| `legendPosition` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Where the legend is placed |
 | `showGrid` | `boolean` | `true` | Show background grid (cartesian charts) |
 | `showTooltips` | `boolean` | `true` | Show tooltips on hover |
 | `animated` | `boolean` | `true` | Animate entry |
+| `animationDuration` | `number` | `500` | Length of the entry animation in milliseconds |
+| `disableMotion` | `boolean` | `false` | Turns off the entry animation for this chart |
+| `formatValue` | `(value: number) => string` | - | Formats values in tooltips, in the donut total and for screen readers |
 | `isLoading` | `boolean` | `false` | Show loading overlay |
 | `error` | `ReactNode` | - | Show error message overlay |
 | `noData` | `boolean \| ReactNode` | - | Show no data message overlay |
-| `height` / `width` | `number \| string` | `200` | Dimensions of the chart container |
+| `width` | `number \| string` | fills the parent | A number sets the plot width in pixels. A string such as `'50%'` sizes the whole chart |
+| `height` | `number \| string` | fills the parent | A number sets the plot height in pixels. A string such as `'20rem'` sizes the whole chart. Without it the chart fills its parent, or follows `aspectRatio`. On React Native the default is 200 |
+| `responsive` | `boolean` | `true` | Resize to fit the container. When `false`, the width is 640 unless `width` is a number |
+| `aspectRatio` | `number` | `16 / 9` | Width divided by height, used when the parent gives no height |
 | `views` | `ChartStyles` | - | Custom styles override object |
 
 ### **Available Colors (CHART_COLORS)**

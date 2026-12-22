@@ -9,6 +9,7 @@ import {
   wordsInRange,
   type TimedWord,
 } from './MediaRangeSelector.utils';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 
 export interface MediaRangeLabels {
   play: string;
@@ -19,17 +20,22 @@ export interface MediaRangeLabels {
   words: string;
   loading: string;
   failed: string;
+  /** A position in the sound, in seconds. */
+  time: (seconds: number) => string;
+  range: (start: string, end: string) => string;
 }
 
 const LABELS: MediaRangeLabels = {
-  play: 'Lire',
+  play: 'Play',
   pause: 'Pause',
-  timeline: 'Forme d’onde : glissez pour choisir un passage',
-  start: 'Début du passage',
-  end: 'Fin du passage',
-  words: 'Mots du passage',
-  loading: 'Lecture du son…',
-  failed: 'La forme d’onde n’a pas pu être lue.',
+  timeline: 'Waveform: drag to pick a passage',
+  start: 'Start of the passage',
+  end: 'End of the passage',
+  words: 'Words of the passage',
+  loading: 'Loading the sound…',
+  failed: 'The waveform could not be read.',
+  time: formatTime,
+  range: (start, end) => `${start} to ${end}`,
 };
 
 export interface MediaRangeSelectorProps {
@@ -172,7 +178,7 @@ export const MediaRangeSelector: React.FC<MediaRangeSelectorProps> = ({
         aria-valuemin={0}
         aria-valuemax={Math.round(duration * 10) / 10}
         aria-valuenow={Math.round(value[edge] * 100) / 100}
-        aria-valuetext={formatTime(value[edge])}
+        aria-valuetext={labels.time(value[edge])}
         onPointerDown={(event: React.PointerEvent) => {
           event.stopPropagation();
           drag.current = {
@@ -225,6 +231,7 @@ export const MediaRangeSelector: React.FC<MediaRangeSelectorProps> = ({
       <Horizontal alignItems="center" gap={10} minWidth={0}>
         <View
           as="button"
+          fontFamily={INHERITED_FONT}
           type="button"
           aria-label={playing ? labels.pause : labels.play}
           title={playing ? labels.pause : labels.play}
@@ -377,8 +384,8 @@ export const MediaRangeSelector: React.FC<MediaRangeSelectorProps> = ({
           style={{ fontVariantNumeric: 'tabular-nums' }}
         >
           {value
-            ? `${formatTime(value.start)} à ${formatTime(value.end)}`
-            : formatTime(time)}
+            ? labels.range(labels.time(value.start), labels.time(value.end))
+            : labels.time(time)}
         </Text>
       </Horizontal>
       {state === 'loading' || state === 'failed' ? (
@@ -401,7 +408,7 @@ export const MediaRangeSelector: React.FC<MediaRangeSelectorProps> = ({
                 as="button"
                 type="button"
                 aria-pressed={on}
-                title={formatTime(word.start)}
+                title={labels.time(word.start)}
                 onClick={(event: React.MouseEvent) => {
                   const next = { start: word.start, end: word.end };
                   onChange(
@@ -417,7 +424,7 @@ export const MediaRangeSelector: React.FC<MediaRangeSelectorProps> = ({
                 padding="5px 7px"
                 border="none"
                 borderRadius={7}
-                fontFamily="inherit"
+                fontFamily={INHERITED_FONT}
                 fontSize={14}
                 cursor="pointer"
                 fontWeight={on ? 700 : 400}

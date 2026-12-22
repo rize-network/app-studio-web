@@ -19,13 +19,15 @@ A basic form with Formik integration.
 
 ```tsx
 import React from 'react';
+import { Vertical } from 'app-studio';
+import {
+  FormikForm,
+  FormikTextField,
+  FormikCheckbox,
+  Button,
+} from '@app-studio/components';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
-import { FormikForm } from '@app-studio/components';
-import { FormikTextField } from '@app-studio/components';
-import { FormikCheckbox } from '@app-studio/components';
-import { Button } from '@app-studio/components';
-import { Vertical } from '@app-studio/components';
 
 export const BasicFormExample = () => {
   // Define initial values
@@ -207,11 +209,10 @@ Chat input with file upload, mentions, and auto-completion integrated with Formi
 
 ```tsx
 import React from 'react';
+import { Vertical, Text } from 'app-studio';
+import { FormikForm, FormikChatInput, Button } from '@app-studio/components';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
-import { FormikForm } from '@app-studio/components';
-import { FormikChatInput } from '@app-studio/components';
-import { Button, Vertical, Text } from '@app-studio/components';
 
 export const FormikChatInputExample = () => {
   const mentionData = [
@@ -713,7 +714,7 @@ export const FormikOTPInputExample = () => (
 ```
 
 ### **FormikRadio**
-Radio button group integrated with Formik.
+One radio button bound to a Formik field. Render one for each choice, with the same `name` and its own `value`.
 
 ```tsx
 import React from 'react';
@@ -727,15 +728,9 @@ export const FormikRadioExample = () => (
   >
     {({ handleSubmit }) => (
       <FormikForm>
-        <FormikRadio
-          name="gender"
-          label="Gender"
-          options={[
-            { label: 'Male', value: 'male' },
-            { label: 'Female', value: 'female' },
-            { label: 'Other', value: 'other' },
-          ]}
-        />
+        <FormikRadio name="gender" value="male" label="Male" />
+        <FormikRadio name="gender" value="female" label="Female" />
+        <FormikRadio name="gender" value="other" label="Other" />
         <Button  onClick={handleSubmit} marginTop={16}>
           Submit
         </Button>
@@ -764,8 +759,8 @@ export const FormikSelectorExample = () => (
           name="plan"
           label="Subscription Plan"
           options={[
-            { label: 'Basic', value: 'basic', description: 'Basic plan description' },
-            { label: 'Pro', value: 'pro', description: 'Pro plan description' },
+            { label: 'Basic', value: 'basic' },
+            { label: 'Pro', value: 'pro' },
           ]}
         />
         <Button  onClick={handleSubmit} marginTop={16}>
@@ -807,7 +802,7 @@ export const FormikTagInputExample = () => (
 ```
 
 ### **FormikToggle**
-Toggle switch integrated with Formik.
+Toggle button bound to a boolean Formik field. Its text is passed as `children`.
 
 ```tsx
 import React from 'react';
@@ -821,10 +816,9 @@ export const FormikToggleExample = () => (
   >
     {({ handleSubmit }) => (
       <FormikForm>
-        <FormikToggle
-          name="notifications"
-          label="Enable Notifications"
-        />
+        <FormikToggle name="notifications">
+          Enable Notifications
+        </FormikToggle>
         <Button  onClick={handleSubmit} marginTop={16}>
           Submit
         </Button>
@@ -835,7 +829,7 @@ export const FormikToggleExample = () => (
 ```
 
 ### **FormikToggleGroup**
-Group of toggles integrated with Formik.
+Group of toggle buttons bound to a Formik field. The field holds the ids of the active items.
 
 ```tsx
 import React from 'react';
@@ -844,18 +838,18 @@ import { FormikForm, FormikToggleGroup, Button } from '@app-studio/components';
 
 export const FormikToggleGroupExample = () => (
   <Formik
-    initialValues={{ alignment: 'left' }}
+    initialValues={{ alignment: ['left'] }}
     onSubmit={(values) => alert(JSON.stringify(values))}
   >
     {({ handleSubmit }) => (
       <FormikForm>
         <FormikToggleGroup
           name="alignment"
-          label="Text Alignment"
-          options={[
-            { label: 'Left', value: 'left' },
-            { label: 'Center', value: 'center' },
-            { label: 'Right', value: 'right' },
+          aria-label="Text Alignment"
+          items={[
+            { id: 'left', value: 'Left' },
+            { id: 'center', value: 'Center' },
+            { id: 'right', value: 'Right' },
           ]}
         />
         <Button  onClick={handleSubmit} marginTop={16}>
@@ -868,12 +862,15 @@ export const FormikToggleGroupExample = () => (
 ```
 
 ### **FormikUploader**
-File uploader integrated with Formik.
+File uploader bound to a Formik field. `uploadFile` is required. The field holds the list of its results.
 
 ```tsx
 import React from 'react';
 import { Formik } from 'formik';
 import { FormikForm, FormikUploader, Button } from '@app-studio/components';
+
+// Send the file to your server here
+const uploadFile = async (file: File) => ({ name: file.name });
 
 export const FormikUploaderExample = () => (
   <Formik
@@ -884,7 +881,7 @@ export const FormikUploaderExample = () => (
       <FormikForm>
         <FormikUploader
           name="files"
-          label="Upload Files"
+          uploadFile={uploadFile}
           multiple
         />
         <Button  onClick={handleSubmit} marginTop={16}>

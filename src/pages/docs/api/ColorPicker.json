@@ -1,0 +1,898 @@
+{
+  "name": "ColorPicker",
+  "exportName": "ColorPicker",
+  "packageName": "@app-studio/components",
+  "description": "A customizable color picker component with predefined colors, custom input, recent colors, and various color formats.",
+  "source": "src/components/ColorPicker/ColorPicker.tsx",
+  "groups": [
+    {
+      "name": "ColorPicker",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 13
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Field name used by forms and Formik bindings.",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 15
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Visible label describing this control.",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 17
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint displayed while the field is empty.",
+          "defaultValue": "'Select a color'",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 19
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "required": false,
+          "description": "Additional guidance displayed with the field.",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 21
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 23
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initial value for uncontrolled usage.",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 25
+        },
+        {
+          "name": "onChange",
+          "type": "((color: string) => void)",
+          "required": false,
+          "description": "Called with the new field value. Check the signature for the exact payload.",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 27
+        },
+        {
+          "name": "onChangeComplete",
+          "type": "((color: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 29
+        },
+        {
+          "name": "views",
+          "type": "ColorPickerStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "defaultValue": "{}",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 31
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\""
+          ],
+          "defaultValue": "'md'",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 33
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "values": [
+            "\"square\"",
+            "\"rounded\"",
+            "\"pill\"",
+            "\"default\""
+          ],
+          "defaultValue": "'default'",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 35
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"default\"",
+            "\"filled\""
+          ],
+          "defaultValue": "'default'",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 37
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "description": "Validation error displayed for the field.",
+          "defaultValue": "false",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 39
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "defaultValue": "false",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 41
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Keeps the value visible without allowing edits.",
+          "defaultValue": "false",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 43
+        },
+        {
+          "name": "predefinedColors",
+          "type": "PredefinedColor[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 45
+        },
+        {
+          "name": "showCustomInput",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 47
+        },
+        {
+          "name": "showRecentColors",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 49
+        },
+        {
+          "name": "colorFormat",
+          "type": "ColorFormat",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"hex\"",
+            "\"rgb\"",
+            "\"hsl\""
+          ],
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 51
+        },
+        {
+          "name": "maxRecentColors",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 53
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Controls whether the component is open.",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 55
+        },
+        {
+          "name": "onOpen",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 57
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user requests dismissal.",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 59
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 61
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Defines a string value that labels the current element.",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 63
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string",
+          "required": false,
+          "description": "Identifies the element (or elements) that describes the object.",
+          "source": "src/components/ColorPicker/ColorPicker/ColorPicker.props.ts",
+          "line": 65
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/ColorPicker/examples/controlled.tsx",
+      "exportName": "ControlledColorPicker",
+      "code": "import React, { useState } from 'react';\nimport { Vertical, Horizontal } from 'app-studio';\nimport { ColorPicker } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\n\nexport const ControlledColorPicker = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  const [selectedColor, setSelectedColor] = useState('color-purple-500');\n\n  return (\n    <Vertical gap={16}>\n      <Text fontWeight=\"bold\">Controlled ColorPicker</Text>\n\n      <ColorPicker\n        label=\"Controlled Color Picker\"\n        value={selectedColor}\n        isOpen={isOpen}\n        onChange={setSelectedColor}\n        onOpen={() => setIsOpen(true)}\n        onClose={() => setIsOpen(false)}\n        closeOnSelect={false}\n        placeholder=\"Controlled picker\"\n      />\n\n      <Horizontal gap={8}>\n        <Button variant=\"outline\" onClick={() => setIsOpen(!isOpen)}>\n          {isOpen ? 'Close' : 'Open'} Picker\n        </Button>\n\n        <Button\n          variant=\"outline\"\n          onClick={() => setSelectedColor('color-red-500')}\n        >\n          Set Red\n        </Button>\n\n        <Button\n          variant=\"outline\"\n          onClick={() => setSelectedColor('color-green-500')}\n        >\n          Set Green\n        </Button>\n      </Horizontal>\n\n      <Text fontSize=\"14px\" color=\"color-gray-600\">\n        Selected color: {selectedColor}\n      </Text>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/ColorPicker/examples/default.tsx",
+      "exportName": "DefaultColorPicker",
+      "code": "import React from 'react';\nimport { ColorPicker } from '@app-studio/components';\n\nexport const DefaultColorPicker = () => (\n  <ColorPicker\n    label=\"Choose a color\"\n    placeholder=\"Select a color\"\n    onChange={(color) => console.log('Selected color:', color)}\n  />\n);"
+    },
+    {
+      "file": "/src/components/ColorPicker/examples/variants.tsx",
+      "exportName": "ColorPickerVariants",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { ColorPicker } from '@app-studio/components';\n\nexport const ColorPickerVariants = () => (\n  <Vertical gap={16}>\n    <ColorPicker\n      label=\"Default variant\"\n      variant=\"default\"\n      placeholder=\"Default style\"\n    />\n    <ColorPicker\n      label=\"Outline variant\"\n      variant=\"outline\"\n      placeholder=\"Outline style\"\n    />\n    <ColorPicker\n      label=\"Filled variant\"\n      variant=\"filled\"\n      placeholder=\"Filled style\"\n    />\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/ColorPicker/examples/sizes.tsx",
+      "exportName": "ColorPickerSizes",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { ColorPicker } from '@app-studio/components';\n\nexport const ColorPickerSizes = () => (\n  <Vertical gap={16}>\n    <ColorPicker label=\"Extra small\" size=\"xs\" placeholder=\"XS size\" />\n    <ColorPicker label=\"Small\" size=\"sm\" placeholder=\"SM size\" />\n    <ColorPicker label=\"Medium\" size=\"md\" placeholder=\"MD size\" />\n    <ColorPicker label=\"Large\" size=\"lg\" placeholder=\"LG size\" />\n    <ColorPicker label=\"Extra large\" size=\"xl\" placeholder=\"XL size\" />\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/ColorPicker/examples/shapes.tsx",
+      "exportName": "ColorPickerShapes",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { ColorPicker } from '@app-studio/components';\n\nexport const ColorPickerShapes = () => (\n  <Vertical gap={16}>\n    <ColorPicker\n      label=\"Default shape\"\n      shape=\"default\"\n      placeholder=\"Default corners\"\n    />\n    <ColorPicker\n      label=\"square shape\"\n      shape=\"square\"\n      placeholder=\"square corners\"\n    />\n    <ColorPicker\n      label=\"Rounded shape\"\n      shape=\"rounded\"\n      placeholder=\"Rounded corners\"\n    />\n    <ColorPicker label=\"Pill shaped\" shape=\"pill\" placeholder=\"Pill shaped\" />\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/ColorPicker/examples/formIntegration.tsx",
+      "exportName": "FormIntegrationColorPicker",
+      "code": "import React, { useState } from 'react';\nimport { Vertical, Horizontal, View } from 'app-studio';\nimport { ColorPicker } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\n\nexport const FormIntegrationColorPicker = () => {\n  const [backgroundColor, setBackgroundColor] = useState('color-blue-500');\n  const [textColor, setTextColor] = useState('color-white');\n\n  const handleSubmit = () => {\n    if (typeof alert !== 'undefined') {\n      alert(`Background: ${backgroundColor}, Text: ${textColor}`);\n    } else {\n      console.log(`Background: ${backgroundColor}, Text: ${textColor}`);\n    }\n  };\n\n  return (\n    <View>\n      <Vertical gap={16} width=\"300px\">\n        <ColorPicker\n          label=\"Background Color\"\n          value={backgroundColor}\n          onChange={setBackgroundColor}\n          helperText=\"Choose the background color for your theme\"\n        />\n\n        <ColorPicker\n          label=\"Text Color\"\n          value={textColor}\n          onChange={setTextColor}\n          helperText=\"Choose the text color for your theme\"\n        />\n\n        {/* Preview */}\n        <Vertical\n          gap={8}\n          padding=\"16px\"\n          borderRadius=\"8px\"\n          backgroundColor={backgroundColor}\n          color={textColor}\n        >\n          <Text fontWeight=\"bold\">Preview</Text>\n          <Text>This is how your theme will look</Text>\n        </Vertical>\n\n        <Horizontal gap={8}>\n          <Button type=\"button\" variant=\"filled\" onClick={handleSubmit}>\n            Apply Theme\n          </Button>\n          <Button\n            type=\"button\"\n            variant=\"outline\"\n            onClick={() => {\n              setBackgroundColor('color-blue-500');\n              setTextColor('color-white');\n            }}\n          >\n            Reset\n          </Button>\n        </Horizontal>\n      </Vertical>\n    </View>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "ColorPicker",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "ColorPicker"
+    ],
+    "tag": [
+      501,
+      512
+    ],
+    "insert": 792,
+    "attributes": [
+      {
+        "name": "label",
+        "start": 521,
+        "end": 552
+      },
+      {
+        "name": "value",
+        "start": 561,
+        "end": 582
+      },
+      {
+        "name": "isOpen",
+        "start": 591,
+        "end": 606
+      },
+      {
+        "name": "onChange",
+        "start": 615,
+        "end": 642
+      },
+      {
+        "name": "onOpen",
+        "start": 651,
+        "end": 681
+      },
+      {
+        "name": "onClose",
+        "start": 690,
+        "end": 722
+      },
+      {
+        "name": "closeOnSelect",
+        "start": 731,
+        "end": 752
+      },
+      {
+        "name": "placeholder",
+        "start": 761,
+        "end": 792
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "initial": "default",
+        "options": [
+          "outline",
+          "default",
+          "filled"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "initial": "md",
+        "options": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "shape",
+        "kind": "enum",
+        "initial": "default",
+        "options": [
+          "square",
+          "rounded",
+          "pill",
+          "default"
+        ]
+      },
+      {
+        "name": "isDisabled",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "label",
+        "kind": "string",
+        "initial": "Controlled Color Picker"
+      },
+      {
+        "name": "placeholder",
+        "kind": "string",
+        "initial": "Controlled picker"
+      },
+      {
+        "name": "id",
+        "kind": "string"
+      },
+      {
+        "name": "name",
+        "kind": "string"
+      },
+      {
+        "name": "helperText",
+        "kind": "string"
+      },
+      {
+        "name": "defaultValue",
+        "kind": "string"
+      },
+      {
+        "name": "views",
+        "kind": "json",
+        "initial": {}
+      },
+      {
+        "name": "error",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "isReadOnly",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "showCustomInput",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "showRecentColors",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "colorFormat",
+        "kind": "enum",
+        "options": [
+          "hex",
+          "rgb",
+          "hsl"
+        ]
+      },
+      {
+        "name": "maxRecentColors",
+        "kind": "number"
+      },
+      {
+        "name": "closeOnSelect",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "aria-label",
+        "kind": "string"
+      },
+      {
+        "name": "aria-describedby",
+        "kind": "string"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/ColorPicker/examples/controlled.tsx",
+      "exportName": "ControlledColorPicker",
+      "code": "import React, { useState } from 'react';\nimport { Vertical, Horizontal } from 'app-studio';\nimport { ColorPicker } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\n\nexport const ControlledColorPicker = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  const [selectedColor, setSelectedColor] = useState('color-purple-500');\n\n  return (\n    <Vertical gap={16}>\n      <Text fontWeight=\"bold\">Controlled ColorPicker</Text>\n\n      <ColorPicker\n        label=\"Controlled Color Picker\"\n        value={selectedColor}\n        isOpen={isOpen}\n        onChange={setSelectedColor}\n        onOpen={() => setIsOpen(true)}\n        onClose={() => setIsOpen(false)}\n        closeOnSelect={false}\n        placeholder=\"Controlled picker\"\n      />\n\n      <Horizontal gap={8}>\n        <Button variant=\"outline\" onClick={() => setIsOpen(!isOpen)}>\n          {isOpen ? 'Close' : 'Open'} Picker\n        </Button>\n\n        <Button\n          variant=\"outline\"\n          onClick={() => setSelectedColor('color-red-500')}\n        >\n          Set Red\n        </Button>\n\n        <Button\n          variant=\"outline\"\n          onClick={() => setSelectedColor('color-green-500')}\n        >\n          Set Green\n        </Button>\n      </Horizontal>\n\n      <Text fontSize=\"14px\" color=\"color-gray-600\">\n        Selected color: {selectedColor}\n      </Text>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

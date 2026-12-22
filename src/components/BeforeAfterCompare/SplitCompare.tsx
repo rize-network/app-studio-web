@@ -1,11 +1,26 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState, type RefObject } from 'react';
 import type { CompareView } from './RevisionBar';
 
 const TYPING =
   'input:not([type="range"]),textarea,select,button,a[href],[contenteditable="true"]';
 
+/** On a page that scrolls, Space is for the page until the person is on the comparison. */
+const takesSpace = (compared: Element | null | undefined) => {
+  if (!compared) return true;
+  const page = compared.ownerDocument;
+  const { scrollHeight, clientHeight } = page.documentElement;
+  return (
+    scrollHeight <= clientHeight ||
+    compared.contains(page.activeElement) ||
+    compared.matches(':hover')
+  );
+};
+
 /** While Space is held, the original. A field, or a button that Space presses, keeps its own use of it. */
-export function useHoldBefore(enabled = true): boolean {
+export function useHoldBefore(
+  enabled = true,
+  compared?: RefObject<Element | null>
+): boolean {
   const [held, setHeld] = useState(false);
   useEffect(() => {
     if (!enabled || typeof window === 'undefined') return;
@@ -13,6 +28,7 @@ export function useHoldBefore(enabled = true): boolean {
       if (event.code !== 'Space' || event.metaKey || event.ctrlKey) return;
       if (event.target instanceof Element && event.target.closest(TYPING))
         return;
+      if (!takesSpace(compared?.current)) return;
       event.preventDefault();
       setHeld(true);
     };
@@ -29,9 +45,22 @@ export function useHoldBefore(enabled = true): boolean {
       window.removeEventListener('keyup', up);
       window.removeEventListener('blur', leave);
     };
-  }, [enabled]);
+  }, [enabled, compared]);
   return held;
 }
+
+export interface SplitCompareLabels {
+  before: string;
+  after: string;
+  /** The name of the line, for a screen reader. */
+  slider: string;
+}
+
+const LABELS: SplitCompareLabels = {
+  before: 'Before',
+  after: 'After',
+  slider: 'Position of the divider',
+};
 
 export interface SplitCompareProps {
   /** Two versions of the same thing, at the same size: pictures, drawings, live renders. */
@@ -41,7 +70,7 @@ export interface SplitCompareProps {
   /** Where the line is, from 0 (all after) to 100 (all before). */
   split?: number;
   onSplitChange?: (split: number) => void;
-  labels?: { before: string; after: string; slider: string };
+  labels?: Partial<SplitCompareLabels>;
   style?: React.CSSProperties;
 }
 
@@ -64,20 +93,19 @@ export const SplitCompare: React.FC<SplitCompareProps> = ({
   view,
   split: given,
   onSplitChange,
-  labels = {
-    before: 'Avant',
-    after: 'Après',
-    slider: 'Position de la séparation',
-  },
+  labels: givenLabels,
   style,
 }) => {
+  const labels = { ...LABELS, ...givenLabels };
   const [own, setOwn] = useState(50);
-  const held = useHoldBefore(view !== 'before');
+  const root = useRef<HTMLDivElement>(null);
+  const held = useHoldBefore(view !== 'before', root);
   const split = given ?? own;
   const cut = held || view === 'before' ? 100 : view === 'after' ? 0 : split;
   const line = cut > 0 && cut < 100;
   return (
     <div
+      ref={root}
       data-split-compare={held ? 'before' : view}
       style={{ position: 'relative', overflow: 'hidden', ...style }}
     >

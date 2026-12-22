@@ -13,17 +13,21 @@ import type {
   ChoiceCardLayoutKind,
   InlineChoiceDeckProps,
 } from './ChatComposer.props';
+import { useChatComposerLabels } from './ChatComposer.labels';
 import {
   COMPOSER_FOCUS_RING,
   computeChoiceColumns,
   getInitials,
   googleFontStack,
 } from './ChatComposer.utils';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 
 export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
   activeChoice,
   disabled = false,
+  labels: given,
 }) => {
+  const labels = useChatComposerLabels(given);
   const { screen, currentWidth } = useResponsive();
   const isNarrow = screen === 'xs';
   const hasSvgLogos = activeChoice.options.some(
@@ -169,7 +173,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
               >
                 <Button
                   variant="ghost"
-                  ariaLabel="Question précédente"
+                  ariaLabel={labels.previousQuestion}
                   isDisabled={disabled || activeChoice.disabled}
                   onClick={() => activeChoice.onPrevQuestion?.()}
                   {...compactActionButtonProps}
@@ -181,12 +185,14 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                   color="theme-muted"
                   fontVariantNumeric="tabular-nums"
                 >
-                  {(activeChoice.questionIndex ?? 0) + 1} sur{' '}
-                  {activeChoice.questionCount}
+                  {labels.questionPosition(
+                    (activeChoice.questionIndex ?? 0) + 1,
+                    activeChoice.questionCount ?? 0
+                  )}
                 </Text>
                 <Button
                   variant="ghost"
-                  ariaLabel="Question suivante"
+                  ariaLabel={labels.nextQuestion}
                   isDisabled={disabled || activeChoice.disabled}
                   onClick={() => activeChoice.onNextQuestion?.()}
                   {...compactActionButtonProps}
@@ -204,7 +210,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                 {...compactActionButtonProps}
               >
                 <Clock3 size={12} />
-                {activeChoice.deferLabel || 'Plus tard'}
+                {activeChoice.deferLabel || labels.defer}
               </Button>
             ) : null}
             {activeChoice.onRevise ? (
@@ -219,7 +225,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                 {...compactActionButtonProps}
               >
                 <RefreshCw size={12} />
-                {activeChoice.reviseLabel || 'Recharger les choix'}
+                {activeChoice.reviseLabel || labels.revise}
               </Button>
             ) : null}
           </Horizontal>
@@ -311,6 +317,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                 <Vertical
                   key={optId}
                   as="button"
+                  fontFamily={INHERITED_FONT}
                   type="button"
                   role={activeChoice.multiple ? 'checkbox' : undefined}
                   aria-checked={activeChoice.multiple ? isSelected : undefined}
@@ -331,23 +338,23 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                   border="1px solid"
                   borderColor={
                     isSelected
-                      ? 'color-blue-500'
+                      ? 'theme-primary'
                       : opt.recommended
                       ? 'color-green-200'
                       : 'theme-border'
                   }
                   backgroundColor={
-                    isSelected ? 'color-blue-50' : 'theme-canvas'
+                    isSelected ? 'theme-primary-100' : 'theme-canvas'
                   }
                   textAlign="left"
                   cursor={isDisabled ? 'not-allowed' : 'pointer'}
                   opacity={isDisabled ? 0.6 : 1}
                   _hover={{
                     borderColor: isSelected
-                      ? 'color-blue-600'
+                      ? 'theme-primary'
                       : 'color-gray-900',
                     backgroundColor: isSelected
-                      ? 'color-blue-50'
+                      ? 'theme-primary-100'
                       : 'theme-surface',
                   }}
                   _focusVisible={COMPOSER_FOCUS_RING}
@@ -385,7 +392,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                             fontSize={13.5}
                             fontWeight={700}
                             lineHeight="18px"
-                            color={isSelected ? 'color-blue-800' : 'theme-text'}
+                            color={isSelected ? 'theme-primary' : 'theme-text'}
                             overflowWrap="anywhere"
                           >
                             {opt.title}
@@ -402,16 +409,14 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                               fontWeight={600}
                               flexShrink={0}
                             >
-                              Recommandé
+                              {labels.recommended}
                             </View>
                           ) : null}
                         </Horizontal>
                         {opt.description ? (
                           <Text
                             fontSize={12}
-                            color={
-                              isSelected ? 'color-blue-700' : 'theme-muted'
-                            }
+                            color={isSelected ? 'theme-primary' : 'theme-muted'}
                             lineHeight="16.5px"
                             overflowWrap="anywhere"
                           >
@@ -443,7 +448,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                           <Text
                             fontSize={13}
                             fontWeight={700}
-                            color={isSelected ? 'color-blue-800' : 'theme-text'}
+                            color={isSelected ? 'theme-primary' : 'theme-text'}
                             overflowWrap="anywhere"
                           >
                             {opt.title}
@@ -461,7 +466,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                             fontWeight={600}
                             flexShrink={0}
                           >
-                            Recommandé
+                            {labels.recommended}
                           </View>
                         ) : null}
                       </Horizontal>
@@ -473,7 +478,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                         backgroundColor="theme-surface"
                         border="1px solid"
                         borderColor={
-                          isSelected ? 'color-blue-200' : 'theme-border'
+                          isSelected ? 'theme-primary-280' : 'theme-border'
                         }
                         width="100%"
                         boxSizing="border-box"
@@ -488,7 +493,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                           overflowWrap="anywhere"
                           data-font-family={opt.typography.brandFont}
                         >
-                          {opt.typography.brandName || 'Votre marque'}
+                          {opt.typography.brandName || labels.sampleBrand}
                         </Text>
                         <Text
                           fontSize={14}
@@ -501,8 +506,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                           overflowWrap="anywhere"
                           data-font-family={opt.typography.headingFont}
                         >
-                          {opt.typography.headingSample ||
-                            'Une identité claire et mémorable'}
+                          {opt.typography.headingSample || labels.sampleHeading}
                         </Text>
                         <Text
                           fontSize={12}
@@ -513,8 +517,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                           overflowWrap="anywhere"
                           data-font-family={opt.typography.bodyFont}
                         >
-                          {opt.typography.bodySample ||
-                            'Chaque détail crée une expérience cohérente et lisible au quotidien.'}
+                          {opt.typography.bodySample || labels.sampleBody}
                         </Text>
                       </Vertical>
 
@@ -523,14 +526,16 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                         color="theme-muted"
                         overflowWrap="anywhere"
                       >
-                        Marque : {opt.typography.brandFont} · Titres :{' '}
-                        {opt.typography.headingFont} · Texte :{' '}
-                        {opt.typography.bodyFont}
+                        {labels.fonts(
+                          opt.typography.brandFont,
+                          opt.typography.headingFont,
+                          opt.typography.bodyFont
+                        )}
                       </Text>
                       {opt.description ? (
                         <Text
                           fontSize={11.5}
-                          color={isSelected ? 'color-blue-700' : 'theme-muted'}
+                          color={isSelected ? 'theme-primary' : 'theme-muted'}
                           lineHeight="16px"
                           overflowWrap="anywhere"
                         >
@@ -569,7 +574,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                             fontSize={13.5}
                             fontWeight={700}
                             lineHeight="18px"
-                            color={isSelected ? 'color-blue-800' : 'theme-text'}
+                            color={isSelected ? 'theme-primary' : 'theme-text'}
                             overflowWrap="anywhere"
                           >
                             {opt.title}
@@ -586,16 +591,14 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                               fontWeight={600}
                               flexShrink={0}
                             >
-                              Recommandé
+                              {labels.recommended}
                             </View>
                           ) : null}
                         </Horizontal>
                         {opt.description ? (
                           <Text
                             fontSize={12}
-                            color={
-                              isSelected ? 'color-blue-700' : 'theme-muted'
-                            }
+                            color={isSelected ? 'theme-primary' : 'theme-muted'}
                             lineHeight="16.5px"
                             overflowWrap="anywhere"
                           >
@@ -640,7 +643,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                             fontSize={13.5}
                             fontWeight={700}
                             lineHeight="18px"
-                            color={isSelected ? 'color-blue-800' : 'theme-text'}
+                            color={isSelected ? 'theme-primary' : 'theme-text'}
                             overflowWrap="anywhere"
                           >
                             {opt.title}
@@ -649,10 +652,10 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                             <View
                               padding="1px 7px"
                               borderRadius={999}
-                              backgroundColor="color-blue-50"
+                              backgroundColor="theme-primary-100"
                               border="1px solid"
-                              borderColor="color-blue-200"
-                              color="color-blue-700"
+                              borderColor="theme-primary-280"
+                              color="theme-primary"
                               fontSize={10}
                               fontWeight={600}
                               flexShrink={0}
@@ -672,7 +675,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                               fontWeight={600}
                               flexShrink={0}
                             >
-                              Recommandé
+                              {labels.recommended}
                             </View>
                           ) : null}
                         </Horizontal>
@@ -680,9 +683,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                         {opt.description ? (
                           <Text
                             fontSize={12}
-                            color={
-                              isSelected ? 'color-blue-700' : 'theme-muted'
-                            }
+                            color={isSelected ? 'theme-primary' : 'theme-muted'}
                             lineHeight="17px"
                             overflowWrap="anywhere"
                           >
@@ -697,7 +698,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                             lineHeight="15.5px"
                             overflowWrap="anywhere"
                           >
-                            Exemple : {opt.concreteExample}
+                            {labels.example(opt.concreteExample)}
                           </Text>
                         ) : null}
 
@@ -726,10 +727,10 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                           borderRadius={5}
                           border="1.5px solid"
                           borderColor={
-                            isSelected ? 'color-blue-600' : 'color-gray-300'
+                            isSelected ? 'theme-primary' : 'color-gray-300'
                           }
                           backgroundColor={
-                            isSelected ? 'color-blue-600' : 'theme-surface'
+                            isSelected ? 'theme-primary' : 'theme-surface'
                           }
                           color="color-white"
                           display="flex"
@@ -774,10 +775,8 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                 const remaining = Math.max(0, minSel - count);
                 const statusHint =
                   typeof maxSel === 'number' && minSel === maxSel
-                    ? remaining > 0
-                      ? `${count} / ${maxSel} sélectionnés · Choisissez-en encore ${remaining}`
-                      : `${count} / ${maxSel} sélectionnés · Prêt à confirmer`
-                    : `${count} sélectionné${count > 1 ? 's' : ''}`;
+                    ? labels.selectedOf(count, maxSel, remaining)
+                    : labels.selected(count);
                 return (
                   <Horizontal
                     alignItems="center"
@@ -803,7 +802,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
                       onClick={() => void activeChoice.onConfirm?.()}
                       data-testid="chat-input-choices-confirm"
                     >
-                      {activeChoice.confirmLabel || 'Confirmer ce choix'}
+                      {activeChoice.confirmLabel || labels.confirm}
                     </Button>
                   </Horizontal>
                 );
@@ -812,9 +811,7 @@ export const InlineChoiceDeck: React.FC<InlineChoiceDeckProps> = ({
         </Vertical>
       ) : (
         <Text fontSize={12.5} color="theme-muted">
-          {activeChoice.revising
-            ? 'Rechargement de nouvelles options en cours…'
-            : 'Cliquez sur « Recharger les choix » pour générer des propositions structurées ou répondez ci-dessous.'}
+          {activeChoice.revising ? labels.revising : labels.noChoices}
         </Text>
       )}
     </Vertical>

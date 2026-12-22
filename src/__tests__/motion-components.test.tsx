@@ -193,6 +193,10 @@ describe('Drawer motion & reducedMotion behavior', () => {
 
       expect(screen.queryByTestId('drawer-overlay')).not.toBeInTheDocument();
       expect(screen.queryByText(`Drawer ${placement}`)).not.toBeInTheDocument();
+      // What React itself had planned, as for the modal above.
+      act(() => {
+        vi.advanceTimersByTime(0);
+      });
       expect(vi.getTimerCount()).toBe(0);
     }
   );
@@ -550,7 +554,7 @@ describe('Refined spring physics, overlay sync & border stability guarantees', (
       </DesignSystemProvider>
     );
 
-    const singleToggle = screen.getByRole('Toggle');
+    const singleToggle = screen.getByRole('button', { name: 'Bold' });
     expect(singleToggle.className).toContain('bwh-1px');
     expect(singleToggle.className).toContain('bsee-solid');
     expect(singleToggle.className).toContain('bcrr-transparent');
@@ -560,7 +564,7 @@ describe('Refined spring physics, overlay sync & border stability guarantees', (
     expect(singleToggle.className).toContain('bwh-1px');
 
     const groupToggleA = container.querySelector(
-      '[role="toggle-a"]'
+      '[data-toggle="a"]'
     ) as HTMLElement;
     expect(groupToggleA.className).toContain('bwh-1px');
     fireEvent.click(groupToggleA);

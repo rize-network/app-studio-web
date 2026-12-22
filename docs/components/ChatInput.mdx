@@ -12,7 +12,7 @@ import { ChatInput } from '@app-studio/components';
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { ChatInput } from '@app-studio/components';
 
 export const DefaultChatInput = () => {
@@ -128,39 +128,10 @@ export const ImperativeChatInput = () => {
 | `getElement()`       | The `contentEditable` element (`role="textbox"`).                     |
 | `getInputElement()`  | The hidden mirror `<textarea>`; `null` when `hiddenInput` is `false`. |
 
-### **Standalone `EditableInput`**
-
-`EditableInput` — the editable area on its own — takes the same `name`, `id`, `hiddenInput`,
-`hiddenInputRef` and `views.hiddenInput` props, so the mirror is available outside of `ChatInput` too:
-
-```tsx
-import React, { useRef, useState } from 'react';
-import { EditableInput } from '@app-studio/components';
-
-export const StandaloneEditableInput = () => {
-  const [value, setValue] = useState('');
-  const editableRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
-
-  return (
-    <EditableInput
-      ref={editableRef}
-      hiddenInputRef={inputRef}
-      name="message"
-      value={value}
-      onChange={setValue}
-    />
-  );
-};
-```
-
-Note that `EditableInput`'s own `ref` points at the `contentEditable` div (it is what the component uses
-internally for caret handling); the mirror is reached through `hiddenInputRef`.
-
 ### **React Native**
 
-There is no DOM on native, so `EditableInput` renders a real multiline `TextInput` there and no mirror is
-created: `hiddenInput` and `hiddenInputRef` are accepted for API parity and ignored, while `name` and `id`
+There is no DOM on native, so `ChatInput` renders a real multiline `TextInput` there and no mirror is
+created: `hiddenInput` is accepted for API parity and ignored, while `name` and `id`
 are forwarded to the input. `setValue` on the handle falls back to a direct state update, so the
 imperative API behaves the same on both platforms.
 
@@ -199,7 +170,7 @@ export const RichChatInput = () => {
 
 ```tsx
 import React from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { ChatInput } from '@app-studio/components';
 
 export const StyledChatInput = () => (

@@ -100,8 +100,7 @@ export function renderMask(
   canvas.width = Math.round(width);
   canvas.height = Math.round(height);
   const context = canvas.getContext('2d');
-  if (!context)
-    throw new Error('Ce navigateur ne sait pas dessiner le masque.');
+  if (!context) throw new Error('This browser cannot draw the mask.');
   context.fillStyle = '#000';
   context.fillRect(0, 0, canvas.width, canvas.height);
   drawStrokes(context, strokes, canvas.width, canvas.height);

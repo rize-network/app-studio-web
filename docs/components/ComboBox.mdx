@@ -37,9 +37,8 @@ Optional callback function triggered when an item is selected.
 
 ```tsx
 import React from 'react';
-import { ComboBox } from '@app-studio/components';
-import { Vertical } from '@app-studio/components';
-import { MessageLayout, showMessage } from '@app-studio/components';
+import { Vertical } from 'app-studio';
+import { ComboBox, MessageLayout, showMessage } from '@app-studio/components';
 
 export const OnSelectDemo = () => {
   const items = [
@@ -94,7 +93,7 @@ export const OnSelectDemo = () => {
 | label             | string        | Label to describe the ComboBox.                                             |             |
 | showTick          | boolean       | Flag to show a tick mark next to selected items.                            | true        |
 | placeholder       | string        | Placeholder text when nothing is selected.                                  |             |
-| styles            | CSSProperties | Optional custom styles for the ComboBox.                                    |             |
+| views             | ComboBoxStyles | Custom styles for the parts of the ComboBox.                               |             |
 | searchPlaceholder | string        | Placeholder text for the search input.                                     | 'Search...' |
 | className         | string        | Optional className for the ComboBox container.                              |             |
 
@@ -197,8 +196,7 @@ Optional label to describe the purpose of the ComboBox.
 
 ```tsx
 import React from 'react';
-import PlusIcon from '../../../Icon/Plus';
-import { ComboBox } from '@app-studio/components';
+import { ComboBox, PlusIcon } from '@app-studio/components';
 
 export const LabelDemo = () => {
   const items = [
@@ -217,7 +215,7 @@ export const LabelDemo = () => {
       name="label"
       label="Status"
       items={items}
-      left={<PlusIcon size={12} />}
+      left={<PlusIcon widthHeight={12} />}
     />
   );
 };
@@ -290,8 +288,8 @@ export const PlaceholderDemo = () => {
 
 ```
 
-### **styles**
-Optional custom styles to apply to the ComboBox.
+### **views**
+Custom styles for the parts of the ComboBox.
 
 ```tsx
 import React from 'react';

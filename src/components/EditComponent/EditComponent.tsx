@@ -53,7 +53,7 @@ export const EditComponent: React.FC<EditComponentProps> = ({
   variant = 'floating',
   maxVisible,
   busy = false,
-  label = 'Modifier la sélection',
+  label = 'Edit the selection',
   moreLabel,
   followFrames = true,
   children,

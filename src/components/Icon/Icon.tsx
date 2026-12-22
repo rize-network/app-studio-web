@@ -107,6 +107,7 @@ import {
   registerIconLoader,
   registerIcons,
   resolveIconFromMap,
+  warnAboutUnknownIcon,
   type IconComponent,
   type IconLoader,
   type IconMap,
@@ -126,23 +127,22 @@ export {
 };
 
 // Cache for optional runtime-loaded lazy icon components (only populated when a
-// consumer explicitly installs an async loader via `registerIconLoader`).
-const iconCache = new Map<
-  string,
-  React.LazyExoticComponent<React.ComponentType<LucideProps>>
+// loader is installed with `registerIconLoader` or passed to an icon).
+const loaderCaches = new WeakMap<
+  IconLoader,
+  Map<string, React.LazyExoticComponent<React.ComponentType<LucideProps>>>
 >();
-let cachedLoaderVersion = -1;
 
 const getLazyIcon = (
   iconName: string,
   loader: IconLoader,
-  version: number,
   fallback?: React.ReactNode,
   children?: React.ReactNode
 ) => {
-  if (cachedLoaderVersion !== version) {
-    iconCache.clear();
-    cachedLoaderVersion = version;
+  let iconCache = loaderCaches.get(loader);
+  if (!iconCache) {
+    iconCache = new Map();
+    loaderCaches.set(loader, iconCache);
   }
   if (!iconCache.has(iconName)) {
     iconCache.set(
@@ -153,6 +153,7 @@ const getLazyIcon = (
           loaded && typeof loaded === 'object' && 'default' in loaded
             ? loaded.default
             : loaded;
+        if (!component) warnAboutUnknownIcon(iconName);
         return component
           ? { default: component }
           : { default: () => <>{fallback || children || null}</> };
@@ -167,6 +168,7 @@ export const Icon: React.FC<IconProps> = React.memo(
     name,
     icon,
     icons,
+    loader: loaderProp,
     widthHeight = 24,
     color = 'currentColor',
     filled = false,
@@ -183,7 +185,8 @@ export const Icon: React.FC<IconProps> = React.memo(
 
     // Memoize SVG props to avoid creating new objects on every render
     const svgProps = useMemo(() => {
-      const themeColor = getColor(color as string);
+      const themeColor =
+        color === 'inherit' ? 'currentColor' : getColor(color as string);
       return {
         fill: filled ? themeColor : 'none',
         stroke: themeColor,
@@ -228,16 +231,10 @@ export const Icon: React.FC<IconProps> = React.memo(
       );
     }
 
-    const { loader, version } = getRegisteredIconLoader();
+    const loader = loaderProp ?? getRegisteredIconLoader().loader;
     if (loader) {
       const iconName = normalizeIconName(name);
-      const LazyIcon = getLazyIcon(
-        iconName,
-        loader,
-        version,
-        fallback,
-        children
-      );
+      const LazyIcon = getLazyIcon(iconName, loader, fallback, children);
       return (
         <IconWrapper widthHeight={iconSize} color={color} {...props}>
           <Suspense fallback={fallback || null}>
@@ -247,6 +244,7 @@ export const Icon: React.FC<IconProps> = React.memo(
       );
     }
 
+    if (!fallback && !children) warnAboutUnknownIcon(name);
     return (
       <IconWrapper widthHeight={iconSize} color={color} {...props}>
         {fallback ?? children ?? null}

@@ -19,7 +19,7 @@ import {
   DeleteIcon,
   DownloadIcon,
   ShareIcon,
-} from 'src/components';
+} from '@app-studio/components';
 
 export const DefaultDropdownMenu = () => {
   const handleCopy = () => alert('Copy clicked');
@@ -85,3 +85,8 @@ export const DefaultDropdownMenu = () => {
 };
 ```
 
+### **Keyboard**
+- The arrow keys, Home, End and the first letter of a label move between items.
+- Enter and Space choose the item.
+- The right arrow opens a submenu. The left arrow closes it.
+- Escape closes the menu and the focus returns to the trigger.

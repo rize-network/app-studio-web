@@ -2,7 +2,9 @@ import React from 'react';
 import { Vertical } from 'app-studio';
 import { Title } from '../../Title/Title';
 import { ChatWidget } from '../ChatWidget';
-import type { Message } from '../ChatWidget/ChatWidget.type';
+import { ChatWidgetProps } from '../ChatWidget/ChatWidget.props';
+
+type Message = NonNullable<ChatWidgetProps['messages']>[number];
 
 const sampleMessages: Message[] = [
   {

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { Horizontal, Presence, Text, Vertical, View } from 'app-studio';
 import { Portal } from '../../Portal/Portal';
 import { TickIcon } from '../../Icon/Icon';
@@ -13,6 +13,18 @@ import {
   OVERLAY_MOTION,
   useComponentMotion,
 } from 'src/design-system/motion';
+import { DialogFocus, keepTabInside } from 'src/design-system/dialogFocus';
+import { INHERITED_FONT } from 'src/design-system/inheritFont';
+
+const BUTTON = {
+  as: 'button' as const,
+  type: 'button' as const,
+  width: '100%',
+  border: 'none',
+  textAlign: 'left' as const,
+  fontFamily: INHERITED_FONT,
+  _focusVisible: { outline: '2px solid', outlineOffset: '-2px' },
+};
 
 const getItemKey = (item: ActionSheetItem, index: number) =>
   item.id ?? item.value ?? `action-sheet-item-${index}`;
@@ -68,6 +80,8 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
   ...props
 }) => {
   const { reduced, transition } = useComponentMotion(disableMotion);
+  const id = useId();
+  const dialog = useRef<HTMLDivElement>(null);
 
   const handleClose = () => {
     if (!isClosePrevented) closeSheet();
@@ -134,8 +148,15 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
           unmountOnExit
         >
           <View
+            ref={dialog}
             role="dialog"
             aria-modal={isSheetOpen || undefined}
+            aria-labelledby={title ? `${id}-title` : undefined}
+            aria-label={title ? undefined : 'Actions'}
+            aria-describedby={description ? `${id}-description` : undefined}
+            tabIndex={-1}
+            outline="none"
+            onKeyDown={keepTabInside}
             aria-hidden={!isSheetOpen || undefined}
             data-state={isSheetOpen ? 'open' : 'closed'}
             position="fixed"
@@ -153,6 +174,7 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
             onClick={handleBackdropClick}
             {...views?.overlay}
           >
+            <DialogFocus dialog={dialog} isOpen={isSheetOpen} />
             <Presence
               show={isSheetOpen}
               enter={OVERLAY_MOTION.actionSheetEnter}
@@ -201,6 +223,7 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
                   >
                     {title && (
                       <Text
+                        id={`${id}-title`}
                         fontSize={18}
                         lineHeight={24}
                         fontWeight="600"
@@ -212,6 +235,7 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
                     )}
                     {description && (
                       <Text
+                        id={`${id}-description`}
                         fontSize={13}
                         lineHeight={18}
                         color="color-gray-500"
@@ -235,6 +259,7 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
                       return (
                         <View
                           key={getItemKey(item, index)}
+                          role="separator"
                           height={1}
                           backgroundColor="color-gray-200"
                           marginVertical={6}
@@ -256,6 +281,12 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
                     return (
                       <Horizontal
                         key={getItemKey(item, index)}
+                        {...BUTTON}
+                        disabled={Boolean(disabled)}
+                        aria-pressed={
+                          isMulti || selected ? selected : undefined
+                        }
+                        backgroundColor="transparent"
                         alignItems="center"
                         gap={12}
                         opacity={disabled ? 0.5 : 1}
@@ -324,6 +355,7 @@ const ActionSheetView: React.FC<ActionSheetViewProps> = ({
                     borderTopColor="color-gray-200"
                   >
                     <Horizontal
+                      {...BUTTON}
                       minHeight={52}
                       alignItems="center"
                       justifyContent="center"

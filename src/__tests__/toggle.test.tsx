@@ -14,7 +14,7 @@ describe('Toggle Component', () => {
   // Basic Rendering
   test('renders Toggle component', () => {
     render(<Toggle>Default</Toggle>);
-    const toggleElement = screen.getByRole('Toggle');
+    const toggleElement = screen.getByRole('button');
     expect(toggleElement).toBeInTheDocument();
   });
 
@@ -27,7 +27,7 @@ describe('Toggle Component', () => {
       'applies correct border-radius for shape %s',
       (shape) => {
         render(<Toggle shape={shape}>Default</Toggle>);
-        const toggleElement = screen.getByRole('Toggle');
+        const toggleElement = screen.getByRole('button');
         const radius = ToggleShapes[shape];
         expect(toggleElement).toHaveStyle({
           borderRadius: typeof radius === 'number' ? `${radius}px` : radius,
@@ -44,7 +44,7 @@ describe('Toggle Component', () => {
       ['ghost', {}], // Add expected styles for ghost if necessary
     ])('applies correct styles for variant %s', (variant, expectedStyles) => {
       render(<Toggle variant={variant as Variant}>Default</Toggle>);
-      const toggleElement = screen.getByRole('Toggle');
+      const toggleElement = screen.getByRole('button');
       for (const [key, value] of Object.entries(expectedStyles)) {
         expect(toggleElement).toHaveStyle({ [key]: value });
       }

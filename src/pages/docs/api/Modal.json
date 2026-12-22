@@ -1,0 +1,841 @@
+{
+  "name": "Modal",
+  "exportName": "Modal",
+  "packageName": "@app-studio/components",
+  "description": "A custom content overlay that appears on top of the main screen, with support for headers, bodies, footers, and flexible positioning.",
+  "source": "src/components/Modal/Modal.tsx",
+  "groups": [
+    {
+      "name": "Modal",
+      "props": [
+        {
+          "name": "buttonColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 9
+        },
+        {
+          "name": "iconSize",
+          "type": "Size",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\""
+          ],
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 11
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "values": [
+            "\"square\"",
+            "\"rounded\""
+          ],
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 13
+        },
+        {
+          "name": "isFullScreen",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 15
+        },
+        {
+          "name": "buttonPosition",
+          "type": "CloseButtonPosition",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"left\"",
+            "\"right\"",
+            "\"none\""
+          ],
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 17
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user requests dismissal.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 19
+        },
+        {
+          "name": "blur",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 21
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Controls whether the component is open.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 23
+        },
+        {
+          "name": "isClosePrevented",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 25
+        },
+        {
+          "name": "position",
+          "type": "Position",
+          "required": false,
+          "description": "Position of the element or notification.",
+          "values": [
+            "\"bottom\"",
+            "\"left\"",
+            "\"right\"",
+            "\"top\"",
+            "\"center\""
+          ],
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 27
+        },
+        {
+          "name": "shadow",
+          "type": "ViewProps | Shadow | Elevation",
+          "required": false,
+          "description": "Shadow or elevation styling.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 29
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 31
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Main title displayed by the component.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 33
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable enter/exit motion animations for this modal.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 35
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    },
+    {
+      "name": "Modal.Overlay",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 55
+        },
+        {
+          "name": "blur",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 57
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": true,
+          "description": "Controls whether the component is open.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 59
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the dialog on web.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 61
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 62
+        },
+        {
+          "name": "isClosePrevented",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 64
+        },
+        {
+          "name": "position",
+          "type": "Position",
+          "required": false,
+          "description": "Position of the element or notification.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 66
+        },
+        {
+          "name": "isFullScreen",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 68
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true,
+          "description": "Called when the user requests dismissal.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 70
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable enter/exit motion animations for this modal overlay.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 72
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Modal.Container",
+      "props": [
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 114
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 119
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 121
+        },
+        {
+          "name": "isFullScreen",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 123
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Controls whether the component is open.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 125
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user requests dismissal.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 127
+        },
+        {
+          "name": "isClosePrevented",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 129
+        },
+        {
+          "name": "blur",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 131
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 133
+        },
+        {
+          "name": "buttonColor",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 135
+        },
+        {
+          "name": "buttonPosition",
+          "type": "CloseButtonPosition",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 137
+        },
+        {
+          "name": "position",
+          "type": "Position",
+          "required": false,
+          "description": "Position of the element or notification.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 139
+        },
+        {
+          "name": "shadow",
+          "type": "ViewProps | Shadow | Elevation",
+          "required": false,
+          "description": "Shadow or elevation styling.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 141
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable enter/exit motion animations for this modal container.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 143
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Modal.Header",
+      "props": [
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; header?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 77
+        },
+        {
+          "name": "buttonColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 84
+        },
+        {
+          "name": "iconSize",
+          "type": "Size",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 86
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 88
+        },
+        {
+          "name": "buttonPosition",
+          "type": "CloseButtonPosition",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 90
+        },
+        {
+          "name": "buttonSize",
+          "type": "Size",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 93
+        },
+        {
+          "name": "closeButtonLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the header close button.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 95
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 97
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user requests dismissal.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 99
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Modal.Body",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 147
+        },
+        {
+          "name": "views",
+          "type": "{ view?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 149
+        },
+        {
+          "name": "buttonColor",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 154
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 156
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Modal.Footer",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 160
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 162
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Modal.Layout",
+      "props": [
+        {
+          "name": "modals",
+          "type": "{ [x: string]: React.FC<any>; }",
+          "required": true,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 104
+        },
+        {
+          "name": "onShow",
+          "type": "((name: string, props?: any) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 106
+        },
+        {
+          "name": "onHide",
+          "type": "((name?: string, props?: any) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Modal/Modal/Modal.props.ts",
+          "line": 108
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Modal/examples/DefaultModal.tsx",
+      "exportName": "DefaultModal",
+      "code": "import React from 'react';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\n\nimport { Modal } from '@app-studio/components';\nimport { hideModal, showModal } from '@app-studio/components';\n\nexport const DefaultModal = () => {\n  return (\n    <>\n      <Button onClick={() => showModal('DefaultModal')} isAuto>\n        Blur Overlay\n      </Button>\n      <Modal.Layout\n        modals={{\n          DefaultModal: () => (\n            <Modal.Container>\n              <Modal.Header>\n                <Text size=\"lg\" weight=\"semiBold\">\n                  Title\n                </Text>\n              </Modal.Header>\n              <Modal.Body>\n                <Text>\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                </Text>\n              </Modal.Body>\n              <Modal.Footer>\n                <Button onClick={hideModal}>Cancel</Button>\n              </Modal.Footer>\n            </Modal.Container>\n          ),\n        }}\n      />\n    </>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Modal/examples/VariantModal.tsx",
+      "exportName": "VariantModal",
+      "code": "import React from 'react';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Horizontal } from 'app-studio';\n\nimport { Modal } from '@app-studio/components';\nimport { showModal } from '@app-studio/components';\n\nexport const VariantModal = () => {\n  return (\n    <>\n      <Horizontal gap={10}>\n        <Button\n          onClick={() => showModal('squareModal', { shape: 'rounded' })}\n          isAuto\n        >\n          square\n        </Button>\n        <Button\n          onClick={() => showModal('RoundedModal', { shape: 'square' })}\n          isAuto\n        >\n          Rounded\n        </Button>\n      </Horizontal>\n      <Modal.Layout\n        modals={{\n          squareModal: () => (\n            <Modal.Container>\n              <Modal.Body>\n                <Text maxLines={2}>\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                </Text>\n              </Modal.Body>\n            </Modal.Container>\n          ),\n          RoundedModal: () => (\n            <Modal.Container shape=\"rounded\">\n              <Modal.Body>\n                <Text maxLines={2}>\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                </Text>\n              </Modal.Body>\n            </Modal.Container>\n          ),\n        }}\n      />\n    </>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Modal/examples/BlurModal.tsx",
+      "exportName": "BlurModal",
+      "code": "import React from 'react';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Modal } from '@app-studio/components';\nimport { hideModal, showModal } from '@app-studio/components';\nexport const BlurModal = () => {\n  return (\n    <>\n      <Button onClick={() => showModal('BlurModal')} isAuto>\n        Blur Overlay\n      </Button>\n      <Modal.Layout\n        modals={{\n          BlurModal: () => (\n            <Modal.Container>\n              <Modal.Header buttonPosition=\"none\">\n                <Text size=\"lg\" weight=\"semiBold\">\n                  Title\n                </Text>\n              </Modal.Header>\n              <Modal.Body>\n                <Text maxLines={2}>\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                </Text>\n              </Modal.Body>\n              <Modal.Footer>\n                <Button onClick={() => hideModal()}>Cancel</Button>\n              </Modal.Footer>\n            </Modal.Container>\n          ),\n        }}\n      />\n    </>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Modal/examples/CloseButtonModal.tsx",
+      "exportName": "CloseButtonModal",
+      "code": "import React from 'react';\nimport { Button } from '@app-studio/components';\nimport { Horizontal } from 'app-studio';\n\nimport { Modal } from '@app-studio/components';\nimport { hideModal, showModal } from '@app-studio/components';\n\nexport const CloseButtonModal = () => {\n  return (\n    <>\n      <Horizontal gap={10}>\n        <Button\n          onClick={() => showModal('CloseButtonModal', { canClose: true })}\n          isAuto\n        >\n          With Close Button\n        </Button>\n        <Button\n          onClick={() => showModal('CloseButtonModal', { canClose: false })}\n          isAuto\n        >\n          Without Close Button\n        </Button>\n      </Horizontal>\n      <Modal.Layout\n        modals={{\n          CloseButtonModal: ({ canClose = false }: any) => (\n            <Modal.Container>\n              {canClose && <Modal.Header buttonPosition=\"left\" />}\n              {canClose && (\n                <Modal.Header buttonPosition=\"none\">\n                  Without Close Button\n                </Modal.Header>\n              )}\n\n              <Modal.Body>\n                Cras mattis consectetur purus sit amet fermentum.\n              </Modal.Body>\n              <Modal.Footer>\n                <Button onClick={hideModal}>Cancel</Button>\n              </Modal.Footer>\n            </Modal.Container>\n          ),\n        }}\n      />\n    </>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Modal/examples/FullScreenModal.tsx",
+      "exportName": "FullScreenModal",
+      "code": "import React from 'react';\nimport { Button } from '@app-studio/components';\n\nimport { Modal } from '@app-studio/components';\nimport { hideModal, showModal } from '@app-studio/components';\n\nexport const FullScreenModal = () => {\n  return (\n    <>\n      <Button onClick={() => showModal('FullScreenModal')} isAuto>\n        Full Screen\n      </Button>\n      <Modal.Layout\n        modals={{\n          FullScreenModal: () => (\n            <Modal.Container isFullScreen>\n              <Modal.Header>Title</Modal.Header>\n              <Modal.Body>\n                Cras mattis consectetur purus sit amet fermentum. Cras justo\n                odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                commodo cursus magna, vel scelerisque nisl consectetur et.\n              </Modal.Body>\n              <Modal.Footer>\n                <Button onClick={hideModal}>Cancel</Button>\n              </Modal.Footer>\n            </Modal.Container>\n          ),\n        }}\n      />\n    </>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Modal/examples/ModalPosition.tsx",
+      "exportName": "ModalPosition",
+      "code": "import React from 'react';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Horizontal } from 'app-studio';\n\nimport { Modal } from '@app-studio/components';\nimport { showModal } from '@app-studio/components';\n\nexport const ModalPosition = () => {\n  return (\n    <>\n      <Horizontal gap={10} flexWrap=\"nowrap\">\n        <Button\n          onClick={() => showModal('ModalPosition', {}, { position: 'top' })}\n        >\n          Top\n        </Button>\n        <Button\n          onClick={() => showModal('ModalPosition', {}, { position: 'bottom' })}\n        >\n          Bottom\n        </Button>\n        <Button\n          onClick={() => showModal('ModalPosition', {}, { position: 'right' })}\n        >\n          Right\n        </Button>\n        <Button\n          onClick={() => showModal('ModalPosition', {}, { position: 'left' })}\n        >\n          Left\n        </Button>\n        <Button\n          onClick={() => showModal('ModalPosition', {}, { position: 'center' })}\n        >\n          Center\n        </Button>\n      </Horizontal>\n      <Modal.Layout\n        modals={{\n          ModalPosition: () => (\n            <Modal.Container width=\"fit-content\">\n              <Modal.Body>\n                <Text color=\"theme-error\" weight=\"bold\">\n                  Unknown Error\n                </Text>\n              </Modal.Body>\n            </Modal.Container>\n          ),\n        }}\n      />\n    </>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Modal.Container",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Modal",
+      "Container"
+    ],
+    "tag": [
+      462,
+      477
+    ],
+    "closeTag": [
+      2750,
+      2765
+    ],
+    "insert": 477,
+    "attributes": [],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "string"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "isFullScreen",
+        "kind": "boolean"
+      },
+      {
+        "name": "isOpen",
+        "kind": "boolean"
+      },
+      {
+        "name": "isClosePrevented",
+        "kind": "boolean"
+      },
+      {
+        "name": "blur",
+        "kind": "number"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      }
+    ],
+    "example": {
+      "file": "/src/components/Modal/examples/DefaultModal.tsx",
+      "exportName": "DefaultModal",
+      "code": "import React from 'react';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\n\nimport { Modal } from '@app-studio/components';\nimport { hideModal, showModal } from '@app-studio/components';\n\nexport const DefaultModal = () => {\n  return (\n    <>\n      <Button onClick={() => showModal('DefaultModal')} isAuto>\n        Blur Overlay\n      </Button>\n      <Modal.Layout\n        modals={{\n          DefaultModal: () => (\n            <Modal.Container>\n              <Modal.Header>\n                <Text size=\"lg\" weight=\"semiBold\">\n                  Title\n                </Text>\n              </Modal.Header>\n              <Modal.Body>\n                <Text>\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                  Cras mattis consectetur purus sit amet fermentum. Cras justo\n                  odio, dapibus ac facilisis in, egestas eget quam. Morbi leo\n                  risus, porta ac consectetur ac, vestibulum at eros. Praesent\n                  commodo cursus magna, vel scelerisque nisl consectetur et.\n                </Text>\n              </Modal.Body>\n              <Modal.Footer>\n                <Button onClick={hideModal}>Cancel</Button>\n              </Modal.Footer>\n            </Modal.Container>\n          ),\n        }}\n      />\n    </>\n  );\n};"
+    }
+  }
+}

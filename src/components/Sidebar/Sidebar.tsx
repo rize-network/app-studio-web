@@ -7,6 +7,7 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarView,
+  SideBarNavItem,
   useSidebarContext,
 } from './Sidebar/Sidebar.view';
 import { MotionScope } from 'src/design-system/motion';
@@ -79,4 +80,5 @@ export const Sidebar = SidebarComponent as SidebarType;
 Sidebar.Header = SidebarHeader;
 Sidebar.Content = SidebarContent;
 Sidebar.Footer = SidebarFooter;
+Sidebar.Item = SideBarNavItem;
 Sidebar.useContext = useSidebarContext;

@@ -14,6 +14,7 @@ import type {
   ChatComposerProps,
   InlineChoiceDeckProps,
 } from './ChatComposer.props';
+import { useChatComposerLabels } from './ChatComposer.labels';
 import { insertDictationText } from './ChatComposer.utils';
 
 export const ChatAttachments: React.FC<ChatAttachmentsProps> = ({ files }) => {
@@ -93,12 +94,13 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
       onSubmit,
       onDraftChange,
       placeholder,
-      submitLabel = 'Envoyer',
-      micLabel = 'Dicter',
+      submitLabel,
+      micLabel,
       disabled = false,
       submitDisabled = false,
       working = false,
-      stopLabel = 'Arrêter',
+      stopLabel,
+      labels: given,
       onStop,
       maxLength,
       initialFiles = [],
@@ -112,6 +114,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
     },
     ref
   ) {
+    const labels = useChatComposerLabels(given);
     const [draft, setDraft] = useState(defaultValue);
     const [files, setFiles] = useState<ChatAttachment[]>(initialFiles);
     const [capturingVoice, setCapturingVoice] = useState(false);
@@ -166,9 +169,9 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
           setFilesValue([...files, ...picked]);
         }
       } catch (err) {
-        onError?.(err instanceof Error ? err.message : 'Import impossible.');
+        onError?.(err instanceof Error ? err.message : labels.uploadFailed);
       }
-    }, [disabled, files, onError, onPickFiles, setFilesValue]);
+    }, [disabled, files, labels, onError, onPickFiles, setFilesValue]);
 
     const handleVoice = useCallback(async () => {
       if (!onVoiceCapture || disabled || capturingVoice) return;
@@ -181,18 +184,27 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
             text,
             text.length,
             text.length,
-            phrase
+            phrase,
+            labels.spaceBeforeMarks
           );
           setTextValue(nextText);
         }
       } catch (err) {
         onError?.(
-          err instanceof Error ? err.message : 'La transcription a échoué.'
+          err instanceof Error ? err.message : labels.transcriptionFailed
         );
       } finally {
         setCapturingVoice(false);
       }
-    }, [capturingVoice, disabled, onError, onVoiceCapture, setTextValue, text]);
+    }, [
+      capturingVoice,
+      disabled,
+      labels,
+      onError,
+      onVoiceCapture,
+      setTextValue,
+      text,
+    ]);
 
     return (
       <Vertical
@@ -228,7 +240,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 onPress={() => void handleAttach()}
               >
                 <Text fontSize={13} color="theme-text">
-                  + Fichier
+                  {labels.attachFile}
                 </Text>
               </TouchableOpacity>
             ) : null}
@@ -238,7 +250,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 onPress={() => void handleVoice()}
               >
                 <Text fontSize={13} color="theme-text">
-                  {capturingVoice ? 'Écoute…' : micLabel}
+                  {capturingVoice ? labels.listening : micLabel ?? labels.mic}
                 </Text>
               </TouchableOpacity>
             ) : null}
@@ -247,7 +259,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
           {working ? (
             <TouchableOpacity onPress={() => void onStop?.()}>
               <Text fontSize={13} fontWeight={600} color="theme-error">
-                {stopLabel}
+                {stopLabel ?? labels.stopShort}
               </Text>
             </TouchableOpacity>
           ) : (
@@ -257,7 +269,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 fontWeight={600}
                 color={blocked ? 'theme-muted' : 'theme-primary'}
               >
-                {submitLabel}
+                {submitLabel ?? labels.submit}
               </Text>
             </TouchableOpacity>
           )}

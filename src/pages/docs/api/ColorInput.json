@@ -1,0 +1,863 @@
+{
+  "name": "ColorInput",
+  "exportName": "ColorInput",
+  "packageName": "@app-studio/components",
+  "description": "A form-integrated color picker component that allows users to select colors from a predefined palette or enter custom color values.",
+  "source": "src/components/Form/ColorInput/ColorInput.tsx",
+  "groups": [
+    {
+      "name": "ColorInput",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 16
+        },
+        {
+          "name": "error",
+          "type": "any",
+          "required": false,
+          "description": "Error state — usually a string for the error message, or a boolean toggle.",
+          "defaultValue": "false",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 18
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "required": false,
+          "description": "Helper text rendered below the input (hint / error / explanation).",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 20
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Field name used by forms and Formik bindings.",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 22
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Visible label rendered alongside the input. Form-library wrappers (Switch,\nTextField, Checkbox, …) consume this. Not a native HTML attribute on\n<input>, but conventionally part of the form-control prop surface.",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 24
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint displayed while the field is empty.",
+          "defaultValue": "'Select a color'",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 26
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Keeps the value visible without allowing edits.",
+          "defaultValue": "false",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 28
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "defaultValue": "false",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 30
+        },
+        {
+          "name": "isAutoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 32
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "Called with the new field value. Check the signature for the exact payload.",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 34
+        },
+        {
+          "name": "onBlur",
+          "type": "((event: any) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 36
+        },
+        {
+          "name": "onClick",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 38
+        },
+        {
+          "name": "onFocus",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 40
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\""
+          ],
+          "defaultValue": "'md'",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 42
+        },
+        {
+          "name": "shadow",
+          "type": "ViewProps | Shadow | Elevation",
+          "required": false,
+          "description": "Shadow or elevation styling.",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 44
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "values": [
+            "\"square\"",
+            "\"rounded\"",
+            "\"pill\"",
+            "\"default\""
+          ],
+          "defaultValue": "'default'",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 46
+        },
+        {
+          "name": "views",
+          "type": "ColorInputStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "defaultValue": "{}",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 48
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 50
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initial value for uncontrolled usage.",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 52
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"none\"",
+            "\"default\""
+          ],
+          "defaultValue": "'default'",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 54
+        },
+        {
+          "name": "predefinedColors",
+          "type": "PredefinedColor[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 56
+        },
+        {
+          "name": "showCustomInput",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 58
+        },
+        {
+          "name": "showRecentColors",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 60
+        },
+        {
+          "name": "colorFormat",
+          "type": "ColorFormat",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"hex\"",
+            "\"rgb\"",
+            "\"hsl\""
+          ],
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 62
+        },
+        {
+          "name": "maxRecentColors",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 64
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 66
+        },
+        {
+          "name": "onChangeComplete",
+          "type": "((color: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 68
+        },
+        {
+          "name": "onOpen",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 70
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user requests dismissal.",
+          "source": "src/components/Form/ColorInput/ColorInput/ColorInput.props.ts",
+          "line": 72
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Form/ColorInput/examples/Default.tsx",
+      "exportName": "DefaultColorInput",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { ColorInput } from '@app-studio/components';\n\nexport const DefaultColorInput = () => {\n  return (\n    <Vertical gap={16} width=\"300px\">\n      <ColorInput\n        label=\"Background Color\"\n        placeholder=\"Choose a color\"\n        helperText=\"Select a background color for your theme\"\n      />\n\n      <ColorInput\n        label=\"Text Color\"\n        defaultValue=\"color-gray-800\"\n        helperText=\"Select a text color\"\n      />\n\n      <ColorInput\n        label=\"Accent Color\"\n        defaultValue=\"color-blue-500\"\n        showCustomInput={false}\n        helperText=\"Choose from predefined colors only\"\n      />\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Form/ColorInput/examples/Variants.tsx",
+      "exportName": "VariantsColorInput",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { ColorInput } from '@app-studio/components';\n\nexport const VariantsColorInput = () => {\n  return (\n    <Vertical gap={16} width=\"300px\">\n      {(['default', 'outline', 'none'] as const).map((variant) => (\n        <ColorInput\n          key={variant}\n          label={`${\n            variant.charAt(0).toUpperCase() + variant.slice(1)\n          } Variant`}\n          variant={variant}\n          placeholder=\"Select a color\"\n          defaultValue=\"color-blue-500\"\n        />\n      ))}\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Form/ColorInput/examples/Sizes.tsx",
+      "exportName": "SizesColorInput",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { ColorInput } from '@app-studio/components';\n\nexport const SizesColorInput = () => {\n  return (\n    <Vertical gap={16} width=\"300px\">\n      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (\n        <ColorInput\n          key={size}\n          label={`Size ${size.toUpperCase()}`}\n          size={size}\n          placeholder=\"Select a color\"\n          defaultValue=\"color-green-500\"\n        />\n      ))}\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Form/ColorInput/examples/FormIntegration.tsx",
+      "exportName": "FormIntegrationColorInput",
+      "code": "import React, { useState } from 'react';\nimport { Vertical, Horizontal } from 'app-studio';\nimport { ColorInput } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\n\nexport const FormIntegrationColorInput = () => {\n  const [backgroundColor, setBackgroundColor] = useState('color-blue-500');\n  const [textColor, setTextColor] = useState('color-white');\n  const [borderColor, setBorderColor] = useState('color-gray-300');\n\n  const handleSubmit = (e: React.FormEvent) => {\n    e.preventDefault();\n    alert(\n      `Background: ${backgroundColor}, Text: ${textColor}, Border: ${borderColor}`\n    );\n  };\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <Vertical gap={16} width=\"400px\">\n        <ColorInput\n          label=\"Background Color\"\n          value={backgroundColor}\n          onChange={setBackgroundColor}\n          helperText=\"Choose the background color for your theme\"\n        />\n\n        <ColorInput\n          label=\"Text Color\"\n          value={textColor}\n          onChange={setTextColor}\n          helperText=\"Choose the text color\"\n        />\n\n        <ColorInput\n          label=\"Border Color\"\n          value={borderColor}\n          onChange={setBorderColor}\n          helperText=\"Choose the border color\"\n        />\n\n        {/* Preview */}\n        <Vertical\n          gap={8}\n          padding=\"16px\"\n          borderRadius=\"8px\"\n          backgroundColor={backgroundColor}\n          color={textColor}\n          borderWidth=\"2px\"\n          borderStyle=\"solid\"\n          borderColor={borderColor}\n        >\n          <Text fontWeight=\"bold\">Preview</Text>\n          <Text>This is how your theme will look with the selected colors</Text>\n        </Vertical>\n\n        <Horizontal gap={8}>\n          <Button variant=\"filled\">Apply Theme</Button>\n          <Button\n            type=\"button\"\n            variant=\"outline\"\n            onClick={() => {\n              setBackgroundColor('color-blue-500');\n              setTextColor('color-white');\n              setBorderColor('color-gray-300');\n            }}\n          >\n            Reset\n          </Button>\n        </Horizontal>\n      </Vertical>\n    </form>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "ColorInput",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "ColorInput"
+    ],
+    "tag": [
+      217,
+      227
+    ],
+    "insert": 359,
+    "attributes": [
+      {
+        "name": "label",
+        "start": 236,
+        "end": 260
+      },
+      {
+        "name": "placeholder",
+        "start": 269,
+        "end": 297
+      },
+      {
+        "name": "helperText",
+        "start": 306,
+        "end": 359
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "initial": "default",
+        "options": [
+          "outline",
+          "none",
+          "default"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "initial": "md",
+        "options": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "shape",
+        "kind": "enum",
+        "initial": "default",
+        "options": [
+          "square",
+          "rounded",
+          "pill",
+          "default"
+        ]
+      },
+      {
+        "name": "isDisabled",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "label",
+        "kind": "string",
+        "initial": "Background Color"
+      },
+      {
+        "name": "placeholder",
+        "kind": "string",
+        "initial": "Choose a color"
+      },
+      {
+        "name": "id",
+        "kind": "string"
+      },
+      {
+        "name": "helperText",
+        "kind": "string",
+        "initial": "Select a background color for your theme"
+      },
+      {
+        "name": "name",
+        "kind": "string"
+      },
+      {
+        "name": "isReadOnly",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "views",
+        "kind": "json",
+        "initial": {}
+      },
+      {
+        "name": "value",
+        "kind": "string"
+      },
+      {
+        "name": "defaultValue",
+        "kind": "string"
+      },
+      {
+        "name": "showCustomInput",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "showRecentColors",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "colorFormat",
+        "kind": "enum",
+        "options": [
+          "hex",
+          "rgb",
+          "hsl"
+        ]
+      },
+      {
+        "name": "maxRecentColors",
+        "kind": "number"
+      },
+      {
+        "name": "closeOnSelect",
+        "kind": "boolean"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/Form/ColorInput/examples/Default.tsx",
+      "exportName": "DefaultColorInput",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { ColorInput } from '@app-studio/components';\n\nexport const DefaultColorInput = () => {\n  return (\n    <Vertical gap={16} width=\"300px\">\n      <ColorInput\n        label=\"Background Color\"\n        placeholder=\"Choose a color\"\n        helperText=\"Select a background color for your theme\"\n      />\n\n      <ColorInput\n        label=\"Text Color\"\n        defaultValue=\"color-gray-800\"\n        helperText=\"Select a text color\"\n      />\n\n      <ColorInput\n        label=\"Accent Color\"\n        defaultValue=\"color-blue-500\"\n        showCustomInput={false}\n        helperText=\"Choose from predefined colors only\"\n      />\n    </Vertical>\n  );\n};"
+    }
+  }
+}

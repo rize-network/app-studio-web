@@ -1,0 +1,140 @@
+# ContextSelector
+
+Makes the elements of a page selectable, so a person can point at what they are talking about.
+
+### **Import**
+
+```tsx
+import { ContextSelector, entityProps } from '@app-studio/components';
+```
+
+The same exports are also in the smaller entry `@app-studio/components/ai-editing`.
+
+### **When to use it**
+
+Use it in an editor, a preview or a dashboard where people ask for a change and first show what to change. Wrap the content, and mark each element that can be chosen with `entityProps`. To choose from a list instead of the page, use ContextPicker.
+
+### **Default**
+
+```tsx
+import React, { useState } from 'react';
+import { Text } from 'app-studio';
+import { ContextSelector, entityProps } from '@app-studio/components';
+
+export const DefaultDemo = () => {
+  const [ids, setIds] = useState<string[]>([]);
+  return (
+    <ContextSelector
+      value={ids}
+      onChange={setIds}
+    >
+      <Text {...entityProps({ id: 'title', label: 'Headline' })}>
+        Slow mornings
+      </Text>
+      <Text {...entityProps({ id: 'intro', label: 'Introduction' })}>
+        Coffee roasted every Tuesday.
+      </Text>
+    </ContextSelector>
+  );
+};
+```
+
+### **Marking the elements**
+
+`entityProps` returns the attributes to spread on an HTML or SVG element. `id` and `label` are required. `kind`, `detail` and `mono` are optional: `kind` is `element` by default, `detail` is a second line of text, and `mono` is one or two letters to show when there is no picture. Marked elements can hold other marked elements.
+
+### **Offering what is on screen**
+
+`createScreenSource` makes a source for the `@` menu of ContextPicker or ChatComposer. It lists the marked elements the person can see, those closest to the selection first. `root` returns the element to look in, and `near` returns the selected ids. `label` names the group. `beside(label)` writes the words added to items next to the selected one. By default they read “On screen” and “next to Headline”.
+
+```tsx
+import React from 'react';
+import { createScreenSource } from '@app-studio/components';
+
+export const screenSource = (root: React.RefObject<HTMLDivElement | null>) =>
+  createScreenSource({
+    root: () => root.current,
+  });
+```
+
+### **Interaction**
+
+**Mouse**
+
+- Hover outlines an element.
+- A click selects it. A click beside the elements clears the selection.
+- Shift and click adds an element, or removes it if it is already selected.
+- A drag selects the elements it touches, but not the ones around them. With Shift, it adds them. `marquee={false}` turns this off.
+- A double click calls `onEdit`.
+- Alt and the wheel go to the element around the selected one, or inside it.
+
+**Touch**
+
+- A tap selects an element. Dragging does not select.
+
+**Keyboard**
+
+- Tab reaches the area. Then the right and left arrow keys go to the next and previous element at the same level.
+- The up arrow key goes to the element around the selected one. The down arrow key goes to the first element inside it.
+- Shift with an arrow key adds the element to the selection.
+- Enter calls `onEdit`. Escape clears the selection.
+
+Buttons, links and fields inside the area keep their normal click. Add `data-studio-ignore` to a part of the page that must never be selected.
+
+### **What the callbacks return**
+
+`onChange` receives two lists in the same order, with the last chosen element at the end:
+
+```ts
+(
+  ids: string[],
+  items: Array<{
+    id: string;
+    kind: string;
+    label: string;
+    detail?: string;
+    mono?: string;
+  }>
+) => void
+```
+
+Store `ids` and pass them back as `value`. `items` holds what you wrote in `entityProps`. `onHover` receives an id or `null`, and `onEdit` receives the id of the element to edit.
+
+### **Pointing at anything**
+
+With `picking`, every click selects, even on a button or a field, and the button does not run its action. Each click adds or removes an element, without Shift. When you pass `onPickingChange`, Alt+I starts and stops this mode from anywhere in the page, and Escape leaves it. `shortcut={false}` turns both keys off.
+
+```tsx
+import React, { useState } from 'react';
+import { Button, ContextSelector, entityProps } from '@app-studio/components';
+
+export const PickingDemo = () => {
+  const [picking, setPicking] = useState(false);
+  const [ids, setIds] = useState<string[]>([]);
+  return (
+    <>
+      <Button onClick={() => setPicking(!picking)}>
+        {picking ? 'Stop pointing' : 'Point at an element'}
+      </Button>
+      <ContextSelector
+        value={ids}
+        onChange={setIds}
+        picking={picking}
+        onPickingChange={setPicking}
+      >
+        <Button {...entityProps({ id: 'order', label: 'Order button' })}>
+          Order a bag
+        </Button>
+      </ContextSelector>
+    </>
+  );
+};
+```
+
+### **Labels**
+
+Pass `labels` to translate or change the texts. `selected` is a function that receives the number of selected elements. `picking` is a text. Only screen readers read them: they are not visible.
+
+### **Platform support**
+
+Web only. It is not part of the React Native entry.

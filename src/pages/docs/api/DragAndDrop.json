@@ -1,0 +1,128 @@
+{
+  "name": "DragAndDrop",
+  "exportName": "DragAndDrop",
+  "packageName": "@app-studio/components",
+  "description": "A drag-and-drop component for reordering items with touch and mouse support.",
+  "source": "src/components/DragAndDrop/DragAndDrop.tsx",
+  "groups": [
+    {
+      "name": "DragAndDrop",
+      "props": [
+        {
+          "name": "items",
+          "type": "any[]",
+          "required": true,
+          "description": "Items displayed by the component.",
+          "source": "src/components/DragAndDrop/DragAndDrop/DragAndDrop.props.ts",
+          "line": 4
+        },
+        {
+          "name": "onChange",
+          "type": "((items: any[]) => void)",
+          "required": false,
+          "description": "Called with the new field value. Check the signature for the exact payload.",
+          "source": "src/components/DragAndDrop/DragAndDrop/DragAndDrop.props.ts",
+          "line": 6
+        },
+        {
+          "name": "renderItem",
+          "type": "((item: any, index: number) => React.ReactNode)",
+          "required": false,
+          "description": "",
+          "source": "src/components/DragAndDrop/DragAndDrop/DragAndDrop.props.ts",
+          "line": 8
+        },
+        {
+          "name": "containerProps",
+          "type": "ViewProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/DragAndDrop/DragAndDrop/DragAndDrop.props.ts",
+          "line": 10
+        },
+        {
+          "name": "itemProps",
+          "type": "ViewProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/DragAndDrop/DragAndDrop/DragAndDrop.props.ts",
+          "line": 12
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; item?: ViewProps; }",
+          "required": false,
+          "description": "Styles for the list and for each of its items.",
+          "source": "src/components/DragAndDrop/DragAndDrop/DragAndDrop.props.ts",
+          "line": 14
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/DragAndDrop/examples/Cards.tsx",
+      "exportName": "CardsDragAndDrop",
+      "code": "import React from 'react';\nimport { Horizontal, Text, View } from 'app-studio';\nimport { DragAndDrop } from '@app-studio/components';\n\nconst tasks = [\n  { id: 1, title: 'Design review', color: 'color-blue-500' },\n  { id: 2, title: 'Write tests', color: 'color-green-500' },\n  { id: 3, title: 'Ship release', color: 'color-purple-500' },\n];\n\nexport const CardsDragAndDrop = () => (\n  <DragAndDrop\n    items={tasks}\n    onChange={(next) => console.log('order', next)}\n    itemProps={{ marginBottom: 8 }}\n    renderItem={(item: (typeof tasks)[number]) => (\n      <Horizontal\n        alignItems=\"center\"\n        gap={10}\n        padding={12}\n        borderRadius={10}\n        backgroundColor=\"color-white\"\n        borderWidth={1}\n        borderStyle=\"solid\"\n        borderColor=\"color-gray-200\"\n      >\n        <View\n          widthHeight={10}\n          borderRadius={999}\n          backgroundColor={item.color}\n        />\n        <Text color=\"color-gray-800\" fontWeight=\"600\">\n          {item.title}\n        </Text>\n      </Horizontal>\n    )}\n  />\n);"
+    },
+    {
+      "file": "/src/components/DragAndDrop/examples/Simple.tsx",
+      "exportName": "SimpleDragAndDrop",
+      "code": "import React from 'react';\nimport { DragAndDrop } from '@app-studio/components';\n\nexport const SimpleDragAndDrop = () => {\n  const items = ['Item 1', 'Item 2', 'Item 3', 'Item 4'];\n\n  return (\n    <DragAndDrop\n      items={items}\n      onChange={(newItems) => console.log('Items reordered:', newItems)}\n      containerProps={{\n        padding: 16,\n        backgroundColor: 'color-gray-50',\n      }}\n      itemProps={{\n        marginBottom: 8,\n      }}\n    />\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "DragAndDrop",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "DragAndDrop"
+    ],
+    "tag": [
+      384,
+      395
+    ],
+    "insert": 1039,
+    "attributes": [
+      {
+        "name": "items",
+        "start": 400,
+        "end": 413
+      },
+      {
+        "name": "onChange",
+        "start": 418,
+        "end": 465
+      },
+      {
+        "name": "itemProps",
+        "start": 470,
+        "end": 501
+      },
+      {
+        "name": "renderItem",
+        "start": 506,
+        "end": 1039
+      }
+    ],
+    "controls": [
+      {
+        "name": "containerProps",
+        "kind": "json"
+      },
+      {
+        "name": "itemProps",
+        "kind": "json"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      }
+    ],
+    "example": {
+      "file": "/src/components/DragAndDrop/examples/Cards.tsx",
+      "exportName": "CardsDragAndDrop",
+      "code": "import React from 'react';\nimport { Horizontal, Text, View } from 'app-studio';\nimport { DragAndDrop } from '@app-studio/components';\n\nconst tasks = [\n  { id: 1, title: 'Design review', color: 'color-blue-500' },\n  { id: 2, title: 'Write tests', color: 'color-green-500' },\n  { id: 3, title: 'Ship release', color: 'color-purple-500' },\n];\n\nexport const CardsDragAndDrop = () => (\n  <DragAndDrop\n    items={tasks}\n    onChange={(next) => console.log('order', next)}\n    itemProps={{ marginBottom: 8 }}\n    renderItem={(item: (typeof tasks)[number]) => (\n      <Horizontal\n        alignItems=\"center\"\n        gap={10}\n        padding={12}\n        borderRadius={10}\n        backgroundColor=\"color-white\"\n        borderWidth={1}\n        borderStyle=\"solid\"\n        borderColor=\"color-gray-200\"\n      >\n        <View\n          widthHeight={10}\n          borderRadius={999}\n          backgroundColor={item.color}\n        />\n        <Text color=\"color-gray-800\" fontWeight=\"600\">\n          {item.title}\n        </Text>\n      </Horizontal>\n    )}\n  />\n);"
+    }
+  }
+}

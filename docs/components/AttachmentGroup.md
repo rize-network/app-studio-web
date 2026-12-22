@@ -6,14 +6,14 @@ The `AttachmentGroup` component displays a list of file attachments, typically u
 ## Import
 
 ```tsx
-import { AttachmentGroup } from 'src/components/AttachmentGroup/AttachmentGroup';
+import { AttachmentGroup } from '@app-studio/components';
 ```
 
 ## Usage
 
 ```tsx
 import React, { useState } from 'react';
-import { AttachmentGroup } from 'src/components/AttachmentGroup/AttachmentGroup';
+import { AttachmentGroup } from '@app-studio/components';
 
 const MyComponent = () => {
   const [files, setFiles] = useState<File[]>([]);

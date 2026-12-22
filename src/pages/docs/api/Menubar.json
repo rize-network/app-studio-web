@@ -1,0 +1,416 @@
+{
+  "name": "Menubar",
+  "exportName": "Menubar",
+  "packageName": "@app-studio/components",
+  "description": "A versatile component for structured navigation, displaying a list of interactive items and their sub-menus.",
+  "source": "src/components/Menubar/Menubar.tsx",
+  "groups": [
+    {
+      "name": "Menubar",
+      "props": [
+        {
+          "name": "items",
+          "type": "MenubarItem[]",
+          "required": true,
+          "description": "Items displayed by the component.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 13
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"horizontal\"",
+            "\"vertical\""
+          ],
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 15
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\""
+          ],
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 17
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"default\"",
+            "\"filled\""
+          ],
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 19
+        },
+        {
+          "name": "defaultActiveMenuId",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 20
+        },
+        {
+          "name": "defaultOpenMenuId",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 21
+        },
+        {
+          "name": "views",
+          "type": "MenubarStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 23
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 25
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Menubar.Root",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 32
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "description": "",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 34
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 36
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 38
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 40
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Menubar.Menu",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 50
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 52
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 54
+        },
+        {
+          "name": "views",
+          "type": "{ menu?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 56
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Menubar.Trigger",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 64
+        },
+        {
+          "name": "menuId",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 66
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 68
+        },
+        {
+          "name": "hasMenu",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 70
+        },
+        {
+          "name": "onClick",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 72
+        },
+        {
+          "name": "views",
+          "type": "{ trigger?: ViewProps; icon?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 74
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Menubar.Content",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 84
+        },
+        {
+          "name": "menuId",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 86
+        },
+        {
+          "name": "views",
+          "type": "{ content?: ViewProps; item?: ViewProps; icon?: ViewProps; separator?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 88
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Menubar.Item",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 102
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 104
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon rendered alongside the content.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 106
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 108
+        },
+        {
+          "name": "onClick",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 110
+        },
+        {
+          "name": "views",
+          "type": "{ item?: ViewProps; icon?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 112
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Menubar.Separator",
+      "props": [
+        {
+          "name": "views",
+          "type": "{ separator?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Menubar/Menubar/Menubar.props.ts",
+          "line": 122
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Menubar/examples/default.tsx",
+      "exportName": "DefaultMenubar",
+      "code": "import React from 'react';\nimport { Menubar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { EditIcon } from '@app-studio/components';\n\nexport const DefaultMenubar = () => {\n  const items: any[] = [\n    {\n      id: 'file',\n      label: 'File',\n      items: [\n        {\n          id: 'new',\n          label: 'New',\n          icon: <EditIcon size={16} />,\n          onClick: () => console.log('New clicked'),\n        },\n        {\n          id: 'open',\n          label: 'Open',\n          onClick: () => console.log('Open clicked'),\n        },\n        { separator: true },\n        {\n          id: 'save',\n          label: 'Save',\n          onClick: () => console.log('Save clicked'),\n        },\n        {\n          id: 'save-as',\n          label: 'Save As',\n          onClick: () => console.log('Save As clicked'),\n        },\n      ],\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      items: [\n        {\n          id: 'undo',\n          label: 'Undo',\n          onClick: () => console.log('Undo clicked'),\n        },\n        {\n          id: 'redo',\n          label: 'Redo',\n          onClick: () => console.log('Redo clicked'),\n        },\n        { separator: true },\n        {\n          id: 'cut',\n          label: 'Cut',\n          onClick: () => console.log('Cut clicked'),\n        },\n        {\n          id: 'copy',\n          label: 'Copy',\n          onClick: () => console.log('Copy clicked'),\n        },\n        {\n          id: 'paste',\n          label: 'Paste',\n          onClick: () => console.log('Paste clicked'),\n        },\n      ],\n    },\n    {\n      id: 'view',\n      label: 'View',\n      items: [\n        {\n          id: 'zoom-in',\n          label: 'Zoom In',\n          onClick: () => console.log('Zoom In clicked'),\n        },\n        {\n          id: 'zoom-out',\n          label: 'Zoom Out',\n          onClick: () => console.log('Zoom Out clicked'),\n        },\n        { separator: true },\n        {\n          id: 'fullscreen',\n          label: 'Fullscreen',\n          onClick: () => console.log('Fullscreen clicked'),\n        },\n      ],\n    },\n    {\n      id: 'help',\n      label: 'Help',\n      items: [\n        {\n          id: 'documentation',\n          label: 'Documentation',\n          onClick: () => console.log('Documentation clicked'),\n        },\n        {\n          id: 'about',\n          label: 'About',\n          onClick: () => console.log('About clicked'),\n        },\n      ],\n    },\n  ];\n\n  return (\n    <View width=\"100%\">\n      <Text marginBottom={10}>Default Menubar</Text>\n      <Menubar items={items} />\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Menubar/examples/variants.tsx",
+      "exportName": "MenubarVariants",
+      "code": "import React from 'react';\nimport { Menubar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\n\nexport const MenubarVariants = () => {\n  const items: any[] = [\n    {\n      id: 'file',\n      label: 'File',\n      items: [\n        {\n          id: 'new',\n          label: 'New',\n          onClick: () => console.log('New clicked'),\n        },\n        {\n          id: 'open',\n          label: 'Open',\n          onClick: () => console.log('Open clicked'),\n        },\n        { separator: true },\n        {\n          id: 'save',\n          label: 'Save',\n          onClick: () => console.log('Save clicked'),\n        },\n      ],\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      items: [\n        {\n          id: 'undo',\n          label: 'Undo',\n          onClick: () => console.log('Undo clicked'),\n        },\n        {\n          id: 'redo',\n          label: 'Redo',\n          onClick: () => console.log('Redo clicked'),\n        },\n      ],\n    },\n    {\n      id: 'view',\n      label: 'View',\n      items: [\n        {\n          id: 'zoom-in',\n          label: 'Zoom In',\n          onClick: () => console.log('Zoom In clicked'),\n        },\n        {\n          id: 'zoom-out',\n          label: 'Zoom Out',\n          onClick: () => console.log('Zoom Out clicked'),\n        },\n      ],\n    },\n  ];\n\n  return (\n    <Vertical gap={20} width=\"100%\">\n      <View>\n        <Text marginBottom={10}>Default Variant</Text>\n        <Menubar items={items} variant=\"default\" />\n      </View>\n\n      <View>\n        <Text marginBottom={10}>Filled Variant</Text>\n        <Menubar items={items} variant=\"filled\" />\n      </View>\n\n      <View>\n        <Text marginBottom={10}>Outline Variant</Text>\n        <Menubar items={items} variant=\"outline\" />\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Menubar/examples/sizes.tsx",
+      "exportName": "MenubarSizes",
+      "code": "import React from 'react';\nimport { Menubar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\n\nexport const MenubarSizes = () => {\n  const items = [\n    {\n      id: 'file',\n      label: 'File',\n      items: [\n        {\n          id: 'new',\n          label: 'New',\n          onClick: () => console.log('New clicked'),\n        },\n        {\n          id: 'open',\n          label: 'Open',\n          onClick: () => console.log('Open clicked'),\n        },\n      ],\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      items: [\n        {\n          id: 'undo',\n          label: 'Undo',\n          onClick: () => console.log('Undo clicked'),\n        },\n        {\n          id: 'redo',\n          label: 'Redo',\n          onClick: () => console.log('Redo clicked'),\n        },\n      ],\n    },\n    {\n      id: 'view',\n      label: 'View',\n      items: [\n        {\n          id: 'zoom-in',\n          label: 'Zoom In',\n          onClick: () => console.log('Zoom In clicked'),\n        },\n        {\n          id: 'zoom-out',\n          label: 'Zoom Out',\n          onClick: () => console.log('Zoom Out clicked'),\n        },\n      ],\n    },\n  ];\n\n  return (\n    <Vertical gap={20} width=\"100%\">\n      <View>\n        <Text marginBottom={10}>Small Size</Text>\n        <Menubar items={items} size=\"sm\" variant=\"outline\" />\n      </View>\n\n      <View>\n        <Text marginBottom={10}>Medium Size (Default)</Text>\n        <Menubar items={items} size=\"md\" variant=\"outline\" />\n      </View>\n\n      <View>\n        <Text marginBottom={10}>Large Size</Text>\n        <Menubar items={items} size=\"lg\" variant=\"outline\" />\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Menubar/examples/composite.tsx",
+      "exportName": "CompositeMenubar",
+      "code": "import React from 'react';\nimport { Menubar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { EditIcon } from '@app-studio/components';\n\nexport const CompositeMenubar = () => {\n  return (\n    <View width=\"100%\">\n      <Text marginBottom={10}>Composite Menubar (Using Subcomponents)</Text>\n      <Menubar.Root orientation=\"horizontal\" variant=\"outline\">\n        <Menubar.Menu id=\"file\">\n          <Menubar.Trigger menuId=\"file\">File</Menubar.Trigger>\n          <Menubar.Content menuId=\"file\">\n            <Menubar.Item\n              id=\"new\"\n              icon={<EditIcon size={16} />}\n              onClick={() => console.log('New clicked')}\n            >\n              New\n            </Menubar.Item>\n            <Menubar.Item id=\"open\" onClick={() => console.log('Open clicked')}>\n              Open\n            </Menubar.Item>\n            <Menubar.Separator />\n            <Menubar.Item id=\"save\" onClick={() => console.log('Save clicked')}>\n              Save\n            </Menubar.Item>\n            <Menubar.Item\n              id=\"save-as\"\n              onClick={() => console.log('Save As clicked')}\n            >\n              Save As\n            </Menubar.Item>\n          </Menubar.Content>\n        </Menubar.Menu>\n\n        <Menubar.Menu id=\"edit\">\n          <Menubar.Trigger menuId=\"edit\">Edit</Menubar.Trigger>\n          <Menubar.Content menuId=\"edit\">\n            <Menubar.Item id=\"undo\" onClick={() => console.log('Undo clicked')}>\n              Undo\n            </Menubar.Item>\n            <Menubar.Item id=\"redo\" onClick={() => console.log('Redo clicked')}>\n              Redo\n            </Menubar.Item>\n            <Menubar.Separator />\n            <Menubar.Item id=\"cut\" onClick={() => console.log('Cut clicked')}>\n              Cut\n            </Menubar.Item>\n            <Menubar.Item id=\"copy\" onClick={() => console.log('Copy clicked')}>\n              Copy\n            </Menubar.Item>\n            <Menubar.Item\n              id=\"paste\"\n              onClick={() => console.log('Paste clicked')}\n            >\n              Paste\n            </Menubar.Item>\n          </Menubar.Content>\n        </Menubar.Menu>\n\n        <Menubar.Menu id=\"view\">\n          <Menubar.Trigger menuId=\"view\">View</Menubar.Trigger>\n          <Menubar.Content menuId=\"view\">\n            <Menubar.Item\n              id=\"zoom-in\"\n              onClick={() => console.log('Zoom In clicked')}\n            >\n              Zoom In\n            </Menubar.Item>\n            <Menubar.Item\n              id=\"zoom-out\"\n              onClick={() => console.log('Zoom Out clicked')}\n            >\n              Zoom Out\n            </Menubar.Item>\n            <Menubar.Separator />\n            <Menubar.Item\n              id=\"fullscreen\"\n              onClick={() => console.log('Fullscreen clicked')}\n            >\n              Fullscreen\n            </Menubar.Item>\n          </Menubar.Content>\n        </Menubar.Menu>\n\n        <Menubar.Menu id=\"help\">\n          <Menubar.Trigger menuId=\"help\">Help</Menubar.Trigger>\n          <Menubar.Content menuId=\"help\">\n            <Menubar.Item\n              id=\"documentation\"\n              onClick={() => console.log('Documentation clicked')}\n            >\n              Documentation\n            </Menubar.Item>\n            <Menubar.Item\n              id=\"about\"\n              onClick={() => console.log('About clicked')}\n            >\n              About\n            </Menubar.Item>\n          </Menubar.Content>\n        </Menubar.Menu>\n      </Menubar.Root>\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Menubar/examples/vertical.tsx",
+      "exportName": "VerticalMenubar",
+      "code": "import React from 'react';\nimport { Menubar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const VerticalMenubar = () => {\n  const items: any[] = [\n    {\n      id: 'file',\n      label: 'File',\n      items: [\n        {\n          id: 'new',\n          label: 'New',\n          onClick: () => console.log('New clicked'),\n        },\n        {\n          id: 'open',\n          label: 'Open',\n          onClick: () => console.log('Open clicked'),\n        },\n        { separator: true },\n        {\n          id: 'save',\n          label: 'Save',\n          onClick: () => console.log('Save clicked'),\n        },\n      ],\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      items: [\n        {\n          id: 'undo',\n          label: 'Undo',\n          onClick: () => console.log('Undo clicked'),\n        },\n        {\n          id: 'redo',\n          label: 'Redo',\n          onClick: () => console.log('Redo clicked'),\n        },\n      ],\n    },\n    {\n      id: 'view',\n      label: 'View',\n      items: [\n        {\n          id: 'zoom-in',\n          label: 'Zoom In',\n          onClick: () => console.log('Zoom In clicked'),\n        },\n        {\n          id: 'zoom-out',\n          label: 'Zoom Out',\n          onClick: () => console.log('Zoom Out clicked'),\n        },\n      ],\n    },\n  ];\n\n  return (\n    <View width=\"200px\">\n      <Text marginBottom={10}>Vertical Menubar</Text>\n      <Menubar items={items} orientation=\"vertical\" variant=\"outline\" />\n    </View>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Menubar",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Menubar"
+    ],
+    "tag": [
+      2577,
+      2584
+    ],
+    "insert": 2598,
+    "attributes": [
+      {
+        "name": "items",
+        "start": 2585,
+        "end": 2598
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "outline",
+          "default",
+          "filled"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      {
+        "name": "orientation",
+        "kind": "enum",
+        "options": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      }
+    ],
+    "example": {
+      "file": "/src/components/Menubar/examples/default.tsx",
+      "exportName": "DefaultMenubar",
+      "code": "import React from 'react';\nimport { Menubar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { EditIcon } from '@app-studio/components';\n\nexport const DefaultMenubar = () => {\n  const items: any[] = [\n    {\n      id: 'file',\n      label: 'File',\n      items: [\n        {\n          id: 'new',\n          label: 'New',\n          icon: <EditIcon size={16} />,\n          onClick: () => console.log('New clicked'),\n        },\n        {\n          id: 'open',\n          label: 'Open',\n          onClick: () => console.log('Open clicked'),\n        },\n        { separator: true },\n        {\n          id: 'save',\n          label: 'Save',\n          onClick: () => console.log('Save clicked'),\n        },\n        {\n          id: 'save-as',\n          label: 'Save As',\n          onClick: () => console.log('Save As clicked'),\n        },\n      ],\n    },\n    {\n      id: 'edit',\n      label: 'Edit',\n      items: [\n        {\n          id: 'undo',\n          label: 'Undo',\n          onClick: () => console.log('Undo clicked'),\n        },\n        {\n          id: 'redo',\n          label: 'Redo',\n          onClick: () => console.log('Redo clicked'),\n        },\n        { separator: true },\n        {\n          id: 'cut',\n          label: 'Cut',\n          onClick: () => console.log('Cut clicked'),\n        },\n        {\n          id: 'copy',\n          label: 'Copy',\n          onClick: () => console.log('Copy clicked'),\n        },\n        {\n          id: 'paste',\n          label: 'Paste',\n          onClick: () => console.log('Paste clicked'),\n        },\n      ],\n    },\n    {\n      id: 'view',\n      label: 'View',\n      items: [\n        {\n          id: 'zoom-in',\n          label: 'Zoom In',\n          onClick: () => console.log('Zoom In clicked'),\n        },\n        {\n          id: 'zoom-out',\n          label: 'Zoom Out',\n          onClick: () => console.log('Zoom Out clicked'),\n        },\n        { separator: true },\n        {\n          id: 'fullscreen',\n          label: 'Fullscreen',\n          onClick: () => console.log('Fullscreen clicked'),\n        },\n      ],\n    },\n    {\n      id: 'help',\n      label: 'Help',\n      items: [\n        {\n          id: 'documentation',\n          label: 'Documentation',\n          onClick: () => console.log('Documentation clicked'),\n        },\n        {\n          id: 'about',\n          label: 'About',\n          onClick: () => console.log('About clicked'),\n        },\n      ],\n    },\n  ];\n\n  return (\n    <View width=\"100%\">\n      <Text marginBottom={10}>Default Menubar</Text>\n      <Menubar items={items} />\n    </View>\n  );\n};"
+    }
+  }
+}

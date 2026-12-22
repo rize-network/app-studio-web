@@ -55,11 +55,15 @@ export interface DropdownMenuContentProps {
     icon?: ViewProps;
     // Custom styles for the indicator graphic that signifies a submenu.
     submenuIndicator?: ViewProps;
+    // Custom styles for the panel of a submenu.
+    submenu?: ViewProps;
   };
 }
 export interface DropdownMenuItemProps {
   // The specific data object for a single dropdown menu item to be rendered.
   item: DropdownMenuItem;
+  // The id of the item that opens the submenu this one is in.
+  parentId?: string | null;
   // Provides custom styles to be applied to different parts of the individual dropdown menu item.
   views?: {
     // Custom styles for the container of the individual menu item.
@@ -68,6 +72,12 @@ export interface DropdownMenuItemProps {
     icon?: ViewProps;
     // Custom styles for the submenu indicator within the item, if present.
     submenuIndicator?: ViewProps;
+    // Custom styles for the panel of a submenu.
+    submenu?: ViewProps;
+    // Custom styles shared by the menu and its submenus.
+    menu?: ViewProps;
+    // Custom styles for the lines between items.
+    divider?: ViewProps;
   };
 }
 export interface DropdownMenuDividerProps {

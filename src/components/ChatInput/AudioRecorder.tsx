@@ -3,6 +3,7 @@ import { Horizontal, View } from 'app-studio';
 import { MicrophoneIcon, StopIcon } from '../Icon/Icon';
 import { AudioWaveform } from '../AudioInput/AudioWaveform/AudioWaveform';
 import { useAudioRecording } from '../AudioInput/useAudioRecording';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 // Defines the interface for the properties accepted by the AudioRecorder component.
 interface AudioRecorderProps {
   // Callback function that is invoked when an audio recording successfully finishes, providing the recorded audio as a File object.
@@ -61,6 +62,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
       </View>
       <View
         as="button"
+        fontFamily={INHERITED_FONT}
         type="button"
         onClick={recording ? stopRecording : handleStart}
         height="40px"

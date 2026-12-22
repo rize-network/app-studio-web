@@ -164,6 +164,7 @@ const EmojiPickerView: React.FC<EmojiPickerViewProps> = ({
     <View
       key={emoji.emoji}
       as="button"
+      fontFamily="inherit"
       type="button"
       data-emoji-choice={emoji.emoji}
       aria-label={emoji.name}
@@ -205,6 +206,7 @@ const EmojiPickerView: React.FC<EmojiPickerViewProps> = ({
       <View
         ref={triggerRef}
         as="button"
+        fontFamily="inherit"
         type="button"
         name={name}
         disabled={isDisabled || isReadOnly}
@@ -325,6 +327,7 @@ const EmojiPickerView: React.FC<EmojiPickerViewProps> = ({
                 {quickEmojiData.map((emoji) => emojiButton(emoji, true))}
                 <View
                   as="button"
+                  fontFamily="inherit"
                   type="button"
                   disabled={isDisabled || isReadOnly}
                   aria-label={text.more}
@@ -364,6 +367,7 @@ const EmojiPickerView: React.FC<EmojiPickerViewProps> = ({
                       <View
                         key={category}
                         as="button"
+                        fontFamily="inherit"
                         type="button"
                         role="tab"
                         aria-label={text[category]}

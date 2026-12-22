@@ -60,11 +60,15 @@ wiring.
 ### **Basic Form with Formik**
 ```tsx
 import React from 'react';
+import { Vertical } from 'app-studio';
+import {
+  FormikForm,
+  FormikTextField,
+  FormikCheckbox,
+  Button,
+} from '@app-studio/components';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
-import { FormikForm, FormikTextField, FormikCheckbox } from '@app-studio/components';
-import { Button } from '@app-studio/components';
-import { Vertical } from '@app-studio/components';
 
 export const BasicForm = () => {
   const initialValues = {
@@ -137,8 +141,7 @@ export const BasicForm = () => {
 ### **Advanced Form with Multiple Field Types**
 ```tsx
 import React from 'react';
-import { Formik } from 'formik';
-import * as Yup from 'yup';
+import { Vertical } from 'app-studio';
 import {
   FormikForm,
   FormikTextField,
@@ -149,10 +152,11 @@ import {
   FormikColorInput,
   FormikSlider,
   FormikSwitch,
-  FormikTagInput
+  FormikTagInput,
+  Button,
 } from '@app-studio/components';
-import { Button } from '@app-studio/components';
-import { Vertical } from '@app-studio/components';
+import { Formik } from 'formik';
+import * as Yup from 'yup';
 
 export const AdvancedForm = () => {
   const initialValues = {
@@ -268,11 +272,15 @@ export const AdvancedForm = () => {
 ### **Form Validation Examples**
 ```tsx
 import React from 'react';
+import { Vertical } from 'app-studio';
+import {
+  FormikForm,
+  FormikTextField,
+  FormikPassword,
+  Button,
+} from '@app-studio/components';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
-import { FormikForm, FormikTextField, FormikPassword } from '@app-studio/components';
-import { Button } from '@app-studio/components';
-import { Vertical } from '@app-studio/components';
 
 export const ValidationForm = () => {
   const initialValues = {
@@ -356,12 +364,16 @@ export const ValidationForm = () => {
 ### **Dynamic Form Fields**
 ```tsx
 import React from 'react';
+import { Vertical, Horizontal } from 'app-studio';
+import {
+  FormikForm,
+  FormikTextField,
+  Button,
+  PlusIcon,
+  MinusIcon,
+} from '@app-studio/components';
 import { Formik, FieldArray } from 'formik';
 import * as Yup from 'yup';
-import { FormikForm, FormikTextField } from '@app-studio/components';
-import { Button } from '@app-studio/components';
-import { Vertical, Horizontal } from '@app-studio/components';
-import { PlusIcon, MinusIcon } from '@app-studio/components';
 
 export const DynamicForm = () => {
   const initialValues = {
@@ -592,6 +604,7 @@ website: Yup.string()
 
 **Accessing Form State:**
 ```tsx
+import React from 'react';
 import { useFormikContext } from 'formik';
 
 const FormStatus = () => {
@@ -608,17 +621,20 @@ const FormStatus = () => {
 ```
 
 **Custom Field Component:**
-```tsx
-import { useFormikInput } from '@app-studio/components';
+Use Formik's `useField` hook to bind your own field.
 
-const CustomFormikField = (props) => {
-  const formProps = useFormikInput(props);
+```tsx
+import React from 'react';
+import { useField } from 'formik';
+
+const CustomFormikField = ({ name }: { name: string }) => {
+  const [field, meta] = useField<string>(name);
 
   return (
     <input
-      {...formProps}
+      {...field}
       style={{
-        border: formProps.error ? '1px solid red' : '1px solid gray',
+        border: meta.touched && meta.error ? '1px solid red' : '1px solid gray',
       }}
     />
   );
@@ -675,11 +691,13 @@ const handleSubmit = async (values, { setSubmitting, setFieldError }) => {
 
 **With File Uploads (web only):**
 ```tsx
-import { FormikForm, FormikTextField } from '@app-studio/components';
+import React, { useState } from 'react';
+import { Formik } from 'formik';
+import { Button, FormikForm, FormikTextField } from '@app-studio/components';
 import { Uploader } from '@app-studio/components';
 
 const FormWithUpload = () => {
-  const [uploadedFile, setUploadedFile] = useState(null);
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
 
   return (
     <Formik
@@ -687,7 +705,7 @@ const FormWithUpload = () => {
       onSubmit={(values) => {
         const formData = new FormData();
         formData.append('name', values.name);
-        formData.append('file', uploadedFile);
+        if (uploadedFile) formData.append('file', uploadedFile);
         // Submit form data
       }}
     >

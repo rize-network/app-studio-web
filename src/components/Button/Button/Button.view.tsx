@@ -515,6 +515,7 @@ const StandardButton: React.FC<
       <Element
         ref={containerRef as any}
         as={to ? 'div' : 'button'}
+        fontFamily="inherit"
         type={to ? undefined : 'button'}
         disabled={Boolean(!to && (isDisabled || isLoading))}
         aria-busy={isLoading ? true : undefined}
@@ -664,6 +665,7 @@ const StandardButton: React.FC<
       >
         <View
           as={to ? 'div' : 'button'}
+          fontFamily="inherit"
           disabled={Boolean(isDisabled || isLoading)}
           display="flex"
           alignItems="center"
@@ -690,6 +692,7 @@ const StandardButton: React.FC<
     <Element
       ref={containerRef}
       as={variant === 'link' && to ? 'div' : 'button'}
+      fontFamily="inherit"
       type={variant === 'link' && to ? undefined : 'button'}
       disabled={Boolean(isDisabled || isLoading)}
       aria-busy={isLoading ? true : undefined}

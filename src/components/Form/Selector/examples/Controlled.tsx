@@ -13,7 +13,8 @@ export const ControlledSelector = () => {
           { label: 'Weekly', value: 'weekly' },
           { label: 'Monthly', value: 'monthly' },
         ]}
-        onChange={(next: string) => setValue(next)}
+        value={value}
+        onChange={setValue}
       />
       <Text color="color-gray-500" fontSize="12px">
         Selected: {value}

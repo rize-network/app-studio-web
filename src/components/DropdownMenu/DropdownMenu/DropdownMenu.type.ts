@@ -41,6 +41,8 @@ export interface DropdownMenuContextType {
   variant: Variant;
   // A React ref object pointing to the DOM element that triggers the dropdown menu.
   triggerRef: React.RefObject<HTMLElement | null>;
+  // The id of the menu panel, that its trigger refers to.
+  menuId?: string;
 }
 // Defines the properties for applying custom styles to various parts of the dropdown menu component.
 export interface DropdownMenuStyles {

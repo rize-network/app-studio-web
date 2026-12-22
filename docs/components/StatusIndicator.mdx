@@ -21,7 +21,8 @@ export const DefaultStatusIndicator = () => (
 The status state to display.
 
 - **Type:** `Status`
-- **Possible Values:** `'success' | 'error' | 'warning' | 'info' | 'pending' | 'active' | 'inactive'`
+- **Default:** `'default'`
+- **Possible Values:** `'default' | 'info' | 'success' | 'warning' | 'error'`
 
 ```tsx
 import React from 'react';
@@ -34,9 +35,7 @@ export const StatusStates = () => (
     <StatusIndicator status="error" />
     <StatusIndicator status="warning" />
     <StatusIndicator status="info" />
-    <StatusIndicator status="pending" />
-    <StatusIndicator status="active" />
-    <StatusIndicator status="inactive" />
+    <StatusIndicator status="default" />
   </Vertical>
 );
 ```
@@ -57,9 +56,7 @@ export const LabeledStatusIndicators = () => (
     <StatusIndicator status="error" label="Failed" />
     <StatusIndicator status="warning" label="Warning" />
     <StatusIndicator status="info" label="Information" />
-    <StatusIndicator status="pending" label="Pending" />
-    <StatusIndicator status="active" label="Active" />
-    <StatusIndicator status="inactive" label="Inactive" />
+    <StatusIndicator status="default" label="Inactive" />
   </Vertical>
 );
 ```
@@ -127,15 +124,15 @@ Showing online/offline status.
 
 ```tsx
 import React from 'react';
-import { StatusIndicator } from '@app-studio/components';
-import { Horizontal, Avatar, Vertical, Text } from 'app-studio';
+import { Horizontal, Vertical, Text } from 'app-studio';
+import { StatusIndicator, Avatar } from '@app-studio/components';
 
 export const UserStatus = () => (
   <Horizontal gap={15} alignItems="center">
-    <Avatar src="/user.jpg" size={48} />
+    <Avatar src="/user.jpg" size="lg" />
     <Vertical gap={5}>
       <Text fontWeight="bold">John Doe</Text>
-      <StatusIndicator status="active" label="Online" />
+      <StatusIndicator status="success" label="Online" />
     </Vertical>
   </Horizontal>
 );
@@ -146,8 +143,8 @@ Displaying order or shipment status.
 
 ```tsx
 import React from 'react';
-import { StatusIndicator } from '@app-studio/components';
-import { Vertical, Text, Card } from 'app-studio';
+import { Vertical, Text } from 'app-studio';
+import { StatusIndicator, Card } from '@app-studio/components';
 
 export const OrderStatus = () => (
   <Card padding={20}>
@@ -177,12 +174,12 @@ export const SystemStatus = () => (
     <Vertical gap={10}>
       <Horizontal justifyContent="space-between" alignItems="center">
         <Text>API Server</Text>
-        <StatusIndicator status="active" label="Operational" />
+        <StatusIndicator status="success" label="Operational" />
       </Horizontal>
       
       <Horizontal justifyContent="space-between" alignItems="center">
         <Text>Database</Text>
-        <StatusIndicator status="active" label="Operational" />
+        <StatusIndicator status="success" label="Operational" />
       </Horizontal>
       
       <Horizontal justifyContent="space-between" alignItems="center">
@@ -210,9 +207,9 @@ import { Vertical, Horizontal, Text } from 'app-studio';
 export const TaskStatus = () => {
   const tasks = [
     { id: 1, name: 'Design mockups', status: 'success' as const, label: 'Complete' },
-    { id: 2, name: 'Develop frontend', status: 'active' as const, label: 'In Progress' },
-    { id: 3, name: 'Write tests', status: 'pending' as const, label: 'Pending' },
-    { id: 4, name: 'Deploy to production', status: 'inactive' as const, label: 'Not Started' },
+    { id: 2, name: 'Develop frontend', status: 'info' as const, label: 'In Progress' },
+    { id: 3, name: 'Write tests', status: 'warning' as const, label: 'Pending' },
+    { id: 4, name: 'Deploy to production', status: 'default' as const, label: 'Not Started' },
   ];
   
   return (
@@ -233,8 +230,8 @@ Showing payment or transaction status.
 
 ```tsx
 import React from 'react';
-import { StatusIndicator } from '@app-studio/components';
-import { Vertical, Horizontal, Text, Card } from 'app-studio';
+import { Vertical, Horizontal, Text } from 'app-studio';
+import { StatusIndicator, Card } from '@app-studio/components';
 
 export const PaymentStatus = () => (
   <Card padding={20}>
@@ -260,14 +257,14 @@ A complete server status dashboard.
 
 ```tsx
 import React from 'react';
-import { StatusIndicator } from '@app-studio/components';
-import { Vertical, Horizontal, Text, Card } from 'app-studio';
+import { Vertical, Horizontal, Text } from 'app-studio';
+import { StatusIndicator, Card } from '@app-studio/components';
 
 export const ServerStatusDashboard = () => {
   const servers = [
-    { name: 'Web Server 1', status: 'active' as const, uptime: '99.9%' },
-    { name: 'Web Server 2', status: 'active' as const, uptime: '99.8%' },
-    { name: 'Database Primary', status: 'active' as const, uptime: '100%' },
+    { name: 'Web Server 1', status: 'success' as const, uptime: '99.9%' },
+    { name: 'Web Server 2', status: 'success' as const, uptime: '99.8%' },
+    { name: 'Database Primary', status: 'success' as const, uptime: '100%' },
     { name: 'Database Replica', status: 'warning' as const, uptime: '95.2%' },
     { name: 'Cache Server', status: 'error' as const, uptime: '0%' },
   ];
@@ -290,7 +287,7 @@ export const ServerStatusDashboard = () => {
                 <StatusIndicator 
                   status={server.status} 
                   label={
-                    server.status === 'active' ? 'Online' :
+                    server.status === 'success' ? 'Online' :
                     server.status === 'warning' ? 'Degraded' :
                     'Offline'
                   }
@@ -351,23 +348,15 @@ export const NotificationStatus = () => {
 };
 ```
 
-### **Animated Status**
-Status indicator with pulse animation.
+### **pulse**
+The dot pulses for every status except `default`. Set `pulse` to turn this on or off.
 
 ```tsx
 import React from 'react';
 import { StatusIndicator } from '@app-studio/components';
 
-export const AnimatedStatusIndicator = () => (
-  <StatusIndicator 
-    status="active" 
-    label="Live"
-    views={{
-      indicator: {
-        animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      }
-    }}
-  />
+export const PulsingStatusIndicator = () => (
+  <StatusIndicator status="success" label="Live" pulse />
 );
 ```
 

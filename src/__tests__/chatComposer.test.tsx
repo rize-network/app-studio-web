@@ -209,7 +209,7 @@ describe('ChatComposer (@app-studio/components)', () => {
     });
 
     expect(screen.getByTestId('voice-draft-bar')).toBeInTheDocument();
-    fireEvent.click(screen.getByText('Annuler la dictée'));
+    fireEvent.click(screen.getByText('Undo dictation'));
     expect(
       (screen.getByPlaceholderText('Parlez ou écrivez') as HTMLTextAreaElement)
         .value
@@ -264,7 +264,12 @@ describe('ChatComposer (@app-studio/components)', () => {
   });
 
   it('exposes insertDictationText and computeChoiceColumns utilities', () => {
-    expect(insertDictationText('Bonjour', 7, 7, 'le monde!')).toEqual({
+    expect(insertDictationText('Hello', 5, 5, 'world!')).toEqual({
+      value: 'Hello world!',
+      caret: 12,
+    });
+    // French writes a space before the mark: it asks for it.
+    expect(insertDictationText('Bonjour', 7, 7, 'le monde!', true)).toEqual({
       value: 'Bonjour le monde !',
       caret: 18,
     });

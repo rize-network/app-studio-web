@@ -31,6 +31,7 @@ import {
   type ContextSource,
 } from '../ContextPicker';
 import { ChatAttachmentStrip, CircleActionButton } from './ChatAttachments';
+import { useChatComposerLabels } from './ChatComposer.labels';
 import type {
   ChatAttachment,
   ChatComposerHandle,
@@ -91,13 +92,14 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
       name,
       placeholder,
       inputLabel,
-      submitLabel = 'Envoyer',
-      micLabel = 'Dicter',
+      submitLabel,
+      micLabel,
       disabled = false,
       submitDisabled = false,
       working = false,
       workingLabel,
-      stopLabel = 'Arrêter la génération',
+      stopLabel,
+      labels: given,
       onStop,
       maxLength,
       submitOnEnter = false,
@@ -137,6 +139,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
     ref
   ) {
     const { getColor } = useTheme();
+    const labels = useChatComposerLabels(given);
 
     const [draft, setDraft] = useState(defaultValue);
     const [files, setFiles] = useState<ChatAttachment[]>(initialFiles);
@@ -243,7 +246,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
               ...contextSources,
               {
                 id: 'members',
-                label: 'Équipe',
+                label: labels.members,
                 limit: contextSources.length ? 6 : 50,
                 items: mentions.map((member) => ({
                   id: member.id,
@@ -256,7 +259,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
             ]
           : contextSources,
       // `memberKey` stands for the members: callers often rebuild the list at each render.
-      [memberKey, contextSources]
+      [memberKey, contextSources, labels.members]
     );
     const canMention = sources.length > 0;
 
@@ -511,7 +514,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
               reportError(
                 reason instanceof Error && reason.message
                   ? reason.message
-                  : 'Message non envoyé. Réessayez.'
+                  : labels.submitFailed
               );
             });
         } else {
@@ -526,6 +529,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
         clearOnSubmit,
         context,
         contextItems,
+        labels,
         maxLength,
         onDraftChange,
         onFiles,
@@ -552,25 +556,23 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
 
         try {
           if (files.length + picked.length > maxFiles) {
-            throw new Error(`Joignez au maximum ${maxFiles} fichiers.`);
+            throw new Error(labels.tooManyFiles(maxFiles));
           }
 
           if (attachments) {
             if (!onUpload) {
-              throw new Error('Transport de téléversement indisponible.');
+              throw new Error(labels.uploadUnavailable);
             }
             for (const file of picked) {
               if (!file.size || file.size > maxFileSizeBytes) {
                 throw new Error(
-                  `Joignez un fichier non vide de ${Math.round(
-                    maxFileSizeBytes / (1024 * 1024)
-                  )} Mo maximum.`
+                  labels.invalidFileSize(
+                    Math.round(maxFileSizeBytes / (1024 * 1024))
+                  )
                 );
               }
               if (!acceptsExtension(acceptedExtensions, file)) {
-                throw new Error(
-                  'Choisissez un texte, un PDF, un PNG, un JPEG ou un WebP.'
-                );
+                throw new Error(labels.invalidFileType);
               }
             }
 
@@ -594,8 +596,8 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
               if (result.status !== 'rejected') return [];
               const reason =
                 result.reason instanceof TypeError
-                  ? 'Vérifiez la connexion au Studio.'
-                  : result.reason?.message || 'Import impossible.';
+                  ? labels.checkConnection
+                  : result.reason?.message || labels.uploadFailed;
               return [`${picked[idx].name} · ${reason}`];
             });
             if (failed.length) reportError(failed.join(' '));
@@ -607,22 +609,18 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 !acceptsExtension(textExtensions, file) ||
                 file.size > limit * 4
               ) {
-                throw new Error(
-                  `Choisissez un fichier texte de ${limit} caractères maximum.`
-                );
+                throw new Error(labels.invalidTextFile(limit));
               }
               const part = (await file.text()).trim();
               if (!part || /[\0\ufffd]/.test(part)) {
-                throw new Error('Texte vide ou illisible. Utilisez UTF-8.');
+                throw new Error(labels.unreadableText);
               }
               parts.push(part);
             }
             if (controller.signal.aborted) return;
             const next = [text, ...parts].filter(Boolean).join('\n');
             if (next.length > limit) {
-              throw new Error(
-                `Le texte dépasserait la limite de ${limit} caractères.`
-              );
+              throw new Error(labels.textTooLong(limit));
             }
             setTextValue(next);
           }
@@ -631,10 +629,10 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
           if (!controller.signal.aborted) {
             reportError(
               err instanceof TypeError
-                ? 'Import impossible. Vérifiez la connexion au Studio.'
+                ? labels.uploadOffline
                 : err instanceof Error
                 ? err.message
-                : 'Import impossible.'
+                : labels.uploadFailed
             );
           }
         } finally {
@@ -648,6 +646,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
         disabled,
         files,
         isVoiceBusy,
+        labels,
         maxFileSizeBytes,
         maxFiles,
         maxLength,
@@ -663,9 +662,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
     const startDictation = useCallback(async () => {
       if (disabled || pendingUpload || isVoiceBusy) return;
       if (!onTranscribe) {
-        reportError(
-          'La dictée vocale nécessite une connexion Studio compatible.'
-        );
+        reportError(labels.dictationUnavailable);
         return;
       }
       if (
@@ -673,7 +670,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
         !navigator.mediaDevices?.getUserMedia ||
         typeof AudioContext === 'undefined'
       ) {
-        reportError('Microphone indisponible dans ce navigateur.');
+        reportError(labels.micUnsupported);
         return;
       }
 
@@ -812,7 +809,8 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
             const pcm = await encodeChunksToPcm16(
               ctx!.sampleRate,
               chunks,
-              totalSamples
+              totalSamples,
+              labels.dictationTooShort
             );
             if (controller.signal.aborted) return;
             const result = await onTranscribe(pcm, {
@@ -821,13 +819,14 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
             if (controller.signal.aborted) return;
             const transcript = result?.text?.trim();
             if (!transcript) {
-              throw new Error('Aucune parole détectée.');
+              throw new Error(labels.noSpeech);
             }
             const { value: nextText, caret } = insertDictationText(
               original,
               selStart,
               selEnd,
-              transcript
+              transcript,
+              labels.spaceBeforeMarks
             );
             setPreviousBeforeVoice(original);
             setTextValue(nextText);
@@ -847,7 +846,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
               reportError(
                 err instanceof Error && err.message
                   ? err.message
-                  : 'La transcription a échoué.'
+                  : labels.transcriptionFailed
               );
               cancelDictation();
             }
@@ -868,8 +867,8 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
           const nameErr = err instanceof Error ? err.name : '';
           reportError(
             nameErr === 'NotAllowedError'
-              ? 'Autorisez le microphone dans le navigateur.'
-              : 'Microphone non disponible.'
+              ? labels.micDenied
+              : labels.micUnavailable
           );
           cancelDictation();
         }
@@ -880,6 +879,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
       drawWaveform,
       files,
       isVoiceBusy,
+      labels,
       maxDictationSeconds,
       onTranscribe,
       pendingUpload,
@@ -904,9 +904,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
       return () => document.removeEventListener('keydown', handleEsc);
     }, [cancelDictation, isVoiceBusy]);
 
-    const attachLabel = attachments
-      ? 'Joindre des fichiers'
-      : 'Insérer un fichier texte';
+    const attachLabel = attachments ? labels.attach : labels.insertTextFile;
     const voiceSupported =
       allowVoice === false ? false : allowVoice ?? Boolean(onTranscribe);
 
@@ -955,6 +953,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
           files={files}
           disabled={disabled || pendingUpload}
           resolveAttachmentUrl={resolveAttachmentUrl}
+          labels={labels}
           onRemove={(item) => {
             setError('');
             setFilesValue(files.filter((f) => f !== item));
@@ -963,8 +962,8 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
 
         {previousBeforeVoice !== null && !isVoiceBusy ? (
           <Horizontal alignItems="center" gap={8} data-testid="voice-draft-bar">
-            <Text fontSize={12} color="color-blue-700" fontWeight={600}>
-              Brouillon dicté
+            <Text fontSize={12} color="theme-primary" fontWeight={600}>
+              {labels.dictated}
             </Text>
             <Button
               size="xs"
@@ -976,7 +975,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 editorRef.current?.focus();
               }}
             >
-              Annuler la dictée
+              {labels.undoDictation}
             </Button>
           </Horizontal>
         ) : null}
@@ -986,10 +985,10 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
             {...PILL_SURFACE}
             data-voice-bar=""
             role="group"
-            aria-label="Dictée en cours"
+            aria-label={labels.dictating}
           >
             <CircleActionButton
-              label="Annuler la dictée"
+              label={labels.cancelDictation}
               onClick={cancelDictation}
             >
               <X size={17} />
@@ -1023,13 +1022,13 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                   textAlign="center"
                 >
                   {voicePhase === 'initializing'
-                    ? 'Microphone…'
-                    : 'Transcription…'}
+                    ? labels.micStarting
+                    : labels.transcribing}
                 </Text>
               )}
             </View>
             <CircleActionButton
-              label="Arrêter la dictée"
+              label={labels.stopDictation}
               disabled={voicePhase !== 'recording'}
               data-voice-stop=""
               onClick={() => void stopVoiceRef.current?.(false)}
@@ -1039,8 +1038,8 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
             <CircleActionButton
               label={
                 sendVoice && !submitDisabled
-                  ? 'Transcrire et envoyer'
-                  : 'Insérer la dictée'
+                  ? labels.sendDictation
+                  : labels.insertDictation
               }
               primary
               disabled={voicePhase !== 'recording'}
@@ -1069,7 +1068,9 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
               gap={inline ? 4 : 8}
               media={inline ? {} : { xs: { padding: '9px 10px 8px', gap: 6 } }}
               borderColor={dragActive ? 'theme-secondary' : 'theme-border'}
-              backgroundColor={dragActive ? 'color-blue-50' : 'theme-surface'}
+              backgroundColor={
+                dragActive ? 'theme-primary-100' : 'theme-surface'
+              }
             >
               <input
                 ref={pickerRef}
@@ -1093,6 +1094,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                   <InlineChoiceDeck
                     activeChoice={activeChoice}
                     disabled={disabled}
+                    labels={labels}
                   />
                 </View>
               ) : null}
@@ -1100,7 +1102,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
               {context.length > 0 ? (
                 <Horizontal
                   role="list"
-                  aria-label="Contexte du message"
+                  aria-label={labels.context}
                   gap={6}
                   flexWrap={inline ? 'nowrap' : 'wrap'}
                   minWidth={0}
@@ -1125,6 +1127,8 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                       key={contextKey(item)}
                       item={item}
                       onPreview={onContextPreview}
+                      removeLabel={labels.removeContext}
+                      rangeLabel={labels.picker?.range}
                       onRemove={
                         disabled
                           ? undefined
@@ -1173,6 +1177,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                     setMentionState((prev) => prev && { ...prev, index })
                   }
                   onPreview={onContextPreview}
+                  labels={labels.picker}
                   renderGlyph={(item) => {
                     const avatar = mentions.find(
                       (member) => item.kind === MEMBER && member.id === item.id
@@ -1340,9 +1345,10 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                   }
                   title={
                     attachments
-                      ? `Joindre jusqu’à ${maxFiles} fichiers · ${Math.round(
-                          maxFileSizeBytes / (1024 * 1024)
-                        )} Mo chacun · texte, PDF ou image`
+                      ? labels.attachHint(
+                          maxFiles,
+                          Math.round(maxFileSizeBytes / (1024 * 1024))
+                        )
                       : attachLabel
                   }
                   onClick={() => pickerRef.current?.click()}
@@ -1355,8 +1361,8 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                     {...(inline ? INLINE_BUTTON : {})}
                     label={
                       contextSources.length
-                        ? 'Citer un élément, un média ou un membre (@)'
-                        : 'Mentionner un ou plusieurs membres'
+                        ? labels.mention
+                        : labels.mentionMembers
                     }
                     disabled={disabled || pendingUpload}
                     border="none"
@@ -1378,10 +1384,10 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                   {voiceSupported ? (
                     <CircleActionButton
                       {...(inline ? INLINE_BUTTON : {})}
-                      label={micLabel}
+                      label={micLabel ?? labels.mic}
                       data-mic=""
                       disabled={disabled || pendingUpload}
-                      title={`Dicter · ${maxDictationSeconds} secondes maximum`}
+                      title={labels.micHint(maxDictationSeconds)}
                       border="none"
                       onClick={() => void startDictation()}
                     >
@@ -1400,7 +1406,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                           width={7}
                           height={7}
                           borderRadius={999}
-                          backgroundColor="color-blue-600"
+                          backgroundColor="theme-primary"
                           flexShrink={0}
                           aria-hidden="true"
                         />
@@ -1419,12 +1425,12 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                               }
                             : {})}
                         >
-                          {workingLabel || 'Traitement en cours…'}
+                          {workingLabel || labels.working}
                         </Text>
                       </Horizontal>
                       <CircleActionButton
                         {...(inline ? INLINE_BUTTON : {})}
-                        label={stopLabel}
+                        label={stopLabel ?? labels.stop}
                         primary
                         data-chat-stop=""
                         disabled={false}
@@ -1438,7 +1444,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                   ) : (
                     <CircleActionButton
                       {...(inline ? INLINE_BUTTON : {})}
-                      label={submitLabel}
+                      label={submitLabel ?? labels.submit}
                       primary
                       data-chat-submit=""
                       disabled={blocked}
@@ -1455,7 +1461,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
 
         {pendingUpload ? (
           <Text role="status" fontSize={13} color="theme-muted">
-            Import en cours…
+            {labels.uploading}
           </Text>
         ) : null}
 
@@ -1466,10 +1472,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
             color="theme-error"
             overflowWrap="anywhere"
           >
-            {error ||
-              `Retirez ${overLimit} caractère${
-                overLimit > 1 ? 's' : ''
-              } avant l’envoi.`}
+            {error || labels.overLimit(overLimit)}
           </Text>
         ) : null}
       </Vertical>

@@ -1,15 +1,22 @@
-import { INTERACTIVE_PROPERTIES } from 'src/design-system/motion';
 import React, { useCallback, useMemo } from 'react';
 import { ViewProps, Center, useTheme } from 'app-studio';
 import { ToggleViewProps } from './Toggle.props';
 import { ToggleShapes, getToggleVariants } from './Toggle.style';
-import { useComponentMotion } from 'src/design-system/motion';
+import {
+  INTERACTIVE_PROPERTIES,
+  useComponentMotion,
+} from 'src/design-system/motion';
+import { INHERITED_FONT } from 'src/design-system/inheritFont';
 
 interface Props extends ToggleViewProps {
   views?: {
     container?: ViewProps;
   };
 }
+
+/** The tone of the toggle, lighter: it follows the theme and any color given. */
+const tint = (tone: string, percent: number) =>
+  `color-mix(in srgb, ${tone} ${percent}%, transparent)`;
 
 const ToggleView: React.FC<Props> = React.memo(
   ({
@@ -54,20 +61,19 @@ const ToggleView: React.FC<Props> = React.memo(
     const handleHover = useCallback(() => setIsHovered(true), [setIsHovered]);
 
     const handleToggle = useCallback(() => {
-      if (!isDisabled) {
-        setIsToggled((prev) => {
-          const newState = !prev;
-          if (onToggle) {
-            onToggle(newState);
-          }
-          return newState;
-        });
-      }
-    }, [isDisabled, setIsToggled, onToggle]);
+      if (isDisabled) return;
+      setIsToggled(!isActive);
+      onToggle?.(!isActive);
+    }, [isActive, isDisabled, setIsToggled, onToggle]);
 
     return (
       <Center
-        role="Toggle"
+        as="button"
+        type="button"
+        aria-pressed={isActive}
+        disabled={isDisabled || undefined}
+        fontFamily={INHERITED_FONT}
+        fontSize="inherit"
         position="relative"
         data-state={isActive ? 'on' : 'off'}
         padding={shape === 'pill' ? '8px 12px' : '8px'}
@@ -89,10 +95,10 @@ const ToggleView: React.FC<Props> = React.memo(
                 backgroundColor: 'transparent',
               }
             : {
-                backgroundColor: 'color-blue-50',
+                backgroundColor: tint(mainTone, 10),
                 borderWidth: 1,
                 borderStyle: 'solid',
-                borderColor: 'color-blue-200',
+                borderColor: tint(mainTone, 28),
               }),
           color: mainTone,
         })}

@@ -1,0 +1,100 @@
+# MediaRangeSelector
+
+Shows a sound as a waveform and lets a person pick a passage of it, in seconds.
+
+### **Import**
+
+```tsx
+import { MediaRangeSelector } from '@app-studio/components';
+```
+
+The same component is also exported from the smaller entry `@app-studio/components/ai-editing`.
+
+### **When to use it**
+
+Use it to choose which part of a recording or a video to cut, replace, quote or send to an AI. With a transcript, people can pick the passage by its words. To play a file without choosing a part, use an audio or video player.
+
+### **Default**
+
+```tsx
+import React, { useState } from 'react';
+import { MediaRangeSelector } from '@app-studio/components';
+import type { ContextRange } from '@app-studio/components';
+
+export const DefaultDemo = () => {
+  const [range, setRange] = useState<ContextRange | null>(null);
+  return (
+    <MediaRangeSelector
+      src="/recordings/interview.mp3"
+      value={range}
+      onChange={setRange}
+    />
+  );
+};
+```
+
+### **Interaction**
+
+- **Mouse and touch:** drag on the waveform to pick a passage. Drag one of its two edges to adjust it. A click moves the playhead. A click outside of the passage also clears it.
+- **Words:** a click picks one word. Shift and click extends the passage to another word.
+- **Keyboard:** Tab reaches the play button, the two edges of the passage and the words. On an edge, the left and right arrow keys move it by 0.1 second, or by 1 second with Shift.
+- **Play button:** with a passage, it plays that passage in a loop. Without one, it plays from the playhead.
+
+### **What onChange returns**
+
+The passage in seconds from the start of the file, or `null` when it is cleared:
+
+```ts
+{ start: number; end: number } | null
+```
+
+`start` is always before `end`. A passage picked on the waveform stays inside the file and lasts at least 0.05 second. A passage picked with the words has the times you gave. The component keeps no copy of it: store it and pass it back as `value`.
+
+### **Waveform data**
+
+By default, the component downloads `src` and measures the sound in the browser. The server must allow that request if the file is on another domain. For long files, measure the sound on your server and pass both `peaks` and `duration`. `peaks` is a list of numbers from 0 to 1. With both props, nothing is measured in the browser.
+
+### **Words**
+
+`words` shows a transcript under the waveform. Each word has a `text`, a `start` and an `end`, in seconds. `segments` marks the passages where someone speaks. `wordsInRange` gives the words of a passage.
+
+```tsx
+import React, { useState } from 'react';
+import { MediaRangeSelector, wordsInRange } from '@app-studio/components';
+import type { ContextRange } from '@app-studio/components';
+
+const words = [
+  { text: 'See', start: 0.2, end: 0.6 },
+  { text: 'you', start: 0.6, end: 0.9 },
+  { text: 'Friday', start: 0.9, end: 1.6 },
+];
+
+export const WordsDemo = () => {
+  const [range, setRange] = useState<ContextRange | null>(null);
+  const quote = range ? wordsInRange(words, range) : [];
+  return (
+    <>
+      <MediaRangeSelector
+        src="/recordings/message.mp3"
+        words={words}
+        value={range}
+        onChange={setRange}
+        labels={{ words: 'Transcript' }}
+      />
+      <p>{quote.map((word) => word.text).join(' ')}</p>
+    </>
+  );
+};
+```
+
+### **Using your own player**
+
+Pass the ref of your `audio` or `video` element as `mediaRef`. The play button and the playhead then control that element, and no other player is added. `onTimeChange` gives the current time in seconds.
+
+### **Labels**
+
+Pass `labels` to translate or change the texts. The keys are `play`, `pause`, `timeline`, `start`, `end`, `words`, `loading`, `failed`, `time` and `range`. The last two are functions: `time` receives a number of seconds and returns its text, and `range` receives the texts of the start and the end and joins them.
+
+### **Platform support**
+
+Web only. It is not part of the React Native entry.

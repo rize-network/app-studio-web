@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 // This file defines the `useMenubarState` custom hook, which encapsulates the entire state management and interaction logic for the Menubar component. It manages the active menu item and the currently open sub-menu, while also handling global events like outside clicks and escape key presses to close menus, providing a centralized and reusable state solution.
 export const useMenubarState = (
   defaultActiveMenuId: string | null = null,
@@ -10,6 +10,7 @@ export const useMenubarState = (
   const [openMenuId, setOpenMenuId] = useState<string | null>(
     defaultOpenMenuId
   );
+  const triggerRefs = useRef<Record<string, HTMLElement | null>>({});
   const isMenuOpen = (menuId: string) => {
     return openMenuId === menuId;
   };
@@ -20,11 +21,17 @@ export const useMenubarState = (
   };
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      const path = event.composedPath();
-      const isOutside = !path.some(
-        (element: any) =>
-          element?.id === 'menubar-content' || element?.id === 'menubar-trigger'
-      );
+      const bar = Object.values(triggerRefs.current)
+        .find(Boolean)
+        ?.closest('[role="menubar"]');
+      const isOutside = !event
+        .composedPath()
+        .some(
+          (element) =>
+            element instanceof Element &&
+            bar?.contains(element) &&
+            element.matches('[role="menu"], [data-menu]')
+        );
       if (isOutside && openMenuId !== null) {
         setOpenMenuId(null);
       }
@@ -47,6 +54,7 @@ export const useMenubarState = (
     };
   }, [openMenuId]);
   return {
+    triggerRefs,
     activeMenuId,
     setActiveMenuId,
     openMenuId,

@@ -1,10 +1,9 @@
 import React from 'react';
 import { Vertical } from 'app-studio';
 import { Slider } from '../Slider';
-import { Variant } from '../Slider/Slider.type';
 
 export const VariantsDemo = () => {
-  const variants: Variant[] = ['default', 'outline'];
+  const variants = ['default', 'outline'] as const;
 
   return (
     <Vertical gap={30} width="100%" maxWidth={400}>

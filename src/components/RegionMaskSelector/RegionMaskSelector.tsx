@@ -11,6 +11,7 @@ import {
   type MaskStroke,
   type MaskTool,
 } from './RegionMaskSelector.utils';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 
 export interface RegionMaskLabels {
   tools: string;
@@ -24,14 +25,14 @@ export interface RegionMaskLabels {
 }
 
 const LABELS: RegionMaskLabels = {
-  tools: 'Outils de zone',
+  tools: 'Selection tools',
   rect: 'Rectangle',
-  brush: 'Pinceau',
+  brush: 'Brush',
   lasso: 'Lasso',
-  size: 'Taille du pinceau',
-  undo: 'Annuler le dernier tracé',
-  clear: 'Tout effacer',
-  canvas: 'Dessinez la zone à modifier',
+  size: 'Brush size',
+  undo: 'Undo the last stroke',
+  clear: 'Clear all',
+  canvas: 'Draw the area to change',
 };
 
 export interface RegionSelection {
@@ -66,6 +67,7 @@ const PREVIEW_SIDE = 900;
 const ToolButton: React.FC<React.ComponentProps<typeof View>> = (props) => (
   <View
     as="button"
+    fontFamily={INHERITED_FONT}
     type="button"
     width={40}
     height={40}

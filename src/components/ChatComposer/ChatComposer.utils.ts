@@ -1,3 +1,4 @@
+import { CHAT_COMPOSER_LABELS } from './ChatComposer.labels';
 import type { ChoiceCardLayoutKind } from './ChatComposer.props';
 
 export const TEXT_EXTENSIONS: readonly string[] = [
@@ -128,14 +129,18 @@ export function insertDictationText(
   original: string,
   start: number,
   end: number,
-  phrase: string
+  phrase: string,
+  /** French writes a space before ? and !. */
+  spaceBeforeMarks = false
 ): { value: string; caret: number } {
   const replacing = start !== end;
   const left = replacing ? original.slice(0, start) : original;
   const right = replacing ? original.slice(end) : '';
   const prefix = left && !/\s$/.test(left) ? ' ' : '';
   const suffix = right && !/^[\s.,;:!?]/.test(right) ? ' ' : '';
-  const words = phrase.trim().replace(/([\p{L}\d»])([?!])/gu, '$1 $2');
+  const words = spaceBeforeMarks
+    ? phrase.trim().replace(/([\p{L}\d»])([?!])/gu, '$1 $2')
+    : phrase.trim();
   const head = left + prefix + words;
   return {
     value: head + suffix + right,
@@ -146,10 +151,11 @@ export function insertDictationText(
 export async function encodeChunksToPcm16(
   sampleRate: number,
   chunks: Float32Array[],
-  totalSamples: number
+  totalSamples: number,
+  tooShort: string = CHAT_COMPOSER_LABELS.dictationTooShort
 ): Promise<ArrayBuffer> {
   if (totalSamples < sampleRate * 0.35) {
-    throw new Error('Dictée trop courte.');
+    throw new Error(tooShort);
   }
 
   const targetRate = 16_000;

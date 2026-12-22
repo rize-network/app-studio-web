@@ -79,6 +79,7 @@ export const PaginationView: React.FC<PaginationProps> = ({
       <View
         key={`page-${pageNumber}`}
         as="button"
+        fontFamily="inherit"
         position="relative"
         display="flex"
         alignItems="center"
@@ -145,6 +146,7 @@ export const PaginationView: React.FC<PaginationProps> = ({
         {showFirstLastButtons && (
           <View
             as="button"
+            fontFamily="inherit"
             display="flex"
             alignItems="center"
             justifyContent="center"
@@ -170,6 +172,7 @@ export const PaginationView: React.FC<PaginationProps> = ({
         )}
         <View
           as="button"
+          fontFamily="inherit"
           display="flex"
           alignItems="center"
           justifyContent="center"
@@ -205,6 +208,7 @@ export const PaginationView: React.FC<PaginationProps> = ({
         </MotionSharedLayout>
         <View
           as="button"
+          fontFamily="inherit"
           display="flex"
           alignItems="center"
           justifyContent="center"
@@ -225,6 +229,7 @@ export const PaginationView: React.FC<PaginationProps> = ({
         {showFirstLastButtons && (
           <View
             as="button"
+            fontFamily="inherit"
             display="flex"
             alignItems="center"
             justifyContent="center"

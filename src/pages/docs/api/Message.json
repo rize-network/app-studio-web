@@ -1,0 +1,226 @@
+{
+  "name": "Message",
+  "exportName": "MessageView",
+  "packageName": "@app-studio/components",
+  "description": "Display application messages with showMessage and a mounted MessageLayout. MessageView supplies the presentation props below.",
+  "source": "src/components/Message/Message/Message.view.tsx",
+  "groups": [
+    {
+      "name": "MessageView",
+      "props": [
+        {
+          "name": "subtitle",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 23
+        },
+        {
+          "name": "variant",
+          "type": "\"error\" | \"info\" | \"success\" | \"warning\"",
+          "required": true,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"error\"",
+            "\"info\"",
+            "\"success\"",
+            "\"warning\""
+          ],
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 24
+        },
+        {
+          "name": "show",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 25
+        },
+        {
+          "name": "hide",
+          "type": "() => void",
+          "required": true,
+          "description": "",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 26
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Main title displayed by the component.",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 27
+        },
+        {
+          "name": "theme",
+          "type": "ThemesType",
+          "required": false,
+          "description": "",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 28
+        },
+        {
+          "name": "isClosable",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 14
+        },
+        {
+          "name": "views",
+          "type": "MessageViewStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 15
+        },
+        {
+          "name": "action",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 17
+        },
+        {
+          "name": "actionText",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 18
+        },
+        {
+          "name": "showIcon",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 19
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "defaultValue": "3000",
+          "source": "src/components/Message/Message/Message.props.ts",
+          "line": 20
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/pages/docs/examples/Message.tsx",
+      "exportName": "MessageExample",
+      "code": "import React from 'react';\nimport { MessageLayout, showMessage } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\n\nexport function MessageExample() {\n  return (\n    <>\n      <Button\n        onClick={() =>\n          showMessage(\n            'success',\n            'Changes saved',\n            'Your local example is ready.',\n            { isClosable: true }\n          )\n        }\n      >\n        Show message\n      </Button>\n      <MessageLayout />\n    </>\n  );\n}"
+    }
+  ],
+  "playground": {
+    "name": "MessageView",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "MessageView"
+    ],
+    "tag": [
+      136,
+      147
+    ],
+    "insert": 291,
+    "attributes": [
+      {
+        "name": "variant",
+        "start": 154,
+        "end": 168
+      },
+      {
+        "name": "title",
+        "start": 175,
+        "end": 196
+      },
+      {
+        "name": "subtitle",
+        "start": 203,
+        "end": 237
+      },
+      {
+        "name": "showIcon",
+        "start": 244,
+        "end": 252
+      },
+      {
+        "name": "isClosable",
+        "start": 259,
+        "end": 269
+      },
+      {
+        "name": "hide",
+        "start": 276,
+        "end": 291
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "initial": "info",
+        "options": [
+          "error",
+          "info",
+          "success",
+          "warning"
+        ]
+      },
+      {
+        "name": "title",
+        "kind": "string",
+        "initial": "Project saved"
+      },
+      {
+        "name": "subtitle",
+        "kind": "string",
+        "initial": "Your changes are ready."
+      },
+      {
+        "name": "show",
+        "kind": "boolean"
+      },
+      {
+        "name": "isClosable",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "actionText",
+        "kind": "string"
+      },
+      {
+        "name": "showIcon",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "timeout",
+        "kind": "number",
+        "initial": 3000
+      }
+    ],
+    "example": {
+      "file": "/src/pages/docs/examples/Message.playground.tsx",
+      "exportName": "MessagePlayground",
+      "code": "import React from 'react';\nimport { MessageView } from '@app-studio/components';\n\nexport function MessagePlayground() {\n  return (\n    <MessageView\n      variant=\"info\"\n      title=\"Project saved\"\n      subtitle=\"Your changes are ready.\"\n      showIcon\n      isClosable\n      hide={() => {}}\n    />\n  );\n}"
+    }
+  }
+}

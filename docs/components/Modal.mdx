@@ -267,10 +267,11 @@ export const BlurredModal = () => {
 ```
 
 ### **shape**
-Determines whether the modal should have sharp or rounded edges.
+Determines whether the modal has square or rounded corners. It is a prop of `Modal.Container`.
 
 - **Type:** `Shape`
-- **Possible Values:** `'sharp' | 'rounded' | 'pillShaped'`
+- **Default:** `'rounded'`
+- **Possible Values:** `'square' | 'rounded'`
 
 ```tsx
 import React, { useState } from 'react';
@@ -278,12 +279,12 @@ import { Modal } from '@app-studio/components';
 import { Button, Text, Horizontal } from 'app-studio';
 
 export const ShapedModals = () => {
-  const [shape, setShape] = useState<string | null>(null);
+  const [shape, setShape] = useState<'square' | 'rounded' | null>(null);
   
   return (
     <>
       <Horizontal gap={10}>
-        {['sharp', 'rounded', 'pillShaped'].map((s) => (
+        {(['square', 'rounded'] as const).map((s) => (
           <Button key={s} onClick={() => setShape(s)}>
             {s}
           </Button>
@@ -292,7 +293,7 @@ export const ShapedModals = () => {
       
       <Modal>
         <Modal.Overlay isOpen={!!shape} onClose={() => setShape(null)}>
-          <Modal.Container shape={shape as any}>
+          <Modal.Container shape={shape ?? 'rounded'}>
             <Modal.Body>
               <Text>Shape: {shape}</Text>
             </Modal.Body>

@@ -3,6 +3,7 @@ export {
   ChatComposer,
   InlineChoiceDeck,
 } from './ChatComposer.native';
+export { CHAT_COMPOSER_LABELS } from './ChatComposer.labels';
 export {
   ACCEPTED_EXTENSIONS,
   COMPOSER_FOCUS_RING,
@@ -27,6 +28,7 @@ export type {
   ChatChoiceOption,
   ChatChoiceTypography,
   ChatComposerHandle,
+  ChatComposerLabels,
   ChatComposerProps,
   ChatContextItem,
   ChatContextSource,

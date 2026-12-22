@@ -103,6 +103,19 @@ export function getRegisteredIcon(
   return store.icons.get(name) ?? store.icons.get(normalizeIconName(name));
 }
 
+const reportedNames = new Set<string>();
+
+/** An unknown name renders nothing, so say it once while developing. */
+export function warnAboutUnknownIcon(name: string): void {
+  if (process.env.NODE_ENV === 'production' || reportedNames.has(name)) return;
+  reportedNames.add(name);
+  console.warn(
+    `[Icon] "${name}" is not registered, so nothing is rendered. ` +
+      'Pass the glyph with `icon={...}`, register it with `registerIcons({ ... })`, ' +
+      'or resolve every name with `registerIconLoader(...)`.'
+  );
+}
+
 // Base icon interface with added transform and orientation.
 // `name` and `size` are explicitly Omit'd from ViewProps because Icon narrows
 // them: `name` → `IconName` (icon-id union), `size` → number | string.
@@ -121,6 +134,11 @@ export interface IconProps
    * Per-instance icon lookup map for `name` resolution without bundling all icons.
    */
   icons?: IconMap;
+  /**
+   * Per-instance loader for `name`, used before the one set with
+   * `registerIconLoader`. Keep the same function between renders.
+   */
+  loader?: IconLoader;
   strokeWidth?: ViewProps['strokeWidth'];
   size?: number | string;
   fallback?: React.ReactNode;

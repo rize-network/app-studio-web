@@ -3,8 +3,7 @@ import { Dimensions } from 'react-native';
 import { View, Text, Vertical, Horizontal, Presence } from 'app-studio';
 import { ToastProps, ToastContainerProps } from './Toast.props';
 import { Themes, ToastPositions } from './Toast.style';
-import { registerToast, useToastStore } from './Toast.store';
-import { ToastPosition } from './Toast.type';
+import { registerToast, useToastStacks, useToastStore } from './Toast.store';
 import { getToastMotion, MotionScope } from 'src/design-system/motion';
 
 export const ToastView: React.FC<ToastProps> = ({
@@ -150,65 +149,46 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
   containerStyle,
   disableMotion,
 }) => {
-  const { toasts, remove, finalizeRemove } = useToastStore();
-  const toastsByPosition = React.useMemo(() => {
-    const grouped: Record<ToastPosition, typeof toasts> = {
-      top: [],
-      'top-right': [],
-      'top-left': [],
-      bottom: [],
-      'bottom-right': [],
-      'bottom-left': [],
-    };
-    toasts.forEach((toast: any) => {
-      const pos = toast.position || position;
-      grouped[pos as ToastPosition].push(toast);
-    });
-    Object.keys(grouped).forEach((pos) => {
-      grouped[pos as ToastPosition] = grouped[pos as ToastPosition].slice(
-        -limit
-      );
-    });
-    return grouped;
-  }, [toasts, position, limit]);
-  const visibleToasts = toastsByPosition[position];
+  const { remove, finalizeRemove } = useToastStore.getState();
+  const stacks = useToastStacks(position, limit);
   return (
     <MotionScope disableMotion={disableMotion}>
-      <View
-        position="absolute"
-        zIndex={9999}
-        flexDirection={
-          position.includes('bottom') ? 'column-reverse' : 'column'
-        }
-        gap={gap}
-        maxWidth="100%"
-        {...({ pointerEvents: 'box-none' } as any)}
-        {...ToastPositions[position as ToastPosition]}
-        style={containerStyle as any}
-      >
-        {visibleToasts.map((toast: any) => (
-          <View key={toast.id} pointerEvents="auto">
-            <ToastView
-              id={toast.id}
-              variant={toast.variant}
-              title={toast.title}
-              description={toast.description}
-              onClose={() => remove(toast.id)}
-              onExited={() => finalizeRemove(toast.id)}
-              isClosable={toast.isClosable}
-              action={toast.action}
-              actionText={toast.actionText}
-              showIcon={toast.showIcon}
-              views={toast.views}
-              render={toast.render}
-              icon={toast.icon}
-              isVisible={toast.isVisible}
-              position={toast.position || position}
-              disableMotion={disableMotion}
-            />
-          </View>
-        ))}
-      </View>
+      {stacks.map(({ place, toasts }) => (
+        <View
+          key={place}
+          position="absolute"
+          zIndex={9999}
+          flexDirection={place.includes('bottom') ? 'column-reverse' : 'column'}
+          gap={gap}
+          maxWidth="100%"
+          {...({ pointerEvents: 'box-none' } as any)}
+          {...ToastPositions[place]}
+          style={containerStyle as any}
+        >
+          {toasts.map((toast) => (
+            <View key={toast.id} pointerEvents="auto">
+              <ToastView
+                id={toast.id}
+                variant={toast.variant}
+                title={toast.title}
+                description={toast.description}
+                onClose={() => remove(toast.id)}
+                onExited={() => finalizeRemove(toast.id)}
+                isClosable={toast.isClosable}
+                action={toast.action}
+                actionText={toast.actionText}
+                showIcon={toast.showIcon}
+                views={toast.views}
+                render={toast.render}
+                icon={toast.icon}
+                isVisible={toast.isVisible}
+                position={place}
+                disableMotion={disableMotion}
+              />
+            </View>
+          ))}
+        </View>
+      ))}
     </MotionScope>
   );
 };

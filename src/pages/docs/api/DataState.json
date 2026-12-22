@@ -1,0 +1,121 @@
+{
+  "name": "DataState",
+  "exportName": "DataState",
+  "packageName": "@app-studio/components",
+  "description": "Renders a data-backed region from its query: loading, empty, error (with Retry), forbidden and gone look and behave the same everywhere, on web and React Native.",
+  "source": "src/components/DataState/DataState.tsx",
+  "groups": [
+    {
+      "name": "DataState",
+      "props": [
+        {
+          "name": "query",
+          "type": "({ status: \"loading\"; data?: undefined; error?: unknown; } | { status: \"error\"; error: unknown; data?: undefined; } | { status: \"success\"; data: T; error?: unknown; }) & { reload: () => void; }",
+          "required": true,
+          "description": "",
+          "source": "src/components/DataState/DataState/DataState.props.ts",
+          "line": 12
+        },
+        {
+          "name": "isEmpty",
+          "type": "((data: T) => boolean)",
+          "required": false,
+          "description": "",
+          "source": "src/components/DataState/DataState/DataState.props.ts",
+          "line": 14
+        },
+        {
+          "name": "empty",
+          "type": "DataStateEmpty",
+          "required": false,
+          "description": "",
+          "source": "src/components/DataState/DataState/DataState.props.ts",
+          "line": 16
+        },
+        {
+          "name": "children",
+          "type": "(data: T) => React.ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/DataState/DataState/DataState.props.ts",
+          "line": 18
+        },
+        {
+          "name": "labels",
+          "type": "Partial<DataStateLabels>",
+          "required": false,
+          "description": "",
+          "source": "src/components/DataState/DataState/DataState.props.ts",
+          "line": 20
+        },
+        {
+          "name": "views",
+          "type": "{ loading?: ViewProps; content?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "defaultValue": "{}",
+          "source": "src/components/DataState/DataState/DataState.props.ts",
+          "line": 22
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/DataState/examples/states.tsx",
+      "exportName": "DataStateStates",
+      "code": "import React from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { DataState } from '@app-studio/components';\nimport { DataStateQuery } from '@app-studio/components';\n\ntype Note = { id: string; title: string };\n\nconst reload = () => {};\nconst queries: DataStateQuery<Note[]>[] = [\n  { status: 'loading', reload },\n  { status: 'success', data: [], reload },\n  { status: 'success', data: [{ id: '1', title: 'Buy milk' }], reload },\n  { status: 'error', error: { status: 403 }, reload },\n  { status: 'error', error: { status: 404 }, reload },\n  { status: 'error', error: new TypeError('Failed to fetch'), reload },\n];\n\nexport const DataStateStates = () => (\n  <Vertical gap={16}>\n    {queries.map((query, index) => (\n      <DataState\n        key={index}\n        query={query}\n        isEmpty={(notes) => notes.length === 0}\n        empty={{ title: 'No notes yet', description: 'Write your first one.' }}\n      >\n        {(notes) =>\n          notes.map((note) => <Text key={note.id}>{note.title}</Text>)\n        }\n      </DataState>\n    ))}\n  </Vertical>\n);"
+    }
+  ],
+  "playground": {
+    "name": "DataState",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "DataState"
+    ],
+    "tag": [
+      735,
+      744
+    ],
+    "closeTag": [
+      1032,
+      1041
+    ],
+    "insert": 914,
+    "attributes": [
+      {
+        "name": "key",
+        "start": 753,
+        "end": 764
+      },
+      {
+        "name": "query",
+        "start": 773,
+        "end": 786
+      },
+      {
+        "name": "isEmpty",
+        "start": 795,
+        "end": 834
+      },
+      {
+        "name": "empty",
+        "start": 843,
+        "end": 914
+      }
+    ],
+    "controls": [
+      {
+        "name": "views",
+        "kind": "json",
+        "initial": {}
+      }
+    ],
+    "example": {
+      "file": "/src/components/DataState/examples/states.tsx",
+      "exportName": "DataStateStates",
+      "code": "import React from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { DataState } from '@app-studio/components';\nimport { DataStateQuery } from '@app-studio/components';\n\ntype Note = { id: string; title: string };\n\nconst reload = () => {};\nconst queries: DataStateQuery<Note[]>[] = [\n  { status: 'loading', reload },\n  { status: 'success', data: [], reload },\n  { status: 'success', data: [{ id: '1', title: 'Buy milk' }], reload },\n  { status: 'error', error: { status: 403 }, reload },\n  { status: 'error', error: { status: 404 }, reload },\n  { status: 'error', error: new TypeError('Failed to fetch'), reload },\n];\n\nexport const DataStateStates = () => (\n  <Vertical gap={16}>\n    {queries.map((query, index) => (\n      <DataState\n        key={index}\n        query={query}\n        isEmpty={(notes) => notes.length === 0}\n        empty={{ title: 'No notes yet', description: 'Write your first one.' }}\n      >\n        {(notes) =>\n          notes.map((note) => <Text key={note.id}>{note.title}</Text>)\n        }\n      </DataState>\n    ))}\n  </Vertical>\n);"
+    }
+  }
+}

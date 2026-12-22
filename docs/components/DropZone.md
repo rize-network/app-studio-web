@@ -6,7 +6,7 @@ The `DropZone` component provides a drag-and-drop area for file uploads. It exte
 ## Import
 
 ```tsx
-import { DropZone } from 'src/components/DropZone/DropZone';
+import { DropZone } from '@app-studio/components';
 ```
 
 ## Usage
@@ -14,7 +14,8 @@ import { DropZone } from 'src/components/DropZone/DropZone';
 ### Basic Usage
 
 ```tsx
-import { DropZone } from 'src/components/DropZone/DropZone';
+import React from 'react';
+import { DropZone } from '@app-studio/components';
 
 const MyComponent = () => {
   const handleFileSelect = (file: File) => {
@@ -30,7 +31,8 @@ const MyComponent = () => {
 ### Multiple Files with Preview
 
 ```tsx
-import { DropZone } from 'src/components/DropZone/DropZone';
+import React, { useState } from 'react';
+import { DropZone } from '@app-studio/components';
 
 const MyComponent = () => {
   const [files, setFiles] = useState<File[]>([]);

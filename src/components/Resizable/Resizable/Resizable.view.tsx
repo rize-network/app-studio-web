@@ -1,4 +1,10 @@
-import React, { createContext, useContext, useEffect } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from 'react';
 import { View } from 'app-studio';
 import { Horizontal } from 'app-studio';
 import { Vertical } from 'app-studio';
@@ -14,6 +20,9 @@ import {
   HandleIconStyles,
 } from './Resizable.style';
 import { ResizableContextType } from './Resizable.type';
+import { parsePanelSize } from './Resizable.state';
+const useIsomorphicLayoutEffect =
+  typeof document === 'undefined' ? useEffect : useLayoutEffect;
 // Initializes the React Context for the Resizable component, providing default values for managing resizable panels' state and actions.
 const ResizableContext = createContext<ResizableContextType>({
   orientation: 'horizontal',
@@ -64,24 +73,29 @@ export const ResizablePanel: React.FC<ResizablePanelProps> = ({
     isPanelCollapsed,
     togglePanelCollapse,
   } = useResizableContext();
-  const initialSize =
-    typeof defaultSize === 'string' && defaultSize.endsWith('%')
-      ? 0
-      : typeof defaultSize === 'number'
-      ? defaultSize
-      : 0;
-  useEffect(() => {
-    registerPanel(id, initialSize, minSize, maxSize, collapsible);
-    return () => unregisterPanel(id);
+  const initialSize = parsePanelSize(defaultSize);
+  useIsomorphicLayoutEffect(() => {
+    registerPanel(
+      id,
+      initialSize,
+      minSize,
+      maxSize,
+      collapsible,
+      defaultCollapsed
+    );
   }, [
     id,
     initialSize,
     minSize,
     maxSize,
     collapsible,
+    defaultCollapsed,
     registerPanel,
-    unregisterPanel,
   ]);
+  useIsomorphicLayoutEffect(
+    () => () => unregisterPanel(id),
+    [id, unregisterPanel]
+  );
   const size = getPanelSize(id);
   const isCollapsed = isPanelCollapsed(id);
   useEffect(() => {
@@ -89,11 +103,6 @@ export const ResizablePanel: React.FC<ResizablePanelProps> = ({
       onCollapseChange(isCollapsed);
     }
   }, [isCollapsed, onCollapseChange]);
-  useEffect(() => {
-    if (collapsible && defaultCollapsed && !isCollapsed) {
-      togglePanelCollapse(id);
-    }
-  }, [id, collapsible, defaultCollapsed, isCollapsed, togglePanelCollapse]);
   if (isCollapsed) {
     return (
       <View
@@ -102,8 +111,15 @@ export const ResizablePanel: React.FC<ResizablePanelProps> = ({
         height={orientation === 'vertical' ? '10px' : '100%'}
         backgroundColor="color-gray-200"
         cursor="pointer"
+        data-resizable-panel="collapsed"
         onClick={() => togglePanelCollapse(id)}
+        onKeyDown={(event: React.KeyboardEvent) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          togglePanelCollapse(id);
+        }}
         aria-label={`Expand panel ${id}`}
+        aria-expanded={false}
         role="button"
         tabIndex={0}
         {...views?.collapsedPanel}
@@ -113,9 +129,13 @@ export const ResizablePanel: React.FC<ResizablePanelProps> = ({
   }
   return (
     <View
-      flex={size > 0 ? '0 0 auto' : '1'}
-      width={orientation === 'horizontal' ? `${size}px` : '100%'}
-      height={orientation === 'vertical' ? `${size}px` : '100%'}
+      data-resizable-panel="open"
+      // Grows by its share, from nothing: the panels fill the container exactly.
+      flex={`${size || 1} 1 0px`}
+      minWidth={0}
+      minHeight={0}
+      width={orientation === 'vertical' ? '100%' : undefined}
+      height={orientation === 'horizontal' ? '100%' : undefined}
       overflow="auto"
       {...views?.panel}
       {...props}
@@ -139,9 +159,16 @@ export const ResizableHandle: React.FC<ResizableHandleProps> = ({
     size,
     variant,
     startResize,
+    getHandleValue,
+    resizeWithKey,
     isPanelCollapsed,
     togglePanelCollapse,
   } = useResizableContext();
+  // The value depends on which panels surround the handle once it is mounted.
+  const [value, setValue] = useState<number>();
+  useIsomorphicLayoutEffect(() => {
+    setValue(getHandleValue?.(id));
+  }, [getHandleValue, id]);
   const getPanelToCollapse = () => {
     if (collapseTarget) return collapseTarget;
     const handleNumMatch = id.match(/\d+$/);
@@ -168,11 +195,7 @@ export const ResizableHandle: React.FC<ResizableHandleProps> = ({
   };
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (disabled) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const clientPosition = 0;
-      startResize(id, clientPosition);
-    }
+    if (resizeWithKey?.(id, e.key)) e.preventDefault();
   };
   const handleCollapseClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -183,9 +206,16 @@ export const ResizableHandle: React.FC<ResizableHandleProps> = ({
   return (
     <View
       role="separator"
-      aria-orientation={orientation}
+      data-resizable-handle={id}
+      // The separator itself is upright between two panels placed side by side.
+      aria-orientation={
+        orientation === 'horizontal' ? 'vertical' : 'horizontal'
+      }
+      aria-label="Resize panels"
       aria-valuemin={0}
       aria-valuemax={100}
+      aria-valuenow={value}
+      flexShrink={0}
       tabIndex={disabled ? -1 : 0}
       cursor={orientation === 'horizontal' ? 'col-resize' : 'row-resize'}
       display="flex"
@@ -197,6 +227,7 @@ export const ResizableHandle: React.FC<ResizableHandleProps> = ({
       onMouseDown={handleMouseDown}
       onTouchStart={handleTouchStart}
       onKeyDown={handleKeyDown}
+      _focusVisible={{ backgroundColor: 'theme-primary' }}
       opacity={disabled ? 0.5 : 1}
       pointerEvents={disabled ? 'none' : 'auto'}
       {...views?.handle}

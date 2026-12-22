@@ -1,0 +1,96 @@
+{
+  "name": "Router",
+  "exportName": "Router",
+  "packageName": "@app-studio/components",
+  "description": "Render a route from the shared history store. Navigate between screens and optionally synchronize the browser address bar.",
+  "source": "src/components/Router/Router.tsx",
+  "groups": [
+    {
+      "name": "Router",
+      "props": [
+        {
+          "name": "routes",
+          "type": "RouteConfig[] | Record<string, React.ComponentType<any>>",
+          "required": true,
+          "description": "",
+          "source": "src/components/Router/Router.types.ts",
+          "line": 15
+        },
+        {
+          "name": "initialPath",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Router/Router.types.ts",
+          "line": 17
+        },
+        {
+          "name": "notFound",
+          "type": "React.ComponentType<any>",
+          "required": false,
+          "description": "",
+          "source": "src/components/Router/Router.types.ts",
+          "line": 19
+        },
+        {
+          "name": "syncBrowserHistory",
+          "type": "boolean",
+          "required": false,
+          "description": "Reflect navigation to the browser URL and honour the browser Back button\n(web only, default false). Native always honours the hardware Back button.",
+          "defaultValue": "false",
+          "source": "src/components/Router/Router.types.ts",
+          "line": 24
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Router/examples/DefaultRouter.tsx",
+      "exportName": "DefaultRouter",
+      "code": "import React from 'react';\nimport { Text, Vertical, Horizontal, View } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { Router, useHistory } from '@app-studio/components';\n\nconst Home = () => {\n  const { push } = useHistory();\n  return (\n    <Vertical gap={12} padding={16}>\n      <Text fontWeight=\"bold\">Home</Text>\n      <Button onClick={() => push('/profile/42')}>Go to profile 42</Button>\n    </Vertical>\n  );\n};\n\nconst Profile = ({ id }: { id?: string }) => {\n  const { back, canGoBack } = useHistory();\n  return (\n    <Vertical gap={12} padding={16}>\n      <Text fontWeight=\"bold\">Profile #{id}</Text>\n      <Button variant=\"outline\" isDisabled={!canGoBack} onClick={() => back()}>\n        Back\n      </Button>\n    </Vertical>\n  );\n};\n\n/**\n * A tiny two-screen app driven by the shared history store. On native the\n * Android hardware Back button maps to `back()` automatically.\n */\nexport const DefaultRouter = () => (\n  <View\n    height={240}\n    width=\"100%\"\n    maxWidth={360}\n    borderRadius={16}\n    overflow=\"hidden\"\n    borderWidth={1}\n    borderStyle=\"solid\"\n    borderColor=\"color-gray-200\"\n  >\n    <Horizontal padding={8} backgroundColor=\"color-gray-100\">\n      <Text color=\"color-gray-500\">Mini Router demo</Text>\n    </Horizontal>\n    <Router\n      initialPath=\"/\"\n      routes={[\n        { path: '/', component: Home },\n        { path: '/profile/:id', component: Profile },\n      ]}\n    />\n  </View>\n);"
+    }
+  ],
+  "playground": {
+    "name": "Router",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Router"
+    ],
+    "tag": [
+      1284,
+      1290
+    ],
+    "insert": 1431,
+    "attributes": [
+      {
+        "name": "initialPath",
+        "start": 1297,
+        "end": 1312
+      },
+      {
+        "name": "routes",
+        "start": 1319,
+        "end": 1431
+      }
+    ],
+    "controls": [
+      {
+        "name": "initialPath",
+        "kind": "string",
+        "initial": "/"
+      },
+      {
+        "name": "syncBrowserHistory",
+        "kind": "boolean",
+        "initial": false
+      }
+    ],
+    "example": {
+      "file": "/src/components/Router/examples/DefaultRouter.tsx",
+      "exportName": "DefaultRouter",
+      "code": "import React from 'react';\nimport { Text, Vertical, Horizontal, View } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { Router, useHistory } from '@app-studio/components';\n\nconst Home = () => {\n  const { push } = useHistory();\n  return (\n    <Vertical gap={12} padding={16}>\n      <Text fontWeight=\"bold\">Home</Text>\n      <Button onClick={() => push('/profile/42')}>Go to profile 42</Button>\n    </Vertical>\n  );\n};\n\nconst Profile = ({ id }: { id?: string }) => {\n  const { back, canGoBack } = useHistory();\n  return (\n    <Vertical gap={12} padding={16}>\n      <Text fontWeight=\"bold\">Profile #{id}</Text>\n      <Button variant=\"outline\" isDisabled={!canGoBack} onClick={() => back()}>\n        Back\n      </Button>\n    </Vertical>\n  );\n};\n\n/**\n * A tiny two-screen app driven by the shared history store. On native the\n * Android hardware Back button maps to `back()` automatically.\n */\nexport const DefaultRouter = () => (\n  <View\n    height={240}\n    width=\"100%\"\n    maxWidth={360}\n    borderRadius={16}\n    overflow=\"hidden\"\n    borderWidth={1}\n    borderStyle=\"solid\"\n    borderColor=\"color-gray-200\"\n  >\n    <Horizontal padding={8} backgroundColor=\"color-gray-100\">\n      <Text color=\"color-gray-500\">Mini Router demo</Text>\n    </Horizontal>\n    <Router\n      initialPath=\"/\"\n      routes={[\n        { path: '/', component: Home },\n        { path: '/profile/:id', component: Profile },\n      ]}\n    />\n  </View>\n);"
+    }
+  }
+}

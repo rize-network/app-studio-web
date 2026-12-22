@@ -1,0 +1,120 @@
+# RegionMaskSelector
+
+Lets a person draw on a picture to show which part of it should change.
+
+### **Import**
+
+```tsx
+import { RegionMaskSelector } from '@app-studio/components';
+```
+
+The same component is also exported from the smaller entry `@app-studio/components/ai-editing`.
+
+### **When to use it**
+
+Use it before you ask an image model to change one part of a picture and leave the rest alone. It gives you the area as a rectangle and as a black and white mask. To crop a picture, use a crop tool: this component never changes the picture.
+
+### **Default**
+
+```tsx
+import React, { useState } from 'react';
+import { RegionMaskSelector } from '@app-studio/components';
+import type { RegionSelection } from '@app-studio/components';
+
+export const DefaultDemo = () => {
+  const [selection, setSelection] = useState<RegionSelection | null>(null);
+  return (
+    <>
+      <RegionMaskSelector
+        src="/photos/living-room.jpg"
+        alt="A living room with a green sofa"
+        onChange={setSelection}
+      />
+      <p>{selection ? 'An area is selected' : 'Draw on the picture'}</p>
+    </>
+  );
+};
+```
+
+### **Interaction**
+
+- **Mouse and touch:** press and drag on the picture. The page does not scroll while a finger draws.
+- **Rectangle:** there is one at a time. A new rectangle replaces everything drawn before.
+- **Brush and lasso:** each stroke is added to the others. The brush has a size control in the toolbar.
+- **Undo and clear:** undo removes the last stroke. Clear removes them all.
+- **Keyboard:** Tab reaches the picture. The arrow keys move a rectangle by 2 percent of the picture. Shift with an arrow key changes its size by 2 percent. With nothing drawn, the first key press creates a rectangle near the middle. Brush and lasso strokes become the rectangle around them.
+
+### **What onChange returns**
+
+`onChange` runs after each stroke, each move with the keyboard, and each undo or clear. It receives `null` when nothing is drawn, or this object:
+
+```ts
+{
+  // What was drawn. Points go from 0 to 1.
+  strokes: ReadonlyArray<{
+    tool: 'rect' | 'brush' | 'lasso';
+    points: ReadonlyArray<{ x: number; y: number }>;
+    size?: number;
+  }>;
+  // The smallest rectangle around it, as shares of the picture from 0 to 1.
+  region: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  }
+  // Makes the mask when you call it.
+  toMask: () => string;
+}
+```
+
+### **Getting the mask**
+
+`toMask()` returns a PNG as a data URL, at the full size of the picture. White is the part to change. Black is the part to keep. Call it when you send the request, not on each stroke.
+
+```tsx
+import React, { useState } from 'react';
+import { Button, RegionMaskSelector } from '@app-studio/components';
+import type { RegionSelection } from '@app-studio/components';
+
+export const MaskDemo = () => {
+  const [selection, setSelection] = useState<RegionSelection | null>(null);
+  const [mask, setMask] = useState('');
+  return (
+    <>
+      <RegionMaskSelector
+        src="/photos/living-room.jpg"
+        alt="A living room with a green sofa"
+        tools={['brush']}
+        onChange={setSelection}
+        labels={{ canvas: 'Paint the part to change' }}
+      />
+      <Button
+        isDisabled={!selection}
+        onClick={() => selection && setMask(selection.toMask())}
+      >
+        Make the mask
+      </Button>
+      {mask ? <img src={mask} alt="The mask" /> : null}
+    </>
+  );
+};
+```
+
+The size of the mask is read from `src` once the picture has loaded. If you pass your own content as `children` instead of `src`, also pass `naturalWidth` and `naturalHeight`. Without them, the mask is 1024 by 1024.
+
+### **Tools and state**
+
+- `tools` lists the tools to offer, in order. The first one is active at the start.
+- `tool` and `onToolChange` let your code choose the tool.
+- `toolbar={false}` hides the toolbar.
+- `strokes` lets your code keep the drawing. Update it from `onChange` with `selection?.strokes ?? []`.
+- `disabled` stops the drawing and hides the toolbar.
+
+### **Labels**
+
+Pass `labels` to translate or change the texts. The keys are `tools`, `rect`, `brush`, `lasso`, `size`, `undo`, `clear` and `canvas`. They are read by screen readers, and the names of the tools also appear as tooltips.
+
+### **Platform support**
+
+Web only. It is not part of the React Native entry.

@@ -140,7 +140,7 @@ const BESIDE = 48;
 export function visibleEntities(
   root: Element,
   near: ReadonlyArray<string> = [],
-  beside: (label: string) => string = (label) => `à côté de ${label}`
+  beside: (label: string) => string = (label) => `next to ${label}`
 ): ContextItem[] {
   const view = root.ownerDocument.defaultView;
   const screen: Box = {
@@ -186,20 +186,23 @@ export const createScreenSource = ({
   root,
   near,
   id = 'screen',
-  label = 'À l’écran',
+  label = 'On screen',
   limit = 5,
+  beside,
 }: {
   root: () => Element | null | undefined;
   near?: () => ReadonlyArray<string>;
   id?: string;
   label?: string;
   limit?: number;
+  /** What to say of an item next to the selected one. */
+  beside?: (label: string) => string;
 }): ContextSource => ({
   id,
   label,
   limit,
   items: () => {
     const element = root();
-    return element ? visibleEntities(element, near?.()) : [];
+    return element ? visibleEntities(element, near?.(), beside) : [];
   },
 });

@@ -1,40 +1,29 @@
 import React from 'react';
-import { Button } from '../../Button/Button';
-import { Vertical } from 'app-studio';
 import { Horizontal } from 'app-studio';
+import { Button } from '../../Button/Button';
 import { Toast } from '../Toast';
-import { ToastPosition } from '../Toast/Toast.type';
 
-export const ToastPositions = () => {
-  const showToastAtPosition = (position: ToastPosition) => {
-    Toast.info(
-      `${position} Toast`,
-      `This toast appears at the ${position} position.`,
-      { position }
-    );
-  };
+const positions = [
+  'top-left',
+  'top',
+  'top-right',
+  'bottom-left',
+  'bottom',
+  'bottom-right',
+] as const;
 
-  return (
-    <Vertical gap={16}>
-      <Horizontal gap={10}>
-        <Button onClick={() => showToastAtPosition('top-left')}>
-          Top Left
-        </Button>
-        <Button onClick={() => showToastAtPosition('top')}>Top</Button>
-        <Button onClick={() => showToastAtPosition('top-right')}>
-          Top Right
-        </Button>
-      </Horizontal>
-
-      <Horizontal gap={10}>
-        <Button onClick={() => showToastAtPosition('bottom-left')}>
-          Bottom Left
-        </Button>
-        <Button onClick={() => showToastAtPosition('bottom')}>Bottom</Button>
-        <Button onClick={() => showToastAtPosition('bottom-right')}>
-          Bottom Right
-        </Button>
-      </Horizontal>
-    </Vertical>
-  );
-};
+export const ToastPositions = () => (
+  <Horizontal gap={10} flexWrap="wrap">
+    {positions.map((position) => (
+      <Button
+        key={position}
+        variant="outline"
+        onClick={() =>
+          Toast.info('Project saved', `Shown at ${position}.`, { position })
+        }
+      >
+        {position}
+      </Button>
+    ))}
+  </Horizontal>
+);

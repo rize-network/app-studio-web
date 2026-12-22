@@ -14,6 +14,8 @@ export interface DrawerProps extends ViewProps {
   onClose: () => void;
   // Prevents the drawer from closing when an overlay click or escape key is pressed.
   isClosePrevented?: boolean;
+  /** Blur of the page behind the drawer, in pixels. */
+  blur?: number;
   // The content to be rendered inside the drawer.
   children?: React.ReactNode;
   /** Disable enter/exit slide and fade animations. */

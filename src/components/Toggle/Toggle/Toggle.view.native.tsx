@@ -49,16 +49,14 @@ const ToggleView: React.FC<Props> = React.memo(
         children
       );
     const handleToggle = useCallback(() => {
-      if (!isDisabled) {
-        setIsToggled((prev) => {
-          const newState = !prev;
-          if (onToggle) onToggle(newState);
-          return newState;
-        });
-      }
-    }, [isDisabled, setIsToggled, onToggle]);
+      if (isDisabled) return;
+      setIsToggled(!isActive);
+      onToggle?.(!isActive);
+    }, [isActive, isDisabled, setIsToggled, onToggle]);
     return (
       <Center
+        accessibilityRole="button"
+        accessibilityState={{ selected: isActive, disabled: !!isDisabled }}
         padding={shape === 'pill' ? 12 : 8}
         borderRadius={ToggleShapes[shape]}
         // Always reserve a 1px (transparent) border so toggling the active state
@@ -73,11 +71,10 @@ const ToggleView: React.FC<Props> = React.memo(
           ...(variant === 'link'
             ? { backgroundColor: 'transparent' }
             : {
-                backgroundColor:
-                  mode === 'light' ? 'color-blue-50' : 'color-blue-100',
+                backgroundColor: 'theme-primary-100',
                 borderWidth: 1,
                 borderStyle: 'solid',
-                borderColor: mode === 'light' ? 'color-blue-200' : mainTone,
+                borderColor: mode === 'light' ? 'theme-primary-280' : mainTone,
               }),
           color: mainTone,
         })}

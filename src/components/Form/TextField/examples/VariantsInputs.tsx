@@ -3,17 +3,15 @@ import { TextField } from '../../../Form/TextField/TextField';
 
 import { Vertical } from 'app-studio';
 
-import { Variant } from '../TextField/TextField.type';
-
 export const VariantsInput = () => {
   return (
     <Vertical gap={10} width="300px">
-      {['default', 'outline', 'none'].map((variant, index) => (
+      {(['default', 'outline', 'none'] as const).map((variant, index) => (
         <TextField
           key={index}
           name={variant}
           placeholder={variant}
-          variant={variant as Variant}
+          variant={variant}
         />
       ))}
     </Vertical>

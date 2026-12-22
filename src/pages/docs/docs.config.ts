@@ -1,4 +1,5 @@
 import { componentList } from 'src/configs/componentList';
+import { showcaseCategories, showcaseEntries } from '../showcase/catalog';
 import referenceNames from './component-reference-names.json';
 
 export const guidePages = [
@@ -6,7 +7,8 @@ export const guidePages = [
     slug: 'overview',
     title: 'Introduction',
     section: 'Getting started',
-    description: 'Understand the two packages and choose your starting point.',
+    description:
+      'What App Studio is made of, what its code looks like, and where to start.',
   },
   {
     slug: 'installation',
@@ -24,6 +26,13 @@ export const guidePages = [
       'Build a working interface with providers and controlled components.',
   },
   {
+    slug: 'migrate',
+    title: 'From Tailwind or shadcn/ui',
+    section: 'Getting started',
+    description:
+      'What each Tailwind class and each shadcn/ui component becomes in App Studio.',
+  },
+  {
     slug: 'react-native',
     title: 'React Native',
     section: 'Getting started',
@@ -31,7 +40,7 @@ export const guidePages = [
   },
   {
     slug: 'core',
-    title: 'App Studio foundations',
+    title: 'The styling engine',
     section: 'Foundations',
     description:
       'Learn layout primitives, style props, and how the packages fit together.',
@@ -62,13 +71,15 @@ export const guidePages = [
     slug: 'responsive',
     title: 'Responsive layouts',
     section: 'Foundations',
-    description: 'Adapt your layout with media props and responsive providers.',
+    description:
+      'Give a prop one value per screen size, or change several for a device.',
   },
   {
     slug: 'animation',
-    title: 'Animation',
-    section: 'Guides',
-    description: 'Add motion and respect reduced-motion preferences.',
+    title: 'Motion',
+    section: 'Foundations',
+    description:
+      'Entrances, exits, springs, shared layouts and animated text, with reduced motion handled.',
   },
   {
     slug: 'hooks',
@@ -119,15 +130,6 @@ export const guidePages = [
   },
 ];
 
-export const componentCategories = [
-  'Inputs',
-  'Layout',
-  'Navigation',
-  'Data Display',
-  'Feedback',
-  'Utility',
-  'Experimental',
-];
 export const normalizeDocName = (value: string) =>
   value.replace(/[^a-z0-9]/gi, '').toLowerCase();
 export function findGuide(name = 'overview') {
@@ -140,17 +142,6 @@ export function findGuide(name = 'overview') {
   );
 }
 
-const componentDocFiles = Object.keys(
-  import.meta.glob('/docs/components/*.{md,mdx}', {
-    query: '?raw',
-    import: 'default',
-  })
-);
-const fileName = (file: string) =>
-  file
-    .split('/')
-    .pop()!
-    .replace(/\.[^.]+$/, '');
 const referenceAliases: Record<string, string> = {
   Chat: 'ChatInput',
   Upload: 'Uploader',
@@ -161,50 +152,52 @@ export function componentReference(name: string) {
       normalizeDocName(item) ===
       normalizeDocName(referenceAliases[name] || name)
   );
-  if (reference) return '/docs/' + reference;
-  const match = componentDocFiles.find(
-    (file) =>
-      normalizeDocName(fileName(file)) ===
-      normalizeDocName(referenceAliases[name] || name)
-  );
-  return match ? '/docs/' + fileName(match) : undefined;
+  return reference && '/docs/' + reference;
 }
 
-interface DocumentationComponent {
+/** The families of the gallery, in the same order. */
+export const componentCategories = showcaseCategories.map(({ id }) => id);
+
+export interface DocumentationComponent {
   name: string;
+  /** Page that documents it: a reference, or a section of the motion guide. */
   path: string;
   category: string;
+  /** Older page that shows more variants of the component. */
   examplePath?: string;
 }
-const exampleComponents: DocumentationComponent[] = componentList
-  .filter((item) => item.category !== 'Hidden')
-  .map(({ name, path, category }) => ({
-    name,
-    path,
-    category,
-    examplePath: path,
-  }));
-const extraComponents: DocumentationComponent[] = componentDocFiles
-  .map(fileName)
-  .filter(
-    (name) =>
-      !name.includes('-') &&
-      !exampleComponents.some(
-        (item) => componentReference(item.name) === '/docs/' + name
-      )
+const examplePaths = new Map(
+  componentList
+    .filter((item) => item.category !== 'Hidden')
+    .map((item) => [componentReference(item.name), item.path])
+);
+const document = (
+  name: string,
+  path: string,
+  category: string
+): DocumentationComponent => ({
+  name,
+  path,
+  category,
+  examplePath: examplePaths.get(path),
+});
+/**
+ * Everything in the gallery, then the few helpers that have a reference but
+ * nothing to show on their own.
+ */
+export const documentationComponents: DocumentationComponent[] = [
+  ...showcaseEntries.map((entry) =>
+    document(entry.name, entry.href, entry.category)
+  ),
+  ...referenceNames
+    .filter(
+      (name) => !showcaseEntries.some((entry) => entry.href === `/docs/${name}`)
+    )
+    .map((name) => document(name, `/docs/${name}`, 'Forms')),
+];
+/** In the order of the sidebar, for the links at the end of a page. */
+export const componentSequence = componentCategories.flatMap((category) =>
+  documentationComponents.filter(
+    (item) => item.category === category && !item.path.includes('#')
   )
-  .map((name) => ({
-    name,
-    path: '/docs/' + name,
-    category: ['Center', 'Horizontal', 'Vertical'].includes(name)
-      ? 'Layout'
-      : ['ColorInput', 'Label', 'File', 'Form'].includes(name)
-      ? 'Inputs'
-      : name === 'Text'
-      ? 'Data Display'
-      : 'Utility',
-  }));
-export const documentationComponents = [
-  ...exampleComponents,
-  ...extraComponents,
-].sort((a, b) => a.name.localeCompare(b.name));
+);

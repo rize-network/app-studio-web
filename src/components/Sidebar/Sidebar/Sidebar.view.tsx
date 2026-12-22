@@ -6,6 +6,7 @@ import {
   SidebarHeaderProps,
   SidebarContentProps,
   SidebarFooterProps,
+  SidebarItemProps,
 } from './Sidebar.props';
 import {
   SidebarSizes,
@@ -73,6 +74,7 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
       {showToggleButton && (
         <View
           as="button"
+          fontFamily="inherit"
           display="flex"
           alignItems="center"
           justifyContent="center"
@@ -260,13 +262,6 @@ export const SidebarView: React.FC<SidebarProps> = ({
     </>
   );
 };
-interface SideBarNavItemProps {
-  icon: React.ReactNode;
-  label: string;
-  isActive?: boolean;
-  ariaLabel?: string;
-  badge?: number;
-}
 export const SideBarNavItem = ({
   icon,
   label,
@@ -275,13 +270,25 @@ export const SideBarNavItem = ({
   badge,
   views,
   ariaLabel,
+  href,
   ...props
-}: SideBarNavItemProps & any) => {
+}: SidebarItemProps) => {
   const { isExpanded, disableMotion, indicatorLayoutId } = useSidebarContext();
   const { reduced, transition } = useComponentMotion(disableMotion);
   const showSlidingIndicator = Boolean(isActive && indicatorLayoutId);
   return (
     <Horizontal
+      {...(href && !isDisabled
+        ? { as: 'a', href }
+        : { as: 'button', type: 'button', disabled: isDisabled })}
+      width="100%"
+      margin={0}
+      borderWidth={0}
+      textAlign="left"
+      textDecoration="none"
+      fontFamily="inherit"
+      fontSize="inherit"
+      lineHeight="inherit"
       position="relative"
       alignItems="center"
       justifyContent={!isExpanded ? 'center' : undefined}
@@ -289,21 +296,20 @@ export const SideBarNavItem = ({
       padding="8px 12px"
       borderRadius="6px"
       backgroundColor={
-        isActive && !showSlidingIndicator ? 'color-blue-50' : 'transparent'
+        isActive && !showSlidingIndicator ? 'theme-primary-100' : 'transparent'
       }
       color={
         isDisabled
           ? 'color-gray-400'
           : isActive
-          ? 'color-blue-600'
+          ? 'theme-primary'
           : 'color-gray-700'
       }
       fontWeight={isActive ? '600' : '500'}
       cursor={isDisabled ? 'not-allowed' : 'pointer'}
       opacity={isDisabled ? 0.6 : 1}
       data-state={isActive ? 'active' : 'inactive'}
-      aria-label={ariaLabel}
-      aria-disabled={isDisabled || undefined}
+      aria-label={ariaLabel ?? (isExpanded ? undefined : label)}
       aria-current={isActive ? 'page' : undefined}
       interactive={isDisabled || reduced ? undefined : 'subtle'}
       transition={transition('fast')}
@@ -311,7 +317,9 @@ export const SideBarNavItem = ({
         hover: isDisabled
           ? {}
           : {
-              backgroundColor: isActive ? 'color-blue-50' : 'color-gray-100',
+              backgroundColor: isActive
+                ? 'theme-primary-100'
+                : 'color-gray-100',
             },
       }}
       {...props}
@@ -327,14 +335,16 @@ export const SideBarNavItem = ({
           bottom={0}
           left={0}
           borderRadius="6px"
-          backgroundColor="color-blue-50"
+          backgroundColor="theme-primary-100"
           pointerEvents="none"
           zIndex={0}
         />
       )}
-      <View position="relative" zIndex={1} display="flex" alignItems="center">
-        {icon}
-      </View>
+      {icon && (
+        <View position="relative" zIndex={1} display="flex" alignItems="center">
+          {icon}
+        </View>
+      )}
       {isExpanded && (
         <View
           position="relative"

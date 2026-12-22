@@ -1,0 +1,810 @@
+{
+  "name": "Drawer",
+  "exportName": "Drawer",
+  "packageName": "@app-studio/components",
+  "description": "A slide-out panel component that appears from the edge of the screen, with support for different placements, sizes, and content sections.",
+  "source": "src/components/Drawer/Drawer.tsx",
+  "groups": [
+    {
+      "name": "Drawer",
+      "props": [
+        {
+          "name": "placement",
+          "type": "Placement",
+          "required": false,
+          "description": "Placement relative to its trigger or container.",
+          "values": [
+            "\"bottom\"",
+            "\"left\"",
+            "\"right\"",
+            "\"top\""
+          ],
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 6
+        },
+        {
+          "name": "side",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 8
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\"",
+            "\"full\""
+          ],
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 10
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": true,
+          "description": "Controls whether the component is open.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 12
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true,
+          "description": "Called when the user requests dismissal.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 14
+        },
+        {
+          "name": "isClosePrevented",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 16
+        },
+        {
+          "name": "blur",
+          "type": "number",
+          "required": false,
+          "description": "Blur of the page behind the drawer, in pixels.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 18
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 20
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable enter/exit slide and fade animations.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 22
+        }
+      ],
+      "inherited": [
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        },
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        }
+      ]
+    },
+    {
+      "name": "Drawer.Overlay",
+      "props": [
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": true,
+          "description": "Controls whether the component is open.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 48
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true,
+          "description": "Called when the user requests dismissal.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 50
+        },
+        {
+          "name": "isClosePrevented",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 52
+        },
+        {
+          "name": "blur",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 54
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 56
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable enter/exit fade animations for this overlay.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 58
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Drawer.Container",
+      "props": [
+        {
+          "name": "placement",
+          "type": "Placement",
+          "required": false,
+          "description": "Placement relative to its trigger or container.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 62
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 64
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Controls whether the component is open.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 66
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 68
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable enter/exit slide animations for this container.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 70
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Drawer.Header",
+      "props": [
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user requests dismissal.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 74
+        },
+        {
+          "name": "buttonPosition",
+          "type": "CloseButtonPosition",
+          "required": false,
+          "description": "",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 76
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 78
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Drawer.Body",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 82
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Drawer.Footer",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 86
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Drawer.Layout",
+      "props": [
+        {
+          "name": "drawers",
+          "type": "{ [key: string]: React.ComponentType<any>; }",
+          "required": true,
+          "description": "",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 26
+        },
+        {
+          "name": "onShow",
+          "type": "((name: string, props?: any) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 28
+        },
+        {
+          "name": "onHide",
+          "type": "((name?: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Drawer/Drawer/Drawer.props.ts",
+          "line": 30
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Drawer/examples/DefaultDrawer.tsx",
+      "exportName": "DefaultDrawer",
+      "code": "import React, { useState } from 'react';\nimport { Button } from '@app-studio/components';\nimport { Drawer } from '@app-studio/components';\nimport { Vertical, Text } from 'app-studio';\n\nexport const DefaultDrawer = () => {\n  const [isOpen, setIsOpen] = useState(false);\n\n  return (\n    <Vertical>\n      <Button onClick={() => setIsOpen(true)}>Open Drawer</Button>\n      <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)}>\n        <Drawer.Header onClose={() => setIsOpen(false)}>\n          <Text fontWeight=\"bold\">Drawer Title</Text>\n        </Drawer.Header>\n        <Drawer.Body>\n          <Text>This is the body of the drawer.</Text>\n        </Drawer.Body>\n        <Drawer.Footer>\n          <Button variant=\"outline\" onClick={() => setIsOpen(false)}>\n            Cancel\n          </Button>\n          <Button onClick={() => setIsOpen(false)}>Save</Button>\n        </Drawer.Footer>\n      </Drawer>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Drawer/examples/DrawerSizes.tsx",
+      "exportName": "DrawerSizes",
+      "code": "import React, { useState } from 'react';\nimport { Button } from '@app-studio/components';\nimport { Drawer } from '@app-studio/components';\nimport { Horizontal, Vertical, Text } from 'app-studio';\n\ntype Size = React.ComponentProps<typeof Drawer>['size'];\n\nexport const DrawerSizes = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  const [size, setSize] = useState<Size>('md');\n\n  const openDrawer = (newSize: Size) => {\n    setSize(newSize);\n    setIsOpen(true);\n  };\n\n  return (\n    <Vertical gap={10}>\n      <Horizontal gap={10} flexWrap=\"wrap\">\n        <Button onClick={() => openDrawer('xs')}>xs</Button>\n        <Button onClick={() => openDrawer('sm')}>sm</Button>\n        <Button onClick={() => openDrawer('md')}>md</Button>\n        <Button onClick={() => openDrawer('lg')}>lg</Button>\n        <Button onClick={() => openDrawer('xl')}>xl</Button>\n        <Button onClick={() => openDrawer('full')}>full</Button>\n      </Horizontal>\n\n      <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)} size={size}>\n        <Drawer.Header onClose={() => setIsOpen(false)}>\n          <Text fontWeight=\"bold\">Drawer Size: {size}</Text>\n        </Drawer.Header>\n        <Drawer.Body>\n          <Text>This drawer has a size of {size}.</Text>\n        </Drawer.Body>\n      </Drawer>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Drawer/examples/DrawerPlacements.tsx",
+      "exportName": "DrawerPlacements",
+      "code": "import React, { useState } from 'react';\nimport { Button } from '@app-studio/components';\nimport { Drawer } from '@app-studio/components';\nimport { Horizontal, Vertical, Text } from 'app-studio';\n\ntype Placement = React.ComponentProps<typeof Drawer>['placement'];\n\nexport const DrawerPlacements = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  const [placement, setPlacement] = useState<Placement>('right');\n\n  const openDrawer = (newPlacement: Placement) => {\n    setPlacement(newPlacement);\n    setIsOpen(true);\n  };\n\n  return (\n    <Vertical gap={10}>\n      <Horizontal gap={10}>\n        <Button onClick={() => openDrawer('left')}>Left</Button>\n        <Button onClick={() => openDrawer('right')}>Right</Button>\n        <Button onClick={() => openDrawer('top')}>Top</Button>\n        <Button onClick={() => openDrawer('bottom')}>Bottom</Button>\n      </Horizontal>\n\n      <Drawer\n        isOpen={isOpen}\n        onClose={() => setIsOpen(false)}\n        placement={placement}\n      >\n        <Drawer.Header onClose={() => setIsOpen(false)}>\n          <Text fontWeight=\"bold\">Drawer ({placement})</Text>\n        </Drawer.Header>\n        <Drawer.Body>\n          <Text>This drawer slides from the {placement}.</Text>\n        </Drawer.Body>\n      </Drawer>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Drawer/examples/StoreDrawer.tsx",
+      "exportName": "StoreDrawer",
+      "code": "import React from 'react';\nimport { Text } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { Drawer } from '@app-studio/components';\nimport { hideDrawer, showDrawer } from '@app-studio/components';\n\nexport const StoreDrawer = () => {\n  return (\n    <>\n      <Button\n        onClick={() =>\n          showDrawer('StoreDrawer', { placement: 'right', size: 'md' })\n        }\n        isAuto\n      >\n        Open Store Drawer\n      </Button>\n      <Drawer.Layout\n        drawers={{\n          StoreDrawer: () => (\n            <>\n              <Drawer.Header>\n                <Text size=\"lg\" weight=\"semiBold\">\n                  Store Drawer\n                </Text>\n              </Drawer.Header>\n              <Drawer.Body>\n                <Text>\n                  This drawer is opened via the store API, the same way the\n                  Modal works. Call showDrawer(&apos;StoreDrawer&apos;) to open\n                  it and hideDrawer() to close it.\n                </Text>\n              </Drawer.Body>\n              <Drawer.Footer>\n                <Button variant=\"outline\" onClick={() => hideDrawer()}>\n                  Cancel\n                </Button>\n                <Button onClick={() => hideDrawer()}>Save</Button>\n              </Drawer.Footer>\n            </>\n          ),\n        }}\n      />\n    </>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Drawer",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Drawer"
+    ],
+    "tag": [
+      370,
+      376
+    ],
+    "closeTag": [
+      894,
+      900
+    ],
+    "insert": 425,
+    "attributes": [
+      {
+        "name": "isOpen",
+        "start": 377,
+        "end": 392
+      },
+      {
+        "name": "onClose",
+        "start": 393,
+        "end": 425
+      }
+    ],
+    "controls": [
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "full"
+        ]
+      },
+      {
+        "name": "placement",
+        "kind": "enum",
+        "options": [
+          "bottom",
+          "left",
+          "right",
+          "top"
+        ]
+      },
+      {
+        "name": "side",
+        "kind": "string"
+      },
+      {
+        "name": "isClosePrevented",
+        "kind": "boolean"
+      },
+      {
+        "name": "blur",
+        "kind": "number"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/Drawer/examples/DefaultDrawer.tsx",
+      "exportName": "DefaultDrawer",
+      "code": "import React, { useState } from 'react';\nimport { Button } from '@app-studio/components';\nimport { Drawer } from '@app-studio/components';\nimport { Vertical, Text } from 'app-studio';\n\nexport const DefaultDrawer = () => {\n  const [isOpen, setIsOpen] = useState(false);\n\n  return (\n    <Vertical>\n      <Button onClick={() => setIsOpen(true)}>Open Drawer</Button>\n      <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)}>\n        <Drawer.Header onClose={() => setIsOpen(false)}>\n          <Text fontWeight=\"bold\">Drawer Title</Text>\n        </Drawer.Header>\n        <Drawer.Body>\n          <Text>This is the body of the drawer.</Text>\n        </Drawer.Body>\n        <Drawer.Footer>\n          <Button variant=\"outline\" onClick={() => setIsOpen(false)}>\n            Cancel\n          </Button>\n          <Button onClick={() => setIsOpen(false)}>Save</Button>\n        </Drawer.Footer>\n      </Drawer>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

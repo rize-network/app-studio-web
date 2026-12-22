@@ -1,0 +1,199 @@
+{
+  "name": "ContextPicker",
+  "exportName": "ContextPicker",
+  "packageName": "@app-studio/components",
+  "description": "Shows the list of things a person can mention, such as teammates, files or elements of the page.",
+  "source": "src/components/ContextPicker/ContextPicker.tsx",
+  "groups": [
+    {
+      "name": "ContextPicker",
+      "props": [
+        {
+          "name": "listId",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 174
+        },
+        {
+          "name": "sources",
+          "type": "readonly ContextSource[]",
+          "required": true,
+          "description": "",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 175
+        },
+        {
+          "name": "groups",
+          "type": "readonly ContextGroup[]",
+          "required": true,
+          "description": "",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 176
+        },
+        {
+          "name": "activeIndex",
+          "type": "number",
+          "required": true,
+          "description": "Position of the highlighted item among all of them.",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 178
+        },
+        {
+          "name": "filter",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "defaultValue": "null",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 179
+        },
+        {
+          "name": "onFilter",
+          "type": "((sourceId: string | null) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 180
+        },
+        {
+          "name": "onSelect",
+          "type": "(item: ContextItem) => void",
+          "required": true,
+          "description": "",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 181
+        },
+        {
+          "name": "onActivate",
+          "type": "((index: number) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 182
+        },
+        {
+          "name": "onPreview",
+          "type": "((item: ContextItem | null) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 183
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 184
+        },
+        {
+          "name": "failed",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "",
+          "defaultValue": "[]",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 185
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ContextPickerLabels>",
+          "required": false,
+          "description": "",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 186
+        },
+        {
+          "name": "renderGlyph",
+          "type": "((item: ContextItem) => React.ReactNode)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ContextPicker/ContextPicker.tsx",
+          "line": 187
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/ContextPicker/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { ContextPicker } from '@app-studio/components';\nimport type { ChatContextItem as ContextItem } from '@app-studio/components';\n\nconst items: ContextItem[] = [\n  { id: 'title', kind: 'element', label: 'Headline', detail: 'Top of page' },\n  { id: 'photo', kind: 'element', label: 'Cover photo', detail: 'Top of page' },\n  { id: 'prices', kind: 'element', label: 'Price table', mono: '$' },\n];\nconst page = { id: 'page', label: 'On this page', items };\n\nexport const DefaultDemo = () => {\n  const [active, setActive] = useState(0);\n  const [picked, setPicked] = useState<ContextItem | null>(null);\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={320}>\n      <ContextPicker\n        listId=\"page-elements\"\n        sources={[page]}\n        groups={[page]}\n        activeIndex={active}\n        onActivate={setActive}\n        onSelect={setPicked}\n      />\n      <Text role=\"status\">\n        {picked ? `Mentioned: ${picked.label}` : 'Pick an element'}\n      </Text>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/ContextPicker/examples/search.tsx",
+      "exportName": "SearchDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { TextField } from '@app-studio/components';\nimport { ContextPicker } from '@app-studio/components';\nimport { useContextOptions } from '@app-studio/components';\n\nconst people = [\n  { id: 'ada', kind: 'member', label: 'Ada Lovelace', detail: 'Engineering' },\n  { id: 'grace', kind: 'member', label: 'Grace Hopper', detail: 'Research' },\n  { id: 'alan', kind: 'member', label: 'Alan Turing', detail: 'Research' },\n];\nconst sources = [{ id: 'team', label: 'Team', items: people }];\n\nexport const SearchDemo = () => {\n  const [query, setQuery] = useState('');\n  const [active, setActive] = useState(0);\n  const [picked, setPicked] = useState('nobody yet');\n  const { groups, items } = useContextOptions({ sources, query, open: true });\n  const onKeyDown = (event: React.KeyboardEvent) => {\n    const { key } = event;\n    const step = Number(key === 'ArrowDown') - Number(key === 'ArrowUp');\n    if (step) event.preventDefault();\n    if (items[active + step]) setActive(active + step);\n    if (key === 'Enter' && items[active]) setPicked(items[active].label);\n  };\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={320}>\n      <TextField\n        label=\"Mention someone\"\n        placeholder=\"Name or team\"\n        aria-controls=\"people\"\n        aria-activedescendant={items.length ? `people-${active}` : undefined}\n        value={query}\n        onKeyDown={onKeyDown}\n        onChange={(value) => {\n          setQuery(value);\n          setActive(0);\n        }}\n      />\n      <ContextPicker\n        listId=\"people\"\n        sources={sources}\n        groups={groups}\n        activeIndex={active}\n        onActivate={setActive}\n        onSelect={(item) => setPicked(item.label)}\n        labels={{ list: 'Team members', empty: 'Nobody has this name' }}\n      />\n      <Text role=\"status\">Mentioned: {picked}</Text>\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "ContextPicker",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "ContextPicker"
+    ],
+    "tag": [
+      757,
+      770
+    ],
+    "insert": 939,
+    "attributes": [
+      {
+        "name": "listId",
+        "start": 779,
+        "end": 801
+      },
+      {
+        "name": "sources",
+        "start": 810,
+        "end": 826
+      },
+      {
+        "name": "groups",
+        "start": 835,
+        "end": 850
+      },
+      {
+        "name": "activeIndex",
+        "start": 859,
+        "end": 879
+      },
+      {
+        "name": "onActivate",
+        "start": 888,
+        "end": 910
+      },
+      {
+        "name": "onSelect",
+        "start": 919,
+        "end": 939
+      }
+    ],
+    "controls": [
+      {
+        "name": "listId",
+        "kind": "string",
+        "initial": "page-elements"
+      },
+      {
+        "name": "activeIndex",
+        "kind": "number"
+      },
+      {
+        "name": "loading",
+        "kind": "boolean",
+        "initial": false
+      }
+    ],
+    "example": {
+      "file": "/src/components/ContextPicker/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { ContextPicker } from '@app-studio/components';\nimport type { ChatContextItem as ContextItem } from '@app-studio/components';\n\nconst items: ContextItem[] = [\n  { id: 'title', kind: 'element', label: 'Headline', detail: 'Top of page' },\n  { id: 'photo', kind: 'element', label: 'Cover photo', detail: 'Top of page' },\n  { id: 'prices', kind: 'element', label: 'Price table', mono: '$' },\n];\nconst page = { id: 'page', label: 'On this page', items };\n\nexport const DefaultDemo = () => {\n  const [active, setActive] = useState(0);\n  const [picked, setPicked] = useState<ContextItem | null>(null);\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={320}>\n      <ContextPicker\n        listId=\"page-elements\"\n        sources={[page]}\n        groups={[page]}\n        activeIndex={active}\n        onActivate={setActive}\n        onSelect={setPicked}\n      />\n      <Text role=\"status\">\n        {picked ? `Mentioned: ${picked.label}` : 'Pick an element'}\n      </Text>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

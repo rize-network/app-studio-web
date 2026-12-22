@@ -1,5 +1,6 @@
 import { ViewProps } from 'app-studio';
 import React from 'react';
+import { BadgeProps } from '../../Badge/Badge/Badge.props';
 import {
   Position,
   Size,
@@ -91,6 +92,23 @@ export interface SidebarFooterProps {
   // Allows for additional, arbitrary props to be passed to the sidebar footer component.
   [key: string]: any;
 }
+export interface SidebarItemProps
+  extends Omit<ViewProps, 'children' | 'label' | 'views'> {
+  /** Shown at all times: it is what remains of the item once collapsed. */
+  icon?: React.ReactNode;
+  /** Text of the item, and its accessible name once collapsed. */
+  label: string;
+  /** Marks the current page. */
+  isActive?: boolean;
+  isDisabled?: boolean;
+  /** Count shown after the label. */
+  badge?: number;
+  /** Makes the item a link (web). Without it the item is a button. */
+  href?: string;
+  /** Accessible name, when the label is not enough. */
+  ariaLabel?: string;
+  views?: { navItemBagde?: Partial<BadgeProps> };
+}
 export interface SidebarType extends React.FC<SidebarProps> {
   // Represents the Sidebar Header sub-component, used to display top content or controls.
   Header: React.FC<SidebarHeaderProps>;
@@ -98,6 +116,8 @@ export interface SidebarType extends React.FC<SidebarProps> {
   Content: React.FC<SidebarContentProps>;
   // Represents the Sidebar Footer sub-component, used for bottom content like actions or information.
   Footer: React.FC<SidebarFooterProps>;
+  // One line of the menu: a button, or a link when it has an href.
+  Item: React.FC<SidebarItemProps>;
   // A hook to access the current Sidebar context, providing state and methods related to the sidebar's behavior.
   useContext: () => SidebarContextType;
 }

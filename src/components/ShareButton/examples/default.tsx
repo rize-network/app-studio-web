@@ -6,11 +6,9 @@ export const DefaultShareButton = () => (
     label="Share this page"
     shareData={{
       title: 'App Studio',
-      text: 'Découvrez les composants App Studio.',
+      text: 'Have a look at the App Studio components.',
       url: 'https://appstudio.example.com',
     }}
-    onUnsupported={() =>
-      alert('Le partage natif est indisponible sur ce navigateur.')
-    }
+    onUnsupported={() => alert('This browser has no native sharing.')}
   />
 );

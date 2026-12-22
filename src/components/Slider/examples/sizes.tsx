@@ -1,10 +1,9 @@
 import React from 'react';
 import { Vertical } from 'app-studio';
 import { Slider } from '../Slider';
-import { Size } from '../Slider/Slider.type';
 
 export const SizesDemo = () => {
-  const sizes: Size[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+  const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
   return (
     <Vertical gap={30} width="100%" maxWidth={400}>

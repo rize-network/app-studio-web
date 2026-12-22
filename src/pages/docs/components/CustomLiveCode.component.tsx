@@ -1,7 +1,6 @@
 // File: src/pages/docs/components/CustomLiveCode.component.tsx
 import React, { useState, useEffect, useRef, Fragment } from 'react';
 import type { BabelFileResult, TransformOptions } from '@babel/standalone';
-import { Button } from 'src/components/Button/Button';
 import { CopyCode } from 'src/pages/marketing/MarketingLayout';
 import { HighlightedCode } from 'src/pages/code/HighlightedCode';
 
@@ -195,10 +194,7 @@ const CustomLiveCode: React.FC<CustomLiveCodeProps> = ({
     ) : error ? (
       <div className="docs-example-error" role="alert">
         <strong>This example could not be rendered.</strong>
-        <p>
-          The code is still available. You can also use the component's Examples
-          page.
-        </p>
+        <p>The code is still available in the Code tab.</p>
         <details>
           <summary>Error details</summary>
           <pre>{error}</pre>
@@ -212,30 +208,23 @@ const CustomLiveCode: React.FC<CustomLiveCodeProps> = ({
   return (
     <div className="docs-example">
       <div className="docs-example-toolbar">
-        <span>INTERACTIVE EXAMPLE</span>
+        <div
+          className="docs-example-view-controls"
+          role="group"
+          aria-label="Example view"
+        >
+          {(['preview', 'code'] as const).map((view) => (
+            <button
+              key={view}
+              type="button"
+              aria-pressed={activeView === view}
+              onClick={() => setActiveView(view)}
+            >
+              {view === 'preview' ? 'Preview' : 'Code'}
+            </button>
+          ))}
+        </div>
         <CopyCode code={originalCode} />
-      </div>
-      <div
-        className="docs-example-view-controls"
-        role="group"
-        aria-label="Example view"
-      >
-        <Button
-          size="sm"
-          variant={activeView === 'preview' ? 'filled' : 'ghost'}
-          aria-pressed={activeView === 'preview'}
-          onClick={() => setActiveView('preview')}
-        >
-          Preview
-        </Button>
-        <Button
-          size="sm"
-          variant={activeView === 'code' ? 'filled' : 'ghost'}
-          aria-pressed={activeView === 'code'}
-          onClick={() => setActiveView('code')}
-        >
-          Code
-        </Button>
       </div>
       {activeView === 'preview' ? (
         <div className="docs-example-preview">{preview}</div>
@@ -274,7 +263,7 @@ export class ExampleBoundary extends React.Component<
         <div className="docs-example-error" role="alert">
           <strong>This example needs an update.</strong>
           <p>{this.state.error}</p>
-          <p>Open the Code tab or the component's Examples page to continue.</p>
+          <p>The code is still available in the Code tab.</p>
         </div>
       );
     return this.props.children;

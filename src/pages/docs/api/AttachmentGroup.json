@@ -1,0 +1,145 @@
+{
+  "name": "AttachmentGroup",
+  "exportName": "AttachmentGroup",
+  "packageName": "@app-studio/components",
+  "description": "The AttachmentGroup component displays a list of file attachments, typically used in chat interfaces or upload previews. It supports displaying thumbnails for images and videos, and generic icons for other file types. It also provides a mechanism to remove attachments.",
+  "source": "src/components/AttachmentGroup/AttachmentGroup/AttachmentGroup.tsx",
+  "groups": [
+    {
+      "name": "AttachmentGroup",
+      "props": [
+        {
+          "name": "files",
+          "type": "File[]",
+          "required": true,
+          "description": "",
+          "source": "src/components/AttachmentGroup/AttachmentGroup/AttachmentGroup.tsx",
+          "line": 32
+        },
+        {
+          "name": "sandboxId",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/AttachmentGroup/AttachmentGroup/AttachmentGroup.tsx",
+          "line": 33
+        },
+        {
+          "name": "onRemove",
+          "type": "(index: number) => void",
+          "required": true,
+          "description": "",
+          "source": "src/components/AttachmentGroup/AttachmentGroup/AttachmentGroup.tsx",
+          "line": 34
+        },
+        {
+          "name": "layout",
+          "type": "\"grid\" | \"inline\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"grid\"",
+            "\"inline\""
+          ],
+          "defaultValue": "'inline'",
+          "source": "src/components/AttachmentGroup/AttachmentGroup/AttachmentGroup.tsx",
+          "line": 35
+        },
+        {
+          "name": "maxHeight",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "defaultValue": "'120px'",
+          "source": "src/components/AttachmentGroup/AttachmentGroup/AttachmentGroup.tsx",
+          "line": 36
+        },
+        {
+          "name": "showPreviews",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/AttachmentGroup/AttachmentGroup/AttachmentGroup.tsx",
+          "line": 37
+        },
+        {
+          "name": "views",
+          "type": "{ container?: any; item?: any; name?: any; size?: any; removeButton?: any; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "defaultValue": "{}",
+          "source": "src/components/AttachmentGroup/AttachmentGroup/AttachmentGroup.tsx",
+          "line": 38
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/pages/docs/examples/AttachmentGroup.tsx",
+      "exportName": "AttachmentGroupExample",
+      "code": "import React, { useState } from 'react';\nimport { AttachmentGroup } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Vertical } from 'app-studio';\n\nexport function AttachmentGroupExample() {\n  const [files, setFiles] = useState<File[]>([]);\n  return (\n    <Vertical gap={16}>\n      <Button\n        variant=\"outline\"\n        onClick={() =>\n          setFiles([\n            new File(['Sample report'], 'report.txt', { type: 'text/plain' }),\n          ])\n        }\n      >\n        Add sample attachment\n      </Button>\n      <AttachmentGroup\n        files={files}\n        onRemove={(index) => setFiles(files.filter((_, i) => i !== index))}\n      />\n    </Vertical>\n  );\n}"
+    }
+  ],
+  "playground": {
+    "name": "AttachmentGroup",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "AttachmentGroup"
+    ],
+    "tag": [
+      563,
+      578
+    ],
+    "insert": 676,
+    "attributes": [
+      {
+        "name": "files",
+        "start": 587,
+        "end": 600
+      },
+      {
+        "name": "onRemove",
+        "start": 609,
+        "end": 676
+      }
+    ],
+    "controls": [
+      {
+        "name": "sandboxId",
+        "kind": "string"
+      },
+      {
+        "name": "layout",
+        "kind": "enum",
+        "initial": "inline",
+        "options": [
+          "grid",
+          "inline"
+        ]
+      },
+      {
+        "name": "maxHeight",
+        "kind": "string",
+        "initial": "120px"
+      },
+      {
+        "name": "showPreviews",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "views",
+        "kind": "json",
+        "initial": {}
+      }
+    ],
+    "example": {
+      "file": "/src/pages/docs/examples/AttachmentGroup.tsx",
+      "exportName": "AttachmentGroupExample",
+      "code": "import React, { useState } from 'react';\nimport { AttachmentGroup } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Vertical } from 'app-studio';\n\nexport function AttachmentGroupExample() {\n  const [files, setFiles] = useState<File[]>([]);\n  return (\n    <Vertical gap={16}>\n      <Button\n        variant=\"outline\"\n        onClick={() =>\n          setFiles([\n            new File(['Sample report'], 'report.txt', { type: 'text/plain' }),\n          ])\n        }\n      >\n        Add sample attachment\n      </Button>\n      <AttachmentGroup\n        files={files}\n        onRemove={(index) => setFiles(files.filter((_, i) => i !== index))}\n      />\n    </Vertical>\n  );\n}"
+    }
+  }
+}

@@ -3,7 +3,9 @@ import type {
   ContextItem,
   ContextSource,
 } from '../ContextPicker/ContextPicker.type';
+import type { ChatComposerLabels } from './ChatComposer.labels';
 
+export type { ChatComposerLabels } from './ChatComposer.labels';
 export type {
   ContextItem as ChatContextItem,
   ContextSource as ChatContextSource,
@@ -88,11 +90,13 @@ export type ChoiceCardLayoutKind =
 export interface InlineChoiceDeckProps {
   activeChoice: ChatActiveChoice;
   disabled?: boolean;
+  labels?: Partial<ChatComposerLabels>;
 }
 
 export interface ChatAttachmentsProps {
   files?: ChatAttachment[];
   resolveAttachmentUrl?: (item: ChatAttachment) => string | undefined;
+  labels?: Partial<ChatComposerLabels>;
 }
 
 export interface ChatComposerHandle {
@@ -126,6 +130,8 @@ export interface ChatComposerProps {
   working?: boolean;
   workingLabel?: string;
   stopLabel?: string;
+  /** Every other text, to translate it. The four labels above win over it. Keep the object stable. */
+  labels?: Partial<ChatComposerLabels>;
   onStop?: () => void | Promise<void>;
   maxLength?: number;
   submitOnEnter?: boolean;

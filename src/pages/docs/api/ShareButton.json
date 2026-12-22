@@ -1,0 +1,978 @@
+{
+  "name": "ShareButton",
+  "exportName": "ShareButton",
+  "packageName": "@app-studio/components",
+  "description": "A button that allows users to share content from the web application using the device's native sharing capabilities.",
+  "source": "src/components/ShareButton/ShareButton.tsx",
+  "groups": [
+    {
+      "name": "ShareButton",
+      "props": [
+        {
+          "name": "shareData",
+          "type": "ShareData",
+          "required": true,
+          "description": "",
+          "source": "src/components/ShareButton/ShareButton/ShareButton.props.ts",
+          "line": 8
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label describing this control.",
+          "source": "src/components/ShareButton/ShareButton/ShareButton.props.ts",
+          "line": 10
+        },
+        {
+          "name": "onShareStart",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ShareButton/ShareButton/ShareButton.props.ts",
+          "line": 12
+        },
+        {
+          "name": "onShareSuccess",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ShareButton/ShareButton/ShareButton.props.ts",
+          "line": 14
+        },
+        {
+          "name": "onShareCancel",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ShareButton/ShareButton/ShareButton.props.ts",
+          "line": 16
+        },
+        {
+          "name": "onShareError",
+          "type": "((error: unknown) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ShareButton/ShareButton/ShareButton.props.ts",
+          "line": 18
+        },
+        {
+          "name": "onUnsupported",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ShareButton/ShareButton/ShareButton.props.ts",
+          "line": 20
+        },
+        {
+          "name": "disableWhenUnsupported",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/ShareButton/ShareButton/ShareButton.props.ts",
+          "line": 22
+        },
+        {
+          "name": "onClick",
+          "type": "((...args: any) => any)",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "source": "src/components/ShareButton/ShareButton/ShareButton.props.ts",
+          "line": 24
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.\n\n**Syntax**: `<color>`\n\n**Initial value**: `canvastext`\n\n| Chrome | Firefox | Safari |  Edge  |  IE   |\n| :----: | :-----: | :----: | :----: | :---: |\n| **1**  |  **1**  | **1**  | **12** | **3** |",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 62
+        },
+        {
+          "name": "animation",
+          "type": "Animation",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since September 2015.\n\n**Syntax**: `<single-animation>#`\n\n| Chrome  | Firefox | Safari  |  Edge  |   IE   |\n| :-----: | :-----: | :-----: | :----: | :----: |\n| **43**  | **16**  |  **9**  | **12** | **10** |\n| 3 _-x-_ | 5 _-x-_ | 4 _-x-_ |        |        |",
+          "values": [
+            "\"borderMoving\"",
+            "\"animatedStroke\"",
+            "\"borderReveal\""
+          ],
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 59
+        },
+        {
+          "name": "shadow",
+          "type": "ViewProps | Shadow | Elevation",
+          "required": false,
+          "description": "Shadow or elevation styling.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 49
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 19
+        },
+        {
+          "name": "reversed",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 75
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Destination URL or application route.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 21
+        },
+        {
+          "name": "keys",
+          "type": "any[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 97
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; content?: ViewProps; loader?: ViewProps; icon?: ViewProps; link?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 88
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "values": [
+            "\"square\"",
+            "\"rounded\"",
+            "\"pill\""
+          ],
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 51
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\""
+          ],
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 47
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon rendered alongside the content.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 29
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 56
+        },
+        {
+          "name": "isAuto",
+          "type": "boolean",
+          "required": false,
+          "description": "Sizes the component to fit its content.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 37
+        },
+        {
+          "name": "config",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 95
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 109
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/ariaLabel)",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 53
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "description": "Displays the loading state.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 23
+        },
+        {
+          "name": "loaderProps",
+          "type": "LoaderProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 25
+        },
+        {
+          "name": "loaderPosition",
+          "type": "LoaderPosition",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"left\"",
+            "\"right\""
+          ],
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 27
+        },
+        {
+          "name": "iconPosition",
+          "type": "IconPosition",
+          "required": false,
+          "description": "Position of the icon relative to the content.",
+          "values": [
+            "\"bottom\"",
+            "\"left\"",
+            "\"right\"",
+            "\"top\""
+          ],
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 31
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 33
+        },
+        {
+          "name": "isFilled",
+          "type": "boolean",
+          "required": false,
+          "description": "Expands the component to the available width.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 35
+        },
+        {
+          "name": "isIconRounded",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 39
+        },
+        {
+          "name": "isExternal",
+          "type": "boolean",
+          "required": false,
+          "description": "Opens an external link in a new browsing context.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 43
+        },
+        {
+          "name": "isIcon",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 45
+        },
+        {
+          "name": "textColor",
+          "type": "string",
+          "required": false,
+          "description": "Explicit foreground color for the text.",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 65
+        },
+        {
+          "name": "borderMovingDuration",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 78
+        },
+        {
+          "name": "borderMovingGradientColors",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 79
+        },
+        {
+          "name": "animatedStrokeAccentColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 85
+        },
+        {
+          "name": "animatedStrokeTextColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 86
+        },
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 101
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 103
+        },
+        {
+          "name": "startIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 105
+        },
+        {
+          "name": "endIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Button/Button/Button.props.ts",
+          "line": 107
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/ShareButton/examples/default.tsx",
+      "exportName": "DefaultShareButton",
+      "code": "import React from 'react';\nimport { ShareButton } from '@app-studio/components';\n\nexport const DefaultShareButton = () => (\n  <ShareButton\n    label=\"Share this page\"\n    shareData={{\n      title: 'App Studio',\n      text: 'Have a look at the App Studio components.',\n      url: 'https://appstudio.example.com',\n    }}\n    onUnsupported={() => alert('This browser has no native sharing.')}\n  />\n);"
+    },
+    {
+      "file": "/src/components/ShareButton/examples/Variants.tsx",
+      "exportName": "ShareButtonVariants",
+      "code": "import React from 'react';\nimport { Horizontal } from 'app-studio';\nimport { ShareButton } from '@app-studio/components';\n\nconst shareData = {\n  title: 'App Studio',\n  text: 'Check out the App Studio components.',\n  url: 'https://app-studio.dev',\n};\n\nexport const ShareButtonVariants = () => (\n  <Horizontal gap={10} flexWrap=\"wrap\" alignItems=\"center\">\n    <ShareButton label=\"Share\" shareData={shareData} />\n    <ShareButton label=\"Small\" size=\"sm\" shareData={shareData} />\n    <ShareButton label=\"Large\" size=\"lg\" shareData={shareData} />\n  </Horizontal>\n);"
+    }
+  ],
+  "playground": {
+    "name": "ShareButton",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "ShareButton"
+    ],
+    "tag": [
+      127,
+      138
+    ],
+    "insert": 389,
+    "attributes": [
+      {
+        "name": "label",
+        "start": 143,
+        "end": 166
+      },
+      {
+        "name": "shareData",
+        "start": 171,
+        "end": 318
+      },
+      {
+        "name": "onUnsupported",
+        "start": 323,
+        "end": 389
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "string"
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "shape",
+        "kind": "enum",
+        "options": [
+          "square",
+          "rounded",
+          "pill"
+        ]
+      },
+      {
+        "name": "isDisabled",
+        "kind": "boolean"
+      },
+      {
+        "name": "isLoading",
+        "kind": "boolean"
+      },
+      {
+        "name": "color",
+        "kind": "string"
+      },
+      {
+        "name": "disableWhenUnsupported",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "animation",
+        "kind": "enum",
+        "options": [
+          "borderMoving",
+          "animatedStroke",
+          "borderReveal"
+        ]
+      },
+      {
+        "name": "reversed",
+        "kind": "boolean"
+      },
+      {
+        "name": "to",
+        "kind": "string"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "isAuto",
+        "kind": "boolean"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      },
+      {
+        "name": "ariaLabel",
+        "kind": "string"
+      },
+      {
+        "name": "loaderPosition",
+        "kind": "enum",
+        "options": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "name": "iconPosition",
+        "kind": "enum",
+        "options": [
+          "bottom",
+          "left",
+          "right",
+          "top"
+        ]
+      },
+      {
+        "name": "isFilled",
+        "kind": "boolean"
+      },
+      {
+        "name": "isIconRounded",
+        "kind": "boolean"
+      },
+      {
+        "name": "isExternal",
+        "kind": "boolean"
+      },
+      {
+        "name": "isIcon",
+        "kind": "boolean"
+      },
+      {
+        "name": "textColor",
+        "kind": "string"
+      },
+      {
+        "name": "borderMovingDuration",
+        "kind": "number"
+      },
+      {
+        "name": "animatedStrokeAccentColor",
+        "kind": "string"
+      },
+      {
+        "name": "animatedStrokeTextColor",
+        "kind": "string"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/ShareButton/examples/default.tsx",
+      "exportName": "DefaultShareButton",
+      "code": "import React from 'react';\nimport { ShareButton } from '@app-studio/components';\n\nexport const DefaultShareButton = () => (\n  <ShareButton\n    label=\"Share this page\"\n    shareData={{\n      title: 'App Studio',\n      text: 'Have a look at the App Studio components.',\n      url: 'https://appstudio.example.com',\n    }}\n    onUnsupported={() => alert('This browser has no native sharing.')}\n  />\n);"
+    }
+  }
+}

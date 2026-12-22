@@ -36,6 +36,13 @@ import {
   OverlaySide,
   useComponentMotion,
 } from '../../../design-system/motion';
+import {
+  focusEdge,
+  handleMenuKey,
+  menuItems,
+  MenuFocus,
+  useOpenedLater,
+} from '../../../design-system/menuKeyboard';
 
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -75,7 +82,48 @@ export const MenubarRoot: React.FC<MenubarRootProps> = ({
   views,
   ...props
 }) => {
-  const { activeMenuId, disableMotion } = useMenubarContext();
+  const { activeMenuId, disableMotion, openMenuId, setOpenMenuId } =
+    useMenubarContext();
+  const barRef = useRef<HTMLElement>(null);
+  // One stop for the Tab key: the menu used last, or the first one.
+  useEffect(() => {
+    if (!barRef.current) return;
+    const triggers = menuItems(barRef.current);
+    const stop =
+      triggers.find((item) => item.dataset.menu === activeMenuId) ??
+      triggers[0];
+    triggers.forEach((item) => {
+      item.tabIndex = item === stop ? 0 : -1;
+    });
+  });
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    const triggers = menuItems(event.currentTarget);
+    const at = triggers.findIndex((item) => item === document.activeElement);
+    if (event.defaultPrevented || at < 0) return;
+    const [before, after, open] =
+      orientation === 'horizontal'
+        ? ['ArrowLeft', 'ArrowRight', 'ArrowDown']
+        : ['ArrowUp', 'ArrowDown', 'ArrowRight'];
+    const next =
+      event.key === before
+        ? triggers.at(at - 1)
+        : event.key === after
+        ? triggers[(at + 1) % triggers.length]
+        : event.key === 'Home'
+        ? triggers[0]
+        : event.key === 'End'
+        ? triggers.at(-1)
+        : undefined;
+    if (next) {
+      next.focus({ preventScroll: true });
+      if (openMenuId) setOpenMenuId(next.dataset.menu ?? null);
+    } else if ([open, 'Enter', ' '].includes(event.key)) {
+      if (triggers[at].getAttribute('aria-expanded') === 'true')
+        focusEdge(triggers[at].parentElement!.querySelector('[role="menu"]'));
+      else triggers[at].click();
+    } else return;
+    event.preventDefault();
+  };
   // Dynamically selects the layout container (Horizontal or Vertical) based on the menubar's specified orientation.
   const Container = orientation === 'horizontal' ? Horizontal : Vertical;
   return (
@@ -87,8 +135,10 @@ export const MenubarRoot: React.FC<MenubarRootProps> = ({
       data-active-menu={activeMenuId ?? undefined}
     >
       <Container
+        ref={barRef}
         role="menubar"
         aria-orientation={orientation}
+        onKeyDown={handleKeyDown}
         {...MenubarOrientations[orientation]}
         {...MenubarVariants[variant]}
         {...views?.container}
@@ -108,18 +158,13 @@ export const MenubarMenu: React.FC<MenubarMenuProps> = ({
   const { orientation } = useMenubarContext();
   const Container = orientation === 'horizontal' ? Horizontal : Vertical;
   return (
-    <Container
-      role="none"
-      position="relative"
-      opacity={disabled ? 0.5 : 1}
-      pointerEvents={disabled ? 'none' : 'auto'}
-      {...views?.menu}
-    >
+    <Container role="none" position="relative" {...views?.menu}>
       {React.Children.map(children, (child) => {
         if (React.isValidElement<Record<string, unknown>>(child)) {
           return React.cloneElement(child, {
             ...child.props,
             menuId: id,
+            ...(disabled ? { disabled } : {}),
           });
         }
         return child;
@@ -131,11 +176,15 @@ export const MenubarTrigger: React.FC<MenubarTriggerProps> = ({
   children,
   menuId,
   disabled = false,
+  hasMenu = true,
+  onClick,
   views,
 }) => {
   const {
     activeMenuId,
     setActiveMenuId,
+    openMenuId,
+    setOpenMenuId,
     toggleMenu,
     isMenuOpen,
     size,
@@ -161,15 +210,26 @@ export const MenubarTrigger: React.FC<MenubarTriggerProps> = ({
   const handleClick = () => {
     if (disabled) return;
     setActiveMenuId(menuId);
-    toggleMenu(menuId);
+    onClick?.();
+    if (hasMenu) toggleMenu(menuId);
+    else setOpenMenuId(null);
+  };
+  // Once a menu is open, the pointer opens the ones it goes over.
+  const handleMouseEnter = () => {
+    if (disabled || !openMenuId || openMenuId === menuId) return;
+    setActiveMenuId(menuId);
+    setOpenMenuId(hasMenu ? menuId : null);
   };
   return (
     <View
       ref={triggerRef}
-      id="menubar-trigger"
+      data-menu={menuId}
       role="menuitem"
-      aria-haspopup="true"
-      aria-expanded={isOpen}
+      aria-haspopup={hasMenu ? 'menu' : undefined}
+      aria-expanded={hasMenu ? isOpen : undefined}
+      aria-disabled={disabled || undefined}
+      tabIndex={-1}
+      _focusVisible={{ outline: '2px solid', outlineOffset: '-2px' }}
       data-state={isOpen ? 'open' : 'closed'}
       position="relative"
       borderRadius={6}
@@ -188,6 +248,7 @@ export const MenubarTrigger: React.FC<MenubarTriggerProps> = ({
       cursor={disabled ? 'not-allowed' : 'pointer'}
       _hover={!disabled ? MenubarItemStates.hover : {}}
       onClick={handleClick}
+      onMouseEnter={handleMouseEnter}
       {...views?.trigger}
     >
       {showSlidingIndicator && (
@@ -242,7 +303,8 @@ export const MenubarContent: React.FC<MenubarContentProps> = ({
   menuId,
   views,
 }) => {
-  const { isMenuOpen, orientation, triggerRefs } = useMenubarContext();
+  const { isMenuOpen, orientation, triggerRefs, setOpenMenuId } =
+    useMenubarContext();
   const contentRef = useRef<HTMLDivElement>(null);
   const computeMenuPosition = () => {
     if (!menuId || !triggerRefs.current[menuId]) return null;
@@ -361,6 +423,26 @@ export const MenubarContent: React.FC<MenubarContentProps> = ({
   });
   const lastPositionRef = useRef(optimalPosition);
   const isOpen = isMenuOpen(menuId);
+  const trigger = useMemo(
+    () => ({
+      get current() {
+        return triggerRefs.current[menuId] ?? null;
+      },
+    }),
+    [menuId, triggerRefs]
+  );
+  const openedLater = useOpenedLater(isOpen);
+  // The arrows go on to the menu beside, and open it.
+  const goBeside = (step: 1 | -1) => {
+    const bar = contentRef.current?.closest('[role="menubar"]');
+    if (!bar || !trigger.current) return;
+    const triggers = menuItems(bar);
+    const next = triggers.at(
+      (triggers.indexOf(trigger.current) + step) % triggers.length
+    );
+    next?.focus({ preventScroll: true });
+    setOpenMenuId(next?.dataset.menu ?? null);
+  };
   useIsomorphicLayoutEffect(() => {
     if (isOpen) {
       const next = computeMenuPosition();
@@ -402,8 +484,20 @@ export const MenubarContent: React.FC<MenubarContentProps> = ({
     >
       <View
         ref={contentRef}
-        id="menubar-content"
         role="menu"
+        tabIndex={-1}
+        outline="none"
+        padding={4}
+        onKeyDown={(event: React.KeyboardEvent<HTMLElement>) =>
+          handleMenuKey(event, {
+            onClose: () => setOpenMenuId(null),
+            onSibling: orientation === 'horizontal' ? goBeside : undefined,
+            onBack:
+              orientation === 'horizontal'
+                ? undefined
+                : () => setOpenMenuId(null),
+          })
+        }
         aria-hidden={!isOpen || undefined}
         data-state={isOpen ? 'open' : 'closed'}
         data-side={placementSide}
@@ -411,10 +505,15 @@ export const MenubarContent: React.FC<MenubarContentProps> = ({
         backgroundColor="color-white"
         borderRadius={8}
         boxShadow="0px 4px 16px rgba(0, 0, 0, 0.14)"
-        overflow="hidden"
         style={positionStyles}
         {...views?.content}
       >
+        <MenuFocus
+          menu={contentRef}
+          isOpen={isOpen}
+          enabled={openedLater}
+          trigger={trigger}
+        />
         {children}
       </View>
     </Presence>
@@ -427,15 +526,21 @@ export const MenubarItem: React.FC<MenubarItemProps> = ({
   onClick,
   views,
 }) => {
-  const { size, disableMotion } = useMenubarContext();
+  const { size, disableMotion, setOpenMenuId } = useMenubarContext();
   const { transition } = useComponentMotion(disableMotion);
   const handleClick = () => {
-    if (disabled || !onClick) return;
-    onClick();
+    if (disabled) return;
+    onClick?.();
+    setOpenMenuId(null);
   };
   return (
     <View
       role="menuitem"
+      tabIndex={-1}
+      aria-disabled={disabled || undefined}
+      borderRadius={5}
+      outline="none"
+      _focus={!disabled ? MenubarItemStates.hover : {}}
       cursor={disabled ? 'not-allowed' : 'pointer'}
       userSelect="none"
       display="flex"
@@ -492,7 +597,12 @@ export const MenubarView: React.FC<
           disabled={item.disabled}
           views={views}
         >
-          <MenubarTrigger menuId={item.id} views={views}>
+          <MenubarTrigger
+            menuId={item.id}
+            hasMenu={Boolean(item.items?.length)}
+            onClick={item.onClick}
+            views={views}
+          >
             {item.icon && (
               <View marginRight={8} {...views?.icon}>
                 {item.icon}

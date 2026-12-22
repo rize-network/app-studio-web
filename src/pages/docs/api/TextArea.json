@@ -1,0 +1,872 @@
+{
+  "name": "TextArea",
+  "exportName": "TextArea",
+  "packageName": "@app-studio/components",
+  "description": "A text input field for multi-line text editing with customizable features.",
+  "source": "src/components/Form/TextArea/TextArea.tsx",
+  "groups": [
+    {
+      "name": "TextArea",
+      "props": [
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initial value for uncontrolled usage.",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 13
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "description": "Error state — usually a string for the error message, or a boolean toggle.",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 14
+        },
+        {
+          "name": "isEditable",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 17
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "required": false,
+          "description": "Helper text rendered below the input (hint / error / explanation).",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 18
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 19
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Keeps the value visible without allowing edits.",
+          "defaultValue": "false",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 20
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "defaultValue": "false",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 21
+        },
+        {
+          "name": "isAutoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 22
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Visible label rendered alongside the input. Form-library wrappers (Switch,\nTextField, Checkbox, …) consume this. Not a native HTML attribute on\n<input>, but conventionally part of the form-control prop surface.",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 23
+        },
+        {
+          "name": "maxRows",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "defaultValue": "3",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 24
+        },
+        {
+          "name": "maxCols",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "defaultValue": "30",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 25
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Field name used by forms and Formik bindings.",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 26
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint displayed while the field is empty.",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 27
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "Called when the value changes, with the **value itself** — not the DOM\nevent. TextArea follows the value-first convention this package already\nexposes through `onChangeText`, so there is no `event.target` to read:\n\n    onChange={(value) => setBody(value)}                   // ✅\n    onChange={(e) => setBody(e.target.value)}              // ❌ compile error\n\nThe parameter is deliberately typed `string` rather than `any`: a\nDOM-shaped handler is an API mistake, and typing it makes that mistake a\ncompile error instead of a field that silently never updates.",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 40
+        },
+        {
+          "name": "onChangeText",
+          "type": "((text: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 41
+        },
+        {
+          "name": "onBlur",
+          "type": "((event: any) => void)",
+          "required": false,
+          "description": "Called when the field loses focus, with the blur **event** (not the\nvalue).",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 46
+        },
+        {
+          "name": "onFocus",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 47
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\""
+          ],
+          "defaultValue": "'sm'",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 48
+        },
+        {
+          "name": "shadow",
+          "type": "ViewProps | Shadow | Elevation",
+          "required": false,
+          "description": "Shadow or elevation styling.",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 49
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "values": [
+            "\"square\"",
+            "\"rounded\"",
+            "\"pill\"",
+            "\"default\""
+          ],
+          "defaultValue": "'default'",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 50
+        },
+        {
+          "name": "views",
+          "type": "TextAreaStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "defaultValue": "{ label: {}, helperText: {} }",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 51
+        },
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 52
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"none\"",
+            "\"default\""
+          ],
+          "defaultValue": "'default'",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 53
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 54
+        },
+        {
+          "name": "cols",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 55
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks this field as required.",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 56
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 57
+        },
+        {
+          "name": "labelProps",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 58
+        },
+        {
+          "name": "inputRef",
+          "type": "((node: { focus: () => void; } | null) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 62
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Form/TextArea/examples/Default.tsx",
+      "exportName": "DefaultArea",
+      "code": "import React from 'react';\n\nimport { TextArea } from '@app-studio/components';\n\nexport const DefaultArea = () => (\n  <TextArea name=\"comments\" placeholder=\"Enter your thoughts\" />\n);"
+    },
+    {
+      "file": "/src/components/Form/TextArea/examples/VariantsInputs.tsx",
+      "exportName": "VariantsArea",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\n\nimport { TextArea } from '@app-studio/components';\n\nexport const VariantsArea = () => {\n  return (\n    <Vertical gap={10} width=\"300px\">\n      {(['default', 'outline', 'none'] as const).map((variant, index) => (\n        <TextArea\n          key={index}\n          name={variant}\n          placeholder={variant}\n          variant={variant}\n        />\n      ))}\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Form/TextArea/examples/SizeInput.tsx",
+      "exportName": "SizeArea",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\n\nimport { TextArea } from '@app-studio/components';\n\nexport const SizeArea = () => {\n  return (\n    <Vertical gap={10}>\n      <TextArea name=\"xs\" placeholder=\"xs\" size=\"xs\" />\n      <TextArea name=\"sm\" placeholder=\"sm\" size=\"sm\" />\n      <TextArea name=\"md\" placeholder=\"md\" size=\"md\" />\n      <TextArea name=\"lg\" placeholder=\"lg\" size=\"lg\" />\n      <TextArea name=\"xl\" placeholder=\"xl\" size=\"xl\" />\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Form/TextArea/examples/ShapeInput.tsx",
+      "exportName": "ShapesArea",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\n\nimport { TextArea } from '@app-studio/components';\n\nexport const ShapesArea = () => {\n  return (\n    <Vertical gap={10} width=\"300px\">\n      {(['default', 'square', 'rounded'] as const).map((shape, index) => (\n        <TextArea\n          key={index}\n          name={shape}\n          placeholder={shape}\n          shape={shape}\n          variant=\"outline\"\n        />\n      ))}\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Form/TextArea/examples/ColorScheme.tsx",
+      "exportName": "ColorArea",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\n\nimport { TextArea } from '@app-studio/components';\n\nexport const ColorArea = () => {\n  return (\n    <Vertical gap={10}>\n      <TextArea name=\"surname\" label=\"Surname\" />\n      <TextArea name=\"name\" label=\"Name\" variant=\"outline\" />\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Form/TextArea/examples/DisabledInput.tsx",
+      "exportName": "DisabledArea",
+      "code": "import React from 'react';\n\nimport { TextArea } from '@app-studio/components';\n\nexport const DisabledArea = () => {\n  return (\n    <TextArea\n      name=\"disabled\"\n      value=\"Enter your thought\"\n      label=\"Thoughts\"\n      isDisabled\n    />\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "TextArea",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "TextArea"
+    ],
+    "tag": [
+      118,
+      126
+    ],
+    "insert": 176,
+    "attributes": [
+      {
+        "name": "name",
+        "start": 127,
+        "end": 142
+      },
+      {
+        "name": "placeholder",
+        "start": 143,
+        "end": 176
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "initial": "default",
+        "options": [
+          "outline",
+          "none",
+          "default"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "initial": "sm",
+        "options": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "shape",
+        "kind": "enum",
+        "initial": "default",
+        "options": [
+          "square",
+          "rounded",
+          "pill",
+          "default"
+        ]
+      },
+      {
+        "name": "isDisabled",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "label",
+        "kind": "string"
+      },
+      {
+        "name": "placeholder",
+        "kind": "string",
+        "initial": "Enter your thoughts"
+      },
+      {
+        "name": "defaultValue",
+        "kind": "string"
+      },
+      {
+        "name": "error",
+        "kind": "boolean"
+      },
+      {
+        "name": "isEditable",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "helperText",
+        "kind": "string"
+      },
+      {
+        "name": "id",
+        "kind": "string"
+      },
+      {
+        "name": "isReadOnly",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "maxRows",
+        "kind": "number",
+        "initial": 3
+      },
+      {
+        "name": "maxCols",
+        "kind": "number",
+        "initial": 30
+      },
+      {
+        "name": "name",
+        "kind": "string",
+        "initial": "comments"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "rows",
+        "kind": "number"
+      },
+      {
+        "name": "cols",
+        "kind": "number"
+      },
+      {
+        "name": "isRequired",
+        "kind": "boolean"
+      },
+      {
+        "name": "required",
+        "kind": "boolean"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/Form/TextArea/examples/Default.tsx",
+      "exportName": "DefaultArea",
+      "code": "import React from 'react';\n\nimport { TextArea } from '@app-studio/components';\n\nexport const DefaultArea = () => (\n  <TextArea name=\"comments\" placeholder=\"Enter your thoughts\" />\n);"
+    }
+  }
+}

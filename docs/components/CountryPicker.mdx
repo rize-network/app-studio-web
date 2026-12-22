@@ -50,10 +50,10 @@ export const HelperTextCountryPicker = () => (
 | label       | string        | The label text for the country picker.                                  |         |
 | error       | boolean       | Flag to indicate validation state.                                       | false   |
 | helperText  | string        | Helper text for guiding the user.                                        |         |
-| shape       | Shape         | Shape of the CountryPicker for visual views.                            |         |
-| variant     | Variant       | Variant for different visual types of CountryPicker.                     |         |
+| shape       | `'default' \| 'square' \| 'rounded' \| 'pill'` | Shape of the field. | 'default' |
+| variant     | `'default' \| 'outline' \| 'none'` | Visual style of the field. | 'default' |
 | shadow      | Shadow/Elevation | Shadow or Elevation styles for visual depth and perspective.            |         |
-| styles      | CSSProperties | Optional custom styles for the CountryPicker (container, input, label). |         |
+| views       | CountryPickerStyles | Custom styles for the parts (container, field, label, helperText, dropDown, text, icon). |         |
 | className   | string        | Optional className for the CountryPicker container.                      |         |
 | placeholder | string        | Placeholder text when no country is selected.                           |         |
 
@@ -62,19 +62,18 @@ Optional shape of the CountryPicker for visual styles
 
 ```tsx
 import React from 'react';
+import { Vertical } from 'app-studio';
 import { CountryPicker } from '@app-studio/components';
 
-import { Vertical } from '@app-studio/components';
 
-import { Shape } from '@app-studio/components';
 
 export const ShapeCountryPicker = () => (
   <Vertical gap={10}>
-    {['default', 'sharp', 'rounded', 'pillShaped'].map((shape) => (
+    {(['default', 'square', 'rounded', 'pill'] as const).map((shape) => (
       <CountryPicker
         key={shape}
         label={shape}
-        shape={shape as Shape}
+        shape={shape}
         placeholder="Select a country..."
       />
     ))}
@@ -88,18 +87,17 @@ Variant for different visual types of CountryPicker
 
 ```tsx
 import React from 'react';
+import { Vertical } from 'app-studio';
 import { CountryPicker } from '@app-studio/components';
 
-import { Vertical } from '@app-studio/components';
 
-import { Variant } from '@app-studio/components';
 
 export const VariantCountryPicker = () => (
   <Vertical gap={10}>
-    {['outline', 'default', 'none'].map((variant) => (
+    {(['outline', 'default', 'none'] as const).map((variant) => (
       <CountryPicker
         key={variant}
-        variant={variant as Variant}
+        variant={variant}
         label={variant}
         placeholder="Select a country..."
       />

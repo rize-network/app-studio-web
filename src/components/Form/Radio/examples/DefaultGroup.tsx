@@ -6,9 +6,9 @@ import React from 'react';
 import { Radio, RadioGroup } from '../';
 
 export const DefaultRadioGroup = () => (
-  <RadioGroup label="Select an option" name="default-group">
-    <Radio value="option1" label="Option 1" />
-    <Radio value="option2" label="Option 2" />
-    <Radio value="option3" label="Option 3" />
+  <RadioGroup label="How should we contact you?" name="contact">
+    <Radio value="email" label="Email" />
+    <Radio value="phone" label="Phone" />
+    <Radio value="post" label="Post" />
   </RadioGroup>
 );

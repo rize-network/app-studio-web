@@ -117,7 +117,8 @@ is what a native `<select>` refuses, and the component keeps that rule.
 
 ```tsx
 import React, { useState } from 'react';
-import { Button, Horizontal, Select } from '@app-studio/components';
+import { Horizontal } from 'app-studio';
+import { Button, Select } from '@app-studio/components';
 
 const options = [
   { label: 'Item1', value: '1' },
@@ -134,7 +135,7 @@ export const ControlledSelect = () => {
         options={options}
         label="Select an item"
         value={value}
-        onChange={setValue}
+        onChange={(next) => setValue(String(next))}
       />
       <Button onClick={() => setValue('3')}>Jump to Item3</Button>
     </Horizontal>

@@ -2,101 +2,128 @@ import React from 'react';
 import {
   cleanup,
   fireEvent,
-  render,
   screen,
   waitFor,
+  within,
 } from '@testing-library/react';
-import { HelmetProvider } from 'react-helmet-async';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
-import { ThemeProvider, ResponsiveProvider } from 'app-studio';
-import { afterEach, expect, test, vi } from 'vitest';
-import { HomeHero } from 'src/pages/HomeHero';
+import { Routes, Route } from 'react-router-dom';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import AppStudioPage from 'src/pages/appStudio.page';
+import LandingPage from 'src/pages/landing.page';
 import App from 'src/App';
 import { CopyCode } from 'src/pages/marketing/MarketingLayout';
-import { loadDocs } from 'src/docsLoader';
-import { evaluate } from '@mdx-js/mdx';
-import * as runtime from 'react/jsx-runtime';
+import { showcaseEntries } from 'src/pages/showcase/catalog';
+import { SITE_URL } from 'src/seo';
+import { renderSite as show, showEverything } from './siteRenderer.test-utils';
 
+let restoreObserver: () => void;
+beforeEach(() => {
+  restoreObserver = showEverything();
+  window.history.replaceState(null, '', '/');
+});
 afterEach(() => {
   cleanup();
+  restoreObserver();
   vi.restoreAllMocks();
 });
 
-function show(page: React.ReactNode, path = '/') {
-  return render(
-    <HelmetProvider>
-      <MemoryRouter
-        initialEntries={[path]}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-      >
-        <ThemeProvider>
-          <ResponsiveProvider>{page}</ResponsiveProvider>
-        </ThemeProvider>
-      </MemoryRouter>
-    </HelmetProvider>
-  );
-}
-
 test.each([
-  ['/', 'Style React with the CSS you know.', 'App Studio', '/'],
-  [
-    '/components',
-    'Ready-to-use controls. Your design.',
-    'Components',
-    '/components',
-  ],
-  ['/app-studio', 'Style React with the CSS you know.', 'App Studio', '/'],
+  ['/', 'React components without the class names.', undefined],
+  ['/components', 'Every component, live.', 'Components'],
+  ['/app-studio', 'Style React with the CSS you know.', 'Styling engine'],
+  ['/compare/shadcn-ui', 'App Studio or shadcn/ui?', 'Compare'],
+  ['/compare/tailwind-css', 'App Studio or Tailwind CSS?', 'Compare'],
 ])(
-  '%s shows the correct landing page and active navigation',
-  async (path, title, link, canonicalPath) => {
+  '%s has its title, its address and its place in the navigation',
+  async (path, title, link) => {
     show(<App />, path);
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(
-      title
-    );
     expect(
-      screen.getByRole('link', { name: link, current: 'page' })
-    ).toHaveAttribute('href', canonicalPath);
+      await screen.findByRole('heading', { level: 1 }, { timeout: 15000 })
+    ).toHaveTextContent(title);
+    const navigation = screen.getByRole('navigation', {
+      name: 'Main navigation',
+    });
+    const current = within(navigation).queryByRole('link', { current: 'page' });
+    if (link) expect(current).toHaveTextContent(link);
+    else expect(current).toBeNull();
     await waitFor(() =>
       expect(
         document.head.querySelector('link[rel="canonical"]')
-      ).toHaveAttribute(
-        'href',
-        `https://app-studio-6167b.web.app${canonicalPath}`
-      )
+      ).toHaveAttribute('href', SITE_URL + path)
     );
-  }
+  },
+  20000
 );
 
-test('components page links to setup and runs the real controlled-input demo', () => {
-  show(<HomeHero />);
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-    'Ready-to-use controls. Your design.'
-  );
-  expect(screen.getByRole('link', { name: 'App Studio' })).toHaveAttribute(
-    'href',
-    '/'
-  );
-  expect(screen.getByRole('link', { name: 'Documentation' })).toHaveAttribute(
-    'href',
-    '/docs'
-  );
-  const input = screen.getByRole('textbox', { name: 'Project name' });
-  fireEvent.change(input, { target: { value: '' } });
+test('an unknown address says so and leads back to the components', async () => {
+  show(<App />, '/nothing/here');
   expect(
-    screen.getByRole('button', { name: 'Create a project' })
-  ).toBeDisabled();
-  fireEvent.change(input, { target: { value: 'A good idea' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Create a project' }));
-  expect(screen.getByText(/“A good idea” is ready/)).toBeInTheDocument();
-  const notifications = screen.getByRole('switch', {
-    name: 'Enable notifications',
+    await screen.findByRole('heading', { level: 1 }, { timeout: 15000 })
+  ).toHaveTextContent('There is no page here.');
+  expect(
+    screen.getByRole('link', { name: 'Browse the components' })
+  ).toHaveAttribute('href', '/components');
+}, 20000);
+
+test('the landing page runs the components of the family people pick', async () => {
+  show(<LandingPage />);
+  const browse = document.querySelector<HTMLElement>('#browse')!;
+  const family = within(browse).getByRole('group', {
+    name: 'Component family',
   });
-  fireEvent.click(notifications);
-  expect(notifications).not.toBeChecked();
-  fireEvent.click(screen.getByRole('tab', { name: 'Code' }));
-  expect(screen.getByText(/Make it yours/)).toBeInTheDocument();
+  fireEvent.click(within(family).getByRole('button', { name: 'Actions' }));
+  expect(
+    within(family).getByRole('button', { name: 'Actions' })
+  ).toHaveAttribute('aria-pressed', 'true');
+  const card = within(browse)
+    .getByRole('heading', { name: 'Button' })
+    .closest('article')!;
+  expect(
+    (await within(card).findAllByRole('button', {}, { timeout: 15000 })).length
+  ).toBeGreaterThan(0);
+  // Every component of the family is one click away, shown above or not.
+  for (const entry of showcaseEntries.filter(
+    (item) => item.category === 'Actions'
+  ))
+    expect(
+      within(browse)
+        .getAllByRole('link', { name: entry.name })
+        .some((item) => item.getAttribute('href') === entry.href)
+    ).toBe(true);
+}, 20000);
+
+test('the landing page switch stops the motion of its examples', async () => {
+  show(<LandingPage />);
+  const motion = document.querySelector<HTMLElement>('#motion')!;
+  expect(motion.querySelector('[data-reduced]')).toBeNull();
+  fireEvent.click(
+    within(motion).getByRole('switch', { name: 'Prefer reduced motion' })
+  );
+  expect(motion.querySelector('[data-reduced]')).not.toBeNull();
 });
+
+test('the gallery keeps the chosen category in its address', async () => {
+  window.history.replaceState(null, '', '/components?category=Motion');
+  show(<App />, '/components?category=Motion');
+  const group = await screen.findByRole(
+    'group',
+    { name: 'Component category' },
+    { timeout: 15000 }
+  );
+  await waitFor(() =>
+    expect(
+      within(group).getByRole('button', { name: 'Motion' })
+    ).toHaveAttribute('aria-pressed', 'true')
+  );
+  expect(
+    screen.queryByRole('heading', { level: 2, name: 'Forms' })
+  ).not.toBeInTheDocument();
+  fireEvent.click(within(group).getByRole('button', { name: 'All' }));
+  expect(window.location.search).toBe('');
+  expect(
+    screen.getByRole('heading', { level: 2, name: 'Forms' })
+  ).toBeInTheDocument();
+}, 20000);
 
 test('core preview updates the displayed props and palette', () => {
   show(<AppStudioPage />);
@@ -118,12 +145,14 @@ test('core preview updates the displayed props and palette', () => {
 });
 
 test('mobile navigation opens and closes after following a link', () => {
-  show(<HomeHero />);
+  show(<LandingPage />);
   fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
   expect(
     screen.getByRole('button', { name: 'Close navigation' })
   ).toHaveAttribute('aria-expanded', 'true');
-  const link = screen.getByRole('link', { name: 'Documentation' });
+  const link = within(
+    screen.getByRole('navigation', { name: 'Main navigation' })
+  ).getByRole('link', { name: 'Docs' });
   link.addEventListener('click', (event) => event.preventDefault());
   fireEvent.click(link);
   expect(
@@ -132,7 +161,7 @@ test('mobile navigation opens and closes after following a link', () => {
 });
 
 test('mobile navigation dismisses with Escape and an outside touch', () => {
-  show(<HomeHero />);
+  show(<LandingPage />);
   fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
   fireEvent.keyDown(document, { key: 'Escape' });
   expect(screen.getByRole('button', { name: 'Open navigation' })).toHaveFocus();
@@ -164,16 +193,6 @@ test('copy reports success and clipboard failures without throwing', async () =>
   );
 });
 
-test('both setup destinations are loaded and compile in the existing MDX renderer', async () => {
-  const docs = await loadDocs();
-  for (const name of ['GettingStarted', 'AppStudio']) {
-    const guide = docs.find((doc) => doc.componentName === name);
-    expect(guide).toBeDefined();
-    const compiled = await evaluate(guide!.content as string, { ...runtime });
-    expect(compiled.default).toBeTypeOf('function');
-  }
-});
-
 test('setup guide renders inline code within paragraphs and working code examples', async () => {
   const { default: DocsPage } = await import('src/pages/docs/docs.page');
   const { container } = show(
@@ -185,7 +204,7 @@ test('setup guide renders inline code within paragraphs and working code example
   expect(
     await screen.findByRole(
       'heading',
-      { name: 'App Studio foundations' },
+      { level: 1, name: 'The styling engine' },
       { timeout: 15000 }
     )
   ).toBeInTheDocument();

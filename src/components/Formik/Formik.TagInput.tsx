@@ -54,8 +54,9 @@ const TagInputComponent: React.FC<TagInputProps & { name: string }> = (
     onBlur: handleBlur,
   });
 
-  // Separate tags from tagInputState to avoid type conflicts
-  const { tags, ...stateWithoutTags } = tagInputState;
+  // Separate tags from tagInputState to avoid type conflicts. `setTags` belongs
+  // to the state hook, and the view would forward it to the DOM.
+  const { tags, setTags: _setTags, ...stateWithoutTags } = tagInputState;
 
   // Render the view component with combined props and state
   return (

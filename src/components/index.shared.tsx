@@ -25,6 +25,7 @@ export * from './Form/Selector/Selector';
 export * from './Form/TextArea/TextArea';
 export * from './Form/TextField/TextField';
 export * from './Form/Checkbox/Checkbox';
+export * from './Form/Label/Label';
 export * from './Form/Radio/Radio';
 export * from './Form/Radio/RadioGroup';
 export * from './Form/ColorInput/ColorInput';

@@ -1,0 +1,89 @@
+# Radio
+
+A round button for choosing exactly one option in a short list that stays visible.
+
+### **Import**
+
+```tsx
+import { Radio, RadioGroup } from '@app-studio/components';
+```
+
+### **When to use it**
+
+Use radios when people choose one option among two to about six, and it helps to see them all. For a longer list, use Select. To choose several options, use Checkbox. For a setting that is on or off, use Switch.
+
+### **Default**
+
+Put the radios directly inside a RadioGroup. The group keeps one of them selected.
+
+```tsx
+import React, { useState } from 'react';
+import { Radio, RadioGroup } from '@app-studio/components';
+
+export const DefaultDemo = () => {
+  const [delivery, setDelivery] = useState('standard');
+  return (
+    <RadioGroup
+      label="Delivery"
+      name="delivery"
+      value={delivery}
+      onChange={setDelivery}
+    >
+      <Radio value="standard" label="Standard" />
+      <Radio value="express" label="Express" />
+    </RadioGroup>
+  );
+};
+```
+
+To let the group keep its own state, replace `value` with `defaultValue`.
+
+### **Disabled options**
+
+`isDisabled` on a Radio blocks one option. On the RadioGroup, it blocks them all. Use `infoText` to say why. `isReadOnly` keeps the normal look but does not let people change the choice.
+
+```tsx
+import React from 'react';
+import { Radio, RadioGroup } from '@app-studio/components';
+
+export const DisabledDemo = () => (
+  <RadioGroup label="Delivery" name="delivery" defaultValue="standard">
+    <Radio value="standard" label="Standard" />
+    <Radio
+      value="same-day"
+      label="Same day"
+      infoText="Not available for your address"
+      isDisabled
+    />
+  </RadioGroup>
+);
+```
+
+### **Interaction**
+
+- **Mouse and touch:** a click or a tap on the circle or on its label selects the option.
+- **Keyboard:** on the web, each radio is a real radio input. Tab goes to the selected option. The arrow keys move to another option and select it, and skip the disabled ones. Space selects the focused option.
+
+Give the group a `name`. The browser uses it to link the radios, and the arrow keys need it. Use a different name for each group of the page.
+
+### **What onChange returns**
+
+The `value` of the selected Radio, as a string. It is not a DOM event.
+
+```ts
+(value: string) => void
+```
+
+A Radio also has its own `onChange` and `onValueChange`, with the same argument. A Radio without a `value` gives an empty string.
+
+### **Labels**
+
+You write all the texts. On the group: `label`, `helperText` and `error`. When there is an error, it takes the place of the helper text. On a Radio: `label`, `infoText` and `error`. `labelPosition="left"` puts the label before the circle.
+
+### **Layout**
+
+The options are in a column. `direction="horizontal"` puts them in a row, and `spacing` sets the space between them. `size` on a Radio goes from `xs` to `xl`.
+
+### **Platform support**
+
+Web and React Native, with the same import. React Native has no radio input, so the component draws a circle that reacts to a press. The keyboard behavior above is for the web.

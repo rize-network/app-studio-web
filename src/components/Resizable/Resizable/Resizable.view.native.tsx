@@ -11,6 +11,7 @@ import {
   HandleIconStyles,
 } from './Resizable.style';
 import { ResizableContextType } from './Resizable.type';
+import { parsePanelSize } from './Resizable.state';
 
 const ResizableContext = createContext<ResizableContextType>({
   orientation: 'horizontal',
@@ -62,24 +63,26 @@ export const ResizablePanel: React.FC<ResizablePanelProps> = ({
     isPanelCollapsed,
     togglePanelCollapse,
   } = useResizableContext();
-  const initialSize =
-    typeof defaultSize === 'string' && defaultSize.endsWith('%')
-      ? 0
-      : typeof defaultSize === 'number'
-      ? defaultSize
-      : 0;
+  const initialSize = parsePanelSize(defaultSize);
   useEffect(() => {
-    registerPanel(id, initialSize, minSize, maxSize, collapsible);
-    return () => unregisterPanel(id);
+    registerPanel(
+      id,
+      initialSize,
+      minSize,
+      maxSize,
+      collapsible,
+      defaultCollapsed
+    );
   }, [
     id,
     initialSize,
     minSize,
     maxSize,
     collapsible,
+    defaultCollapsed,
     registerPanel,
-    unregisterPanel,
   ]);
+  useEffect(() => () => unregisterPanel(id), [id, unregisterPanel]);
   const size = getPanelSize(id);
   const isCollapsed = isPanelCollapsed(id);
   useEffect(() => {
@@ -87,11 +90,6 @@ export const ResizablePanel: React.FC<ResizablePanelProps> = ({
       onCollapseChange(isCollapsed);
     }
   }, [isCollapsed, onCollapseChange]);
-  useEffect(() => {
-    if (collapsible && defaultCollapsed && !isCollapsed) {
-      togglePanelCollapse(id);
-    }
-  }, [id, collapsible, defaultCollapsed, isCollapsed, togglePanelCollapse]);
   if (isCollapsed) {
     return (
       <View
@@ -107,9 +105,10 @@ export const ResizablePanel: React.FC<ResizablePanelProps> = ({
   }
   return (
     <View
-      flex={size > 0 ? 0 : 1}
-      width={orientation === 'horizontal' ? size : '100%'}
-      height={orientation === 'vertical' ? size : '100%'}
+      // Grows by its share, so the panels always fill the container.
+      flex={size || 1}
+      width={orientation === 'vertical' ? '100%' : undefined}
+      height={orientation === 'horizontal' ? '100%' : undefined}
       overflow="hidden"
       {...views?.panel}
       {...props}
@@ -133,6 +132,8 @@ export const ResizableHandle: React.FC<ResizableHandleProps> = ({
     orientation,
     variant,
     startResize,
+    onResize,
+    endResize,
     isPanelCollapsed,
     togglePanelCollapse,
   } = useResizableContext();
@@ -153,6 +154,11 @@ export const ResizableHandle: React.FC<ResizableHandleProps> = ({
       orientation === 'horizontal' ? touch.pageX : touch.pageY;
     startResize(id, clientPosition);
   };
+  const handleTouchMove = (e: any) => {
+    const touch = e.nativeEvent?.touches?.[0];
+    if (disabled || !touch) return;
+    onResize(orientation === 'horizontal' ? touch.pageX : touch.pageY);
+  };
   return (
     <View
       alignItems="center"
@@ -160,6 +166,9 @@ export const ResizableHandle: React.FC<ResizableHandleProps> = ({
       position="relative"
       {...HandleVariants[variant]}
       onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={endResize}
+      onTouchCancel={endResize}
       opacity={disabled ? 0.5 : 1}
       {...views?.handle}
       {...props}
@@ -219,8 +228,16 @@ export const ResizableView: React.FC<
   ...props
 }) => {
   const Container = orientation === 'horizontal' ? Horizontal : Vertical;
+  const { setContainerSize } = useResizableContext();
   return (
     <Container
+      onLayout={(event: any) => {
+        const layout = event.nativeEvent?.layout;
+        if (!layout) return;
+        setContainerSize?.(
+          orientation === 'horizontal' ? layout.width : layout.height
+        );
+      }}
       ref={containerRef}
       width="100%"
       height="100%"

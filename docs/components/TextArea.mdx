@@ -24,9 +24,9 @@ Optional color scheme for the component.
 
 ```tsx
 import React from 'react';
-import { Vertical } from '@app-studio/components';
-
+import { Vertical } from 'app-studio';
 import { TextArea } from '@app-studio/components';
+
 
 export const ColorArea = () => {
   return (
@@ -49,12 +49,11 @@ Helper text that appears below the text area.
 
 ```tsx
 import { useState } from 'react';
+import { Vertical } from 'app-studio';
+import { Button, TextArea } from '@app-studio/components';
 import React from 'react';
 
-import { Button } from '@app-studio/components';
-import { TextArea } from '@app-studio/components';
 
-import { Vertical } from '@app-studio/components';
 
 export const HelperTextArea = () => {
   const initialValues = {
@@ -111,11 +110,10 @@ Placeholder text for the text area when it is empty.
 
 ```tsx
 import React from 'react';
-import { Button } from '@app-studio/components';
+import { Horizontal } from 'app-studio';
+import { Button, TextArea } from '@app-studio/components';
 
-import { Horizontal } from '@app-studio/components';
 
-import { TextArea } from '@app-studio/components';
 
 export const PlaceholderArea = () => {
   const handleSubmit = (event: any) => {

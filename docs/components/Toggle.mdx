@@ -17,24 +17,25 @@ export const DefaultDemo = () => {
 };
 ```
 
+`Toggle` renders a real `<button>`. It works with the keyboard and tells assistive technology whether it is pressed (`aria-pressed`). Its own `onClick` is used to switch it, so use `onToggle` to react.
+
 ### **shape**
 Optional 'shape' property to determine the shape of the toggle component.
 
 - **Type:** `string`
 - **Default:** `rounded`
-- **Possible Values:** `sharp, rounded, pillShaped`
+- **Possible Values:** `square, rounded, pill`
 
 ```tsx
 import React from 'react';
 import { Horizontal } from 'app-studio';
 import { Toggle } from '@app-studio/components';
-import { Shape } from '@app-studio/components';
 import { View } from 'app-studio';
 export const ShapeDemo = () => (
   <Horizontal gap={15}>
-    {['sharp', 'rounded', 'pillShaped'].map((border, index) => (
+    {(['square', 'rounded', 'pill'] as const).map((border, index) => (
       <View position="relative" key={index}>
-        <Toggle shape={border as Shape}>{border}</Toggle>
+        <Toggle shape={border}>{border}</Toggle>
       </View>
     ))}
   </Horizontal>
@@ -42,10 +43,10 @@ export const ShapeDemo = () => (
 ```
 
 ### **isToggled**
-Optional boolean to define the initial toggle state.
+Whether the toggle is on. It sets the first state, and sets it again each time the value changes. In between, the toggle follows its own clicks.
 
 - **Type:** `boolean`
-- **Default:** `undefined`
+- **Default:** `false`
 - **Possible Values:** `true, false`
 
 ```tsx
@@ -88,12 +89,11 @@ Optional 'variant' to style the toggle component with predefined sets of visual 
 import React from 'react';
 import { Toggle } from '@app-studio/components';
 import { Vertical } from 'app-studio';
-import { Variant } from '@app-studio/components';
 
 export const VariantDemo = () => (
   <Vertical gap={15}>
-    {['outline', 'link', 'ghost'].map((variant, index) => (
-      <Toggle key={index} variant={variant as Variant}>
+    {(['outline', 'link', 'ghost'] as const).map((variant, index) => (
+      <Toggle key={index} variant={variant}>
         {variant}
       </Toggle>
     ))}

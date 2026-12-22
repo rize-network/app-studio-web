@@ -39,13 +39,12 @@ import React from 'react';
 import { Vertical } from 'app-studio';
 
 import { Badge } from '@app-studio/components';
-import { Variant } from '@app-studio/components';
 import { View } from 'app-studio';
 export const VariantDemo = () => (
   <Vertical gap={15}>
-    {['filled', 'outline', 'link', 'ghost'].map((variant, index) => (
+    {(['filled', 'outline', 'link', 'ghost'] as const).map((variant, index) => (
       <View position={'relative'} key={index}>
-        <Badge content={variant} variant={variant as Variant} />
+        <Badge content={variant} variant={variant} />
       </View>
     ))}
   </Vertical>
@@ -63,11 +62,10 @@ import React from 'react';
 import { Badge } from '@app-studio/components';
 import { View } from 'app-studio';
 import { Horizontal } from 'app-studio';
-import { Position } from '@app-studio/components';
 
 export const PositionDemo = () => (
   <Horizontal gap={10}>
-    {['top-right', 'top-left', 'bottom-right', 'bottom-left'].map(
+    {(['top-right', 'top-left', 'bottom-right', 'bottom-left'] as const).map(
       (position, index) => (
         <View
           key={index}
@@ -76,7 +74,7 @@ export const PositionDemo = () => (
           width="200px"
           backgroundColor="color-warmGray-100"
         >
-          <Badge position={position as Position} content={position} />
+          <Badge position={position} content={position} />
         </View>
       )
     )}
@@ -96,13 +94,12 @@ import React from 'react';
 import { Vertical } from 'app-studio';
 
 import { Badge } from '@app-studio/components';
-import { Size } from '@app-studio/components';
 import { View } from 'app-studio';
 export const SizeDemo = () => (
   <Vertical gap={10}>
-    {['xs', 'sm', 'md', 'lg', 'xl'].map((size, index) => (
+    {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size, index) => (
       <View position="relative" key={index}>
-        <Badge content={size} size={size as Size} />
+        <Badge content={size} size={size} />
       </View>
     ))}
   </Vertical>
@@ -130,7 +127,7 @@ Displays an icon within the badge layout.
 ```tsx
 import React from 'react';
 import { Badge } from '@app-studio/components';
-import { View } from 'app-studio';
+import { View, Horizontal } from 'app-studio';
 
 const Icon = () => (
   <View width="12px" height="12px" backgroundColor="currentColor" borderRadius="50%" />
@@ -175,13 +172,12 @@ Defines possible values for the shape of a UI component such as buttons or badge
 import React from 'react';
 import { Horizontal } from 'app-studio';
 import { Badge } from '@app-studio/components';
-import { Shape } from '@app-studio/components';
 import { View } from 'app-studio';
 export const ShapeDemo = () => (
   <Horizontal gap={15}>
-    {['square', 'rounded', 'pill'].map((shape, index) => (
+    {(['square', 'rounded', 'pill'] as const).map((shape, index) => (
       <View position="relative" key={index}>
-        <Badge content={shape} shape={shape as Shape} />
+        <Badge content={shape} shape={shape} />
       </View>
     ))}
   </Horizontal>

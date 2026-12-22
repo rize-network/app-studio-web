@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Horizontal, View } from 'app-studio';
 import { MoreHorizontal } from 'lucide-react';
 import { Icon } from '../Icon/Icon';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 
 export interface ToolbarItem {
   id: string;
@@ -41,7 +42,7 @@ export const EditToolbar: React.FC<EditToolbarProps> = ({
   maxVisible = 5,
   disabled = false,
   label = 'Actions',
-  moreLabel = 'Autres actions',
+  moreLabel = 'More actions',
   children,
 }) => {
   const [expanded, setExpanded] = useState(false);
@@ -78,7 +79,7 @@ export const EditToolbar: React.FC<EditToolbarProps> = ({
         border="none"
         borderRadius={10}
         flexShrink={0}
-        fontFamily="inherit"
+        fontFamily={INHERITED_FONT}
         fontSize={14}
         fontWeight={600}
         whiteSpace="nowrap"

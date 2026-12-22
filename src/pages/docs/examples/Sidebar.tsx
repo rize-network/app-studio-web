@@ -1,31 +1,36 @@
 import React, { useState } from 'react';
+import { Horizontal, Text, View } from 'app-studio';
 import { Sidebar } from 'src/components/Sidebar/Sidebar';
-import { Button } from 'src/components/Button/Button';
-import { Text, Vertical } from 'app-studio';
+import { HomeIcon, FolderIcon, SettingsIcon } from 'src/components/Icon/Icon';
+
+const pages = [
+  { label: 'Overview', icon: <HomeIcon widthHeight={18} /> },
+  { label: 'Projects', icon: <FolderIcon widthHeight={18} />, badge: 3 },
+  { label: 'Settings', icon: <SettingsIcon widthHeight={18} /> },
+];
 
 export function SidebarExample() {
   const [page, setPage] = useState('Overview');
   return (
-    <Vertical height={280} width="100%" maxWidth={340} overflow="hidden">
-      <Sidebar fixed={false} defaultExpanded>
+    <Horizontal height={280} width="100%" overflow="hidden">
+      <Sidebar fixed={false} size="sm">
         <Sidebar.Header>
           <Text fontWeight="bold">Workspace</Text>
         </Sidebar.Header>
         <Sidebar.Content>
-          {['Overview', 'Projects', 'Settings'].map((item) => (
-            <Button
-              key={item}
-              variant={page === item ? 'subtle' : 'ghost'}
-              onClick={() => setPage(item)}
-            >
-              {item}
-            </Button>
+          {pages.map((item) => (
+            <Sidebar.Item
+              key={item.label}
+              {...item}
+              isActive={page === item.label}
+              onClick={() => setPage(item.label)}
+            />
           ))}
         </Sidebar.Content>
-        <Sidebar.Footer>
-          <Text role="status">Current page: {page}</Text>
-        </Sidebar.Footer>
       </Sidebar>
-    </Vertical>
+      <View flex={1} padding={24}>
+        <Text role="status">Current page: {page}</Text>
+      </View>
+    </Horizontal>
   );
 }

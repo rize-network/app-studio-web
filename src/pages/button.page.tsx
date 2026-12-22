@@ -110,7 +110,11 @@ export const ButtonPage = () => {
             </View>
           ),
           'Sizes & States': (
-            <Horizontal gap={40} alignItems="flex-start">
+            <Horizontal
+              gap={40}
+              alignItems="flex-start"
+              media={{ mobile: { flexDirection: 'column' } }}
+            >
               <View flex={1}>
                 <Text
                   fontSize={14}
@@ -136,7 +140,11 @@ export const ButtonPage = () => {
             </Horizontal>
           ),
           'Loaders & Icons': (
-            <Horizontal gap={40} alignItems="flex-start">
+            <Horizontal
+              gap={40}
+              alignItems="flex-start"
+              media={{ mobile: { flexDirection: 'column' } }}
+            >
               <View flex={1}>
                 <Text
                   fontSize={14}

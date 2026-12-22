@@ -1,12 +1,11 @@
 import React from 'react';
 import { Vertical } from 'app-studio';
 import { ColorInput } from '../ColorInput';
-import { Variant } from '../ColorInput/ColorInput.type';
 
 export const VariantsColorInput = () => {
   return (
     <Vertical gap={16} width="300px">
-      {(['default', 'outline', 'none'] as Variant[]).map((variant) => (
+      {(['default', 'outline', 'none'] as const).map((variant) => (
         <ColorInput
           key={variant}
           label={`${

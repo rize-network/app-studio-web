@@ -18,11 +18,11 @@ export interface ResizableStorage {
 export interface PanelInfo {
   // A unique identifier for the panel.
   id: string;
-  // The current size of the panel.
+  // The share of the container the panel takes, relative to the other panels.
   size: number;
-  // Optional minimum size the panel can be resized to.
+  // Optional minimum size the panel can be resized to, in pixels.
   minSize?: number;
-  // Optional maximum size the panel can be resized to.
+  // Optional maximum size the panel can be resized to, in pixels.
   maxSize?: number;
   // Optional flag indicating whether the panel can be collapsed.
   collapsible?: boolean;
@@ -52,7 +52,9 @@ export interface ResizableContextType {
     // Optional maximum size for the panel.
     maxSize?: number,
     // Optional flag indicating if the panel can be collapsed.
-    collapsible?: boolean
+    collapsible?: boolean,
+    // Optional flag indicating if the panel starts collapsed.
+    defaultCollapsed?: boolean
   ) => void;
   // Unregisters a panel from the context using its ID.
   unregisterPanel: (id: string) => void;
@@ -64,6 +66,14 @@ export interface ResizableContextType {
   isPanelCollapsed: (id: string) => boolean;
   // Toggles the collapsed state of a panel identified by its ID.
   togglePanelCollapse: (id: string) => void;
+  // Reports the container size in pixels where it cannot be measured (React Native).
+  setContainerSize?: (size: number) => void;
+  // Finds which panel comes before a handle.
+  getHandleIndex?: (handleId: string) => number;
+  // Tells how far a handle sits between its two panels, from 0 to 100.
+  getHandleValue?: (handleId: string) => number | undefined;
+  // Resizes from one key press on a focused handle. Returns whether the key was used.
+  resizeWithKey?: (handleId: string, key: string) => boolean;
   // Initiates a resize operation, capturing the handle ID and client position.
   startResize: (handleId: string, clientPosition: number) => void;
   // Handles the ongoing movement during a resize operation, updating panel sizes based on client position.

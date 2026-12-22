@@ -1,8 +1,52 @@
 # Responsive layouts
 
-Use the `media` prop for layout and style changes. Use responsive hooks when the rendered behavior or content must change. Configure both through `ResponsiveProvider`.
+Give a prop one value per screen size, or change a group of props for a device. Both become media queries: the browser applies them, and React does not render again.
 
-## Adapt a layout with media
+## One value per size
+
+Pass an object instead of a value. `base` is for every screen, and each name after it applies from its width up.
+
+```tsx
+import React from 'react';
+import { Center, View } from 'app-studio';
+
+export function Cards() {
+  return (
+    <View
+      display="flex"
+      flexDirection={{ base: 'column', md: 'row' }}
+      gap={{ base: 8, md: 20 }}
+    >
+      {['One', 'Two', 'Three'].map((name) => (
+        <Center
+          key={name}
+          flex={1}
+          padding={24}
+          borderRadius={12}
+          backgroundColor="color-blue-100"
+          color="color-blue-900"
+        >
+          {name}
+        </Center>
+      ))}
+    </View>
+  );
+}
+```
+
+| Name   | From    |
+| ------ | ------- |
+| `base` | 0       |
+| `sm`   | 640 px  |
+| `md`   | 768 px  |
+| `lg`   | 1024 px |
+| `xl`   | 1280 px |
+
+These are the default widths of Tailwind CSS too.
+
+## Several props for a device
+
+`media` changes several props together. A device covers a range, and nothing outside it: `mobile` is below 640 px, `tablet` is from 640 to 1023 px, `desktop` is from 1024 px.
 
 ```tsx
 import React from 'react';
@@ -24,7 +68,7 @@ export function ResponsiveActions() {
         <Text fontSize={22} fontWeight="bold">
           Ready for any screen
         </Text>
-        <Text>Resize the viewport to change the layout.</Text>
+        <Text>Resize the window to change the layout.</Text>
       </Vertical>
       <Button>Continue</Button>
     </Horizontal>
@@ -32,11 +76,9 @@ export function ResponsiveActions() {
 }
 ```
 
-Named devices such as `mobile` depend on your provider configuration. They are not independent magic widths. On web, style overrides use media queries rather than requiring a hook-driven render.
+`media` also accepts the names `sm`, `md`, `lg` and `xl`. There too, a name covers its own range only.
 
-## Configure breakpoints
-
-The shipped defaults use `xs: 0`, `sm: 340`, `md: 560`, `lg: 1080`, and `xl: 1300`. You can supply explicit project breakpoints and device groups:
+## Set your own widths
 
 ```ts
 const breakpoints = { xs: 0, sm: 480, md: 768, lg: 1024, xl: 1440 };
@@ -45,21 +87,17 @@ const devices = {
   tablet: ['md'],
   desktop: ['lg', 'xl'],
 };
-// Pass both objects to ResponsiveProvider near the root.
+// <ResponsiveProvider breakpoints={breakpoints} devices={devices}>
 ```
 
-Keep this configuration shared across screens. Changing it changes every named-device rule beneath that provider.
+Mount the provider once, near the root. Every rule under it follows.
 
-## When to use a hook
+## When the content changes
 
-`useResponsive()` exposes helpers such as `on('mobile')` for device-aware logic. Hook-driven decisions re-render when the responsive state changes. Prefer `media` for purely visual changes and avoid hiding essential content on small screens.
+`useResponsive()` tells your code where it is: `on('mobile')` is true on a phone. The component renders again when the answer changes, so keep it for what a style cannot do, such as swapping a table for a list.
 
-## Native and constrained layouts
+## React Native
 
-Native responsive state follows window dimensions, including rotation and split-screen. CSS Grid does not exist on native: use a fixed integer column count for the supported mapping or explicit Flexbox layouts.
+The same rules follow the window, including rotation and split screen. CSS Grid does not exist there: use `Grid` with a fixed number of columns, or flexbox.
 
-A browser-window breakpoint is not the same as the width of a narrow panel. The framework's [responsive reference](https://github.com/rize-network/app-studio/blob/main/docs/Responsive.md) also covers container-scoped responsiveness.
-
-## Verify the result
-
-Test a narrow phone, a tablet-sized viewport, a wide screen, and enlarged text. Check focus visibility and code overflow as well as visual alignment.
+The engine's [responsive reference](https://github.com/rize-network/app-studio/blob/main/docs/Responsive.md) also covers rules that follow a container instead of the window.

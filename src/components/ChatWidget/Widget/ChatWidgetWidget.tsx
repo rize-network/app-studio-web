@@ -188,6 +188,7 @@ export const ChatWidgetWidget: React.FC<ChatWidgetWidgetProps> = ({
             </Text>
             <View
               as="button"
+              fontFamily="inherit"
               type="button"
               aria-label={labels.close}
               onClick={() => setIsOpen(false)}
@@ -232,6 +233,7 @@ export const ChatWidgetWidget: React.FC<ChatWidgetWidgetProps> = ({
       {(isOpen || !isContextPickerActive) && (
         <View
           as="button"
+          fontFamily="inherit"
           type="button"
           aria-label={isOpen ? labels.close : labels.open}
           aria-expanded={isOpen}

@@ -11,7 +11,6 @@ import {
   NotificationIcon,
   HelpIcon,
 } from '../../Icon/Icon';
-import { SideBarNavItem } from '../Sidebar/Sidebar.view';
 
 export const DefaultSidebar = () => {
   return (
@@ -31,27 +30,24 @@ export const DefaultSidebar = () => {
           </Sidebar.Header>
           <Sidebar.Content>
             <Vertical gap={8}>
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<HomeIcon widthHeight={20} />}
                 label="Home"
                 isActive
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<UserIcon widthHeight={20} />}
                 label="Profile"
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<NotificationIcon widthHeight={20} />}
                 label="Notifications"
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<SettingsIcon widthHeight={20} />}
                 label="Settings"
               />
-              <SideBarNavItem
-                icon={<HelpIcon widthHeight={20} />}
-                label="Help"
-              />
+              <Sidebar.Item icon={<HelpIcon widthHeight={20} />} label="Help" />
             </Vertical>
           </Sidebar.Content>
           <Sidebar.Footer>

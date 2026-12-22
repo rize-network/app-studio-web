@@ -25,6 +25,8 @@ import {
   useComponentMotion,
 } from '../../../../design-system/motion';
 
+const RADIO_CHOICE = 'app-studio:radio-choice';
+
 const RADIO_DOT_ENTER = {
   from: { opacity: 0, scale: 0.45 },
   duration: 'fast' as const,
@@ -92,6 +94,7 @@ const RadioView: React.FC<RadioViewProps> = ({
   const generatedId = React.useId();
   const radioId = id ?? generatedId;
   const [isFocused, setIsFocused] = React.useState(false);
+  const inputRef = React.useRef<HTMLInputElement>(null);
   const { reduced, transition } = useComponentMotion(disableMotion);
   // Handles the hover event for the radio button. This function toggles the `isHovered` state, which can be used to apply hover-specific styles.
   const handleHover = () => setIsHovered(!isHovered);
@@ -100,13 +103,36 @@ const RadioView: React.FC<RadioViewProps> = ({
   const handleChange = () => {
     if (canInteract) {
       if (setIsSelected) setIsSelected(true);
+      // Told now, so that React shows both changes at once.
+      if (name && inputRef.current)
+        document.dispatchEvent(
+          new CustomEvent(RADIO_CHOICE, { detail: inputRef.current })
+        );
       // `value` is optional on RadioProps; a radio without one reports ''
       // rather than handing callers an `undefined` they have to narrow.
       if (onChange) onChange(value ?? '');
       if (onValueChange) onValueChange(value ?? '');
     }
   };
-  const checked = Boolean(isChecked || isSelected);
+  // Given by the parent, the choice is the parent's.
+  const checked = isChecked ?? isSelected;
+  // The browser unchecks the other radios of the same name; the state follows.
+  React.useEffect(() => {
+    if (!name || !isSelected || isChecked !== undefined) return;
+    const onChoice = (event: Event) => {
+      const other = (event as CustomEvent<HTMLInputElement>).detail;
+      const own = inputRef.current;
+      if (
+        own &&
+        other !== own &&
+        other.name === name &&
+        other.form === own.form
+      )
+        setIsSelected(false);
+    };
+    document.addEventListener(RADIO_CHOICE, onChoice);
+    return () => document.removeEventListener(RADIO_CHOICE, onChoice);
+  }, [name, isSelected, isChecked, setIsSelected]);
   // Determines the visual variant of the radio button based on whether it is `isChecked` (controlled) or `isSelected` (internal state). This variant ('selected' or 'unselected') is then used to apply distinct base styles.
   const variant = checked ? 'selected' : 'unselected';
   // Calculates the dynamic styles for the radio button's container based on its current state (error, disabled, hovered) and the determined `variant`. This allows for visual feedback specific to the interaction state.
@@ -203,6 +229,7 @@ const RadioView: React.FC<RadioViewProps> = ({
                   so the element found by role/name is the one that receives
                   clicks — and `name` gives native radio-group arrow-key moves */}
               <Input
+                ref={inputRef}
                 type="radio"
                 id={radioId}
                 name={name}

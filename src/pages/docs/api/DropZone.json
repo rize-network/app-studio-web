@@ -1,0 +1,218 @@
+{
+  "name": "DropZone",
+  "exportName": "DropZone",
+  "packageName": "@app-studio/components",
+  "description": "The DropZone component provides a drag-and-drop area for file uploads. It extends the functionality of the Uploader component but offers a specific UI optimized for dropping files. It supports single and multiple file selection, custom content, and image previews.",
+  "source": "src/components/DropZone/DropZone.tsx",
+  "groups": [
+    {
+      "name": "DropZone",
+      "props": [
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/DropZone/DropZone/DropZone.props.ts",
+          "line": 6
+        },
+        {
+          "name": "containerProps",
+          "type": "ViewProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropZone/DropZone/DropZone.props.ts",
+          "line": 8
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropZone/DropZone/DropZone.props.ts",
+          "line": 10
+        },
+        {
+          "name": "textProps",
+          "type": "TextProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropZone/DropZone/DropZone.props.ts",
+          "line": 12
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/DropZone/DropZone/DropZone.props.ts",
+          "line": 14
+        },
+        {
+          "name": "imageProps",
+          "type": "ImageProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropZone/DropZone/DropZone.props.ts",
+          "line": 16
+        },
+        {
+          "name": "previewUrl",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropZone/DropZone/DropZone.props.ts",
+          "line": 18
+        },
+        {
+          "name": "selectedFiles",
+          "type": "File[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropZone/DropZone/DropZone.props.ts",
+          "line": 20
+        },
+        {
+          "name": "onRemove",
+          "type": "((index: number) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/DropZone/DropZone/DropZone.props.ts",
+          "line": 23
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 6
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 8
+        },
+        {
+          "name": "onFileSelect",
+          "type": "((file: File) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 10
+        },
+        {
+          "name": "onMultipleFileSelect",
+          "type": "((files: File[]) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 12
+        },
+        {
+          "name": "validateFile",
+          "type": "((file: File) => string | null)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 14
+        },
+        {
+          "name": "onError",
+          "type": "((error: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 16
+        },
+        {
+          "name": "thumbnail",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 18
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Uploader/Uploader/Uploader.props.ts",
+          "line": 20
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/DropZone/examples/Default.tsx",
+      "exportName": "DefaultDropZone",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { DropZone } from '@app-studio/components';\n\nexport const DefaultDropZone = () => (\n  <Vertical gap={12} width=\"100%\">\n    <DropZone\n      text=\"Tap to choose a file\"\n      onFileSelect={(file) => console.log('selected', file?.name)}\n    />\n  </Vertical>\n);"
+    }
+  ],
+  "playground": {
+    "name": "DropZone",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "DropZone"
+    ],
+    "tag": [
+      197,
+      205
+    ],
+    "insert": 306,
+    "attributes": [
+      {
+        "name": "text",
+        "start": 212,
+        "end": 239
+      },
+      {
+        "name": "onFileSelect",
+        "start": 246,
+        "end": 306
+      }
+    ],
+    "controls": [
+      {
+        "name": "containerProps",
+        "kind": "json"
+      },
+      {
+        "name": "text",
+        "kind": "string",
+        "initial": "Tap to choose a file"
+      },
+      {
+        "name": "disabled",
+        "kind": "boolean"
+      },
+      {
+        "name": "accept",
+        "kind": "string"
+      },
+      {
+        "name": "maxSize",
+        "kind": "number"
+      },
+      {
+        "name": "thumbnail",
+        "kind": "string"
+      },
+      {
+        "name": "multiple",
+        "kind": "boolean"
+      }
+    ],
+    "example": {
+      "file": "/src/components/DropZone/examples/Default.tsx",
+      "exportName": "DefaultDropZone",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { DropZone } from '@app-studio/components';\n\nexport const DefaultDropZone = () => (\n  <Vertical gap={12} width=\"100%\">\n    <DropZone\n      text=\"Tap to choose a file\"\n      onFileSelect={(file) => console.log('selected', file?.name)}\n    />\n  </Vertical>\n);"
+    }
+  }
+}

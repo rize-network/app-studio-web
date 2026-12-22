@@ -12,7 +12,6 @@ import {
   NotificationIcon,
 } from '../../Icon/Icon';
 import { Separator } from '../../Separator/Separator';
-import { SideBarNavItem } from '../Sidebar/Sidebar.view';
 
 export const AccessibleSidebar = () => {
   return (
@@ -74,18 +73,18 @@ export const AccessibleSidebar = () => {
                 MAIN NAVIGATION
               </Text>
 
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<HomeIcon widthHeight={20} />}
                 label="Dashboard"
                 isActive
                 ariaLabel="Go to Dashboard"
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<UserIcon widthHeight={20} />}
                 label="Profile"
                 ariaLabel="Go to Profile"
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<NotificationIcon widthHeight={20} />}
                 label="Notifications"
                 ariaLabel="Go to Notifications"
@@ -98,12 +97,12 @@ export const AccessibleSidebar = () => {
                 SETTINGS
               </Text>
 
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<SettingsIcon widthHeight={20} />}
                 label="Preferences"
                 ariaLabel="Go to Preferences"
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<HelpIcon widthHeight={20} />}
                 label="Help & Support"
                 ariaLabel="Go to Help and Support"

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo } from 'react';
+import React, { createContext, useContext, useMemo, useRef } from 'react';
 import { Element, View, Horizontal, Vertical, Presence } from 'app-studio';
 import { CloseIcon } from '../../Icon/Icon';
 import {
@@ -15,6 +15,13 @@ import {
   OVERLAY_MOTION,
   useComponentMotion,
 } from 'src/design-system/motion';
+import {
+  DialogFocus,
+  DialogTitleContext,
+  keepTabInside,
+  useDialogName,
+  useDialogTitleId,
+} from 'src/design-system/dialogFocus';
 
 interface DrawerMotionContextValue {
   isOpen: boolean;
@@ -45,6 +52,9 @@ export const DrawerOverlay: React.FC<DrawerOverlayProps> = ({
     () => ({ isOpen, disableMotion }),
     [isOpen, disableMotion]
   );
+
+  const { title, nameProps } = useDialogName('Drawer');
+  const dialog = useRef<HTMLDivElement>(null);
 
   // Handles clicks on the overlay to close the drawer, unless closing is explicitly prevented.
   const handleClick = () => {
@@ -78,8 +88,14 @@ export const DrawerOverlay: React.FC<DrawerOverlayProps> = ({
           <View
             data-testid="drawer-overlay"
             data-state={isOpen ? 'open' : 'closed'}
+            ref={dialog}
             role="dialog"
-            aria-modal="true"
+            aria-modal={isOpen || undefined}
+            aria-hidden={!isOpen || undefined}
+            {...(props['aria-label'] ? {} : nameProps)}
+            tabIndex={-1}
+            outline="none"
+            onKeyDown={keepTabInside}
             position="fixed"
             top={0}
             left={0}
@@ -92,7 +108,10 @@ export const DrawerOverlay: React.FC<DrawerOverlayProps> = ({
             pointerEvents={isOpen ? 'auto' : 'none'}
             {...props}
           >
-            {children}
+            <DialogFocus dialog={dialog} isOpen={isOpen} />
+            <DialogTitleContext.Provider value={title}>
+              {children}
+            </DialogTitleContext.Provider>
           </View>
         </Presence>
       </DrawerMotionContext.Provider>
@@ -168,9 +187,11 @@ export const DrawerHeader: React.FC<DrawerHeaderProps> = ({
   ...props
 }) => {
   const { reduced } = useComponentMotion();
+  const titleId = useDialogTitleId();
   const closeButton = onClose && (
     <Element
       as="button"
+      fontFamily="inherit"
       type="button"
       aria-label="Close drawer"
       display="inline-flex"
@@ -197,7 +218,13 @@ export const DrawerHeader: React.FC<DrawerHeaderProps> = ({
       {...props}
     >
       {buttonPosition === 'left' && closeButton}
-      {children}
+      {titleId ? (
+        <View id={titleId} display="contents">
+          {children}
+        </View>
+      ) : (
+        children
+      )}
       {buttonPosition === 'right' && closeButton}
     </Horizontal>
   );

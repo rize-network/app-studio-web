@@ -4,6 +4,7 @@ import { FileIcon, AudioIcon } from '../Icon/Icon';
 import { HoverCard } from '../HoverCard/HoverCard';
 import { Text } from 'app-studio';
 import { DefaultAgentChatStyles } from './ChatInput/ChatInput.style';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 // Defines the properties for the AttachmentGroup component, outlining the data and functions it expects.
 interface AttachmentGroupProps {
   // An array of File objects representing the attachments to be displayed.
@@ -123,6 +124,7 @@ export const AttachmentGroup: React.FC<AttachmentGroupProps> = ({
               {onRemove && (
                 <View
                   as="button"
+                  fontFamily={INHERITED_FONT}
                   type="button"
                   onClick={() => onRemove(index)}
                   aria-label={`Remove ${file.name}`}

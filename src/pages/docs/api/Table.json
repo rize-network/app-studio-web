@@ -1,0 +1,251 @@
+{
+  "name": "Table",
+  "exportName": "Table",
+  "packageName": "@app-studio/components",
+  "description": "Renders a tabular display for presenting structured data with customizable styles.",
+  "source": "src/components/Table/Table.tsx",
+  "groups": [
+    {
+      "name": "Table",
+      "props": [
+        {
+          "name": "Head",
+          "type": "React.FC<any>",
+          "required": false,
+          "description": "",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 15
+        },
+        {
+          "name": "Body",
+          "type": "React.FC<any>",
+          "required": false,
+          "description": "",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 16
+        },
+        {
+          "name": "Row",
+          "type": "React.FC<any>",
+          "required": false,
+          "description": "",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 17
+        },
+        {
+          "name": "Cell",
+          "type": "React.FC<any>",
+          "required": false,
+          "description": "",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 18
+        },
+        {
+          "name": "Footer",
+          "type": "React.FC<any>",
+          "required": false,
+          "description": "",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 19
+        },
+        {
+          "name": "Caption",
+          "type": "React.FC<any>",
+          "required": false,
+          "description": "",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 20
+        },
+        {
+          "name": "TableContainer",
+          "type": "React.FC<any>",
+          "required": false,
+          "description": "",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 21
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 22
+        },
+        {
+          "name": "views",
+          "type": "TableViewStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 23
+        },
+        {
+          "name": "onClick",
+          "type": "((event: React.MouseEvent<HTMLElement>) => void)",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 25
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Table.Head",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "Table.HeadCell",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "Table.Body",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "Table.Row",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "Table.Cell",
+      "props": [
+        {
+          "name": "isFirstColumn",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Table/Table/Table.view.tsx",
+          "line": 70
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Table.Footer",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "Table.Caption",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "Table.Container",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "Table.Template",
+      "props": [
+        {
+          "name": "data",
+          "type": "any[]",
+          "required": true,
+          "description": "Data to render.",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 5
+        },
+        {
+          "name": "columns",
+          "type": "Column[]",
+          "required": true,
+          "description": "Column definitions used to render the data.",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 6
+        },
+        {
+          "name": "footer",
+          "type": "FooterCell[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 7
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 8
+        },
+        {
+          "name": "views",
+          "type": "TableViewStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Table/Table/Table.props.ts",
+          "line": 9
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Table/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React from 'react';\nimport { Table } from '@app-studio/components';\n\nexport const DefaultDemo = () => {\n  interface DataRow {\n    invoice: string;\n    paymentStatus: string;\n    totalAmount: string;\n    paymentMethod: string;\n  }\n\n  const columns = [\n    { title: 'Invoice', field: 'invoice' },\n    { title: 'Payment Status', field: 'paymentStatus' },\n    { title: 'Total Amount', field: 'totalAmount' },\n    { title: 'Payment Method', field: 'paymentMethod' },\n  ];\n  const data: DataRow[] = [\n    {\n      invoice: 'INV001',\n      paymentStatus: 'Paid',\n      totalAmount: '$250.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV002',\n      paymentStatus: 'Pending',\n      totalAmount: '$150.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV003',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$350.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV004',\n      paymentStatus: 'Paid',\n      totalAmount: '$450.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV005',\n      paymentStatus: 'Paid',\n      totalAmount: '$550.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV006',\n      paymentStatus: 'Pending',\n      totalAmount: '$200.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV007',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$300.00',\n      paymentMethod: 'Credit Card',\n    },\n  ];\n  return (\n    <Table.Container>\n      <Table.Caption>A list of your recent invoices.</Table.Caption>\n      <Table.Head>\n        <Table.Row>\n          {columns.map((column) => (\n            <Table.HeadCell key={column.field}>{column.title}</Table.HeadCell>\n          ))}\n        </Table.Row>\n      </Table.Head>\n      <Table.Body>\n        {data.map((row, index) => (\n          <Table.Row key={index}>\n            {columns.map((column, columnIndex) => (\n              <Table.Cell key={column.field} isFirstColumn={columnIndex === 0}>\n                {row[column.field as keyof DataRow]}\n              </Table.Cell>\n            ))}\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table.Container>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Table/examples/caption.tsx",
+      "exportName": "CaptionDemo",
+      "code": "import React from 'react';\nimport { Table } from '@app-studio/components';\n\nexport const CaptionDemo = () => {\n  const cols = [\n    { title: 'Invoice', field: 'invoice' },\n    { title: 'Payment Status', field: 'paymentStatus' },\n    { title: 'Total Amount', field: 'totalAmount' },\n    { title: 'Payment Method', field: 'paymentMethod' },\n  ];\n  const invoices = [\n    {\n      invoice: 'INV001',\n      paymentStatus: 'Paid',\n      totalAmount: '$250.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV002',\n      paymentStatus: 'Pending',\n      totalAmount: '$150.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV003',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$350.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV004',\n      paymentStatus: 'Paid',\n      totalAmount: '$450.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV005',\n      paymentStatus: 'Paid',\n      totalAmount: '$550.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV006',\n      paymentStatus: 'Pending',\n      totalAmount: '$200.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV007',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$300.00',\n      paymentMethod: 'Credit Card',\n    },\n  ];\n  return (\n    <Table.Template\n      caption=\"A list of your recent invoices.\"\n      columns={cols}\n      data={invoices}\n    />\n  );\n};"
+    },
+    {
+      "file": "/src/components/Table/examples/data.tsx",
+      "exportName": "DataDemo",
+      "code": "import React from 'react';\nimport { Table } from '@app-studio/components';\n\nexport const DataDemo = () => {\n  const cols = [\n    { title: 'Invoice', field: 'invoice' },\n    { title: 'Payment Status', field: 'paymentStatus' },\n    { title: 'Total Amount', field: 'totalAmount' },\n    { title: 'Payment Method', field: 'paymentMethod' },\n  ];\n  const invoices = [\n    {\n      invoice: 'INV001',\n      paymentStatus: 'Paid',\n      totalAmount: '$250.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV002',\n      paymentStatus: 'Pending',\n      totalAmount: '$150.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV003',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$350.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV004',\n      paymentStatus: 'Paid',\n      totalAmount: '$450.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV005',\n      paymentStatus: 'Paid',\n      totalAmount: '$550.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV006',\n      paymentStatus: 'Pending',\n      totalAmount: '$200.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV007',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$300.00',\n      paymentMethod: 'Credit Card',\n    },\n  ];\n  return <Table.Template columns={cols} data={invoices} />;\n};"
+    },
+    {
+      "file": "/src/components/Table/examples/footer.tsx",
+      "exportName": "FooterDemo",
+      "code": "import React from 'react';\nimport { Table } from '@app-studio/components';\n\nexport const FooterDemo = () => {\n  const cols = [\n    { title: 'Invoice', field: 'invoice' },\n    { title: 'Payment Status', field: 'paymentStatus' },\n    { title: 'Total Amount', field: 'totalAmount' },\n    { title: 'Payment Method', field: 'paymentMethod' },\n  ];\n  const invoices = [\n    {\n      invoice: 'INV001',\n      paymentStatus: 'Paid',\n      totalAmount: '$250.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV002',\n      paymentStatus: 'Pending',\n      totalAmount: '$150.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV003',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$350.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV004',\n      paymentStatus: 'Paid',\n      totalAmount: '$450.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV005',\n      paymentStatus: 'Paid',\n      totalAmount: '$550.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV006',\n      paymentStatus: 'Pending',\n      totalAmount: '$200.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV007',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$300.00',\n      paymentMethod: 'Credit Card',\n    },\n  ];\n  return (\n    <Table\n      views={{\n        tfoot: {\n          borderTop: '1px solid gray',\n          borderBottom: '1px solid gray',\n        },\n      }}\n    >\n      <Table.Template\n        columns={cols}\n        data={invoices}\n        footer={[\n          {\n            value: 'Total Amount',\n            props: { colSpan: 3, style: { fontWeight: 'bold' } },\n          },\n          { value: '$2,500.00' },\n        ]}\n      />\n    </Table>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Table/examples/styles.tsx",
+      "exportName": "StylesDemo",
+      "code": "import React from 'react';\nimport { Table } from '@app-studio/components';\n\nexport const StylesDemo = () => {\n  const cols = [\n    { title: 'Invoice', field: 'invoice' },\n    { title: 'Payment Status', field: 'paymentStatus' },\n    { title: 'Total Amount', field: 'totalAmount' },\n    { title: 'Payment Method', field: 'paymentMethod' },\n  ];\n  const invoices = [\n    {\n      invoice: 'INV001',\n      paymentStatus: 'Paid',\n      totalAmount: '$250.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV002',\n      paymentStatus: 'Pending',\n      totalAmount: '$150.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV003',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$350.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV004',\n      paymentStatus: 'Paid',\n      totalAmount: '$450.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV005',\n      paymentStatus: 'Paid',\n      totalAmount: '$550.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV006',\n      paymentStatus: 'Pending',\n      totalAmount: '$200.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV007',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$300.00',\n      paymentMethod: 'Credit Card',\n    },\n  ];\n  return (\n    <Table\n      views={{\n        table: {\n          boxShadow:\n            ' 0 4px 6px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.1)',\n\n          borderRadius: '1em',\n        },\n      }}\n    >\n      <Table.Template columns={cols} data={invoices} />\n    </Table>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Table.Caption",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Table",
+      "Caption"
+    ],
+    "tag": [
+      1482,
+      1495
+    ],
+    "closeTag": [
+      1529,
+      1542
+    ],
+    "insert": 1495,
+    "attributes": [],
+    "children": [
+      1496,
+      1527
+    ],
+    "controls": [
+      {
+        "name": "children",
+        "kind": "string",
+        "initial": "A list of your recent invoices."
+      }
+    ],
+    "example": {
+      "file": "/src/components/Table/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React from 'react';\nimport { Table } from '@app-studio/components';\n\nexport const DefaultDemo = () => {\n  interface DataRow {\n    invoice: string;\n    paymentStatus: string;\n    totalAmount: string;\n    paymentMethod: string;\n  }\n\n  const columns = [\n    { title: 'Invoice', field: 'invoice' },\n    { title: 'Payment Status', field: 'paymentStatus' },\n    { title: 'Total Amount', field: 'totalAmount' },\n    { title: 'Payment Method', field: 'paymentMethod' },\n  ];\n  const data: DataRow[] = [\n    {\n      invoice: 'INV001',\n      paymentStatus: 'Paid',\n      totalAmount: '$250.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV002',\n      paymentStatus: 'Pending',\n      totalAmount: '$150.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV003',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$350.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV004',\n      paymentStatus: 'Paid',\n      totalAmount: '$450.00',\n      paymentMethod: 'Credit Card',\n    },\n    {\n      invoice: 'INV005',\n      paymentStatus: 'Paid',\n      totalAmount: '$550.00',\n      paymentMethod: 'PayPal',\n    },\n    {\n      invoice: 'INV006',\n      paymentStatus: 'Pending',\n      totalAmount: '$200.00',\n      paymentMethod: 'Bank Transfer',\n    },\n    {\n      invoice: 'INV007',\n      paymentStatus: 'Unpaid',\n      totalAmount: '$300.00',\n      paymentMethod: 'Credit Card',\n    },\n  ];\n  return (\n    <Table.Container>\n      <Table.Caption>A list of your recent invoices.</Table.Caption>\n      <Table.Head>\n        <Table.Row>\n          {columns.map((column) => (\n            <Table.HeadCell key={column.field}>{column.title}</Table.HeadCell>\n          ))}\n        </Table.Row>\n      </Table.Head>\n      <Table.Body>\n        {data.map((row, index) => (\n          <Table.Row key={index}>\n            {columns.map((column, columnIndex) => (\n              <Table.Cell key={column.field} isFirstColumn={columnIndex === 0}>\n                {row[column.field as keyof DataRow]}\n              </Table.Cell>\n            ))}\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table.Container>\n  );\n};"
+    }
+  }
+}

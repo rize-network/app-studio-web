@@ -1,0 +1,433 @@
+{
+  "name": "NavigationMenu",
+  "exportName": "NavigationMenu",
+  "packageName": "@app-studio/components",
+  "description": "A flexible navigation menu component that supports nested items, icons, and different orientations.",
+  "source": "src/components/NavigationMenu/NavigationMenu.tsx",
+  "groups": [
+    {
+      "name": "NavigationMenu",
+      "props": [
+        {
+          "name": "items",
+          "type": "NavigationItem[]",
+          "required": false,
+          "description": "Items displayed by the component.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 13
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 15
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"horizontal\"",
+            "\"vertical\""
+          ],
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 17
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\""
+          ],
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 19
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"default\"",
+            "\"filled\""
+          ],
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 21
+        },
+        {
+          "name": "defaultActiveItemId",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 22
+        },
+        {
+          "name": "defaultExpandedItemIds",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 23
+        },
+        {
+          "name": "onItemActivate",
+          "type": "((itemId: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 25
+        },
+        {
+          "name": "views",
+          "type": "NavigationMenuStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 27
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 29
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "NavigationMenu.List",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 35
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 37
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "NavigationMenu.Item",
+      "props": [
+        {
+          "name": "item",
+          "type": "NavigationItem",
+          "required": false,
+          "description": "",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 43
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 45
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 47
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 49
+        },
+        {
+          "name": "views",
+          "type": "{ item?: ViewProps; trigger?: ViewProps; content?: ViewProps; icon?: ViewProps; indicator?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 51
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "NavigationMenu.Trigger",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode | React.ReactElement<unknown, string | React.JSXElementConstructor<any>>",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 61
+        },
+        {
+          "name": "itemId",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 63
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 65
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; icon?: ViewProps; trigger?: ViewProps; indicator?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 67
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "NavigationMenu.Content",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 76
+        },
+        {
+          "name": "itemId",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 78
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 80
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "NavigationMenu.Link",
+      "props": [
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 86
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 88
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; icon?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/NavigationMenu/NavigationMenu/NavigationMenu.props.ts",
+          "line": 90
+        },
+        {
+          "name": "onClick",
+          "type": "((event: React.MouseEvent) => void)",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "source": "src/components/Link/Link/Link.props.ts",
+          "line": 24
+        },
+        {
+          "name": "isExternal",
+          "type": "boolean",
+          "required": false,
+          "description": "Opens an external link in a new browsing context.",
+          "source": "src/components/Link/Link/Link.props.ts",
+          "line": 16
+        },
+        {
+          "name": "underline",
+          "type": "TextDecorationStyle",
+          "required": false,
+          "description": "",
+          "source": "src/components/Link/Link/Link.props.ts",
+          "line": 10
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Link/Link/Link.props.ts",
+          "line": 14
+        },
+        {
+          "name": "iconSize",
+          "type": "Size",
+          "required": false,
+          "description": "",
+          "source": "src/components/Link/Link/Link.props.ts",
+          "line": 18
+        },
+        {
+          "name": "onNavigate",
+          "type": "((to: string, event?: any) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Link/Link/Link.props.ts",
+          "line": 26
+        },
+        {
+          "name": "adapter",
+          "type": "LinkAdapter",
+          "required": false,
+          "description": "",
+          "source": "src/components/Link/Link/Link.props.ts",
+          "line": 28
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/NavigationMenu/examples/default.tsx",
+      "exportName": "DefaultNavigationMenu",
+      "code": "import React from 'react';\nimport { NavigationMenu } from '@app-studio/components';\nimport { Text, Vertical, View } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon, NotificationIcon, HelpIcon } from '@app-studio/components';\n\nexport const DefaultNavigationMenu = () => {\n  const items = [\n    {\n      id: 'home',\n      label: 'Home',\n      icon: <HomeIcon widthHeight={20} />,\n      href: '/home',\n    },\n    {\n      id: 'settings',\n      label: 'Settings',\n      icon: <SettingsIcon widthHeight={20} />,\n      items: [\n        {\n          id: 'profile',\n          label: 'Profile',\n          icon: <UserIcon widthHeight={20} />,\n          href: '/profile',\n        },\n        {\n          id: 'notifications',\n          label: 'Notifications',\n          icon: <NotificationIcon widthHeight={20} />,\n          href: '/notifications',\n        },\n      ],\n    },\n    {\n      id: 'help',\n      label: 'Help',\n      icon: <HelpIcon widthHeight={20} />,\n      href: '/help',\n    },\n    {\n      id: 'disabled',\n      label: 'Disabled Item',\n      disabled: true,\n      href: '/disabled',\n    },\n  ];\n\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={300}>\n      <Text marginBottom={10}>Default Navigation Menu (Vertical)</Text>\n      <View border=\"1px solid #e2e8f0\" borderRadius={8} overflow=\"hidden\">\n        <NavigationMenu\n          items={items}\n          defaultActiveItemId=\"home\"\n          defaultExpandedItemIds={['settings']}\n        />\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/NavigationMenu/examples/variants.tsx",
+      "exportName": "NavigationMenuVariants",
+      "code": "import React from 'react';\nimport { NavigationMenu } from '@app-studio/components';\nimport { Text, Vertical, View } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon } from '@app-studio/components';\n\nexport const NavigationMenuVariants = () => {\n  const items = [\n    {\n      id: 'home',\n      label: 'Home',\n      icon: <HomeIcon widthHeight={20} />,\n      href: '/home',\n    },\n    {\n      id: 'settings',\n      label: 'Settings',\n      icon: <SettingsIcon widthHeight={20} />,\n      items: [\n        {\n          id: 'profile',\n          label: 'Profile',\n          icon: <UserIcon widthHeight={20} />,\n          href: '/profile',\n        },\n      ],\n    },\n  ];\n\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={300}>\n      <Vertical gap={10}>\n        <Text fontWeight=\"bold\">Default Variant</Text>\n        <View border=\"1px solid #e2e8f0\" borderRadius={8} overflow=\"hidden\">\n          <NavigationMenu\n            items={items}\n            variant=\"default\"\n            defaultActiveItemId=\"home\"\n          />\n        </View>\n      </Vertical>\n\n      <Vertical gap={10}>\n        <Text fontWeight=\"bold\">Filled Variant</Text>\n        <View borderRadius={8} overflow=\"hidden\">\n          <NavigationMenu\n            items={items}\n            variant=\"filled\"\n            defaultActiveItemId=\"settings\"\n            defaultExpandedItemIds={['settings']}\n          />\n        </View>\n      </Vertical>\n\n      <Vertical gap={10}>\n        <Text fontWeight=\"bold\">Outline Variant</Text>\n        <View borderRadius={8} overflow=\"hidden\">\n          <NavigationMenu\n            items={items}\n            variant=\"outline\"\n            defaultActiveItemId=\"home\"\n          />\n        </View>\n      </Vertical>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/NavigationMenu/examples/sizes.tsx",
+      "exportName": "NavigationMenuSizes",
+      "code": "import React from 'react';\nimport { NavigationMenu } from '@app-studio/components';\nimport { Text, Vertical, View } from 'app-studio';\nimport { HomeIcon, SettingsIcon } from '@app-studio/components';\n\nexport const NavigationMenuSizes = () => {\n  const items = [\n    {\n      id: 'home',\n      label: 'Home',\n      icon: <HomeIcon widthHeight={20} />,\n      href: '/home',\n    },\n    {\n      id: 'settings',\n      label: 'Settings',\n      icon: <SettingsIcon widthHeight={20} />,\n      href: '/settings',\n    },\n  ];\n\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={300}>\n      <Vertical gap={10}>\n        <Text fontWeight=\"bold\">Small Size</Text>\n        <View border=\"1px solid #e2e8f0\" borderRadius={8} overflow=\"hidden\">\n          <NavigationMenu items={items} size=\"sm\" defaultActiveItemId=\"home\" />\n        </View>\n      </Vertical>\n\n      <Vertical gap={10}>\n        <Text fontWeight=\"bold\">Medium Size (Default)</Text>\n        <View border=\"1px solid #e2e8f0\" borderRadius={8} overflow=\"hidden\">\n          <NavigationMenu\n            items={items}\n            size=\"md\"\n            defaultActiveItemId=\"settings\"\n          />\n        </View>\n      </Vertical>\n\n      <Vertical gap={10}>\n        <Text fontWeight=\"bold\">Large Size</Text>\n        <View border=\"1px solid #e2e8f0\" borderRadius={8} overflow=\"hidden\">\n          <NavigationMenu items={items} size=\"lg\" defaultActiveItemId=\"home\" />\n        </View>\n      </Vertical>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/NavigationMenu/examples/compound.tsx",
+      "exportName": "CompoundNavigationMenu",
+      "code": "import React from 'react';\nimport { NavigationMenu } from '@app-studio/components';\nimport { Text, View } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon, NotificationIcon, HelpIcon } from '@app-studio/components';\n\nexport const CompoundNavigationMenu = () => {\n  return (\n    <View padding={4} maxWidth={600}>\n      <Text marginBottom={4} fontWeight=\"bold\">\n        Compound Component Pattern\n      </Text>\n      <View border=\"1px solid #e2e8f0\" borderRadius={8} padding={2}>\n        <NavigationMenu defaultActiveItemId=\"home\" orientation=\"horizontal\">\n          <NavigationMenu.List>\n            <NavigationMenu.Item value=\"home\">\n              <NavigationMenu.Link href=\"#\">\n                <HomeIcon widthHeight={20} />\n                <Text marginLeft={2}>Home</Text>\n              </NavigationMenu.Link>\n            </NavigationMenu.Item>\n\n            <NavigationMenu.Item value=\"settings\">\n              <NavigationMenu.Link href=\"#\">\n                <SettingsIcon widthHeight={20} />\n                <Text marginLeft={2}>Settings</Text>\n              </NavigationMenu.Link>\n            </NavigationMenu.Item>\n\n            <NavigationMenu.Item value=\"profile\">\n              <NavigationMenu.Link href=\"#\">\n                <UserIcon widthHeight={20} />\n                <Text marginLeft={2}>Profile</Text>\n              </NavigationMenu.Link>\n            </NavigationMenu.Item>\n\n            <NavigationMenu.Item value=\"help\" isDisabled>\n              <NavigationMenu.Link href=\"#\">\n                <HelpIcon widthHeight={20} />\n                <Text marginLeft={2}>Help (Disabled)</Text>\n              </NavigationMenu.Link>\n            </NavigationMenu.Item>\n          </NavigationMenu.List>\n        </NavigationMenu>\n      </View>\n\n      <View\n        border=\"1px solid #e2e8f0\"\n        borderRadius={8}\n        padding={2}\n        marginTop={4}\n        display=\"flex\"\n      >\n        <View width={200} marginRight={4}>\n          <NavigationMenu\n            defaultActiveItemId=\"dashboard\"\n            orientation=\"vertical\"\n          >\n            <NavigationMenu.List>\n              <NavigationMenu.Item value=\"dashboard\">\n                <NavigationMenu.Link href=\"#\">\n                  <HomeIcon widthHeight={20} />\n                  <Text marginLeft={2}>Dashboard</Text>\n                </NavigationMenu.Link>\n              </NavigationMenu.Item>\n\n              <NavigationMenu.Item value=\"settings\">\n                <NavigationMenu.Link href=\"#\">\n                  <SettingsIcon widthHeight={20} />\n                  <Text marginLeft={2}>Settings</Text>\n                </NavigationMenu.Link>\n              </NavigationMenu.Item>\n\n              <NavigationMenu.Item value=\"notifications\">\n                <NavigationMenu.Link href=\"#\">\n                  <NotificationIcon widthHeight={20} />\n                  <Text marginLeft={2}>Notifications</Text>\n                </NavigationMenu.Link>\n              </NavigationMenu.Item>\n\n              <NavigationMenu.Item value=\"help\" isDisabled>\n                <NavigationMenu.Link href=\"#\">\n                  <HelpIcon widthHeight={20} />\n                  <Text marginLeft={2}>Help (Disabled)</Text>\n                </NavigationMenu.Link>\n              </NavigationMenu.Item>\n            </NavigationMenu.List>\n          </NavigationMenu>\n        </View>\n\n        <View\n          flex={1}\n          padding={4}\n          backgroundColor=\"color-gray-50\"\n          borderRadius={4}\n        >\n          <Text>Content area</Text>\n          <Text color=\"color-gray-600\">\n            The navigation menu on the left uses the compound component pattern.\n          </Text>\n        </View>\n      </View>\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/NavigationMenu/examples/horizontal.tsx",
+      "exportName": "HorizontalNavigationMenu",
+      "code": "import React from 'react';\nimport { NavigationMenu } from '@app-studio/components';\nimport { Text, Vertical, View } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon, NotificationIcon, HelpIcon } from '@app-studio/components';\n\nexport const HorizontalNavigationMenu = () => {\n  const items = [\n    {\n      id: 'home',\n      label: 'Home',\n      icon: <HomeIcon widthHeight={20} />,\n      href: '/home',\n    },\n    {\n      id: 'settings',\n      label: 'Settings',\n      icon: <SettingsIcon widthHeight={20} />,\n      items: [\n        {\n          id: 'profile',\n          label: 'Profile',\n          icon: <UserIcon widthHeight={20} />,\n          href: '/profile',\n        },\n        {\n          id: 'notifications',\n          label: 'Notifications',\n          icon: <NotificationIcon widthHeight={20} />,\n          href: '/notifications',\n        },\n      ],\n    },\n    {\n      id: 'help',\n      label: 'Help',\n      icon: <HelpIcon widthHeight={20} />,\n      href: '/help',\n    },\n  ];\n\n  return (\n    <Vertical gap={20} width=\"100%\">\n      <Text marginBottom={10}>Horizontal Navigation Menu</Text>\n      <View border=\"1px solid #e2e8f0\" borderRadius={8} overflow=\"hidden\">\n        <NavigationMenu\n          items={items}\n          orientation=\"horizontal\"\n          defaultActiveItemId=\"home\"\n        />\n      </View>\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "NavigationMenu",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "NavigationMenu"
+    ],
+    "tag": [
+      1326,
+      1340
+    ],
+    "insert": 1449,
+    "attributes": [
+      {
+        "name": "items",
+        "start": 1351,
+        "end": 1364
+      },
+      {
+        "name": "defaultActiveItemId",
+        "start": 1375,
+        "end": 1401
+      },
+      {
+        "name": "defaultExpandedItemIds",
+        "start": 1412,
+        "end": 1449
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "outline",
+          "default",
+          "filled"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      {
+        "name": "orientation",
+        "kind": "enum",
+        "options": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      {
+        "name": "defaultActiveItemId",
+        "kind": "string",
+        "initial": "home"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      }
+    ],
+    "example": {
+      "file": "/src/components/NavigationMenu/examples/default.tsx",
+      "exportName": "DefaultNavigationMenu",
+      "code": "import React from 'react';\nimport { NavigationMenu } from '@app-studio/components';\nimport { Text, Vertical, View } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon, NotificationIcon, HelpIcon } from '@app-studio/components';\n\nexport const DefaultNavigationMenu = () => {\n  const items = [\n    {\n      id: 'home',\n      label: 'Home',\n      icon: <HomeIcon widthHeight={20} />,\n      href: '/home',\n    },\n    {\n      id: 'settings',\n      label: 'Settings',\n      icon: <SettingsIcon widthHeight={20} />,\n      items: [\n        {\n          id: 'profile',\n          label: 'Profile',\n          icon: <UserIcon widthHeight={20} />,\n          href: '/profile',\n        },\n        {\n          id: 'notifications',\n          label: 'Notifications',\n          icon: <NotificationIcon widthHeight={20} />,\n          href: '/notifications',\n        },\n      ],\n    },\n    {\n      id: 'help',\n      label: 'Help',\n      icon: <HelpIcon widthHeight={20} />,\n      href: '/help',\n    },\n    {\n      id: 'disabled',\n      label: 'Disabled Item',\n      disabled: true,\n      href: '/disabled',\n    },\n  ];\n\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={300}>\n      <Text marginBottom={10}>Default Navigation Menu (Vertical)</Text>\n      <View border=\"1px solid #e2e8f0\" borderRadius={8} overflow=\"hidden\">\n        <NavigationMenu\n          items={items}\n          defaultActiveItemId=\"home\"\n          defaultExpandedItemIds={['settings']}\n        />\n      </View>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

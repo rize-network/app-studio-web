@@ -4,22 +4,6 @@ import { FieldContainer } from '../../Input/FieldContainer/FieldContainer';
 import { FieldLabel } from '../../Input/FieldLabel/FieldLabel';
 import { OTPInputViewProps } from './OTPInput.props';
 
-const logOTPInput = (message: string, payload: Record<string, unknown>) => {
-  console.log(`[OTPInput.native] ${message}`, payload);
-};
-
-const summarizeValue = (value: unknown) => {
-  if (value === null || value === undefined) return value;
-  if (
-    typeof value === 'string' ||
-    typeof value === 'number' ||
-    typeof value === 'boolean'
-  ) {
-    return value;
-  }
-  return Object.prototype.toString.call(value);
-};
-
 const getContainerProps = (props: Record<string, unknown>) => {
   const {
     onChange,
@@ -147,17 +131,6 @@ const OTPInputView: React.FC<
     isActive: isFocused && idx === safeValue.length,
   }));
   const containerProps = getContainerProps(props as Record<string, unknown>);
-  logOTPInput('render slots', {
-    id,
-    name,
-    rawValue: summarizeValue(value),
-    safeValue,
-    length,
-    slotChars: slots.map((slot) => slot.char),
-    isFocused,
-    isDisabled,
-    isReadOnly,
-  });
 
   return (
     <FieldContainer
@@ -264,12 +237,6 @@ const OTPInputView: React.FC<
               typeof text === 'string'
                 ? text
                 : text?.nativeEvent?.text ?? text?.target?.value ?? '';
-            logOTPInput('onChangeText', {
-              id,
-              name,
-              rawText: summarizeValue(text),
-              normalizedText,
-            });
             handleChange(normalizedText);
           }}
           onFocus={handleFocus}

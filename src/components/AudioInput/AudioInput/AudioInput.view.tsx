@@ -9,6 +9,7 @@ import {
   MicrophoneIcon,
   StopIcon,
 } from '../../Icon/Icon';
+import { INHERITED_FONT } from '../../../design-system/inheritFont';
 // Helper function to format a duration in seconds into a 'MM:SS' string.
 //
 // Parameters:
@@ -168,6 +169,7 @@ export function AudioInputView({
         />
         <View
           as="button"
+          fontFamily={INHERITED_FONT}
           type="button"
           onClick={recording ? stopRecording : startRecording}
           width="36px"
@@ -227,6 +229,7 @@ export function AudioInputView({
             </Text>
             <View
               as="button"
+              fontFamily={INHERITED_FONT}
               type="button"
               onClick={clearPreview}
               width="24px"

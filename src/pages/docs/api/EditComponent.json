@@ -1,0 +1,272 @@
+{
+  "name": "EditComponent",
+  "exportName": "EditComponent",
+  "packageName": "@app-studio/components",
+  "description": "Attach an editing toolbar to a selected DOM element in the repository editor. Choose a target element and handle tool actions explicitly.",
+  "source": "src/components/EditComponent/EditComponent.tsx",
+  "groups": [
+    {
+      "name": "EditComponent",
+      "props": [
+        {
+          "name": "targetElement",
+          "type": "Element | null",
+          "required": false,
+          "description": "What is being edited. An element of a same-origin iframe is followed too.",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 13
+        },
+        {
+          "name": "anchor",
+          "type": "Element | VirtualAnchor | { readonly current: Element | null; } | null",
+          "required": false,
+          "description": "For what is not an element: a range of text, several objects at once, a point of a 3D scene.",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 15
+        },
+        {
+          "name": "items",
+          "type": "readonly ToolbarItem[]",
+          "required": false,
+          "description": "Items displayed by the component.",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 16
+        },
+        {
+          "name": "onToolAction",
+          "type": "((id: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 17
+        },
+        {
+          "name": "renderPanel",
+          "type": "((id: string, close: () => void) => React.ReactNode)",
+          "required": false,
+          "description": "What opens under the bar for a tool that is not `actionOnly`. Without it, every tool is an action.",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 19
+        },
+        {
+          "name": "defaultToolId",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 20
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Escape. A click elsewhere is left to the app, which knows what is selected.",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 22
+        },
+        {
+          "name": "side",
+          "type": "AnchoredSide",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"bottom\"",
+            "\"left\"",
+            "\"right\"",
+            "\"top\""
+          ],
+          "defaultValue": "'top'",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 23
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "defaultValue": "12",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 24
+        },
+        {
+          "name": "boundary",
+          "type": "Element | VirtualAnchor | { readonly current: Element | null; } | null",
+          "required": false,
+          "description": "The part of the screen the bar may cover, such as the canvas. By default, all of it.",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 26
+        },
+        {
+          "name": "variant",
+          "type": "\"overlay\" | \"floating\"",
+          "required": false,
+          "description": "`overlay`: inside the element, for one that fills the screen.",
+          "values": [
+            "\"overlay\"",
+            "\"floating\""
+          ],
+          "defaultValue": "'floating'",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 28
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 29
+        },
+        {
+          "name": "busy",
+          "type": "boolean",
+          "required": false,
+          "description": "The AI is at work: the bar stays in place, its actions wait.",
+          "defaultValue": "false",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 31
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Visible label describing this control.",
+          "defaultValue": "'Edit the selection'",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 32
+        },
+        {
+          "name": "moreLabel",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 33
+        },
+        {
+          "name": "followFrames",
+          "type": "boolean",
+          "required": false,
+          "description": "Follow the target at every frame, for a scene that moves.",
+          "defaultValue": "true",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 35
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/EditComponent/EditComponent.tsx",
+          "line": 36
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/pages/docs/examples/EditComponent.tsx",
+      "exportName": "EditComponentExample",
+      "code": "import React, { useState } from 'react';\nimport { EditComponent } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\n\nexport function EditComponentExample() {\n  const [target, setTarget] = useState<HTMLElement | null>(null);\n  const [last, setLast] = useState('');\n  return (\n    <Vertical gap={16}>\n      <button type=\"button\" onClick={(event) => setTarget(event.currentTarget)}>\n        Select this element to edit it\n      </button>\n      {last ? <Text role=\"status\">Last action: {last}</Text> : null}\n      <EditComponent\n        targetElement={target}\n        items={[\n          { id: 'rewrite', label: 'Rewrite', actionOnly: true },\n          { id: 'shorten', label: 'Shorten', actionOnly: true },\n          { id: 'style', label: 'Style' },\n        ]}\n        onToolAction={setLast}\n        renderPanel={() => <Text>Style options go here.</Text>}\n        onClose={() => setTarget(null)}\n      />\n    </Vertical>\n  );\n}"
+    }
+  ],
+  "playground": {
+    "name": "EditComponent",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "EditComponent"
+    ],
+    "tag": [
+      537,
+      550
+    ],
+    "insert": 917,
+    "attributes": [
+      {
+        "name": "targetElement",
+        "start": 559,
+        "end": 581
+      },
+      {
+        "name": "items",
+        "start": 590,
+        "end": 782
+      },
+      {
+        "name": "onToolAction",
+        "start": 791,
+        "end": 813
+      },
+      {
+        "name": "renderPanel",
+        "start": 822,
+        "end": 877
+      },
+      {
+        "name": "onClose",
+        "start": 886,
+        "end": 917
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "initial": "floating",
+        "options": [
+          "overlay",
+          "floating"
+        ]
+      },
+      {
+        "name": "label",
+        "kind": "string",
+        "initial": "Edit the selection"
+      },
+      {
+        "name": "defaultToolId",
+        "kind": "string"
+      },
+      {
+        "name": "side",
+        "kind": "enum",
+        "initial": "top",
+        "options": [
+          "bottom",
+          "left",
+          "right",
+          "top"
+        ]
+      },
+      {
+        "name": "sideOffset",
+        "kind": "number",
+        "initial": 12
+      },
+      {
+        "name": "maxVisible",
+        "kind": "number"
+      },
+      {
+        "name": "busy",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "moreLabel",
+        "kind": "string"
+      },
+      {
+        "name": "followFrames",
+        "kind": "boolean",
+        "initial": true
+      }
+    ],
+    "example": {
+      "file": "/src/pages/docs/examples/EditComponent.tsx",
+      "exportName": "EditComponentExample",
+      "code": "import React, { useState } from 'react';\nimport { EditComponent } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\n\nexport function EditComponentExample() {\n  const [target, setTarget] = useState<HTMLElement | null>(null);\n  const [last, setLast] = useState('');\n  return (\n    <Vertical gap={16}>\n      <button type=\"button\" onClick={(event) => setTarget(event.currentTarget)}>\n        Select this element to edit it\n      </button>\n      {last ? <Text role=\"status\">Last action: {last}</Text> : null}\n      <EditComponent\n        targetElement={target}\n        items={[\n          { id: 'rewrite', label: 'Rewrite', actionOnly: true },\n          { id: 'shorten', label: 'Shorten', actionOnly: true },\n          { id: 'style', label: 'Style' },\n        ]}\n        onToolAction={setLast}\n        renderPanel={() => <Text>Style options go here.</Text>}\n        onClose={() => setTarget(null)}\n      />\n    </Vertical>\n  );\n}"
+    }
+  }
+}

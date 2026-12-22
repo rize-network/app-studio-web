@@ -3,6 +3,7 @@ export {
   ChatComposer,
   InlineChoiceDeck,
   ACCEPTED_EXTENSIONS,
+  CHAT_COMPOSER_LABELS,
   COMPOSER_FOCUS_RING,
   DEFAULT_MAX_FILES,
   DEFAULT_MAX_FILE_BYTES,
@@ -32,3 +33,4 @@ export type {
   ChoiceCardLayoutKind,
   InlineChoiceDeckProps,
 } from '../ChatComposer/ChatComposer.props';
+export type { ChatComposerLabels } from '../ChatComposer/ChatComposer.labels';

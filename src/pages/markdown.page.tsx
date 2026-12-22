@@ -8,9 +8,7 @@ export default function MarkdownPage() {
       <Text fontSize={32} fontWeight="700">
         Markdown
       </Text>
-      <Text>
-        Affichage du Markdown sur le web et React Native, avec App Studio.
-      </Text>
+      <Text>Shows a Markdown document on the web and in React Native.</Text>
       <MarkdownExamples />
     </Vertical>
   );

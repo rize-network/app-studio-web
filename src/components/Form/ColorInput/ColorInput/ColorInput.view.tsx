@@ -309,6 +309,7 @@ const ColorInputView: React.FC<ColorInputViewProps> = ({
                     natively. */}
                 <Element
                   as="button"
+                  fontFamily="inherit"
                   type="button"
                   padding="8px 12px"
                   backgroundColor="theme-primary"
@@ -317,7 +318,7 @@ const ColorInputView: React.FC<ColorInputViewProps> = ({
                   cursor="pointer"
                   onClick={handleCustomColorSubmit}
                   transition="fast"
-                  _hover={{ backgroundColor: 'color-blue-700' }}
+                  _hover={{ backgroundColor: 'theme-primary-850' }}
                 >
                   <Text color="color-white" fontSize="12px" fontWeight="500">
                     Add

@@ -101,3 +101,57 @@ test('helperText describes the group and reddens on error', () => {
   expect(group).toHaveAttribute('aria-invalid', 'true');
   expect(screen.getByText('Pick a cadence')).toBeInTheDocument();
 });
+
+test('shows the value its parent holds', () => {
+  const Controlled = () => {
+    const [value, setValue] = React.useState('weekly');
+    return (
+      <Selector
+        label="Frequency"
+        options={OPTIONS}
+        value={value}
+        onChange={(next) => setValue(next === 'monthly' ? 'daily' : next)}
+      />
+    );
+  };
+  renderWithTheme(<Controlled />);
+  expect(
+    screen.getByRole('radio', { name: 'Weekly', checked: true })
+  ).toBeInTheDocument();
+  // The parent has the last word, even against a click.
+  fireEvent.click(screen.getByRole('radio', { name: 'Monthly' }));
+  expect(
+    screen.getByRole('radio', { name: 'Daily', checked: true })
+  ).toBeInTheDocument();
+});
+
+test('starts on defaultValue and then owns its value', () => {
+  renderWithTheme(
+    <Selector label="Frequency" options={OPTIONS} defaultValue="monthly" />
+  );
+  expect(
+    screen.getByRole('radio', { name: 'Monthly', checked: true })
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('radio', { name: 'Daily' }));
+  expect(
+    screen.getByRole('radio', { name: 'Daily', checked: true })
+  ).toBeInTheDocument();
+});
+
+test('is one tab stop whose arrows move the choice', () => {
+  const onChange = vi.fn();
+  renderWithTheme(
+    <Selector label="Frequency" options={OPTIONS} onChange={onChange} />
+  );
+  const [daily, weekly, monthly] = screen.getAllByRole('radio');
+  expect([daily, weekly, monthly].map((radio) => radio.tabIndex)).toEqual([
+    0, -1, -1,
+  ]);
+  daily.focus();
+  fireEvent.keyDown(daily, { key: 'ArrowRight' });
+  expect(weekly).toHaveFocus();
+  expect(onChange).toHaveBeenLastCalledWith('weekly');
+  fireEvent.keyDown(weekly, { key: 'End' });
+  fireEvent.keyDown(monthly, { key: 'ArrowRight' });
+  expect(onChange).toHaveBeenLastCalledWith('daily');
+});

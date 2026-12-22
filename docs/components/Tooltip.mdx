@@ -107,7 +107,7 @@ The size of the tooltip.
 
 - **Type:** `Size`
 - **Default:** `'md'`
-- **Possible Values:** `'xs' | 'sm' | 'md' | 'lg' | 'xl'`
+- **Possible Values:** `'sm' | 'md' | 'lg'`
 
 ```tsx
 import React from 'react';
@@ -116,9 +116,6 @@ import { Button, Horizontal } from 'app-studio';
 
 export const TooltipSizes = () => (
   <Horizontal gap={15}>
-    <Tooltip content="Extra small" size="xs">
-      <Button>XS</Button>
-    </Tooltip>
     <Tooltip content="Small tooltip" size="sm">
       <Button>SM</Button>
     </Tooltip>
@@ -137,7 +134,7 @@ The visual style variant of the tooltip.
 
 - **Type:** `Variant`
 - **Default:** `'default'`
-- **Possible Values:** `'default' | 'dark' | 'light' | 'primary' | 'success' | 'error' | 'warning'`
+- **Possible Values:** `'default' | 'light' | 'dark'`
 
 ```tsx
 import React from 'react';
@@ -152,14 +149,8 @@ export const TooltipVariants = () => (
     <Tooltip content="Dark variant" variant="dark">
       <Button>Dark</Button>
     </Tooltip>
-    <Tooltip content="Primary variant" variant="primary">
-      <Button>Primary</Button>
-    </Tooltip>
-    <Tooltip content="Success variant" variant="success">
-      <Button>Success</Button>
-    </Tooltip>
-    <Tooltip content="Error variant" variant="error">
-      <Button>Error</Button>
+    <Tooltip content="Light variant" variant="light">
+      <Button>Light</Button>
     </Tooltip>
   </Horizontal>
 );
@@ -344,8 +335,13 @@ Tooltips for action buttons.
 ```tsx
 import React from 'react';
 import { Tooltip } from '@app-studio/components';
-import { Button, Horizontal } from 'app-studio';
-import { EditIcon, DeleteIcon, ShareIcon } from '@app-studio/components';
+import { Horizontal } from 'app-studio';
+import {
+  Button,
+  EditIcon,
+  DeleteIcon,
+  ShareIcon,
+} from '@app-studio/components';
 
 export const ActionTooltips = () => (
   <Horizontal gap={10}>
@@ -417,7 +413,7 @@ export const StatusTooltip = () => (
       </Vertical>
     }
   >
-    <StatusIndicator status="active" label="Online" />
+    <StatusIndicator status="success" label="Online" />
   </Tooltip>
 );
 ```
@@ -453,8 +449,7 @@ Tooltips on disabled elements.
 
 ```tsx
 import React from 'react';
-import { Tooltip } from '@app-studio/components';
-import { Button } from 'app-studio';
+import { Button, Tooltip } from '@app-studio/components';
 
 export const DisabledElementTooltip = () => (
   <Tooltip content="This action is not available">
@@ -470,8 +465,8 @@ Tooltips with interactive content.
 
 ```tsx
 import React from 'react';
-import { Tooltip } from '@app-studio/components';
-import { Button, Vertical, Text } from 'app-studio';
+import { Button, Tooltip } from '@app-studio/components';
+import { Vertical, Text } from 'app-studio';
 
 export const InteractiveTooltip = () => (
   <Tooltip 
@@ -495,8 +490,8 @@ A comprehensive tooltip showcase.
 
 ```tsx
 import React from 'react';
-import { Tooltip } from '@app-studio/components';
-import { Button, Vertical, Horizontal, Text, Card } from 'app-studio';
+import { Button, Vertical, Horizontal, Text } from 'app-studio';
+import { Tooltip, Card } from '@app-studio/components';
 
 export const CompleteTooltipExample = () => (
   <Card padding={30}>

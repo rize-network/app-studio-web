@@ -28,14 +28,13 @@ Variant to define the stylistic variation of the button.
 import React from 'react';
 import { Button } from '@app-studio/components';
 import { Vertical } from 'app-studio';
-import { Variant } from '@app-studio/components';
 
 export const VariantButtons = () => (
   <Vertical gap={15}>
-    {['filled', 'outline', 'link', 'ghost', 'subtle'].map((variant, index) => (
+    {(['filled', 'outline', 'link', 'ghost', 'subtle'] as const).map((variant, index) => (
       <Button
         key={index}
-        variant={variant as Variant}
+        variant={variant}
       >
         {variant}
       </Button>
@@ -58,12 +57,11 @@ Optional Size to specify the size of the button.
 import React from 'react';
 import { Button } from '@app-studio/components';
 import { Vertical } from 'app-studio';
-import { Size } from '@app-studio/components';
 
 export const ButtonSizes = () => (
   <Vertical gap={10}>
-    {['xs', 'sm', 'md', 'lg', 'xl'].map((size, index) => (
-      <Button key={index} size={size as Size}>
+    {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size, index) => (
+      <Button key={index} size={size}>
         Button {size.toUpperCase()}
       </Button>
     ))}
@@ -76,18 +74,17 @@ Optional Shape to specify the border radius style of the button.
 
 - **Type:** `Shape`
 - **Default:** `rounded`
-- **Possible Values:** `sharp, rounded, pillShaped`
+- **Possible Values:** `square, rounded, pill`
 
 ```tsx
 import React from 'react';
 import { Button } from '@app-studio/components';
 import { Horizontal } from 'app-studio';
-import { Shape } from '@app-studio/components';
 
 export const ShapeButtons = () => (
   <Horizontal gap={15}>
-    {['sharp', 'rounded', 'pillShaped'].map((shape, index) => (
-      <Button key={index} shape={shape as Shape}>
+    {(['square', 'rounded', 'pill'] as const).map((shape, index) => (
+      <Button key={index} shape={shape}>
         {shape}
       </Button>
     ))}

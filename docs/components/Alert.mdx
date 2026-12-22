@@ -54,14 +54,13 @@ Determines the visual style and semantic meaning of the alert.
 import React from 'react';
 import { Horizontal } from 'app-studio';
 import { Alert } from '@app-studio/components';
-import { Variant } from '@app-studio/components';
 
 export const VariantDemo = () => (
   <Horizontal gap={10}>
-    {['default', 'info', 'warning', 'success', 'error'].map((color, index) => (
+    {(['default', 'info', 'warning', 'success', 'error'] as const).map((color, index) => (
       <Alert
         key={index}
-        variant={color as Variant}
+        variant={color}
         title={'Heads Up!'}
         description={'You can add components to your app using the cli.'}
       />

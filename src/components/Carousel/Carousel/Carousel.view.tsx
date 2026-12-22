@@ -249,6 +249,7 @@ export const CarouselView: React.FC<CarouselProps> = ({
     const prevButtonElement = prevButton || (
       <View
         as="button"
+        fontFamily="inherit"
         type="button"
         aria-label="Previous slide"
         interactive={!prevDisabled && !reduced ? 'press' : undefined}
@@ -262,6 +263,7 @@ export const CarouselView: React.FC<CarouselProps> = ({
     const nextButtonElement = nextButton || (
       <View
         as="button"
+        fontFamily="inherit"
         type="button"
         aria-label="Next slide"
         interactive={!nextDisabled && !reduced ? 'press' : undefined}

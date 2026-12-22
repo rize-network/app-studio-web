@@ -2,7 +2,14 @@ import { Elevation } from '../../../../utils/elevation';
 import { InputProps, Shadow, ViewProps } from 'app-studio';
 import { SelectorStyles, Shape, Size, Variant, Option } from './Selector.type';
 export interface SelectorProps
-  extends Omit<InputProps, 'size' | 'shadow' | 'value' | 'onChange'> {
+  extends Omit<
+    InputProps,
+    'size' | 'shadow' | 'value' | 'defaultValue' | 'onChange'
+  > {
+  // The selected option's value, when the parent owns it. Pair it with `onChange`.
+  value?: string | string[];
+  // The option selected at first, when the selector owns its value. Defaults to the first option.
+  defaultValue?: string | string[];
   // Unique identifier for the selector input.
   id?: string;
   // Indicates if the selector is in an error state.
@@ -17,7 +24,7 @@ export interface SelectorProps
   placeholder?: string;
   // Array of selectable options for the component.
   options: Option[];
-  // Determines if multiple options can be selected.
+  /** Has no effect: a selector holds one choice. Use `Select` for several. */
   isMulti?: boolean;
   // Specifies if the selector is read-only.
   isReadOnly?: boolean;
@@ -29,13 +36,13 @@ export interface SelectorProps
    * DOM-shaped handler fails to build instead of failing silently.
    */
   onChange?: (value: string) => void;
-  // Defines the visual shape of the selector (e.g., rounded, square).
+  /** Has no effect yet. Style the options with `views.item`. */
   shape?: Shape;
-  // Specifies the visual style or variant of the selector.
+  /** Has no effect yet. Style the options with `views.item`. */
   variant?: Variant;
   // Custom styles to apply to different parts of the selector.
   views?: SelectorStyles;
-  // Defines the size of the selector (e.g., small, medium, large).
+  /** Has no effect yet. Style the options with `views.item`. */
   size?: Size;
   // Applies a shadow effect to the selector.
   shadow?: Shadow | Elevation | ViewProps;

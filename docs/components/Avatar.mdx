@@ -28,16 +28,15 @@ Optional size of the avatar, predefined in 'Size' type.
 import React from 'react';
 import { Vertical } from 'app-studio';
 import { Avatar } from '@app-studio/components';
-import { Size } from '@app-studio/components';
 
 export const SizeDemo = () => {
   return (
     <Vertical gap={10}>
-      {['xs', 'sm', 'md', 'lg', 'xl'].map((size, index) => (
+      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size, index) => (
         <Avatar
           key={index}
           src="https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg"
-          size={size as Size}
+          size={size}
         />
       ))}
     </Vertical>
@@ -46,7 +45,7 @@ export const SizeDemo = () => {
 ```
 
 ### **fallback**
-URL or path for the fallback image if the source fails to load.
+Text shown when there is no `src` or the image fails to load, such as initials.
 
 - **Type:** `string`
 - **Default:** `IM`

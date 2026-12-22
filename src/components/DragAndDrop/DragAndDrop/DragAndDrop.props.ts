@@ -10,6 +10,8 @@ export interface DragAndDropProps {
   containerProps?: ViewProps;
   // Optional props to be applied to each individual draggable item's container.
   itemProps?: ViewProps;
+  /** Styles for the list and for each of its items. */
+  views?: { container?: ViewProps; item?: ViewProps };
 }
 export interface DragAndDropViewProps
   extends DragAndDropProps,

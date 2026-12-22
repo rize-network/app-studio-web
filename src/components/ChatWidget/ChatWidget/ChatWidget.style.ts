@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Variant, Size } from './ChatWidget.type';
+import { INHERITED_FONT } from '../../../design-system/inheritFont';
 // Defines a map of CSS properties for various standard sizes (small, medium, large) used across the chat widget components.
 export const Sizes: Record<Size, CSSProperties> = {
   sm: {
@@ -123,7 +124,7 @@ export const DefaultChatWidgetStyles = {
     outline: 'none',
     backgroundColor: 'transparent',
     resize: 'none' as const,
-    fontFamily: 'inherit',
+    fontFamily: INHERITED_FONT,
     fontSize: '14px',
     minHeight: '24px',
     maxHeight: '120px',

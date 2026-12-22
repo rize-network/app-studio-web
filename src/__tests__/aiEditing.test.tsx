@@ -303,7 +303,7 @@ describe('ContextSelector', () => {
       'group',
       'bg',
     ]);
-    expect(items[1].detail).toBe('à côté de Titre');
+    expect(items[1].detail).toBe('next to Titre');
     expect(items[2].detail).toBeUndefined();
   });
 });
@@ -405,7 +405,7 @@ describe('EditComponent', () => {
       </ThemeProvider>
     );
     expect(screen.getAllByRole('button')).toHaveLength(6);
-    fireEvent.click(screen.getByRole('button', { name: 'Autres actions' }));
+    fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
     expect(screen.getAllByRole('button')).toHaveLength(8);
   });
 });
@@ -464,7 +464,7 @@ describe('BeforeAfterCompare', () => {
     const paragraph = screen.getByRole('group', { name: 'Paragraphe' });
     fireEvent.click(paragraph.querySelectorAll('button')[1]);
     expect(paragraph).toHaveTextContent('Un paragraphe.');
-    fireEvent.click(screen.getByRole('button', { name: 'Appliquer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
     expect(onApply).toHaveBeenCalledWith({
       variantId: 'v1',
       acceptedBlocks: ['h'],
@@ -499,10 +499,10 @@ describe('BeforeAfterCompare', () => {
     expect(split()).toBe('split');
     fireEvent.click(screen.getByRole('button', { name: 'V2' }));
     expect(document.querySelector('img[src="/b.png"]')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Appliquer' })).toBeDisabled();
-    fireEvent.click(screen.getByRole('button', { name: 'Refaire' }));
+    expect(screen.getByRole('button', { name: 'Apply' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Redo' }));
     expect(onRebase).toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Garder l’original' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Keep the original' }));
     expect(onKeep).toHaveBeenCalled();
   });
 });
@@ -544,9 +544,12 @@ describe('MediaRangeSelector', () => {
       'aria-pressed',
       'false'
     );
-    fireEvent.keyDown(screen.getByRole('slider', { name: 'Fin du passage' }), {
-      key: 'ArrowRight',
-    });
+    fireEvent.keyDown(
+      screen.getByRole('slider', { name: 'End of the passage' }),
+      {
+        key: 'ArrowRight',
+      }
+    );
     expect(chosen()).toBe('0.6 1.5');
   });
 
@@ -598,14 +601,14 @@ describe('RegionMaskSelector', () => {
     });
     draw([50, 50], [50, 50]); // a click is not a rectangle
     expect(onChange).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole('button', { name: 'Pinceau' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Brush' }));
     draw([150, 50], [160, 50]);
     expect(onChange.mock.lastCall![0]!.strokes).toHaveLength(2);
     fireEvent.click(
-      screen.getByRole('button', { name: 'Annuler le dernier tracé' })
+      screen.getByRole('button', { name: 'Undo the last stroke' })
     );
     expect(onChange.mock.lastCall![0]!.strokes).toHaveLength(1);
-    fireEvent.click(screen.getByRole('button', { name: 'Tout effacer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear all' }));
     expect(onChange.mock.lastCall![0]).toBeNull();
     fireEvent.keyDown(area, { key: 'ArrowRight' });
     expect(onChange.mock.lastCall![0]!.region.x).toBeCloseTo(0.37);

@@ -1,0 +1,1037 @@
+{
+  "name": "Background",
+  "exportName": "Background",
+  "packageName": "@app-studio/components",
+  "description": "A comprehensive collection of background effects, including animated particles, gradients, images, and videos.",
+  "source": "src/components/Background/Background.tsx",
+  "groups": [
+    {
+      "name": "Background",
+      "props": [
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 12
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; content?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 14
+        },
+        {
+          "name": "shape",
+          "type": "\"square\" | \"rounded\" | \"pill\"",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "values": [
+            "\"square\"",
+            "\"rounded\"",
+            "\"pill\""
+          ],
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 23
+        },
+        {
+          "name": "decorationRotation",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 25
+        },
+        {
+          "name": "decorationScale",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 27
+        },
+        {
+          "name": "decorationOpacity",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 29
+        }
+      ],
+      "inherited": [
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        },
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        }
+      ]
+    },
+    {
+      "name": "Background.Layout",
+      "props": [
+        {
+          "name": "shape",
+          "type": "\"square\" | \"rounded\" | \"pill\"",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 33
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; content?: ViewProps; back?: ViewProps; front?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 35
+        },
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 12
+        },
+        {
+          "name": "decorationRotation",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 25
+        },
+        {
+          "name": "decorationScale",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 27
+        },
+        {
+          "name": "decorationOpacity",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 29
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Background.Aurora",
+      "props": [
+        {
+          "name": "showRadialGradient",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 48
+        },
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 12
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; content?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 14
+        },
+        {
+          "name": "shape",
+          "type": "\"square\" | \"rounded\" | \"pill\"",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 23
+        },
+        {
+          "name": "decorationRotation",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 25
+        },
+        {
+          "name": "decorationScale",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 27
+        },
+        {
+          "name": "decorationOpacity",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 29
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Background.Meteors",
+      "props": [
+        {
+          "name": "number",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 52
+        },
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 54
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Background.Wall",
+      "props": [
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 58
+        },
+        {
+          "name": "cols",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 60
+        },
+        {
+          "name": "squareSize",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 62
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Background.Particles",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 66
+        },
+        {
+          "name": "colors",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 68
+        },
+        {
+          "name": "speed",
+          "type": "\"fast\" | \"slow\" | \"medium\"",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 70
+        },
+        {
+          "name": "shapes",
+          "type": "(\"circle\" | \"square\" | \"triangle\")[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 72
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Background.Grid",
+      "props": [
+        {
+          "name": "gridSize",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 76
+        },
+        {
+          "name": "lineColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 78
+        },
+        {
+          "name": "pulseColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 80
+        },
+        {
+          "name": "animationSpeed",
+          "type": "\"fast\" | \"slow\" | \"medium\"",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 82
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Background.Ripples",
+      "props": [
+        {
+          "name": "rippleCount",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 86
+        },
+        {
+          "name": "colors",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 88
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 90
+        },
+        {
+          "name": "frequency",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 92
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Background.Image",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true,
+          "description": "Source URL of the media.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 97
+        },
+        {
+          "name": "backgroundSize",
+          "type": "string",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.\n\n**Syntax**: `<bg-size>#`\n\n**Initial value**: `auto auto`\n\n| Chrome  | Firefox | Safari  |  Edge  |  IE   |\n| :-----: | :-----: | :-----: | :----: | :---: |\n|  **3**  |  **4**  |  **5**  | **12** | **9** |\n| 1 _-x-_ |         | 3 _-x-_ |        |       |",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 99
+        },
+        {
+          "name": "backgroundPosition",
+          "type": "string",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.\n\n**Syntax**: `<bg-position>#`\n\n**Initial value**: `0% 0%`\n\n| Chrome | Firefox | Safari |  Edge  |  IE   |\n| :----: | :-----: | :----: | :----: | :---: |\n| **1**  |  **1**  | **1**  | **12** | **4** |",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 101
+        },
+        {
+          "name": "backgroundRepeat",
+          "type": "BackgroundRepeat",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.\n\n**Syntax**: `<repeat-style>#`\n\n**Initial value**: `repeat`\n\n| Chrome | Firefox | Safari |  Edge  |  IE   |\n| :----: | :-----: | :----: | :----: | :---: |\n| **1**  |  **1**  | **1**  | **12** | **4** |",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 103
+        },
+        {
+          "name": "backgroundAttachment",
+          "type": "\"scroll\" | \"fixed\" | \"local\"",
+          "required": false,
+          "description": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.\n\n**Syntax**: `<attachment>#`\n\n**Initial value**: `scroll`\n\n| Chrome | Firefox | Safari |  Edge  |  IE   |\n| :----: | :-----: | :----: | :----: | :---: |\n| **1**  |  **1**  | **1**  | **12** | **4** |",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 105
+        },
+        {
+          "name": "imageOpacity",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 107
+        },
+        {
+          "name": "blendMode",
+          "type": "BlendMode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 109
+        },
+        {
+          "name": "overlay",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 111
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; content?: ViewProps; image?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 113
+        },
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 12
+        },
+        {
+          "name": "shape",
+          "type": "\"square\" | \"rounded\" | \"pill\"",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 23
+        },
+        {
+          "name": "decorationRotation",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 25
+        },
+        {
+          "name": "decorationScale",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 27
+        },
+        {
+          "name": "decorationOpacity",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 29
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Background.Video",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true,
+          "description": "Source URL of the media.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 125
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 127
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 129
+        },
+        {
+          "name": "muted",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 131
+        },
+        {
+          "name": "playsInline",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 133
+        },
+        {
+          "name": "overlay",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 135
+        },
+        {
+          "name": "blendMode",
+          "type": "BlendMode",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 137
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; content?: ViewProps; video?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 139
+        },
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 12
+        },
+        {
+          "name": "shape",
+          "type": "\"square\" | \"rounded\" | \"pill\"",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 23
+        },
+        {
+          "name": "decorationRotation",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 25
+        },
+        {
+          "name": "decorationScale",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 27
+        },
+        {
+          "name": "decorationOpacity",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 29
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Background.Gradient",
+      "props": [
+        {
+          "name": "type",
+          "type": "GradientType",
+          "required": false,
+          "description": "",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 17
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 19
+        },
+        {
+          "name": "shape",
+          "type": "RadialShape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 21
+        },
+        {
+          "name": "position",
+          "type": "string",
+          "required": false,
+          "description": "Position of the element or notification.",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 23
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 25
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Destination URL or application route.",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 27
+        },
+        {
+          "name": "colors",
+          "type": "ColorStop[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 29
+        },
+        {
+          "name": "animate",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 31
+        },
+        {
+          "name": "animationDuration",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 33
+        },
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 35
+        },
+        {
+          "name": "views",
+          "type": "GradientStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Gradient/Gradient/Gradient.props.ts",
+          "line": 37
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Background.Overlay",
+      "props": [
+        {
+          "name": "contentPosition",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\" | \"center\"",
+          "required": false,
+          "description": "",
+          "source": "src/components/Background/Background/Background.props.ts",
+          "line": 152
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Background/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React from 'react';\nimport { Background } from '@app-studio/components';\nimport { Vertical } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const DefaultDemo = () => (\n  <Vertical gap={32}>\n    <Text fontSize={16} fontWeight=\"600\">\n      Background Component Examples\n    </Text>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Aurora Background\n      </Text>\n      <Background.Aurora height=\"200px\" showRadialGradient={true}>\n        <Text color=\"white\" fontSize={18} fontWeight=\"500\">\n          Aurora Effect Background\n        </Text>\n      </Background.Aurora>\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Meteors Effect\n      </Text>\n      <Background.Meteors number={15} />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Wall Effect\n      </Text>\n      <Background.Wall rows={15} cols={10} squareSize={40} />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Particles Effect\n      </Text>\n      <Background.Particles\n        count={30}\n        speed=\"medium\"\n        shapes={['circle', 'square']}\n      />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Grid Effect\n      </Text>\n      <Background.Grid gridSize={25} animationSpeed=\"medium\" />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Ripples Effect\n      </Text>\n      <Background.Ripples rippleCount={4} maxSize={150} frequency={2} />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Background Image\n      </Text>\n      <Background.Image\n        src=\"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop\"\n        height=\"200px\"\n        backgroundSize=\"cover\"\n        blendMode=\"multiply\"\n        overlay={<Background.Overlay />}\n      >\n        <Text color=\"white\" fontSize={18} fontWeight=\"500\">\n          Image Background with Overlay\n        </Text>\n      </Background.Image>\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Background Gradient\n      </Text>\n      <Background.Gradient\n        from=\"color-blue-500\"\n        to=\"color-purple-500\"\n        height=\"200px\"\n        animate={true}\n        animationDuration={4}\n      >\n        <Text color=\"white\" fontSize={18} fontWeight=\"500\">\n          Animated Gradient Background\n        </Text>\n      </Background.Gradient>\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Multi-color Gradient\n      </Text>\n      <Background.Gradient\n        type=\"radial\"\n        colors={[\n          { color: 'color-red-500', position: '0%' },\n          { color: 'color-orange-500', position: '50%' },\n          { color: 'color-yellow-500', position: '100%' },\n        ]}\n        height=\"200px\"\n        shape=\"ellipse\"\n        position=\"top-left\"\n      >\n        <Text color=\"white\" fontSize={18} fontWeight=\"500\">\n          Radial Multi-color Gradient\n        </Text>\n      </Background.Gradient>\n    </Vertical>\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/Background/examples/aurora.tsx",
+      "exportName": "AuroraDemo",
+      "code": "import React from 'react';\nimport { Background } from '@app-studio/components';\nimport { Vertical, Center } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Button } from '@app-studio/components';\n\nexport const AuroraDemo = () => (\n  <Vertical gap={32}>\n    <Text fontSize={16} fontWeight=\"600\">\n      Aurora Background Variations\n    </Text>\n\n    <Vertical gap={24}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        With Radial Gradient\n      </Text>\n      <Background.Aurora height=\"300px\" showRadialGradient={true}>\n        <Center height=\"100%\">\n          <Vertical alignItems=\"center\" gap={16}>\n            <Text color=\"white\" fontSize={24} fontWeight=\"600\">\n              Aurora Background\n            </Text>\n            <Text color=\"white\" fontSize={16} textAlign=\"center\">\n              Beautiful animated gradient effect\n            </Text>\n            <Button backgroundColor=\"color-white\" color=\"color-blue-600\">\n              Get Started\n            </Button>\n          </Vertical>\n        </Center>\n      </Background.Aurora>\n    </Vertical>\n\n    <Vertical gap={24}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Without Radial Gradient\n      </Text>\n      <Background.Aurora height=\"200px\" showRadialGradient={false}>\n        <Center height=\"100%\">\n          <Text color=\"white\" fontSize={20} fontWeight=\"500\">\n            Full Aurora Effect\n          </Text>\n        </Center>\n      </Background.Aurora>\n    </Vertical>\n\n    <Vertical gap={24}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Custom Height\n      </Text>\n      <Background.Aurora height=\"150px\" showRadialGradient={true}>\n        <Center height=\"100%\">\n          <Text color=\"white\" fontSize={16}>\n            Compact Aurora\n          </Text>\n        </Center>\n      </Background.Aurora>\n    </Vertical>\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/Background/examples/combinedEffects.tsx",
+      "exportName": "CombinedEffectsDemo",
+      "code": "import React from 'react';\nimport { Background } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Vertical, Center, Horizontal } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const CombinedEffectsDemo = () => (\n  <Vertical gap={32}>\n    <Text fontSize={16} fontWeight=\"600\">\n      Combined Background Effects\n    </Text>\n\n    <Vertical gap={24}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Aurora with Interactive Elements\n      </Text>\n      <Background.Aurora height=\"400px\" showRadialGradient={true}>\n        <Center height=\"100%\">\n          <Vertical alignItems=\"center\" gap={24}>\n            <Text color=\"white\" fontSize={28} fontWeight=\"600\">\n              Welcome to the Future\n            </Text>\n            <Text\n              color=\"white\"\n              fontSize={16}\n              textAlign=\"center\"\n              maxWidth=\"400px\"\n            >\n              Experience the next generation of web interfaces with beautiful\n              animated backgrounds\n            </Text>\n\n            <Horizontal gap={16} flexWrap=\"wrap\">\n              <Button\n                animation=\"borderMoving\"\n                variant=\"filled\"\n                borderMovingDuration={2}\n              >\n                Get Started\n              </Button>\n\n              <Button\n                animation=\"animatedStroke\"\n                variant=\"ghost\"\n                animatedStrokeAccentColor=\"white\"\n                animatedStrokeTextColor=\"white\"\n              >\n                Learn More\n              </Button>\n            </Horizontal>\n          </Vertical>\n        </Center>\n      </Background.Aurora>\n    </Vertical>\n\n    <Vertical gap={24}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Meteors with Content Overlay\n      </Text>\n      <Background.Meteors number={25} width={600} height={300}>\n        <Vertical\n          alignItems=\"center\"\n          justifyContent=\"center\"\n          gap={16}\n          height=\"100%\"\n        >\n          <Text color=\"white\" fontSize={20} fontWeight=\"600\">\n            Shooting Stars\n          </Text>\n          <Button\n            animation=\"borderMoving\"\n            variant=\"filled\"\n            borderMovingDuration={3}\n          >\n            Explore\n          </Button>\n        </Vertical>\n      </Background.Meteors>\n    </Vertical>\n\n    <Vertical gap={24}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Multiple Interactive Elements\n      </Text>\n      <Horizontal gap={16} flexWrap=\"wrap\" justifyContent=\"center\">\n        <Button\n          animation=\"borderMoving\"\n          variant=\"filled\"\n          borderMovingDuration={1.5}\n          borderMovingGradientColors={['#FF6B6B', '#4ECDC4', '#45B7D1']}\n        >\n          Fast Animation\n        </Button>\n\n        <Button\n          animation=\"animatedStroke\"\n          variant=\"ghost\"\n          animatedStrokeAccentColor=\"color-purple-500\"\n          animatedStrokeTextColor=\"color-purple-700\"\n        >\n          Hover Effect\n        </Button>\n\n        <Button\n          animation=\"borderMoving\"\n          variant=\"filled\"\n          borderMovingDuration={3}\n          borderMovingGradientColors={['#FFD93D', '#6BCF7F', '#4D96FF']}\n        >\n          Slow Animation\n        </Button>\n      </Horizontal>\n    </Vertical>\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/Background/examples/grid.tsx",
+      "exportName": "GridDemo",
+      "code": "import React from 'react';\nimport { Background } from '@app-studio/components';\nimport { Vertical } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const GridDemo = () => (\n  <Vertical gap={16}>\n    <Text fontSize={16} fontWeight=\"600\">\n      Grid Background Effect\n    </Text>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Default Grid (30px cells, medium speed)\n      </Text>\n      <Background.Grid />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Large Grid (fast animation)\n      </Text>\n      <Background.Grid gridSize={50} animationSpeed=\"fast\" />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Small Grid (slow animation)\n      </Text>\n      <Background.Grid gridSize={20} animationSpeed=\"slow\" />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Custom Colors\n      </Text>\n      <Background.Grid\n        gridSize={25}\n        lineColor=\"rgba(255, 99, 132, 0.3)\"\n        pulseColor=\"rgba(255, 99, 132, 0.8)\"\n        animationSpeed=\"medium\"\n      />\n    </Vertical>\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/Background/examples/meteors.tsx",
+      "exportName": "MeteorsDemo",
+      "code": "import React from 'react';\nimport { Background } from '@app-studio/components';\nimport { Vertical, Horizontal } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const MeteorsDemo = () => (\n  <Vertical gap={32}>\n    <Text fontSize={16} fontWeight=\"600\">\n      Meteors Effect Variations\n    </Text>\n\n    <Horizontal gap={24} flexWrap=\"wrap\">\n      <Vertical gap={16}>\n        <Text fontSize={14} color=\"color-gray-600\">\n          Light Meteors (10)\n        </Text>\n        <Background.Meteors number={10} />\n      </Vertical>\n\n      <Vertical gap={16}>\n        <Text fontSize={14} color=\"color-gray-600\">\n          Medium Meteors (20)\n        </Text>\n        <Background.Meteors number={20} />\n      </Vertical>\n\n      <Vertical gap={16}>\n        <Text fontSize={14} color=\"color-gray-600\">\n          Heavy Meteors (30)\n        </Text>\n        <Background.Meteors number={30} />\n      </Vertical>\n    </Horizontal>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Custom Size Meteors\n      </Text>\n      <Background.Meteors\n        number={15}\n        width={600}\n        height={300}\n        backgroundColor=\"color-gray-900\"\n      />\n    </Vertical>\n  </Vertical>\n);"
+    },
+    {
+      "file": "/src/components/Background/examples/particles.tsx",
+      "exportName": "ParticlesDemo",
+      "code": "import React from 'react';\nimport { Background } from '@app-studio/components';\nimport { Vertical } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const ParticlesDemo = () => (\n  <Vertical gap={16}>\n    <Text fontSize={16} fontWeight=\"600\">\n      Particles Background Effect\n    </Text>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Default Particles (50 circles, medium speed)\n      </Text>\n      <Background.Particles />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Mixed Shapes (circles, squares, triangles)\n      </Text>\n      <Background.Particles\n        count={40}\n        speed=\"medium\"\n        shapes={['circle', 'square', 'triangle']}\n      />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Fast Moving Circles\n      </Text>\n      <Background.Particles count={30} speed=\"fast\" shapes={['circle']} />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Custom Colors & Slow Speed\n      </Text>\n      <Background.Particles\n        count={25}\n        speed=\"slow\"\n        shapes={['square']}\n        colors={[\n          'rgb(255, 99, 132)', // red\n          'rgb(54, 162, 235)', // blue\n          'rgb(255, 205, 86)', // yellow\n          'rgb(75, 192, 192)', // teal\n        ]}\n      />\n    </Vertical>\n  </Vertical>\n);"
+    }
+  ],
+  "playground": {
+    "name": "Background.Image",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Background",
+      "Image"
+    ],
+    "tag": [
+      1752,
+      1768
+    ],
+    "closeTag": [
+      2121,
+      2137
+    ],
+    "insert": 1988,
+    "attributes": [
+      {
+        "name": "src",
+        "start": 1777,
+        "end": 1864
+      },
+      {
+        "name": "height",
+        "start": 1873,
+        "end": 1887
+      },
+      {
+        "name": "backgroundSize",
+        "start": 1896,
+        "end": 1918
+      },
+      {
+        "name": "blendMode",
+        "start": 1927,
+        "end": 1947
+      },
+      {
+        "name": "overlay",
+        "start": 1956,
+        "end": 1988
+      }
+    ],
+    "controls": [
+      {
+        "name": "src",
+        "kind": "string",
+        "initial": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop"
+      },
+      {
+        "name": "backgroundSize",
+        "kind": "string",
+        "initial": "cover"
+      },
+      {
+        "name": "backgroundPosition",
+        "kind": "string"
+      },
+      {
+        "name": "imageOpacity",
+        "kind": "number"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "decorationRotation",
+        "kind": "number"
+      },
+      {
+        "name": "decorationScale",
+        "kind": "number"
+      },
+      {
+        "name": "decorationOpacity",
+        "kind": "number"
+      }
+    ],
+    "example": {
+      "file": "/src/components/Background/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React from 'react';\nimport { Background } from '@app-studio/components';\nimport { Vertical } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const DefaultDemo = () => (\n  <Vertical gap={32}>\n    <Text fontSize={16} fontWeight=\"600\">\n      Background Component Examples\n    </Text>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Aurora Background\n      </Text>\n      <Background.Aurora height=\"200px\" showRadialGradient={true}>\n        <Text color=\"white\" fontSize={18} fontWeight=\"500\">\n          Aurora Effect Background\n        </Text>\n      </Background.Aurora>\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Meteors Effect\n      </Text>\n      <Background.Meteors number={15} />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Wall Effect\n      </Text>\n      <Background.Wall rows={15} cols={10} squareSize={40} />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Particles Effect\n      </Text>\n      <Background.Particles\n        count={30}\n        speed=\"medium\"\n        shapes={['circle', 'square']}\n      />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Grid Effect\n      </Text>\n      <Background.Grid gridSize={25} animationSpeed=\"medium\" />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Ripples Effect\n      </Text>\n      <Background.Ripples rippleCount={4} maxSize={150} frequency={2} />\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Background Image\n      </Text>\n      <Background.Image\n        src=\"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop\"\n        height=\"200px\"\n        backgroundSize=\"cover\"\n        blendMode=\"multiply\"\n        overlay={<Background.Overlay />}\n      >\n        <Text color=\"white\" fontSize={18} fontWeight=\"500\">\n          Image Background with Overlay\n        </Text>\n      </Background.Image>\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Background Gradient\n      </Text>\n      <Background.Gradient\n        from=\"color-blue-500\"\n        to=\"color-purple-500\"\n        height=\"200px\"\n        animate={true}\n        animationDuration={4}\n      >\n        <Text color=\"white\" fontSize={18} fontWeight=\"500\">\n          Animated Gradient Background\n        </Text>\n      </Background.Gradient>\n    </Vertical>\n\n    <Vertical gap={16}>\n      <Text fontSize={14} color=\"color-gray-600\">\n        Multi-color Gradient\n      </Text>\n      <Background.Gradient\n        type=\"radial\"\n        colors={[\n          { color: 'color-red-500', position: '0%' },\n          { color: 'color-orange-500', position: '50%' },\n          { color: 'color-yellow-500', position: '100%' },\n        ]}\n        height=\"200px\"\n        shape=\"ellipse\"\n        position=\"top-left\"\n      >\n        <Text color=\"white\" fontSize={18} fontWeight=\"500\">\n          Radial Multi-color Gradient\n        </Text>\n      </Background.Gradient>\n    </Vertical>\n  </Vertical>\n);"
+    }
+  }
+}

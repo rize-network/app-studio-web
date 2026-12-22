@@ -6,12 +6,14 @@ export const useSelectorState = ({
   isMulti,
   options,
   id: idProp,
+  value: controlledValue,
+  defaultValue,
 }: SelectorProps) => {
   // `useId` is stable across renders where `Math.random` was not; the
   // delimiter characters are stripped so derived ids stay selector-safe.
   const reactId = React.useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const id = idProp ?? `selector-${reactId}`;
-  const defaultValue = placeholder
+  const fallbackValue = placeholder
     ? isMulti
       ? []
       : ''
@@ -22,11 +24,14 @@ export const useSelectorState = ({
     : '';
   const [isHovered, setIsHovered] = React.useState(false);
   const [isFocused, setIsFocused] = React.useState(false);
-  const [value, setValue] = React.useState<string | string[]>(defaultValue);
+  const [internalValue, setValue] = React.useState<string | string[]>(
+    controlledValue ?? defaultValue ?? fallbackValue
+  );
   const [hide, setHide] = React.useState(true);
   return {
     id,
-    value,
+    // A controlled selector shows what the caller holds, never its own copy.
+    value: controlledValue ?? internalValue,
     setValue,
     hide,
     setHide,

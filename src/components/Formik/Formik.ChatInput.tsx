@@ -58,6 +58,8 @@ const ChatInputComponent: React.FC<FormikChatInputProps> = (props) => {
     <ChatInputView
       {...chatInputProps}
       {...chatInputState}
+      // The surrounding Formik form is the form: HTML forbids nesting another.
+      formMode="embedded"
       // Carry the Formik field name onto the hidden mirror `<textarea>`, so the field stays
       // addressable as `[name="…"]` the way any other form control would be.
       name={name}

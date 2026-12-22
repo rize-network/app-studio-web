@@ -1,5 +1,6 @@
 import React from 'react';
 import { Horizontal, Text, View } from 'app-studio';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 
 export type CompareView = 'before' | 'split' | 'after';
 
@@ -26,17 +27,17 @@ export interface RevisionBarLabels {
 }
 
 export const REVISION_LABELS: RevisionBarLabels = {
-  before: 'Avant',
-  split: 'Séparé',
-  after: 'Après',
-  variants: 'Variantes',
-  views: 'Comparer',
-  another: 'Autre version',
-  refine: 'Affiner',
-  keep: 'Garder l’original',
-  apply: 'Appliquer',
-  stale: 'L’original a changé depuis cette proposition.',
-  rebase: 'Refaire',
+  before: 'Before',
+  split: 'Split',
+  after: 'After',
+  variants: 'Versions',
+  views: 'Compare',
+  another: 'Another version',
+  refine: 'Refine',
+  keep: 'Keep the original',
+  apply: 'Apply',
+  stale: 'The original has changed since this proposal.',
+  rebase: 'Redo',
 };
 
 export interface RevisionBarProps {
@@ -56,7 +57,7 @@ export interface RevisionBarProps {
   stale?: boolean;
   onRebase?: () => void;
   busy?: boolean;
-  /** Said as it is, such as "Simple filtre local, sans IA". */
+  /** Said as it is, such as "Local filter, no AI". */
   notice?: React.ReactNode;
   labels?: Partial<RevisionBarLabels>;
 }
@@ -79,7 +80,7 @@ const BarButton: React.FC<
     border="1px solid"
     borderColor={chosen ? 'theme-text' : 'transparent'}
     borderRadius={10}
-    fontFamily="inherit"
+    fontFamily={INHERITED_FONT}
     fontSize={14}
     fontWeight={600}
     whiteSpace="nowrap"

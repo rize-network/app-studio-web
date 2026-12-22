@@ -7,38 +7,42 @@ build with the same public API.
 ## Website guides
 
 The documentation website starts at `/docs`. Guides live in `docs/guides`;
-component references use the TypeScript API and compiled examples. The sidebar and component
-browser are defined by `src/pages/docs/docs.config.ts` and the existing component
-routes. `/docs/components` links references to their available example pages.
+component references use the TypeScript API and compiled examples.
+
+`src/pages/showcase/catalog.ts` is the one list of components: the landing page,
+the `/components` gallery and the documentation sidebar all read it. To add a
+component to the website, add an entry there and a demo with the same name in
+`src/pages/showcase/demos`.
 
 ### Getting started
 
 - [Introduction](./guides/overview.mdx)
 - [Installation](./guides/installation.mdx)
 - [Quick start](./guides/quick-start.mdx)
+- [From Tailwind or shadcn/ui](./guides/migrate.mdx)
 - [React Native setup](./guides/react-native.mdx)
 
 ### Foundations
 
-- [App Studio foundations](./guides/core.mdx)
+- [The styling engine](./guides/core.mdx)
 - [Styling and composition](./guides/styling.mdx)
 - [Providers](./guides/providers.mdx)
 - [Colors and theming](./guides/theming.mdx)
 - [Responsive layouts](./guides/responsive.mdx)
+- [Motion](./guides/animation.mdx)
 
 ### Implementation guides
 
-- [Animation](./guides/animation.mdx)
 - [Hooks](./guides/hooks.mdx)
 - [Forms and validation](./guides/forms.mdx)
 - [Accessibility](./guides/accessibility.mdx)
 - [Troubleshooting](./guides/troubleshooting.mdx)
 
-Each component reference includes its import, interactive examples with complete
-copyable code, searchable props, required markers, implementation defaults, and
-compound component APIs. Shared style props link to the foundations guides.
+Each component page starts with a live demo. Its import, its examples with
+complete copyable code, a playground, and searchable props follow. Shared style
+props link to the foundations guides.
 
-The **Playground** mode edits one component instance in a real example. It offers
+The **playground** edits one component instance in a real example. It offers
 boolean, enum, text, number, and common styling controls, plus JSON object editors
 for style objects. Preview and copied code share the same prop overrides; state
 and callbacks remain in the original example. Invalid values keep the last valid
@@ -47,8 +51,8 @@ preview and code. Reset restores the original props.
 ### Maintaining component references
 
 Run `npm run docs:api` after changing public props or examples. This generates
-`src/pages/docs/component-api.json` and the lightweight reference-name list from
-the current TypeScript declarations. The website start and production build run
+one file per component in `src/pages/docs/api` and the lightweight
+reference-name list from the current TypeScript declarations. The website start and production build run
 it automatically. `npm run docs:api:check` checks that the committed data matches
 the source.
 

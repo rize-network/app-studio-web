@@ -12,6 +12,7 @@ import {
   ErrorIcon,
   InfoIcon,
 } from '../../Icon/Icon';
+import { INHERITED_FONT } from '../../../design-system/inheritFont';
 
 export const MessageView = ({
   variant,
@@ -114,6 +115,7 @@ export const MessageView = ({
       {showAction && (
         <View
           as="button"
+          fontFamily={INHERITED_FONT}
           type="button"
           onClick={action}
           backgroundColor="color-white"

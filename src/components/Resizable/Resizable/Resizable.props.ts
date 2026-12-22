@@ -17,13 +17,13 @@ export interface ResizableProps {
   size?: Size;
   // Determines the visual style or behavior variant of the resizable component.
   variant?: Variant;
-  // Provides initial sizes for the panels when the component first renders.
+  // Provides initial sizes for the panels, as percentages (`30` or `'30%'`). The panels always fill the container.
   defaultSizes?: (number | string)[];
-  // Callback function invoked when the sizes of the panels change.
+  // Callback function invoked after a resize, with the new sizes in the same unit as `defaultSizes`.
   onSizesChange?: (sizes: number[]) => void;
-  // Sets the minimum overall size allowed for the resizable container.
+  // Sets the minimum size of every panel, in pixels.
   minSize?: number;
-  // Sets the maximum overall size allowed for the resizable container.
+  // Sets the maximum size of every panel, in pixels.
   maxSize?: number;
   // Enables or disables the ability for panels to be collapsed.
   collapsible?: boolean;
@@ -31,7 +31,7 @@ export interface ResizableProps {
   autoSaveId?: string;
   // Specifies the storage mechanism for saving and restoring panel states.
   storage?: ResizableStorage;
-  // Defines the step size for resizing panels using keyboard input.
+  // Defines how many pixels one arrow key press moves a handle.
   keyboardResizeBy?: number;
   // Allows custom styling for different parts of the Resizable component.
   views?: ResizableStyles;
@@ -42,11 +42,11 @@ export interface ResizablePanelProps {
   children: React.ReactNode;
   // A unique identifier for the resizable panel.
   id: string;
-  // Sets the initial size for this specific panel.
+  // Sets the initial size for this specific panel, as a percentage (`30` or `'30%'`).
   defaultSize?: number | string;
-  // Sets the minimum size allowed for this panel.
+  // Sets the minimum size allowed for this panel, in pixels.
   minSize?: number;
-  // Sets the maximum size allowed for this panel.
+  // Sets the maximum size allowed for this panel, in pixels.
   maxSize?: number;
   // Enables or disables the ability for this panel to be collapsed.
   collapsible?: boolean;

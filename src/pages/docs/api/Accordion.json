@@ -1,0 +1,792 @@
+{
+  "name": "Accordion",
+  "exportName": "Accordion",
+  "packageName": "@app-studio/components",
+  "description": "Organizes content into collapsible sections for efficient space management.",
+  "source": "src/components/Accordion/Accordion.tsx",
+  "groups": [
+    {
+      "name": "Accordion",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 14
+        },
+        {
+          "name": "type",
+          "type": "AccordionType",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"multiple\"",
+            "\"single\""
+          ],
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 16
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | string[]",
+          "required": false,
+          "description": "Initial value for uncontrolled usage.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 18
+        },
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 20
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string | string[] | undefined) => void)",
+          "required": false,
+          "description": "Called when the selected value changes.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 22
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 24
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "values": [
+            "\"square\"",
+            "\"rounded\""
+          ],
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 26
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"default\"",
+            "\"filled\""
+          ],
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 28
+        },
+        {
+          "name": "iconVariant",
+          "type": "AccordionIconVariant",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"chevron\"",
+            "\"plusMinus\""
+          ],
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 30
+        },
+        {
+          "name": "views",
+          "type": "AccordionStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 32
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 34
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    },
+    {
+      "name": "Accordion.Item",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 39
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 41
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 43
+        },
+        {
+          "name": "views",
+          "type": "{ item?: ViewProps; trigger?: ViewProps; content?: ViewProps; icon?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 45
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Accordion.Trigger",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 55
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; icon?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 57
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 62
+        },
+        {
+          "name": "iconVariant",
+          "type": "AccordionIconVariant",
+          "required": false,
+          "description": "",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 64
+        },
+        {
+          "name": "value",
+          "type": "string | (readonly string[] & string)",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "node_modules/app-studio/dist/index-CZ3kYC3U.d.ts",
+          "line": 917
+        },
+        {
+          "name": "isExpanded",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 83
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 84
+        },
+        {
+          "name": "triggerId",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 85
+        },
+        {
+          "name": "contentId",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 86
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Accordion.Content",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 69
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Accordion/Accordion/Accordion.props.ts",
+          "line": 71
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Accordion/examples/default.tsx",
+      "exportName": "DefaultAccordion",
+      "code": "import React from 'react';\nimport { Accordion } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\n\nexport const DefaultAccordion = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={600}>\n      <Text marginBottom={10}>Default Accordion (Single)</Text>\n      <Accordion type=\"single\" defaultValue=\"item-1\">\n        <Accordion.Item value=\"item-1\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">What is React?</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              React is a JavaScript library for building user interfaces. It is\n              maintained by Facebook and a community of individual developers\n              and companies. React can be used as a base in the development of\n              single-page or mobile applications.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n\n        <Accordion.Item value=\"item-2\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">What are React Hooks?</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              Hooks are functions that let you hook into React state and\n              lifecycle features from function components. Hooks dont work\n              inside classes — they let you use React without classes.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n\n        <Accordion.Item value=\"item-3\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">What is JSX?</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              JSX is a syntax extension for JavaScript. It was written to be\n              used with React and looks a lot like HTML. Because JSX is\n              JavaScript, you can use variables inside it.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n      </Accordion>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Accordion/examples/variants.tsx",
+      "exportName": "AccordionVariants",
+      "code": "import React from 'react';\nimport { Accordion } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\n\nexport const AccordionVariants = () => {\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={600}>\n      <Vertical gap={10}>\n        <Text fontWeight=\"bold\">Outline Variant</Text>\n        <Accordion type=\"single\" defaultValue=\"outline-1\" variant=\"outline\">\n          <Accordion.Item value=\"outline-1\">\n            <Accordion.Trigger>\n              <Text fontWeight=\"bold\">First Item</Text>\n            </Accordion.Trigger>\n            <Accordion.Content>\n              <Text>\n                This is the content for the first item in the outline variant\n                accordion.\n              </Text>\n            </Accordion.Content>\n          </Accordion.Item>\n\n          <Accordion.Item value=\"outline-2\">\n            <Accordion.Trigger>\n              <Text fontWeight=\"bold\">Second Item</Text>\n            </Accordion.Trigger>\n            <Accordion.Content>\n              <Text>\n                This is the content for the second item in the outline variant\n                accordion.\n              </Text>\n            </Accordion.Content>\n          </Accordion.Item>\n        </Accordion>\n      </Vertical>\n\n      <Vertical gap={10}>\n        <Text fontWeight=\"bold\">Filled Variant</Text>\n        <Accordion type=\"single\" defaultValue=\"filled-1\" variant=\"filled\">\n          <Accordion.Item value=\"filled-1\">\n            <Accordion.Trigger>\n              <Text fontWeight=\"bold\">First Item</Text>\n            </Accordion.Trigger>\n            <Accordion.Content>\n              <Text>\n                This is the content for the first item in the filled variant\n                accordion.\n              </Text>\n            </Accordion.Content>\n          </Accordion.Item>\n\n          <Accordion.Item value=\"filled-2\">\n            <Accordion.Trigger>\n              <Text fontWeight=\"bold\">Second Item</Text>\n            </Accordion.Trigger>\n            <Accordion.Content>\n              <Text>\n                This is the content for the second item in the filled variant\n                accordion.\n              </Text>\n            </Accordion.Content>\n          </Accordion.Item>\n        </Accordion>\n      </Vertical>\n\n      <Vertical gap={10}>\n        <Text fontWeight=\"bold\">square Shape</Text>\n        <Accordion\n          type=\"single\"\n          defaultValue=\"square-1\"\n          shape=\"square\"\n          variant=\"outline\"\n        >\n          <Accordion.Item value=\"square-1\">\n            <Accordion.Trigger>\n              <Text fontWeight=\"bold\">First Item</Text>\n            </Accordion.Trigger>\n            <Accordion.Content>\n              <Text>\n                This is the content for the first item in the square shape\n                accordion.\n              </Text>\n            </Accordion.Content>\n          </Accordion.Item>\n\n          <Accordion.Item value=\"square-2\">\n            <Accordion.Trigger>\n              <Text fontWeight=\"bold\">Second Item</Text>\n            </Accordion.Trigger>\n            <Accordion.Content>\n              <Text>\n                This is the content for the second item in the square shape\n                accordion.\n              </Text>\n            </Accordion.Content>\n          </Accordion.Item>\n        </Accordion>\n      </Vertical>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Accordion/examples/collapsible.tsx",
+      "exportName": "CollapsibleAccordion",
+      "code": "import React from 'react';\nimport { Accordion } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\n\nexport const CollapsibleAccordion = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={600}>\n      <Text marginBottom={10}>Collapsible Accordion (Single)</Text>\n      <Accordion type=\"single\" defaultValue=\"item-1\" collapsible>\n        <Accordion.Item value=\"item-1\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">Question 1</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              This is the answer to question 1. Since `collapsible` is true, you\n              can click the trigger again to close this item, even though its\n              the only one.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n\n        <Accordion.Item value=\"item-2\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">Question 2</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              This is the answer to question 2. Only one item can be open, but\n              it can be closed entirely.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n      </Accordion>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Accordion/examples/disabled.tsx",
+      "exportName": "DisabledAccordion",
+      "code": "import React from 'react';\nimport { Accordion } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\n\nexport const DisabledAccordion = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={600}>\n      <Text marginBottom={10}>Disabled Item</Text>\n      <Accordion type=\"single\" defaultValue=\"disabled-1\" collapsible>\n        <Accordion.Item value=\"disabled-1\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">Regular Item</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              This is a regular accordion item that can be expanded and\n              collapsed.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n\n        <Accordion.Item value=\"disabled-2\" isDisabled>\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">Disabled Item</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              This content wont be accessible because the item is disabled.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n\n        <Accordion.Item value=\"disabled-3\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">Another Regular Item</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              This is another regular accordion item that can be expanded and\n              collapsed.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n      </Accordion>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Accordion/examples/multiple.tsx",
+      "exportName": "MultipleAccordion",
+      "code": "import React from 'react';\nimport { Accordion } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\n\nexport const MultipleAccordion = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={600}>\n      <Text marginBottom={10}>Multiple Expanded Items</Text>\n      <Accordion type=\"multiple\" defaultValue={['multi-1']}>\n        <Accordion.Item value=\"multi-1\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">First Item (Initially Expanded)</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              This item is initially expanded. You can expand multiple items at\n              once in this accordion.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n\n        <Accordion.Item value=\"multi-2\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">Second Item</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              This is the second item. Try expanding this while the first item\n              is still open.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n\n        <Accordion.Item value=\"multi-3\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">Third Item</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              This is the third item. You can have all three items expanded at\n              once.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n      </Accordion>\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Accordion",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Accordion"
+    ],
+    "tag": [
+      299,
+      308
+    ],
+    "closeTag": [
+      1930,
+      1939
+    ],
+    "insert": 344,
+    "attributes": [
+      {
+        "name": "type",
+        "start": 309,
+        "end": 322
+      },
+      {
+        "name": "defaultValue",
+        "start": 323,
+        "end": 344
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "outline",
+          "default",
+          "filled"
+        ]
+      },
+      {
+        "name": "shape",
+        "kind": "enum",
+        "options": [
+          "square",
+          "rounded"
+        ]
+      },
+      {
+        "name": "type",
+        "kind": "enum",
+        "initial": "single",
+        "options": [
+          "multiple",
+          "single"
+        ]
+      },
+      {
+        "name": "collapsible",
+        "kind": "boolean"
+      },
+      {
+        "name": "iconVariant",
+        "kind": "enum",
+        "options": [
+          "chevron",
+          "plusMinus"
+        ]
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/Accordion/examples/default.tsx",
+      "exportName": "DefaultAccordion",
+      "code": "import React from 'react';\nimport { Accordion } from '@app-studio/components';\nimport { Text, Vertical } from 'app-studio';\n\nexport const DefaultAccordion = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={600}>\n      <Text marginBottom={10}>Default Accordion (Single)</Text>\n      <Accordion type=\"single\" defaultValue=\"item-1\">\n        <Accordion.Item value=\"item-1\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">What is React?</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              React is a JavaScript library for building user interfaces. It is\n              maintained by Facebook and a community of individual developers\n              and companies. React can be used as a base in the development of\n              single-page or mobile applications.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n\n        <Accordion.Item value=\"item-2\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">What are React Hooks?</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              Hooks are functions that let you hook into React state and\n              lifecycle features from function components. Hooks dont work\n              inside classes — they let you use React without classes.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n\n        <Accordion.Item value=\"item-3\">\n          <Accordion.Trigger>\n            <Text fontWeight=\"bold\">What is JSX?</Text>\n          </Accordion.Trigger>\n          <Accordion.Content>\n            <Text>\n              JSX is a syntax extension for JavaScript. It was written to be\n              used with React and looks a lot like HTML. Because JSX is\n              JavaScript, you can use variables inside it.\n            </Text>\n          </Accordion.Content>\n        </Accordion.Item>\n      </Accordion>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

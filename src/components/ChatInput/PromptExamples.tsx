@@ -1,6 +1,7 @@
 import React from 'react';
 import { Horizontal, Text, View, useTheme } from 'app-studio';
 import { PromptExample } from './ChatInput/ChatInput.type';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 // Defines the properties expected by the PromptExamples component.
 interface PromptExamplesProps {
   // An array of prompt examples to be displayed.
@@ -38,6 +39,7 @@ export const PromptExamples: React.FC<PromptExamplesProps> = ({
         <View
           key={example.id}
           as="button"
+          fontFamily={INHERITED_FONT}
           type="button"
           padding="8px 12px"
           borderRadius="9999px"

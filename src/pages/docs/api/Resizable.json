@@ -1,0 +1,390 @@
+{
+  "name": "Resizable",
+  "exportName": "Resizable",
+  "packageName": "@app-studio/components",
+  "description": "A flexible container that allows users to resize its content areas by dragging adjustable dividers.",
+  "source": "src/components/Resizable/Resizable.tsx",
+  "groups": [
+    {
+      "name": "Resizable",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 13
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"horizontal\"",
+            "\"vertical\""
+          ],
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 15
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\""
+          ],
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 17
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"default\"",
+            "\"subtle\"",
+            "\"prominent\""
+          ],
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 19
+        },
+        {
+          "name": "defaultSizes",
+          "type": "(string | number)[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 21
+        },
+        {
+          "name": "onSizesChange",
+          "type": "((sizes: number[]) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 23
+        },
+        {
+          "name": "minSize",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 25
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 27
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 29
+        },
+        {
+          "name": "autoSaveId",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 31
+        },
+        {
+          "name": "storage",
+          "type": "ResizableStorage",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 33
+        },
+        {
+          "name": "keyboardResizeBy",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 35
+        },
+        {
+          "name": "views",
+          "type": "ResizableStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 37
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Resizable.Panel",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 42
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 44
+        },
+        {
+          "name": "defaultSize",
+          "type": "string | number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 46
+        },
+        {
+          "name": "minSize",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 48
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 50
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 52
+        },
+        {
+          "name": "defaultCollapsed",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 54
+        },
+        {
+          "name": "onCollapseChange",
+          "type": "((collapsed: boolean) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 56
+        },
+        {
+          "name": "views",
+          "type": "{ panel?: ViewProps; collapsedPanel?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 58
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Resizable.Handle",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 66
+        },
+        {
+          "name": "position",
+          "type": "HandlePosition",
+          "required": false,
+          "description": "Position of the element or notification.",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 68
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 70
+        },
+        {
+          "name": "withVisualIndicator",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 72
+        },
+        {
+          "name": "withCollapseButton",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 74
+        },
+        {
+          "name": "collapseTarget",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 76
+        },
+        {
+          "name": "views",
+          "type": "{ handle?: ViewProps; handleIcon?: ViewProps; collapseIcon?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Resizable/Resizable/Resizable.props.ts",
+          "line": 78
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Resizable/examples/controlled.tsx",
+      "exportName": "ControlledResizable",
+      "code": "import React, { useState } from 'react';\nimport { Resizable } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { Horizontal } from 'app-studio';\n\nexport const ControlledResizable = () => {\n  const [sizes, setSizes] = useState([33.33, 33.33, 33.33]);\n\n  const handleSizesChange = (newSizes: number[]) => {\n    setSizes(newSizes);\n  };\n\n  const resetSizes = () => {\n    setSizes([33.33, 33.33, 33.33]);\n  };\n\n  const maximizeFirst = () => {\n    setSizes([60, 20, 20]);\n  };\n\n  const maximizeMiddle = () => {\n    setSizes([20, 60, 20]);\n  };\n\n  const maximizeLast = () => {\n    setSizes([20, 20, 60]);\n  };\n\n  return (\n    <View>\n      <Horizontal gap={10} marginBottom={16}>\n        <Button onClick={resetSizes}>Reset</Button>\n        <Button onClick={maximizeFirst}>Maximize First</Button>\n        <Button onClick={maximizeMiddle}>Maximize Middle</Button>\n        <Button onClick={maximizeLast}>Maximize Last</Button>\n      </Horizontal>\n\n      <Text marginBottom={10}>\n        Current sizes: [{sizes.map((size) => Math.round(size)).join('%, ')}%]\n      </Text>\n\n      <View\n        height=\"300px\"\n        width=\"100%\"\n        border=\"1px solid #e2e8f0\"\n        borderRadius=\"8px\"\n        overflow=\"hidden\"\n      >\n        <Resizable defaultSizes={sizes} onSizesChange={handleSizesChange}>\n          <Resizable.Panel id=\"panel1\" defaultSize={`${sizes[0]}%`}>\n            <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-blue-50\">\n              <Text fontWeight=\"bold\" marginBottom=\"8px\">\n                Panel 1\n              </Text>\n              <Text>Size: {Math.round(sizes[0])}%</Text>\n            </View>\n          </Resizable.Panel>\n\n          <Resizable.Handle id=\"handle1\" withVisualIndicator />\n\n          <Resizable.Panel id=\"panel2\" defaultSize={`${sizes[1]}%`}>\n            <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-green-50\">\n              <Text fontWeight=\"bold\" marginBottom=\"8px\">\n                Panel 2\n              </Text>\n              <Text>Size: {Math.round(sizes[1])}%</Text>\n            </View>\n          </Resizable.Panel>\n\n          <Resizable.Handle id=\"handle2\" withVisualIndicator />\n\n          <Resizable.Panel id=\"panel3\" defaultSize={`${sizes[2]}%`}>\n            <View\n              padding=\"16px\"\n              height=\"100%\"\n              backgroundColor=\"color-purple-50\"\n            >\n              <Text fontWeight=\"bold\" marginBottom=\"8px\">\n                Panel 3\n              </Text>\n              <Text>Size: {Math.round(sizes[2])}%</Text>\n            </View>\n          </Resizable.Panel>\n        </Resizable>\n      </View>\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Resizable/examples/default.tsx",
+      "exportName": "DefaultResizable",
+      "code": "import React from 'react';\nimport { Resizable } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const DefaultResizable = () => {\n  return (\n    <View\n      height=\"400px\"\n      width=\"100%\"\n      border=\"1px solid #e2e8f0\"\n      borderRadius=\"8px\"\n      overflow=\"hidden\"\n    >\n      <Resizable>\n        <Resizable.Panel id=\"panel1\" defaultSize=\"30%\">\n          <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-blue-50\">\n            <Text fontWeight=\"bold\" marginBottom=\"8px\">\n              Panel 1\n            </Text>\n            <Text>This is the first panel. Drag the handle to resize.</Text>\n          </View>\n        </Resizable.Panel>\n\n        <Resizable.Handle id=\"handle1\" withVisualIndicator />\n\n        <Resizable.Panel id=\"panel2\" defaultSize=\"40%\">\n          <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-green-50\">\n            <Text fontWeight=\"bold\" marginBottom=\"8px\">\n              Panel 2\n            </Text>\n            <Text>This is the second panel. Drag the handle to resize.</Text>\n          </View>\n        </Resizable.Panel>\n\n        <Resizable.Handle id=\"handle2\" withVisualIndicator />\n\n        <Resizable.Panel id=\"panel3\" defaultSize=\"30%\">\n          <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-purple-50\">\n            <Text fontWeight=\"bold\" marginBottom=\"8px\">\n              Panel 3\n            </Text>\n            <Text>This is the third panel. Drag the handle to resize.</Text>\n          </View>\n        </Resizable.Panel>\n      </Resizable>\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Resizable/examples/variants.tsx",
+      "exportName": "ResizableVariants",
+      "code": "import React from 'react';\nimport { Resizable } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\n\nexport const ResizableVariants = () => {\n  return (\n    <Vertical gap={30} width=\"100%\">\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Default Variant\n        </Text>\n        <View\n          height=\"200px\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Resizable variant=\"default\">\n            <Resizable.Panel id=\"left\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Left Panel</Text>\n              </View>\n            </Resizable.Panel>\n\n            <Resizable.Handle id=\"handle1\" withVisualIndicator />\n\n            <Resizable.Panel id=\"right\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Right Panel</Text>\n              </View>\n            </Resizable.Panel>\n          </Resizable>\n        </View>\n      </View>\n\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Subtle Variant\n        </Text>\n        <View\n          height=\"200px\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Resizable variant=\"subtle\">\n            <Resizable.Panel id=\"left\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Left Panel</Text>\n              </View>\n            </Resizable.Panel>\n\n            <Resizable.Handle id=\"handle1\" withVisualIndicator />\n\n            <Resizable.Panel id=\"right\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Right Panel</Text>\n              </View>\n            </Resizable.Panel>\n          </Resizable>\n        </View>\n      </View>\n\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Prominent Variant\n        </Text>\n        <View\n          height=\"200px\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Resizable variant=\"prominent\">\n            <Resizable.Panel id=\"left\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Left Panel</Text>\n              </View>\n            </Resizable.Panel>\n\n            <Resizable.Handle id=\"handle1\" withVisualIndicator />\n\n            <Resizable.Panel id=\"right\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Right Panel</Text>\n              </View>\n            </Resizable.Panel>\n          </Resizable>\n        </View>\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Resizable/examples/sizes.tsx",
+      "exportName": "ResizableSizes",
+      "code": "import React from 'react';\nimport { Resizable } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\n\nexport const ResizableSizes = () => {\n  return (\n    <Vertical gap={30} width=\"100%\">\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Small Size\n        </Text>\n        <View\n          height=\"200px\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Resizable size=\"sm\">\n            <Resizable.Panel id=\"left\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Left Panel</Text>\n              </View>\n            </Resizable.Panel>\n\n            <Resizable.Handle id=\"handle1\" withVisualIndicator />\n\n            <Resizable.Panel id=\"right\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Right Panel</Text>\n              </View>\n            </Resizable.Panel>\n          </Resizable>\n        </View>\n      </View>\n\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Medium Size (Default)\n        </Text>\n        <View\n          height=\"200px\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Resizable size=\"md\">\n            <Resizable.Panel id=\"left\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Left Panel</Text>\n              </View>\n            </Resizable.Panel>\n\n            <Resizable.Handle id=\"handle1\" withVisualIndicator />\n\n            <Resizable.Panel id=\"right\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Right Panel</Text>\n              </View>\n            </Resizable.Panel>\n          </Resizable>\n        </View>\n      </View>\n\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Large Size\n        </Text>\n        <View\n          height=\"200px\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Resizable size=\"lg\">\n            <Resizable.Panel id=\"left\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Left Panel</Text>\n              </View>\n            </Resizable.Panel>\n\n            <Resizable.Handle id=\"handle1\" withVisualIndicator />\n\n            <Resizable.Panel id=\"right\" defaultSize=\"50%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-50\"\n              >\n                <Text>Right Panel</Text>\n              </View>\n            </Resizable.Panel>\n          </Resizable>\n        </View>\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Resizable/examples/codeEditor.tsx",
+      "exportName": "CodeEditorLayout",
+      "code": "import React from 'react';\nimport { Resizable } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\n\nexport const CodeEditorLayout = () => {\n  return (\n    <View\n      height=\"600px\"\n      width=\"100%\"\n      border=\"1px solid #e2e8f0\"\n      borderRadius=\"8px\"\n      overflow=\"hidden\"\n    >\n      <Resizable>\n        {/* File Explorer */}\n        <Resizable.Panel\n          id=\"explorer\"\n          defaultSize=\"20%\"\n          minSize={150}\n          maxSize={300}\n        >\n          <View padding=\"8px\" height=\"100%\" backgroundColor=\"color-gray-100\">\n            <Text fontWeight=\"bold\" marginBottom=\"8px\">\n              Explorer\n            </Text>\n            <Vertical gap={4}>\n              <View\n                padding=\"4px 8px\"\n                borderRadius=\"4px\"\n                backgroundColor=\"color-blue-100\"\n              >\n                <Text>src/</Text>\n              </View>\n              <View padding=\"4px 8px\" marginLeft=\"12px\" borderRadius=\"4px\">\n                <Text>components/</Text>\n              </View>\n              <View\n                padding=\"4px 8px\"\n                marginLeft=\"24px\"\n                borderRadius=\"4px\"\n                backgroundColor=\"color-blue-100\"\n              >\n                <Text>Resizable/</Text>\n              </View>\n              <View padding=\"4px 8px\" marginLeft=\"36px\" borderRadius=\"4px\">\n                <Text>Resizable.tsx</Text>\n              </View>\n              <View padding=\"4px 8px\" marginLeft=\"36px\" borderRadius=\"4px\">\n                <Text>Resizable.props.ts</Text>\n              </View>\n              <View padding=\"4px 8px\" marginLeft=\"36px\" borderRadius=\"4px\">\n                <Text>Resizable.view.tsx</Text>\n              </View>\n            </Vertical>\n          </View>\n        </Resizable.Panel>\n\n        <Resizable.Handle id=\"handle1\" withVisualIndicator />\n\n        {/* Main Editor Area */}\n        <Resizable.Panel id=\"editor\" defaultSize=\"60%\">\n          <Resizable orientation=\"vertical\">\n            {/* Code Editor */}\n            <Resizable.Panel id=\"code\" defaultSize=\"70%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-900\"\n                color=\"white\"\n                fontFamily=\"monospace\"\n              >\n                <Text\n                  fontWeight=\"bold\"\n                  marginBottom=\"8px\"\n                  color=\"color-gray-300\"\n                >\n                  Resizable.tsx\n                </Text>\n                <Text color=\"color-blue-300\">import</Text>\n                <Text color=\"white\"> React </Text>\n                <Text color=\"color-blue-300\">from</Text>\n                <Text color=\"color-green-300\"> react</Text>\n                <Text color=\"white\">;</Text>\n                <Text></Text>\n                <Text color=\"color-blue-300\">import</Text>\n                <Text color=\"white\"> {'{'} </Text>\n                <Text color=\"white\">ResizableProps,</Text>\n                <Text color=\"white\">ResizableType,</Text>\n                <Text color=\"white\">{'}'} </Text>\n                <Text color=\"color-blue-300\">from</Text>\n                <Text color=\"color-green-300\"> </Text>\n                <Text color=\"white\">;</Text>\n                <Text></Text>\n                <Text color=\"color-purple-300\">const</Text>\n                <Text color=\"color-yellow-300\"> ResizableComponent</Text>\n                <Text color=\"white\">: React.FC</Text>\n                <Text color=\"color-gray-300\">{'<'}</Text>\n                <Text color=\"color-yellow-300\">ResizableProps</Text>\n                <Text color=\"color-gray-300\">{'>'}</Text>\n                <Text color=\"white\">{'}'}</Text>\n              </View>\n            </Resizable.Panel>\n\n            <Resizable.Handle id=\"handle2\" withVisualIndicator />\n\n            {/* Terminal */}\n            <Resizable.Panel id=\"terminal\" defaultSize=\"30%\">\n              <View\n                padding=\"16px\"\n                height=\"100%\"\n                backgroundColor=\"color-gray-800\"\n                color=\"white\"\n                fontFamily=\"monospace\"\n              >\n                <Text\n                  fontWeight=\"bold\"\n                  marginBottom=\"8px\"\n                  color=\"color-gray-300\"\n                >\n                  Terminal\n                </Text>\n                <Text color=\"color-green-300\">$ </Text>\n                <Text color=\"white\">npm run build</Text>\n                <Text color=\"color-blue-300\">Building project...</Text>\n                <Text color=\"color-green-300\">\n                  Build completed successfully!\n                </Text>\n              </View>\n            </Resizable.Panel>\n          </Resizable>\n        </Resizable.Panel>\n\n        <Resizable.Handle id=\"handle3\" withVisualIndicator />\n\n        {/* Preview/Properties */}\n        <Resizable.Panel\n          id=\"preview\"\n          defaultSize=\"20%\"\n          minSize={150}\n          maxSize={300}\n        >\n          <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-gray-100\">\n            <Text fontWeight=\"bold\" marginBottom=\"8px\">\n              Properties\n            </Text>\n            <Vertical gap={8}>\n              <View\n                padding=\"8px\"\n                borderRadius=\"4px\"\n                backgroundColor=\"color-white\"\n              >\n                <Text fontWeight=\"bold\" color=\"color-gray-500\">\n                  COMPONENT\n                </Text>\n                <Text>Resizable</Text>\n              </View>\n              <View\n                padding=\"8px\"\n                borderRadius=\"4px\"\n                backgroundColor=\"color-white\"\n              >\n                <Text fontWeight=\"bold\" color=\"color-gray-500\">\n                  ORIENTATION\n                </Text>\n                <Text>horizontal</Text>\n              </View>\n              <View\n                padding=\"8px\"\n                borderRadius=\"4px\"\n                backgroundColor=\"color-white\"\n              >\n                <Text fontWeight=\"bold\" color=\"color-gray-500\">\n                  SIZE\n                </Text>\n                <Text>md</Text>\n              </View>\n              <View\n                padding=\"8px\"\n                borderRadius=\"4px\"\n                backgroundColor=\"color-white\"\n              >\n                <Text fontWeight=\"bold\" color=\"color-gray-500\">\n                  VARIANT\n                </Text>\n                <Text>default</Text>\n              </View>\n            </Vertical>\n          </View>\n        </Resizable.Panel>\n      </Resizable>\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Resizable/examples/collapsible.tsx",
+      "exportName": "CollapsibleResizable",
+      "code": "import React from 'react';\nimport { Resizable } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\n\nexport const CollapsibleResizable = () => {\n  return (\n    <View\n      height=\"400px\"\n      width=\"100%\"\n      border=\"1px solid #e2e8f0\"\n      borderRadius=\"8px\"\n      overflow=\"hidden\"\n    >\n      <Resizable\n        collapsible={true}\n        autoSaveId=\"collapsible-example\"\n        keyboardResizeBy={20}\n      >\n        <Resizable.Panel\n          id=\"panel1\"\n          defaultSize=\"25%\"\n          collapsible={true}\n          minSize={100}\n          maxSize={300}\n        >\n          <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-blue-50\">\n            <Text fontWeight=\"bold\" marginBottom=\"8px\">\n              Collapsible Panel\n            </Text>\n            <Text>\n              This panel can be collapsed using the button on the handle. It\n              also has min (100px) and max (300px) constraints.\n            </Text>\n          </View>\n        </Resizable.Panel>\n\n        <Resizable.Handle id=\"handle1\" withVisualIndicator withCollapseButton />\n\n        <Resizable.Panel id=\"panel2\" defaultSize=\"50%\">\n          <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-green-50\">\n            <Text fontWeight=\"bold\" marginBottom=\"8px\">\n              Main Panel\n            </Text>\n            <Text>\n              This is the main content panel. Try using keyboard navigation with\n              arrow keys to resize panels. Home/End keys make larger jumps.\n            </Text>\n          </View>\n        </Resizable.Panel>\n\n        <Resizable.Handle\n          id=\"handle2\"\n          withVisualIndicator\n          withCollapseButton\n          collapseTarget=\"panel3\"\n        />\n\n        <Resizable.Panel\n          id=\"panel3\"\n          defaultSize=\"25%\"\n          collapsible={true}\n          defaultCollapsed={true}\n        >\n          <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-purple-50\">\n            <Text fontWeight=\"bold\" marginBottom=\"8px\">\n              Initially Collapsed Panel\n            </Text>\n            <Text>\n              This panel starts collapsed. The layout is persisted in\n              localStorage so your changes will be remembered when you return.\n            </Text>\n          </View>\n        </Resizable.Panel>\n      </Resizable>\n    </View>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Resizable",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Resizable"
+    ],
+    "tag": [
+      1331,
+      1340
+    ],
+    "closeTag": [
+      2674,
+      2683
+    ],
+    "insert": 1395,
+    "attributes": [
+      {
+        "name": "defaultSizes",
+        "start": 1341,
+        "end": 1361
+      },
+      {
+        "name": "onSizesChange",
+        "start": 1362,
+        "end": 1395
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "default",
+          "subtle",
+          "prominent"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      {
+        "name": "orientation",
+        "kind": "enum",
+        "options": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      {
+        "name": "minSize",
+        "kind": "number"
+      },
+      {
+        "name": "maxSize",
+        "kind": "number"
+      },
+      {
+        "name": "collapsible",
+        "kind": "boolean"
+      },
+      {
+        "name": "autoSaveId",
+        "kind": "string"
+      },
+      {
+        "name": "keyboardResizeBy",
+        "kind": "number"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      }
+    ],
+    "example": {
+      "file": "/src/components/Resizable/examples/controlled.tsx",
+      "exportName": "ControlledResizable",
+      "code": "import React, { useState } from 'react';\nimport { Resizable } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { Horizontal } from 'app-studio';\n\nexport const ControlledResizable = () => {\n  const [sizes, setSizes] = useState([33.33, 33.33, 33.33]);\n\n  const handleSizesChange = (newSizes: number[]) => {\n    setSizes(newSizes);\n  };\n\n  const resetSizes = () => {\n    setSizes([33.33, 33.33, 33.33]);\n  };\n\n  const maximizeFirst = () => {\n    setSizes([60, 20, 20]);\n  };\n\n  const maximizeMiddle = () => {\n    setSizes([20, 60, 20]);\n  };\n\n  const maximizeLast = () => {\n    setSizes([20, 20, 60]);\n  };\n\n  return (\n    <View>\n      <Horizontal gap={10} marginBottom={16}>\n        <Button onClick={resetSizes}>Reset</Button>\n        <Button onClick={maximizeFirst}>Maximize First</Button>\n        <Button onClick={maximizeMiddle}>Maximize Middle</Button>\n        <Button onClick={maximizeLast}>Maximize Last</Button>\n      </Horizontal>\n\n      <Text marginBottom={10}>\n        Current sizes: [{sizes.map((size) => Math.round(size)).join('%, ')}%]\n      </Text>\n\n      <View\n        height=\"300px\"\n        width=\"100%\"\n        border=\"1px solid #e2e8f0\"\n        borderRadius=\"8px\"\n        overflow=\"hidden\"\n      >\n        <Resizable defaultSizes={sizes} onSizesChange={handleSizesChange}>\n          <Resizable.Panel id=\"panel1\" defaultSize={`${sizes[0]}%`}>\n            <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-blue-50\">\n              <Text fontWeight=\"bold\" marginBottom=\"8px\">\n                Panel 1\n              </Text>\n              <Text>Size: {Math.round(sizes[0])}%</Text>\n            </View>\n          </Resizable.Panel>\n\n          <Resizable.Handle id=\"handle1\" withVisualIndicator />\n\n          <Resizable.Panel id=\"panel2\" defaultSize={`${sizes[1]}%`}>\n            <View padding=\"16px\" height=\"100%\" backgroundColor=\"color-green-50\">\n              <Text fontWeight=\"bold\" marginBottom=\"8px\">\n                Panel 2\n              </Text>\n              <Text>Size: {Math.round(sizes[1])}%</Text>\n            </View>\n          </Resizable.Panel>\n\n          <Resizable.Handle id=\"handle2\" withVisualIndicator />\n\n          <Resizable.Panel id=\"panel3\" defaultSize={`${sizes[2]}%`}>\n            <View\n              padding=\"16px\"\n              height=\"100%\"\n              backgroundColor=\"color-purple-50\"\n            >\n              <Text fontWeight=\"bold\" marginBottom=\"8px\">\n                Panel 3\n              </Text>\n              <Text>Size: {Math.round(sizes[2])}%</Text>\n            </View>\n          </Resizable.Panel>\n        </Resizable>\n      </View>\n    </View>\n  );\n};"
+    }
+  }
+}

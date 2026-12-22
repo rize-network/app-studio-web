@@ -9,15 +9,30 @@ import referenceNames from './pages/docs/component-reference-names.json';
 
 export const SITE_URL = 'https://app-studio-6167b.web.app';
 export const marketingPages = {
-  '/components': {
-    title: 'App Studio Components — React UI for web and native',
-    description:
-      'Import the React components you need or install editable source. Customize named parts with typed props and check React Native support in the registry.',
-  },
   '/': {
-    title: 'App Studio — Typed CSS style props for React',
+    title: 'App Studio — React components without the class names',
     description:
-      'Style React with familiar CSS properties in JSX. Use typed props, themes, responsive values and motion, then add ready-to-use controls when you need them.',
+      'A React component library for web and React Native. Style components with typed CSS props, get motion that respects reduced-motion settings, and update from npm.',
+  },
+  '/components': {
+    title: 'App Studio Components — every React component, live',
+    description:
+      'Try every App Studio component in the browser: forms, overlays, charts, navigation, AI editing and motion. Change the theme, then open its props and examples.',
+  },
+  '/app-studio': {
+    title: 'App Studio engine — typed CSS style props for React',
+    description:
+      'Style React with familiar CSS properties in JSX. Use typed props, themes, responsive values and motion, on the web and React Native.',
+  },
+  '/compare/shadcn-ui': {
+    title: 'App Studio or shadcn/ui? A side-by-side comparison',
+    description:
+      'Compare App Studio with shadcn/ui: React Native, styling, motion, components, installation and measured page weight, with sources and the cases where shadcn/ui wins.',
+  },
+  '/compare/tailwind-css': {
+    title: 'App Studio or Tailwind CSS? Typed props next to classes',
+    description:
+      'Compare typed CSS props with Tailwind utility classes: type checking, dynamic values, motion, React Native and page weight, with the same button written both ways.',
   },
 };
 export interface PageMetadata {
@@ -57,7 +72,7 @@ export function documentationBreadcrumbs(path: string) {
 
 export function getPageMetadata(pathname: string): PageMetadata {
   const path = pathname.replace(/\/$/, '') || '/';
-  const marketingPath = path === '/home' || path === '/app-studio' ? '/' : path;
+  const marketingPath = path === '/home' ? '/' : path;
   if (marketingPath in marketingPages)
     return {
       path: marketingPath,
@@ -153,8 +168,8 @@ export function structuredData(page: PageMetadata) {
     '@type': 'SoftwareSourceCode',
     '@id': SITE_URL + '/#framework',
     name: 'app-studio',
-    description: marketingPages['/'].description,
-    url: SITE_URL + '/',
+    description: marketingPages['/app-studio'].description,
+    url: SITE_URL + '/app-studio',
     codeRepository: 'https://github.com/rize-network/app-studio',
     programmingLanguage: 'TypeScript',
     runtimePlatform: ['React', 'React Native'],
@@ -193,9 +208,9 @@ export function structuredData(page: PageMetadata) {
     },
     about: docs
       ? [core, components]
-      : page.path === '/components'
-      ? components
-      : core,
+      : page.path === '/app-studio'
+      ? core
+      : components,
     ...(docs
       ? {
           breadcrumb: {

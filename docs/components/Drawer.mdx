@@ -10,8 +10,8 @@ import { Drawer } from '@app-studio/components';
 ### **Default**
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text } from 'app-studio';
 
 export const DefaultDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,20 +20,16 @@ export const DefaultDrawer = () => {
     <>
       <Button onClick={() => setIsOpen(true)}>Open Drawer</Button>
       
-      <Drawer>
-        <Drawer.Overlay isOpen={isOpen} onClose={() => setIsOpen(false)}>
-          <Drawer.Container>
-            <Drawer.Header onClose={() => setIsOpen(false)}>
-              <Text>Drawer Title</Text>
-            </Drawer.Header>
-            <Drawer.Body>
-              <Text>Drawer content goes here</Text>
-            </Drawer.Body>
-            <Drawer.Footer>
-              <Button onClick={() => setIsOpen(false)}>Close</Button>
-            </Drawer.Footer>
-          </Drawer.Container>
-        </Drawer.Overlay>
+      <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)}>
+        <Drawer.Header onClose={() => setIsOpen(false)}>
+          <Text>Drawer Title</Text>
+        </Drawer.Header>
+        <Drawer.Body>
+          <Text>Drawer content goes here</Text>
+        </Drawer.Body>
+        <Drawer.Footer>
+          <Button onClick={() => setIsOpen(false)}>Close</Button>
+        </Drawer.Footer>
       </Drawer>
     </>
   );
@@ -48,8 +44,8 @@ Controls the visibility of the drawer.
 
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text } from 'app-studio';
 
 export const ControlledDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -57,14 +53,10 @@ export const ControlledDrawer = () => {
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>Open</Button>
-      <Drawer>
-        <Drawer.Overlay isOpen={isOpen} onClose={() => setIsOpen(false)}>
-          <Drawer.Container>
-            <Drawer.Body>
-              <Text>Controlled Drawer</Text>
-            </Drawer.Body>
-          </Drawer.Container>
-        </Drawer.Overlay>
+      <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)}>
+        <Drawer.Body>
+          <Text>Controlled Drawer</Text>
+        </Drawer.Body>
       </Drawer>
     </>
   );
@@ -79,8 +71,8 @@ Callback function executed when the drawer closes.
 
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text } from 'app-studio';
 
 export const CloseCallbackDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -88,20 +80,16 @@ export const CloseCallbackDrawer = () => {
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>Open</Button>
-      <Drawer>
-        <Drawer.Overlay 
-          isOpen={isOpen} 
-          onClose={() => {
-            console.log('Drawer closing');
-            setIsOpen(false);
-          }}
-        >
-          <Drawer.Container>
-            <Drawer.Body>
-              <Text>Click outside to close</Text>
-            </Drawer.Body>
-          </Drawer.Container>
-        </Drawer.Overlay>
+      <Drawer
+        isOpen={isOpen} 
+        onClose={() => {
+          console.log('Drawer closing');
+          setIsOpen(false);
+        }}
+      >
+        <Drawer.Body>
+          <Text>Click outside to close</Text>
+        </Drawer.Body>
       </Drawer>
     </>
   );
@@ -117,36 +105,35 @@ The placement of the drawer.
 
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text, Horizontal } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text, Horizontal } from 'app-studio';
 
 export const PlacementDrawers = () => {
-  const [placement, setPlacement] = useState<string | null>(null);
+  const [placement, setPlacement] = useState<
+    'left' | 'right' | 'top' | 'bottom' | null
+  >(null);
   
   return (
     <>
       <Horizontal gap={10}>
-        {['left', 'right', 'top', 'bottom'].map((pos) => (
+        {(['left', 'right', 'top', 'bottom'] as const).map((pos) => (
           <Button key={pos} onClick={() => setPlacement(pos)}>
             {pos}
           </Button>
         ))}
       </Horizontal>
       
-      <Drawer>
-        <Drawer.Overlay 
-          isOpen={!!placement} 
-          onClose={() => setPlacement(null)}
-        >
-          <Drawer.Container placement={placement as any}>
-            <Drawer.Header onClose={() => setPlacement(null)}>
-              <Text>Drawer from {placement}</Text>
-            </Drawer.Header>
-            <Drawer.Body>
-              <Text>Content</Text>
-            </Drawer.Body>
-          </Drawer.Container>
-        </Drawer.Overlay>
+      <Drawer
+        isOpen={!!placement} 
+        onClose={() => setPlacement(null)}
+        placement={placement ?? 'right'}
+      >
+        <Drawer.Header onClose={() => setPlacement(null)}>
+          <Text>Drawer from {placement}</Text>
+        </Drawer.Header>
+        <Drawer.Body>
+          <Text>Content</Text>
+        </Drawer.Body>
       </Drawer>
     </>
   );
@@ -162,33 +149,31 @@ The size of the drawer.
 
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text, Horizontal } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text, Horizontal } from 'app-studio';
 
 export const SizedDrawers = () => {
-  const [size, setSize] = useState<string | null>(null);
+  const [size, setSize] = useState<
+    'sm' | 'md' | 'lg' | 'xl' | 'full' | null
+  >(null);
   
   return (
     <>
       <Horizontal gap={10}>
-        {['sm', 'md', 'lg', 'xl', 'full'].map((s) => (
+        {(['sm', 'md', 'lg', 'xl', 'full'] as const).map((s) => (
           <Button key={s} onClick={() => setSize(s)}>
             {s}
           </Button>
         ))}
       </Horizontal>
       
-      <Drawer>
-        <Drawer.Overlay isOpen={!!size} onClose={() => setSize(null)}>
-          <Drawer.Container size={size as any}>
-            <Drawer.Header onClose={() => setSize(null)}>
-              <Text>Size: {size}</Text>
-            </Drawer.Header>
-            <Drawer.Body>
-              <Text>Drawer content</Text>
-            </Drawer.Body>
-          </Drawer.Container>
-        </Drawer.Overlay>
+      <Drawer isOpen={!!size} onClose={() => setSize(null)} size={size ?? 'md'}>
+        <Drawer.Header onClose={() => setSize(null)}>
+          <Text>Size: {size}</Text>
+        </Drawer.Header>
+        <Drawer.Body>
+          <Text>Drawer content</Text>
+        </Drawer.Body>
       </Drawer>
     </>
   );
@@ -196,15 +181,15 @@ export const SizedDrawers = () => {
 ```
 
 ### **isClosePrevented**
-Prevents the drawer from closing when clicking the overlay.
+Prevents the drawer from closing with a click on the overlay or with the Escape key.
 
 - **Type:** `boolean`
 - **Default:** `false`
 
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text } from 'app-studio';
 
 export const PreventCloseDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -212,21 +197,13 @@ export const PreventCloseDrawer = () => {
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>Open</Button>
-      <Drawer>
-        <Drawer.Overlay 
-          isOpen={isOpen} 
-          onClose={() => setIsOpen(false)}
-          isClosePrevented
-        >
-          <Drawer.Container>
-            <Drawer.Header onClose={() => setIsOpen(false)}>
-              <Text>Must use close button</Text>
-            </Drawer.Header>
-            <Drawer.Body>
-              <Text>Click outside won't close this drawer</Text>
-            </Drawer.Body>
-          </Drawer.Container>
-        </Drawer.Overlay>
+      <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)} isClosePrevented>
+        <Drawer.Header onClose={() => setIsOpen(false)}>
+          <Text>Must use close button</Text>
+        </Drawer.Header>
+        <Drawer.Body>
+          <Text>Click outside won't close this drawer</Text>
+        </Drawer.Body>
       </Drawer>
     </>
   );
@@ -234,14 +211,14 @@ export const PreventCloseDrawer = () => {
 ```
 
 ### **blur**
-The degree of blurriness applied to the overlay.
+The blur of the page behind the drawer, in pixels. It is a prop of `Drawer.Overlay`, so build the drawer from `Drawer.Overlay` and `Drawer.Container`.
 
 - **Type:** `number`
 
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text } from 'app-studio';
 
 export const BlurredDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -249,19 +226,17 @@ export const BlurredDrawer = () => {
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>Open Blurred Drawer</Button>
-      <Drawer>
-        <Drawer.Overlay 
-          isOpen={isOpen} 
-          onClose={() => setIsOpen(false)}
-          blur={10}
-        >
-          <Drawer.Container>
-            <Drawer.Body>
-              <Text>Background is blurred</Text>
-            </Drawer.Body>
-          </Drawer.Container>
-        </Drawer.Overlay>
-      </Drawer>
+      <Drawer.Overlay
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        blur={10}
+      >
+        <Drawer.Container>
+          <Drawer.Body>
+            <Text>Background is blurred</Text>
+          </Drawer.Body>
+        </Drawer.Container>
+      </Drawer.Overlay>
     </>
   );
 };
@@ -275,8 +250,8 @@ Position of the close button in the header.
 
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text } from 'app-studio';
 
 export const ButtonPositionDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -284,20 +259,16 @@ export const ButtonPositionDrawer = () => {
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>Open</Button>
-      <Drawer>
-        <Drawer.Overlay isOpen={isOpen} onClose={() => setIsOpen(false)}>
-          <Drawer.Container>
-            <Drawer.Header 
-              onClose={() => setIsOpen(false)}
-              buttonPosition="left"
-            >
-              <Text>Close button on left</Text>
-            </Drawer.Header>
-            <Drawer.Body>
-              <Text>Drawer content</Text>
-            </Drawer.Body>
-          </Drawer.Container>
-        </Drawer.Overlay>
+      <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)}>
+        <Drawer.Header 
+          onClose={() => setIsOpen(false)}
+          buttonPosition="left"
+        >
+          <Text>Close button on left</Text>
+        </Drawer.Header>
+        <Drawer.Body>
+          <Text>Drawer content</Text>
+        </Drawer.Body>
       </Drawer>
     </>
   );
@@ -309,8 +280,8 @@ A common use case for navigation menus.
 
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text, Vertical } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text, Vertical } from 'app-studio';
 
 export const NavigationDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -326,30 +297,31 @@ export const NavigationDrawer = () => {
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>☰ Menu</Button>
-      <Drawer>
-        <Drawer.Overlay isOpen={isOpen} onClose={() => setIsOpen(false)}>
-          <Drawer.Container placement="left" size="sm">
-            <Drawer.Header onClose={() => setIsOpen(false)}>
-              <Text fontSize={20} fontWeight="bold">Menu</Text>
-            </Drawer.Header>
-            <Drawer.Body>
-              <Vertical gap={0}>
-                {menuItems.map((item) => (
-                  <Button
-                    key={item}
-                    variant="ghost"
-                    onClick={() => {
-                      console.log('Navigate to:', item);
-                      setIsOpen(false);
-                    }}
-                  >
-                    {item}
-                  </Button>
-                ))}
-              </Vertical>
-            </Drawer.Body>
-          </Drawer.Container>
-        </Drawer.Overlay>
+      <Drawer
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        placement="left"
+        size="sm"
+      >
+        <Drawer.Header onClose={() => setIsOpen(false)}>
+          <Text fontSize={20} fontWeight="bold">Menu</Text>
+        </Drawer.Header>
+        <Drawer.Body>
+          <Vertical gap={0}>
+            {menuItems.map((item) => (
+              <Button
+                key={item}
+                variant="ghost"
+                onClick={() => {
+                  console.log('Navigate to:', item);
+                  setIsOpen(false);
+                }}
+              >
+                {item}
+              </Button>
+            ))}
+          </Vertical>
+        </Drawer.Body>
       </Drawer>
     </>
   );
@@ -361,8 +333,8 @@ Using drawer for forms and data entry.
 
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text, Vertical } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text, Vertical, Horizontal } from 'app-studio';
 import { TextField } from '@app-studio/components';
 
 export const FormDrawer = () => {
@@ -371,40 +343,41 @@ export const FormDrawer = () => {
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>Add User</Button>
-      <Drawer>
-        <Drawer.Overlay isOpen={isOpen} onClose={() => setIsOpen(false)}>
-          <Drawer.Container placement="right" size="md">
-            <Drawer.Header onClose={() => setIsOpen(false)}>
-              <Text fontSize={18} fontWeight="bold">Add New User</Text>
-            </Drawer.Header>
-            <Drawer.Body>
-              <Vertical gap={15}>
-                <TextField label="Name" placeholder="Enter name" />
-                <TextField label="Email" placeholder="Enter email" />
-                <TextField label="Role" placeholder="Enter role" />
-              </Vertical>
-            </Drawer.Body>
-            <Drawer.Footer>
-              <Horizontal gap={10} justifyContent="flex-end">
-                <Button 
-                  variant="outline" 
-                  onClick={() => setIsOpen(false)}
-                >
-                  Cancel
-                </Button>
-                <Button 
-                  variant="filled"
-                  onClick={() => {
-                    console.log('Save user');
-                    setIsOpen(false);
-                  }}
-                >
-                  Save
-                </Button>
-              </Horizontal>
-            </Drawer.Footer>
-          </Drawer.Container>
-        </Drawer.Overlay>
+      <Drawer
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        placement="right"
+        size="md"
+      >
+        <Drawer.Header onClose={() => setIsOpen(false)}>
+          <Text fontSize={18} fontWeight="bold">Add New User</Text>
+        </Drawer.Header>
+        <Drawer.Body>
+          <Vertical gap={15}>
+            <TextField label="Name" placeholder="Enter name" />
+            <TextField label="Email" placeholder="Enter email" />
+            <TextField label="Role" placeholder="Enter role" />
+          </Vertical>
+        </Drawer.Body>
+        <Drawer.Footer>
+          <Horizontal gap={10} justifyContent="flex-end">
+            <Button 
+              variant="outline" 
+              onClick={() => setIsOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button 
+              variant="filled"
+              onClick={() => {
+                console.log('Save user');
+                setIsOpen(false);
+              }}
+            >
+              Save
+            </Button>
+          </Horizontal>
+        </Drawer.Footer>
       </Drawer>
     </>
   );
@@ -427,9 +400,8 @@ The `Drawer.Layout` component enables an imperative store-based API for opening 
 
 ```tsx
 import React from 'react';
-import { Drawer } from '@app-studio/components';
-import { showDrawer, hideDrawer } from '@app-studio/components';
-import { Button, Text } from 'app-studio';
+import { Button, Drawer, showDrawer, hideDrawer } from '@app-studio/components';
+import { Text } from 'app-studio';
 
 export const StoreDrawer = () => {
   return (
@@ -478,9 +450,8 @@ Reuse a single registered drawer and vary its placement dynamically by passing `
 
 ```tsx
 import React from 'react';
-import { Drawer } from '@app-studio/components';
-import { showDrawer } from '@app-studio/components';
-import { Button, Horizontal, Vertical, Text } from 'app-studio';
+import { Button, Drawer, showDrawer } from '@app-studio/components';
+import { Horizontal, Vertical, Text } from 'app-studio';
 
 export const StorePlacements = () => {
   const openDrawer = (placement: 'left' | 'right' | 'top' | 'bottom') => {
@@ -524,8 +495,8 @@ Showing detailed information in a drawer.
 
 ```tsx
 import React, { useState } from 'react';
-import { Drawer } from '@app-studio/components';
-import { Button, Text, Vertical, Horizontal } from 'app-studio';
+import { Button, Drawer } from '@app-studio/components';
+import { Text, Vertical, Horizontal } from 'app-studio';
 
 export const DetailsDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -533,38 +504,39 @@ export const DetailsDrawer = () => {
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>View Details</Button>
-      <Drawer>
-        <Drawer.Overlay isOpen={isOpen} onClose={() => setIsOpen(false)}>
-          <Drawer.Container placement="right" size="lg">
-            <Drawer.Header onClose={() => setIsOpen(false)}>
-              <Text fontSize={20} fontWeight="bold">Product Details</Text>
-            </Drawer.Header>
-            <Drawer.Body>
-              <Vertical gap={20}>
-                <div>
-                  <Text fontSize={14} color="color-coolGray-500">Name</Text>
-                  <Text fontSize={16}>Premium Widget</Text>
-                </div>
-                <div>
-                  <Text fontSize={14} color="color-coolGray-500">Price</Text>
-                  <Text fontSize={16}>$99.99</Text>
-                </div>
-                <div>
-                  <Text fontSize={14} color="color-coolGray-500">Description</Text>
-                  <Text fontSize={16}>
-                    A high-quality widget with advanced features
-                    and premium materials.
-                  </Text>
-                </div>
-              </Vertical>
-            </Drawer.Body>
-            <Drawer.Footer>
-              <Button onClick={() => setIsOpen(false)}>
-                Add to Cart
-              </Button>
-            </Drawer.Footer>
-          </Drawer.Container>
-        </Drawer.Overlay>
+      <Drawer
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        placement="right"
+        size="lg"
+      >
+        <Drawer.Header onClose={() => setIsOpen(false)}>
+          <Text fontSize={20} fontWeight="bold">Product Details</Text>
+        </Drawer.Header>
+        <Drawer.Body>
+          <Vertical gap={20}>
+            <div>
+              <Text fontSize={14} color="color-coolGray-500">Name</Text>
+              <Text fontSize={16}>Premium Widget</Text>
+            </div>
+            <div>
+              <Text fontSize={14} color="color-coolGray-500">Price</Text>
+              <Text fontSize={16}>$99.99</Text>
+            </div>
+            <div>
+              <Text fontSize={14} color="color-coolGray-500">Description</Text>
+              <Text fontSize={16}>
+                A high-quality widget with advanced features
+                and premium materials.
+              </Text>
+            </div>
+          </Vertical>
+        </Drawer.Body>
+        <Drawer.Footer>
+          <Button onClick={() => setIsOpen(false)}>
+            Add to Cart
+          </Button>
+        </Drawer.Footer>
       </Drawer>
     </>
   );

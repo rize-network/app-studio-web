@@ -1,0 +1,152 @@
+# ChatComposer
+
+A message field for chats and AI assistants, with file attachments, dictation, and an @ menu to point at things on the page.
+
+### **Import**
+
+```tsx
+import { ChatComposer } from '@app-studio/components';
+```
+
+### **Default**
+
+Without `value`, the composer keeps the text itself and empties the field once the message is sent. Ctrl+Enter or Cmd+Enter sends the message. Add `submitOnEnter` to send with Enter alone; Shift+Enter then starts a new line.
+
+```tsx
+import React, { useState } from 'react';
+import { Text, Vertical } from 'app-studio';
+import { ChatComposer } from '@app-studio/components';
+
+export const DefaultChatComposer = () => {
+  const [sent, setSent] = useState('');
+  return (
+    <Vertical gap={10} width="100%" maxWidth={560}>
+      <ChatComposer
+        placeholder="Ask for a change to this page"
+        inputLabel="Message"
+        submitLabel="Send"
+        submitOnEnter
+        onSubmit={(text) => setSent(text)}
+      />
+      <Text role="status">{sent ? `Sent: ${sent}` : 'Nothing sent yet.'}</Text>
+    </Vertical>
+  );
+};
+```
+
+`onSubmit` can return a promise. If it rejects, the text stays in the field and the message of the error is shown under it.
+
+The microphone button appears when you give `onTranscribe`. This function receives the recording as 16 kHz, 16-bit mono PCM and returns `{ text }`.
+
+The texts the composer writes by itself, such as the names of its buttons, are in English by default. See "Translate it" below.
+
+### **Attach files**
+
+Set `attachments` and give `onUpload`. It is called once for each file and returns what the composer shows and sends: an `id`, a `name`, and a `size` in bytes. People can pick files, drop them, or paste them. The files are the second argument of `onSubmit`.
+
+```tsx
+import React from 'react';
+import { ChatComposer } from '@app-studio/components';
+
+const upload = async (file: File, { signal }: { signal: AbortSignal }) => {
+  const body = new FormData();
+  body.append('file', file);
+  const response = await fetch('/api/files', { method: 'POST', body, signal });
+  if (!response.ok) throw new Error('The server refused this file.');
+  const { id } = await response.json();
+  return { id, name: file.name, size: file.size };
+};
+
+export const AttachmentsChatComposer = () => (
+  <ChatComposer
+    placeholder="Describe the change and add your files"
+    submitLabel="Send"
+    attachments
+    maxFiles={3}
+    maxFileSizeBytes={10 * 1024 * 1024}
+    acceptedExtensions={['.pdf', '.png', '.jpg']}
+    onUpload={upload}
+    onSubmit={(text, files) => console.log(text, files)}
+  />
+);
+```
+
+By default, a message takes 4 files of 5 MB each. Text files, PDF files, and PNG, JPEG, WebP, and GIF images are accepted. When an upload fails, the message of the error is shown after the name of the file. Pass `onError` to receive it too.
+
+Without `attachments`, the same button puts the content of a text file into the field.
+
+On React Native, give `onPickFiles` instead of `onUpload`. It opens your own file picker and returns the chosen files.
+
+### **Point at things with @**
+
+`contextSources` is the list of what the @ menu offers. Each source has an `id`, a `label`, and either `items` or a `search` function for what lives on a server. The chosen item becomes a chip next to the text. The chips are the third argument of `onSubmit`, which is only given when there is at least one.
+
+```tsx
+import React from 'react';
+import { ChatComposer } from '@app-studio/components';
+
+const sources = [
+  {
+    id: 'page',
+    label: 'On this page',
+    items: [
+      { id: 'title', kind: 'element', label: 'Headline', detail: 'Hero' },
+      { id: 'pricing', kind: 'element', label: 'Pricing table' },
+    ],
+  },
+];
+
+export const ContextChatComposer = () => (
+  <ChatComposer
+    placeholder="Type @ to point at something"
+    submitLabel="Send"
+    contextSources={sources}
+    onSubmit={(text, files, context = []) =>
+      console.log(
+        text,
+        context.map((item) => item.id)
+      )
+    }
+  />
+);
+```
+
+Create the array outside of the component, or keep it with `useMemo`. If the items change over time, make `items` a function: it is called again each time the menu opens.
+
+Use `mentions` to add people to the same menu. Their name stays in the text, and they are in the third argument of `onSubmit` too. Use `onContextPreview` to highlight an item on the page while it is under the pointer or the arrow keys.
+
+`contextSources` and `mentions` work on the web only.
+
+### **Translate it**
+
+The default texts are in English. Pass `labels` to replace them. A text you leave out stays in English. Texts that contain a number or a name are functions.
+
+```tsx
+import React from 'react';
+import { ChatComposer } from '@app-studio/components';
+
+const labels = {
+  submit: 'Envoyer',
+  attach: 'Joindre des fichiers',
+  attachHint: (maxFiles: number, maxSize: number) =>
+    `Jusqu’à ${maxFiles} fichiers de ${maxSize} Mo chacun`,
+  removeFile: (name: string) => `Retirer ${name}`,
+  uploading: 'Import en cours…',
+  submitFailed: 'Message non envoyé. Réessayez.',
+  // French writes a space before ? and !, in dictated text too.
+  spaceBeforeMarks: true,
+  picker: { list: 'Éléments à citer', empty: 'Aucun résultat' },
+};
+
+export const FrenchChatComposer = () => (
+  <ChatComposer placeholder="Écrivez un message" labels={labels} />
+);
+```
+
+To translate everything, give your object the type `ChatComposerLabels`. TypeScript then lists the texts that are missing. The English texts are exported as `CHAT_COMPOSER_LABELS`. `picker` holds the texts of the @ menu and is optional.
+
+Keep the object outside of the component, or in `useMemo`, so that it does not change at each render.
+
+`submitLabel`, `micLabel`, `stopLabel`, and `workingLabel` win over `labels`. So do `deferLabel`, `reviseLabel`, and `confirmLabel` of `activeChoice`.
+
+`InlineChoiceDeck` and `ChatAttachments` take the same `labels` prop when you use them on their own.

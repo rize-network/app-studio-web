@@ -32,7 +32,7 @@ export async function decodePeaks(
   let bytes: ArrayBuffer;
   if (typeof source === 'string') {
     const answer = await fetch(source, { signal });
-    if (!answer.ok) throw new Error(`Média illisible (${answer.status})`);
+    if (!answer.ok) throw new Error(`Unreadable media (${answer.status})`);
     bytes = await answer.arrayBuffer();
   } else {
     bytes = source.slice(0);
@@ -72,6 +72,6 @@ export const wordsInRange = (
 
 export function formatTime(value: number): string {
   const minutes = Math.floor(value / 60);
-  const seconds = (value - minutes * 60).toFixed(1).replace('.', ',');
+  const seconds = (value - minutes * 60).toFixed(1);
   return minutes ? `${minutes}:${seconds.padStart(4, '0')}` : `${seconds} s`;
 }

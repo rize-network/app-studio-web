@@ -27,13 +27,12 @@ Optional shape prop to define the shape of toggle elements.
 
 - **Type:** `string`
 - **Default:** `rounded`
-- **Possible Values:** `sharp, rounded, pillShaped`
+- **Possible Values:** `square, rounded, pill`
 
 ```tsx
 import React from 'react';
 import { DustBinIcon } from '@app-studio/components';
 import { ToggleGroup } from '@app-studio/components';
-import { Shape } from '@app-studio/components';
 import { Horizontal } from 'app-studio';
 import { View } from 'app-studio';
 
@@ -47,9 +46,9 @@ export const ShapeDemo = () => {
   ];
   return (
     <Horizontal gap={15}>
-      {['sharp', 'rounded', 'pillShaped'].map((border, index) => (
+      {(['square', 'rounded', 'pill'] as const).map((border, index) => (
         <View position="relative" key={index}>
-          <ToggleGroup items={items} shape={border as Shape} />
+          <ToggleGroup items={items} shape={border} />
         </View>
       ))}
     </Horizontal>
@@ -58,7 +57,7 @@ export const ShapeDemo = () => {
 ```
 
 ### **items**
-Mandatory array of items defining each toggle in the group.
+Mandatory array of items defining each toggle in the group. Each item is `{ id, value, isActive?, isDisabled? }`. `value` is what the button shows. `isActive` turns the item on; several items can be on at once.
 
 - **Type:** `array`
 - **Default:** `undefined`
@@ -90,7 +89,6 @@ Optional variant prop to specify the visual style of the toggle group.
 import React from 'react';
 import { Text } from 'app-studio';
 import { ToggleGroup } from '@app-studio/components';
-import { Variant } from '@app-studio/components';
 import { Vertical } from 'app-studio';
 
 export const VariantDemo = () => {
@@ -101,8 +99,8 @@ export const VariantDemo = () => {
   ];
   return (
     <Vertical gap={15}>
-      {['outline', 'link', 'ghost'].map((variant, index) => (
-        <ToggleGroup key={index} items={items} variant={variant as Variant} />
+      {(['outline', 'link', 'ghost'] as const).map((variant, index) => (
+        <ToggleGroup key={index} items={items} variant={variant} />
       ))}
     </Vertical>
   );

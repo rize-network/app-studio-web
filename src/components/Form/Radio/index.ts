@@ -2,3 +2,4 @@
 export * from './Radio';
 // Re-exports the RadioGroup component, which facilitates grouping multiple Radio components for unified selection management.
 export * from './RadioGroup';
+export type { RadioGroupProps } from './RadioGroup/RadioGroup.props';

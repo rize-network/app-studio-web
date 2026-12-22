@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 // Defines the visual style variant options for the chat widget.
 export type Variant = 'default' | 'glassy' | 'minimal';
 // Defines the size options for the chat widget.
@@ -43,8 +42,8 @@ export interface Message {
   reasoning?: string;
   // Optional specific type of the message (e.g., 'text', 'error', 'system', 'tool').
   messageType?: MessageType;
-  // The date and time when the message was sent or received.
-  timestamp: Date;
+  // The date and time when the message was sent or received. Without it, no time is shown.
+  timestamp?: Date;
   // Optional array of attachments associated with the message.
   attachments?: Attachment[];
   // Optional array of context elements referenced in the message.

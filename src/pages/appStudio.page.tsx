@@ -57,7 +57,6 @@ const comparisons = [
     'Customize a component you can upgrade or own.',
     '/compare/shadcn-ui',
   ],
-  ['Material UI', 'Share a settings screen with Expo.', '/compare/material-ui'],
 ];
 
 export function StylePlayground() {
@@ -173,7 +172,7 @@ export function StylePlayground() {
 
 export default function AppStudioPage() {
   return (
-    <MarketingLayout product="studio">
+    <MarketingLayout current="engine">
       <section className="m-container m-hero m-studio-hero">
         <div className="m-hero-copy">
           <a className="m-announcement" href="/docs/AppStudio">
@@ -329,21 +328,6 @@ export default function AppStudioPage() {
             </a>
           ))}
         </div>
-        <a
-          className="m-agent-workflow"
-          href="/compare/tailwind-css#agent-recipe"
-        >
-          <div>
-            <h3>Give your agent a working example.</h3>
-            <p>
-              See how DeepSeek handled Play, Pause, Replay and reduced motion
-              with the same task and two prompts.
-            </p>
-          </div>
-          <span>
-            See the runs <ArrowUpRight aria-hidden="true" size={17} />
-          </span>
-        </a>
       </section>
       <QuickStart studio code={starter} />
       <DeveloperResources studio />

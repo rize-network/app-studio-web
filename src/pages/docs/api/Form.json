@@ -1,0 +1,2324 @@
+{
+  "name": "Form",
+  "exportName": "Form",
+  "packageName": "app-studio",
+  "description": "A semantic web form built on App Studio primitives. Connect submission and field state explicitly, or use the Formik wrappers for validation.",
+  "source": "node_modules/app-studio/dist/web/index.d.ts",
+  "groups": [
+    {
+      "name": "Form",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "Source URL of the media.",
+          "line": 901
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 902
+        },
+        {
+          "name": "controls",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 903
+        },
+        {
+          "name": "muted",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 904
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 905
+        },
+        {
+          "name": "loop",
+          "type": "boolean | LoopProp",
+          "required": false,
+          "description": "",
+          "line": 906
+        },
+        {
+          "name": "poster",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 907
+        },
+        {
+          "name": "playsInline",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 908
+        },
+        {
+          "name": "preload",
+          "type": "\"\" | \"metadata\" | \"none\" | \"auto\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"\"",
+            "\"metadata\"",
+            "\"none\"",
+            "\"auto\""
+          ],
+          "line": 909
+        },
+        {
+          "name": "crossOrigin",
+          "type": "\"\" | \"anonymous\" | \"use-credentials\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"\"",
+            "\"anonymous\"",
+            "\"use-credentials\""
+          ],
+          "line": 910
+        },
+        {
+          "name": "srcSet",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 911
+        },
+        {
+          "name": "sizes",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 912
+        },
+        {
+          "name": "loading",
+          "type": "\"eager\" | \"lazy\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"eager\"",
+            "\"lazy\""
+          ],
+          "line": 913
+        },
+        {
+          "name": "referrerPolicy",
+          "type": "React__default.HTMLAttributeReferrerPolicy",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"\"",
+            "\"no-referrer\"",
+            "\"no-referrer-when-downgrade\"",
+            "\"origin\"",
+            "\"origin-when-cross-origin\"",
+            "\"same-origin\"",
+            "\"strict-origin\"",
+            "\"strict-origin-when-cross-origin\"",
+            "\"unsafe-url\""
+          ],
+          "line": 914
+        },
+        {
+          "name": "decoding",
+          "type": "\"auto\" | \"async\" | \"sync\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"auto\"",
+            "\"async\"",
+            "\"sync\""
+          ],
+          "line": 915
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Field name used by forms and Formik bindings.",
+          "line": 916
+        },
+        {
+          "name": "value",
+          "type": "string | number | readonly string[]",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "line": 917
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[]",
+          "required": false,
+          "description": "Initial value for uncontrolled usage.",
+          "line": 918
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 919
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "line": 920
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 921
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 922
+        },
+        {
+          "name": "autoComplete",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 923
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 924
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint displayed while the field is empty.",
+          "line": 925
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 926
+        },
+        {
+          "name": "min",
+          "type": "string | number",
+          "required": false,
+          "description": "Minimum allowed value.",
+          "line": 927
+        },
+        {
+          "name": "max",
+          "type": "string | number",
+          "required": false,
+          "description": "Maximum allowed value.",
+          "line": 928
+        },
+        {
+          "name": "minLength",
+          "type": "number",
+          "required": false,
+          "description": "Minimum permitted input length.",
+          "line": 929
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "required": false,
+          "description": "Maximum permitted input length.",
+          "line": 930
+        },
+        {
+          "name": "step",
+          "type": "string | number",
+          "required": false,
+          "description": "Increment between allowed values.",
+          "line": 931
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 932
+        },
+        {
+          "name": "formAction",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 933
+        },
+        {
+          "name": "formEncType",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 934
+        },
+        {
+          "name": "formMethod",
+          "type": "\"dialog\" | \"get\" | \"post\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"dialog\"",
+            "\"get\"",
+            "\"post\""
+          ],
+          "line": 935
+        },
+        {
+          "name": "formNoValidate",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 936
+        },
+        {
+          "name": "formTarget",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 937
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "line": 938
+        },
+        {
+          "name": "cols",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "line": 939
+        },
+        {
+          "name": "wrap",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 940
+        },
+        {
+          "name": "list",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 941
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 942
+        },
+        {
+          "name": "capture",
+          "type": "boolean | \"user\" | \"environment\"",
+          "required": false,
+          "description": "",
+          "line": 943
+        },
+        {
+          "name": "colSpan",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "line": 944
+        },
+        {
+          "name": "rowSpan",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "line": 945
+        },
+        {
+          "name": "headers",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 946
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 947
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 948
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 949
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 950
+        },
+        {
+          "name": "hrefLang",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 951
+        },
+        {
+          "name": "download",
+          "type": "string | boolean",
+          "required": false,
+          "description": "",
+          "line": 952
+        },
+        {
+          "name": "xmlns",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 953
+        },
+        {
+          "name": "viewBox",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 954
+        },
+        {
+          "name": "preserveAspectRatio",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 955
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 956
+        },
+        {
+          "name": "scoped",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 957
+        },
+        {
+          "name": "reversed",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 958
+        },
+        {
+          "name": "start",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "line": 959
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 960
+        },
+        {
+          "name": "inert",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 961
+        },
+        {
+          "name": "on",
+          "type": "Record<string, PseudoStyleProps>",
+          "required": false,
+          "description": "",
+          "line": 962
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "only",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "line": 964
+        },
+        {
+          "name": "css",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "line": 965
+        },
+        {
+          "name": "onPress",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "line": 966
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 968
+        },
+        {
+          "name": "blend",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 969
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 970
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "style",
+          "type": "React__default.CSSProperties",
+          "required": false,
+          "description": "",
+          "line": 972
+        },
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | React__default.ReactElement<unknown, string | React__default.JSXElementConstructor<any>> | Iterable<React__default.ReactNode> | React__default.ReactPortal | Promise<string | number | bigint | boolean | React__default.ReactPortal | React__default.ReactElement<unknown, string | React__default.JSXElementConstructor<any>> | Iterable<React__default.ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "line": 973
+        },
+        {
+          "name": "srcDoc",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 974
+        },
+        {
+          "name": "sandbox",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 975
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Destination URL or application route.",
+          "line": 976
+        },
+        {
+          "name": "keys",
+          "type": "any[]",
+          "required": false,
+          "description": "",
+          "line": 977
+        },
+        {
+          "name": "sx",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "line": 978
+        },
+        {
+          "name": "itemStyle",
+          "type": "any",
+          "required": false,
+          "description": "",
+          "line": 979
+        },
+        {
+          "name": "paddingX",
+          "type": "ResponsiveValue<string | number>",
+          "required": false,
+          "description": "",
+          "line": 980
+        },
+        {
+          "name": "paddingY",
+          "type": "ResponsiveValue<string | number>",
+          "required": false,
+          "description": "",
+          "line": 981
+        },
+        {
+          "name": "marginX",
+          "type": "ResponsiveValue<string | number>",
+          "required": false,
+          "description": "",
+          "line": 982
+        },
+        {
+          "name": "marginY",
+          "type": "ResponsiveValue<string | number>",
+          "required": false,
+          "description": "",
+          "line": 983
+        },
+        {
+          "name": "hoverBackgroundColor",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "line": 984
+        },
+        {
+          "name": "hover",
+          "type": "boolean | Record<string, any>",
+          "required": false,
+          "description": "",
+          "line": 985
+        },
+        {
+          "name": "hoverStyle",
+          "type": "Record<string, any>",
+          "required": false,
+          "description": "",
+          "line": 986
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 987
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 988
+        },
+        {
+          "name": "before",
+          "type": "string | number | bigint | boolean | React__default.ReactElement<unknown, string | React__default.JSXElementConstructor<any>> | Iterable<React__default.ReactNode> | React__default.ReactPortal | Promise<string | number | bigint | boolean | React__default.ReactPortal | React__default.ReactElement<unknown, string | React__default.JSXElementConstructor<any>> | Iterable<React__default.ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "line": 989
+        },
+        {
+          "name": "after",
+          "type": "string | number | bigint | boolean | React__default.ReactElement<unknown, string | React__default.JSXElementConstructor<any>> | Iterable<React__default.ReactNode> | React__default.ReactPortal | Promise<string | number | bigint | boolean | React__default.ReactPortal | React__default.ReactElement<unknown, string | React__default.JSXElementConstructor<any>> | Iterable<React__default.ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "",
+          "line": 990
+        },
+        {
+          "name": "theme",
+          "type": "Partial<Theme>",
+          "required": false,
+          "description": "Component-scoped theme override.",
+          "line": 992
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        },
+        {
+          "name": "rotate",
+          "type": "string | number",
+          "required": false,
+          "description": "",
+          "line": 126
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "line": 123
+        },
+        {
+          "name": "x",
+          "type": "string | number",
+          "required": false,
+          "description": "",
+          "line": 121
+        },
+        {
+          "name": "y",
+          "type": "string | number",
+          "required": false,
+          "description": "",
+          "line": 122
+        },
+        {
+          "name": "transition",
+          "type": "string | boolean | x",
+          "required": false,
+          "description": "Reactive transition shorthand (`true | 'fast' | 'base' | 'slow' | 'spring' | TransitionConfig | raw CSS string`).",
+          "line": 826
+        },
+        {
+          "name": "scaleX",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "line": 124
+        },
+        {
+          "name": "scaleY",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "line": 125
+        },
+        {
+          "name": "paddingHorizontal",
+          "type": "ResponsiveValue<string | number>",
+          "required": false,
+          "description": "",
+          "line": 818
+        },
+        {
+          "name": "marginHorizontal",
+          "type": "ResponsiveValue<string | number>",
+          "required": false,
+          "description": "",
+          "line": 819
+        },
+        {
+          "name": "paddingVertical",
+          "type": "ResponsiveValue<string | number>",
+          "required": false,
+          "description": "",
+          "line": 820
+        },
+        {
+          "name": "marginVertical",
+          "type": "ResponsiveValue<string | number>",
+          "required": false,
+          "description": "",
+          "line": 821
+        },
+        {
+          "name": "widthHeight",
+          "type": "ResponsiveValue<string | number>",
+          "required": false,
+          "description": "",
+          "line": 822
+        },
+        {
+          "name": "shadow",
+          "type": "number | boolean | Shadow | ShadowSizeToken",
+          "required": false,
+          "description": "Shadow or elevation styling.",
+          "line": 823
+        },
+        {
+          "name": "interactive",
+          "type": "InteractivePreset",
+          "required": false,
+          "description": "Built-in tactile hover/active/focus-visible feedback (`'press' | 'lift' | 'subtle'`).",
+          "values": [
+            "\"subtle\"",
+            "\"press\"",
+            "\"lift\""
+          ],
+          "line": 828
+        },
+        {
+          "name": "enter",
+          "type": "EnterProp",
+          "required": false,
+          "description": "Mount entry (`@starting-style`) or controlled state visibility when paired with `when`.",
+          "line": 830
+        },
+        {
+          "name": "enterDelay",
+          "type": "number",
+          "required": false,
+          "description": "Delay in milliseconds applied to `enter`.",
+          "line": 832
+        },
+        {
+          "name": "when",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled visibility paired with `enter` (keeps element in DOM -> CLS = 0).",
+          "line": 834
+        },
+        {
+          "name": "loopDelay",
+          "type": "number",
+          "required": false,
+          "description": "Delay in milliseconds for `loop`.",
+          "line": 838
+        },
+        {
+          "name": "loopPaused",
+          "type": "boolean",
+          "required": false,
+          "description": "Pause/resume a `loop` on this element.",
+          "line": 840
+        },
+        {
+          "name": "scroll",
+          "type": "ScrollMotionConfig",
+          "required": false,
+          "description": "Pure CSS scroll-linked animation (`animation-timeline: view() | scroll()`). Guarded by `@supports` and `prefers-reduced-motion`.",
+          "line": 842
+        },
+        {
+          "name": "keyframes",
+          "type": "KeyframesConfig",
+          "required": false,
+          "description": "Low-level custom `@keyframes` escape hatch (theme-token aware, manager-scoped).",
+          "line": 844
+        },
+        {
+          "name": "anchor",
+          "type": "string",
+          "required": false,
+          "description": "Register this element as a named spatial anchor inside `<Stage>` (`app-studio/motion`).",
+          "line": 846
+        },
+        {
+          "name": "layoutId",
+          "type": "string",
+          "required": false,
+          "description": "Shared layout FLIP identifier inside `<SharedLayout>` (`app-studio/motion`).",
+          "line": 848
+        },
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "_visited",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 852
+        },
+        {
+          "name": "_disabled",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 853
+        },
+        {
+          "name": "_enabled",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 854
+        },
+        {
+          "name": "_checked",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 855
+        },
+        {
+          "name": "_unchecked",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 856
+        },
+        {
+          "name": "_invalid",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 857
+        },
+        {
+          "name": "_valid",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 858
+        },
+        {
+          "name": "_required",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 859
+        },
+        {
+          "name": "_optional",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 860
+        },
+        {
+          "name": "_selected",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 861
+        },
+        {
+          "name": "_target",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 862
+        },
+        {
+          "name": "_firstChild",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 863
+        },
+        {
+          "name": "_lastChild",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 864
+        },
+        {
+          "name": "_onlyChild",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 865
+        },
+        {
+          "name": "_firstOfType",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 866
+        },
+        {
+          "name": "_lastOfType",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 867
+        },
+        {
+          "name": "_empty",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 868
+        },
+        {
+          "name": "_focusVisible",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 869
+        },
+        {
+          "name": "_focusWithin",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 870
+        },
+        {
+          "name": "_placeholder",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 871
+        },
+        {
+          "name": "_odd",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 872
+        },
+        {
+          "name": "_even",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 873
+        },
+        {
+          "name": "_groupHover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 874
+        },
+        {
+          "name": "_groupFocus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 875
+        },
+        {
+          "name": "_groupActive",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 876
+        },
+        {
+          "name": "_groupDisabled",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 877
+        },
+        {
+          "name": "_peerHover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 878
+        },
+        {
+          "name": "_peerFocus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 879
+        },
+        {
+          "name": "_peerActive",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 880
+        },
+        {
+          "name": "_peerDisabled",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 881
+        },
+        {
+          "name": "_peerChecked",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 882
+        },
+        {
+          "name": "_before",
+          "type": "PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 883
+        },
+        {
+          "name": "_after",
+          "type": "PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 884
+        },
+        {
+          "name": "_firstLetter",
+          "type": "PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 885
+        },
+        {
+          "name": "_firstLine",
+          "type": "PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 886
+        },
+        {
+          "name": "_selection",
+          "type": "PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 887
+        },
+        {
+          "name": "_backdrop",
+          "type": "PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 888
+        },
+        {
+          "name": "_marker",
+          "type": "PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 889
+        },
+        {
+          "name": "_webkitAutofill",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 890
+        },
+        {
+          "name": "_webkitContactsAutoFillButton",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 891
+        },
+        {
+          "name": "_webkitInnerSpinButton",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 892
+        },
+        {
+          "name": "_webkitOuterSpinButton",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 893
+        },
+        {
+          "name": "_webkitSearchCancelButton",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 894
+        },
+        {
+          "name": "_mozPlaceholder",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 895
+        },
+        {
+          "name": "_mozFocusInner",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 896
+        },
+        {
+          "name": "WebkitUserDrag",
+          "type": "Property.UserSelect",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"all\"",
+            "\"text\"",
+            "\"-moz-initial\"",
+            "\"inherit\"",
+            "\"initial\"",
+            "\"revert\"",
+            "\"revert-layer\"",
+            "\"unset\"",
+            "\"none\"",
+            "\"auto\"",
+            "\"-moz-none\""
+          ],
+          "line": 897
+        },
+        {
+          "name": "webkitUserDrag",
+          "type": "Property.UserSelect",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"all\"",
+            "\"text\"",
+            "\"-moz-initial\"",
+            "\"inherit\"",
+            "\"initial\"",
+            "\"revert\"",
+            "\"revert-layer\"",
+            "\"unset\"",
+            "\"none\"",
+            "\"auto\"",
+            "\"-moz-none\""
+          ],
+          "line": 898
+        },
+        {
+          "name": "safeArea",
+          "type": "boolean | \"all\" | SafeAreaEdge | SafeAreaEdge[]",
+          "required": false,
+          "description": "`true`/`'all'` = all four edges; or a single edge / array of edges.",
+          "line": 258
+        },
+        {
+          "name": "safeAreaTop",
+          "type": "boolean",
+          "required": false,
+          "description": "Per-edge opt-in. An explicit boolean wins over `safeArea`/`safeAreaEdges`.",
+          "line": 260
+        },
+        {
+          "name": "safeAreaBottom",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 261
+        },
+        {
+          "name": "safeAreaLeft",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 262
+        },
+        {
+          "name": "safeAreaRight",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 263
+        },
+        {
+          "name": "safeAreaEdges",
+          "type": "SafeAreaEdge[]",
+          "required": false,
+          "description": "Explicit edge list, merged with `safeArea`.",
+          "line": 265
+        },
+        {
+          "name": "ignoreSafeArea",
+          "type": "boolean",
+          "required": false,
+          "description": "Force safe area OFF — wins over every other safe-area prop.",
+          "line": 267
+        },
+        {
+          "name": "safeAreaMode",
+          "type": "SafeAreaMode",
+          "required": false,
+          "description": "Apply the inset as padding (default) or margin.",
+          "values": [
+            "\"margin\"",
+            "\"padding\""
+          ],
+          "line": 269
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "line": 382
+        },
+        {
+          "name": "accessibilityLiveRegion",
+          "type": "\"none\" | \"polite\" | \"assertive\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"none\"",
+            "\"polite\"",
+            "\"assertive\""
+          ],
+          "line": 383
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "line": 384
+        },
+        {
+          "name": "accessibilityState",
+          "type": "{ busy?: boolean | null | undefined; checked?: (boolean | null | undefined) | \"mixed\"; disabled?: boolean | null | undefined; expanded?: boolean | null | undefined; grabbed?: boolean | null | undefined; hidden?: boolean | null | undefined; invalid?: boolean | null | undefined; modal?: boolean | null | undefined; pressed?: boolean | null | undefined; readonly?: boolean | null | undefined; required?: boolean | null | undefined; selected?: boolean | null | undefined; }",
+          "required": false,
+          "description": "",
+          "line": 385
+        },
+        {
+          "name": "accessibilityValue",
+          "type": "{ max?: number | null | undefined; min?: number | null | undefined; now?: number | null | undefined; text?: string | null | undefined; }",
+          "required": false,
+          "description": "",
+          "line": 399
+        },
+        {
+          "name": "accessible",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "line": 405
+        },
+        {
+          "name": "importantForAccessibility",
+          "type": "\"auto\" | \"yes\" | \"no\" | \"no-hide-descendants\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"auto\"",
+            "\"yes\"",
+            "\"no\"",
+            "\"no-hide-descendants\""
+          ],
+          "line": 407
+        },
+        {
+          "name": "nativeID",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "line": 408
+        },
+        {
+          "name": "onLayout",
+          "type": "((e: LayoutEvent) => void)",
+          "required": false,
+          "description": "",
+          "line": 416
+        },
+        {
+          "name": "onMoveShouldSetResponder",
+          "type": "((e: any) => boolean)",
+          "required": false,
+          "description": "",
+          "line": 417
+        },
+        {
+          "name": "onMoveShouldSetResponderCapture",
+          "type": "((e: any) => boolean)",
+          "required": false,
+          "description": "",
+          "line": 418
+        },
+        {
+          "name": "onResponderEnd",
+          "type": "((e: any) => void)",
+          "required": false,
+          "description": "",
+          "line": 419
+        },
+        {
+          "name": "onResponderGrant",
+          "type": "((e: any) => void)",
+          "required": false,
+          "description": "",
+          "line": 420
+        },
+        {
+          "name": "onResponderMove",
+          "type": "((e: any) => void)",
+          "required": false,
+          "description": "",
+          "line": 421
+        },
+        {
+          "name": "onResponderReject",
+          "type": "((e: any) => void)",
+          "required": false,
+          "description": "",
+          "line": 422
+        },
+        {
+          "name": "onResponderRelease",
+          "type": "((e: any) => void)",
+          "required": false,
+          "description": "",
+          "line": 423
+        },
+        {
+          "name": "onResponderStart",
+          "type": "((e: any) => void)",
+          "required": false,
+          "description": "",
+          "line": 424
+        },
+        {
+          "name": "onResponderTerminate",
+          "type": "((e: any) => void)",
+          "required": false,
+          "description": "",
+          "line": 425
+        },
+        {
+          "name": "onResponderTerminationRequest",
+          "type": "((e: any) => boolean)",
+          "required": false,
+          "description": "",
+          "line": 426
+        },
+        {
+          "name": "onScrollShouldSetResponder",
+          "type": "((e: any) => boolean)",
+          "required": false,
+          "description": "",
+          "line": 427
+        },
+        {
+          "name": "onScrollShouldSetResponderCapture",
+          "type": "((e: any) => boolean)",
+          "required": false,
+          "description": "",
+          "line": 428
+        },
+        {
+          "name": "onSelectionChangeShouldSetResponder",
+          "type": "((e: any) => boolean)",
+          "required": false,
+          "description": "",
+          "line": 429
+        },
+        {
+          "name": "onSelectionChangeShouldSetResponderCapture",
+          "type": "((e: any) => boolean)",
+          "required": false,
+          "description": "",
+          "line": 430
+        },
+        {
+          "name": "onStartShouldSetResponder",
+          "type": "((e: any) => boolean)",
+          "required": false,
+          "description": "",
+          "line": 431
+        },
+        {
+          "name": "onStartShouldSetResponderCapture",
+          "type": "((e: any) => boolean)",
+          "required": false,
+          "description": "",
+          "line": 432
+        },
+        {
+          "name": "testID",
+          "type": "string | null",
+          "required": false,
+          "description": "",
+          "line": 442
+        },
+        {
+          "name": "dataSet",
+          "type": "Object | null",
+          "required": false,
+          "description": "",
+          "line": 444
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/pages/docs/examples/Form.tsx",
+      "exportName": "FormExample",
+      "code": "import React, { useState } from 'react';\nimport { Form, Text, Vertical } from 'app-studio';\nimport { TextField } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\n\nexport function FormExample() {\n  const [name, setName] = useState('');\n  const [saved, setSaved] = useState('');\n  return (\n    <Form\n      onSubmit={(event: React.FormEvent) => {\n        event.preventDefault();\n        setSaved(name);\n      }}\n    >\n      <Vertical gap={16} maxWidth={360}>\n        <TextField label=\"Workspace name\" value={name} onChange={setName} />\n        <Button type=\"submit\" isDisabled={!name.trim()}>\n          Save workspace\n        </Button>\n        <Text role=\"status\">\n          {saved ? `Saved: ${saved}` : 'No workspace saved yet.'}\n        </Text>\n      </Vertical>\n    </Form>\n  );\n}"
+    }
+  ],
+  "playground": {
+    "name": "Form",
+    "module": "app-studio",
+    "exportPath": [
+      "Form"
+    ],
+    "tag": [
+      324,
+      328
+    ],
+    "closeTag": [
+      799,
+      803
+    ],
+    "insert": 439,
+    "attributes": [
+      {
+        "name": "onSubmit",
+        "start": 335,
+        "end": 439
+      }
+    ],
+    "controls": [
+      {
+        "name": "placeholder",
+        "kind": "string"
+      },
+      {
+        "name": "src",
+        "kind": "string"
+      },
+      {
+        "name": "alt",
+        "kind": "string"
+      },
+      {
+        "name": "controls",
+        "kind": "boolean"
+      },
+      {
+        "name": "muted",
+        "kind": "boolean"
+      },
+      {
+        "name": "autoPlay",
+        "kind": "boolean"
+      },
+      {
+        "name": "poster",
+        "kind": "string"
+      },
+      {
+        "name": "playsInline",
+        "kind": "boolean"
+      },
+      {
+        "name": "preload",
+        "kind": "enum",
+        "options": [
+          "",
+          "metadata",
+          "none",
+          "auto"
+        ]
+      },
+      {
+        "name": "crossOrigin",
+        "kind": "enum",
+        "options": [
+          "",
+          "anonymous",
+          "use-credentials"
+        ]
+      },
+      {
+        "name": "srcSet",
+        "kind": "string"
+      },
+      {
+        "name": "sizes",
+        "kind": "string"
+      },
+      {
+        "name": "loading",
+        "kind": "enum",
+        "options": [
+          "eager",
+          "lazy"
+        ]
+      },
+      {
+        "name": "referrerPolicy",
+        "kind": "enum",
+        "options": [
+          "",
+          "no-referrer",
+          "no-referrer-when-downgrade",
+          "origin",
+          "origin-when-cross-origin",
+          "same-origin",
+          "strict-origin",
+          "strict-origin-when-cross-origin",
+          "unsafe-url"
+        ]
+      },
+      {
+        "name": "decoding",
+        "kind": "enum",
+        "options": [
+          "auto",
+          "async",
+          "sync"
+        ]
+      },
+      {
+        "name": "name",
+        "kind": "string"
+      },
+      {
+        "name": "multiple",
+        "kind": "boolean"
+      },
+      {
+        "name": "disabled",
+        "kind": "boolean"
+      },
+      {
+        "name": "readOnly",
+        "kind": "boolean"
+      },
+      {
+        "name": "required",
+        "kind": "boolean"
+      },
+      {
+        "name": "autoComplete",
+        "kind": "string"
+      },
+      {
+        "name": "pattern",
+        "kind": "string"
+      },
+      {
+        "name": "minLength",
+        "kind": "number"
+      },
+      {
+        "name": "maxLength",
+        "kind": "number"
+      },
+      {
+        "name": "form",
+        "kind": "string"
+      },
+      {
+        "name": "formAction",
+        "kind": "string"
+      },
+      {
+        "name": "formEncType",
+        "kind": "string"
+      },
+      {
+        "name": "formMethod",
+        "kind": "enum",
+        "options": [
+          "dialog",
+          "get",
+          "post"
+        ]
+      },
+      {
+        "name": "formNoValidate",
+        "kind": "boolean"
+      },
+      {
+        "name": "formTarget",
+        "kind": "string"
+      },
+      {
+        "name": "rows",
+        "kind": "number"
+      },
+      {
+        "name": "cols",
+        "kind": "number"
+      },
+      {
+        "name": "wrap",
+        "kind": "string"
+      },
+      {
+        "name": "list",
+        "kind": "string"
+      },
+      {
+        "name": "accept",
+        "kind": "string"
+      },
+      {
+        "name": "colSpan",
+        "kind": "number"
+      },
+      {
+        "name": "rowSpan",
+        "kind": "number"
+      },
+      {
+        "name": "headers",
+        "kind": "string"
+      },
+      {
+        "name": "scope",
+        "kind": "string"
+      },
+      {
+        "name": "href",
+        "kind": "string"
+      },
+      {
+        "name": "target",
+        "kind": "string"
+      },
+      {
+        "name": "rel",
+        "kind": "string"
+      },
+      {
+        "name": "hrefLang",
+        "kind": "string"
+      },
+      {
+        "name": "xmlns",
+        "kind": "string"
+      },
+      {
+        "name": "viewBox",
+        "kind": "string"
+      },
+      {
+        "name": "preserveAspectRatio",
+        "kind": "string"
+      },
+      {
+        "name": "open",
+        "kind": "boolean"
+      },
+      {
+        "name": "scoped",
+        "kind": "boolean"
+      },
+      {
+        "name": "reversed",
+        "kind": "boolean"
+      },
+      {
+        "name": "start",
+        "kind": "number"
+      },
+      {
+        "name": "htmlFor",
+        "kind": "string"
+      },
+      {
+        "name": "inert",
+        "kind": "boolean"
+      },
+      {
+        "name": "className",
+        "kind": "string"
+      },
+      {
+        "name": "blend",
+        "kind": "boolean"
+      },
+      {
+        "name": "type",
+        "kind": "string"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "style",
+        "kind": "json"
+      },
+      {
+        "name": "srcDoc",
+        "kind": "string"
+      },
+      {
+        "name": "sandbox",
+        "kind": "string"
+      },
+      {
+        "name": "to",
+        "kind": "string"
+      },
+      {
+        "name": "hoverBackgroundColor",
+        "kind": "string"
+      },
+      {
+        "name": "checked",
+        "kind": "boolean"
+      },
+      {
+        "name": "defaultChecked",
+        "kind": "boolean"
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "name": "scale",
+        "kind": "number"
+      },
+      {
+        "name": "scaleX",
+        "kind": "number"
+      },
+      {
+        "name": "scaleY",
+        "kind": "number"
+      },
+      {
+        "name": "interactive",
+        "kind": "enum",
+        "options": [
+          "subtle",
+          "press",
+          "lift"
+        ]
+      },
+      {
+        "name": "enterDelay",
+        "kind": "number"
+      },
+      {
+        "name": "when",
+        "kind": "boolean"
+      },
+      {
+        "name": "loopDelay",
+        "kind": "number"
+      },
+      {
+        "name": "loopPaused",
+        "kind": "boolean"
+      },
+      {
+        "name": "anchor",
+        "kind": "string"
+      },
+      {
+        "name": "layoutId",
+        "kind": "string"
+      },
+      {
+        "name": "WebkitUserDrag",
+        "kind": "enum",
+        "options": [
+          "all",
+          "text",
+          "-moz-initial",
+          "inherit",
+          "initial",
+          "revert",
+          "revert-layer",
+          "unset",
+          "none",
+          "auto",
+          "-moz-none"
+        ]
+      },
+      {
+        "name": "webkitUserDrag",
+        "kind": "enum",
+        "options": [
+          "all",
+          "text",
+          "-moz-initial",
+          "inherit",
+          "initial",
+          "revert",
+          "revert-layer",
+          "unset",
+          "none",
+          "auto",
+          "-moz-none"
+        ]
+      },
+      {
+        "name": "safeAreaTop",
+        "kind": "boolean"
+      },
+      {
+        "name": "safeAreaBottom",
+        "kind": "boolean"
+      },
+      {
+        "name": "safeAreaLeft",
+        "kind": "boolean"
+      },
+      {
+        "name": "safeAreaRight",
+        "kind": "boolean"
+      },
+      {
+        "name": "ignoreSafeArea",
+        "kind": "boolean"
+      },
+      {
+        "name": "safeAreaMode",
+        "kind": "enum",
+        "options": [
+          "margin",
+          "padding"
+        ]
+      },
+      {
+        "name": "accessibilityLiveRegion",
+        "kind": "enum",
+        "options": [
+          "none",
+          "polite",
+          "assertive"
+        ]
+      },
+      {
+        "name": "accessible",
+        "kind": "boolean"
+      },
+      {
+        "name": "importantForAccessibility",
+        "kind": "enum",
+        "options": [
+          "auto",
+          "yes",
+          "no",
+          "no-hide-descendants"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/pages/docs/examples/Form.tsx",
+      "exportName": "FormExample",
+      "code": "import React, { useState } from 'react';\nimport { Form, Text, Vertical } from 'app-studio';\nimport { TextField } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\n\nexport function FormExample() {\n  const [name, setName] = useState('');\n  const [saved, setSaved] = useState('');\n  return (\n    <Form\n      onSubmit={(event: React.FormEvent) => {\n        event.preventDefault();\n        setSaved(name);\n      }}\n    >\n      <Vertical gap={16} maxWidth={360}>\n        <TextField label=\"Workspace name\" value={name} onChange={setName} />\n        <Button type=\"submit\" isDisabled={!name.trim()}>\n          Save workspace\n        </Button>\n        <Text role=\"status\">\n          {saved ? `Saved: ${saved}` : 'No workspace saved yet.'}\n        </Text>\n      </Vertical>\n    </Form>\n  );\n}"
+    }
+  }
+}

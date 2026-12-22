@@ -13,7 +13,6 @@ export function EditComponentExample() {
       {last ? <Text role="status">Last action: {last}</Text> : null}
       <EditComponent
         targetElement={target}
-        label="Edit the selection"
         items={[
           { id: 'rewrite', label: 'Rewrite', actionOnly: true },
           { id: 'shorten', label: 'Shorten', actionOnly: true },

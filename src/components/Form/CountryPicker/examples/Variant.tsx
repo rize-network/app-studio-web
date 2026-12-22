@@ -3,14 +3,12 @@ import { CountryPicker } from '../../../Form/CountryPicker/CountryPicker';
 
 import { Vertical } from 'app-studio';
 
-import { Variant } from '../CountryPicker/CountryPicker.type';
-
 export const VariantCountryPicker = () => (
   <Vertical gap={10}>
-    {['outline', 'default', 'none'].map((variant) => (
+    {(['outline', 'default', 'none'] as const).map((variant) => (
       <CountryPicker
         key={variant}
-        variant={variant as Variant}
+        variant={variant}
         label={variant}
         placeholder="Select a country..."
       />

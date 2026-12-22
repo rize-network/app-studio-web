@@ -1,0 +1,248 @@
+{
+  "name": "BeforeAfterCompare",
+  "exportName": "BeforeAfterCompare",
+  "packageName": "@app-studio/components",
+  "description": "Shows a proposed change next to the original, so a person can compare them and then apply or refuse the change.",
+  "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+  "groups": [
+    {
+      "name": "BeforeAfterCompare",
+      "props": [
+        {
+          "name": "labels",
+          "type": "Partial<BeforeAfterCompareLabels>",
+          "required": false,
+          "description": "",
+          "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+          "line": 46
+        },
+        {
+          "name": "selectedId",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+          "line": 47
+        },
+        {
+          "name": "onSelectVariant",
+          "type": "((id: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+          "line": 48
+        },
+        {
+          "name": "onApply",
+          "type": "(result: CompareResult) => void",
+          "required": true,
+          "description": "",
+          "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+          "line": 49
+        },
+        {
+          "name": "onKeep",
+          "type": "() => void",
+          "required": true,
+          "description": "",
+          "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+          "line": 50
+        },
+        {
+          "name": "onRefine",
+          "type": "((variantId: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+          "line": 51
+        },
+        {
+          "name": "defaultView",
+          "type": "CompareView",
+          "required": false,
+          "description": "Where it starts. A picture starts split; its new words are read better on `after`.",
+          "values": [
+            "\"before\"",
+            "\"after\"",
+            "\"split\""
+          ],
+          "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+          "line": 53
+        },
+        {
+          "name": "stale",
+          "type": "boolean",
+          "required": false,
+          "description": "The original is no longer the one the proposal was made from: applying it would lose what was done since.",
+          "source": "src/components/BeforeAfterCompare/RevisionBar.tsx",
+          "line": 57
+        },
+        {
+          "name": "onRebase",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/BeforeAfterCompare/RevisionBar.tsx",
+          "line": 58
+        },
+        {
+          "name": "onAnother",
+          "type": "(() => void)",
+          "required": false,
+          "description": "One more variant, made on demand: a picture takes time to compute.",
+          "source": "src/components/BeforeAfterCompare/RevisionBar.tsx",
+          "line": 52
+        },
+        {
+          "name": "busy",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/BeforeAfterCompare/RevisionBar.tsx",
+          "line": 59
+        },
+        {
+          "name": "notice",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Said as it is, such as \"Local filter, no AI\".",
+          "source": "src/components/BeforeAfterCompare/RevisionBar.tsx",
+          "line": 61
+        },
+        {
+          "name": "kind",
+          "type": "\"audio\" | \"video\" | \"image\" | \"text\" | \"custom\"",
+          "required": true,
+          "description": "A 3D scene, a level, a page: rendered by the app, one next to the other or one at a time.",
+          "values": [
+            "\"audio\"",
+            "\"video\"",
+            "\"image\"",
+            "\"text\"",
+            "\"custom\""
+          ],
+          "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+          "line": 59
+        },
+        {
+          "name": "before",
+          "type": "unknown",
+          "required": true,
+          "description": "",
+          "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+          "line": 60
+        },
+        {
+          "name": "variants",
+          "type": "readonly CompareVariant<string>[] | readonly CompareVariant<readonly TextBlock[]>[] | readonly CompareVariant<unknown>[]",
+          "required": true,
+          "description": "",
+          "source": "src/components/BeforeAfterCompare/BeforeAfterCompare.tsx",
+          "line": 61
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/BeforeAfterCompare/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { BeforeAfterCompare } from '@app-studio/components';\n\n// Drawn here, so nothing is loaded. Use the URLs of your own pictures.\nconst valley = (sky: string, sun: string, hills: string) =>\n  `data:image/svg+xml,${encodeURIComponent(\n    `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"360\" viewBox=\"0 0 640 360\">\n      <rect width=\"640\" height=\"360\" fill=\"${sky}\"/>\n      <circle cx=\"450\" cy=\"110\" r=\"46\" fill=\"${sun}\"/>\n      <path d=\"M0 270 L150 130 L290 250 L420 160 L640 280 V360 H0Z\" fill=\"${hills}\"/>\n    </svg>`\n  )}`;\n\nconst variants = [\n  { id: 'dusk', label: 'Dusk', value: valley('#ff9a76', '#fff1c9', '#5c3158') },\n  { id: 'night', label: 'Night', value: valley('#111b4d', '#fff', '#2b3567') },\n];\n\nexport const DefaultDemo = () => {\n  const [result, setResult] = useState('Nothing applied yet');\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={640}>\n      <BeforeAfterCompare\n        kind=\"image\"\n        alt=\"A valley between two hills\"\n        before={valley('#bfe3ff', '#ffd166', '#3f8064')}\n        variants={variants}\n        onApply={({ variantId }) => setResult(`Applied: ${variantId}`)}\n        onKeep={() => setResult('Kept the original')}\n      />\n      <Text role=\"status\">{result}</Text>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/BeforeAfterCompare/examples/text.tsx",
+      "exportName": "TextDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { BeforeAfterCompare } from '@app-studio/components';\n\n// The same ids on both sides: a block is compared with its own new version.\nconst before = [\n  { id: 'title', label: 'Title', text: 'Our new opening hours' },\n  { id: 'body', label: 'Text', text: 'We are open from 9 to 5 on weekdays.' },\n];\nconst shorter = [\n  { id: 'title', text: 'New opening hours' },\n  { id: 'body', text: 'Open on weekdays, 9 to 5.' },\n];\n\nexport const TextDemo = () => {\n  const [page, setPage] = useState(before);\n  return (\n    <Vertical gap={16} width=\"100%\" maxWidth={560}>\n      <BeforeAfterCompare\n        kind=\"text\"\n        before={before}\n        variants={[{ id: 'shorter', label: 'Shorter', value: shorter }]}\n        onApply={({ acceptedBlocks = [] }) =>\n          setPage(\n            before.map((block) => {\n              const next = shorter.find((entry) => entry.id === block.id);\n              return next && acceptedBlocks.includes(block.id)\n                ? { ...block, text: next.text }\n                : block;\n            })\n          )\n        }\n        onKeep={() => setPage(before)}\n      />\n      <Text role=\"status\">\n        On the page: {page.map((block) => block.text).join(' / ')}\n      </Text>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/BeforeAfterCompare/examples/custom.tsx",
+      "exportName": "CustomDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { BeforeAfterCompare } from '@app-studio/components';\n\ntype Offer = { name: string; price: string; color: string };\nconst current = { name: 'Team', price: '$24', color: 'color-gray-200' };\nconst proposal = { name: 'Studio', price: '$19', color: 'color-green-200' };\n\nexport const CustomDemo = () => {\n  const [offer, setOffer] = useState<Offer>(current);\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={560}>\n      <BeforeAfterCompare\n        kind=\"custom\"\n        before={current}\n        variants={[{ id: 'studio', label: 'Studio', value: proposal }]}\n        render={(value, side) => {\n          const { name, price, color } = value as Offer;\n          return (\n            <Vertical key={side} gap={4} padding={20} backgroundColor={color}>\n              <Text fontWeight=\"700\">{name}</Text>\n              <Text>{price} per month</Text>\n            </Vertical>\n          );\n        }}\n        onApply={() => setOffer(proposal)}\n        onKeep={() => setOffer(current)}\n        labels={{ split: 'Side by side' }}\n      />\n      <Text role=\"status\">Published offer: {offer.name}</Text>\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "BeforeAfterCompare",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "BeforeAfterCompare"
+    ],
+    "tag": [
+      982,
+      1000
+    ],
+    "insert": 1273,
+    "attributes": [
+      {
+        "name": "kind",
+        "start": 1009,
+        "end": 1021
+      },
+      {
+        "name": "alt",
+        "start": 1030,
+        "end": 1062
+      },
+      {
+        "name": "before",
+        "start": 1071,
+        "end": 1119
+      },
+      {
+        "name": "variants",
+        "start": 1128,
+        "end": 1147
+      },
+      {
+        "name": "onApply",
+        "start": 1156,
+        "end": 1219
+      },
+      {
+        "name": "onKeep",
+        "start": 1228,
+        "end": 1273
+      }
+    ],
+    "controls": [
+      {
+        "name": "selectedId",
+        "kind": "string"
+      },
+      {
+        "name": "defaultView",
+        "kind": "enum",
+        "options": [
+          "before",
+          "after",
+          "split"
+        ]
+      },
+      {
+        "name": "stale",
+        "kind": "boolean"
+      },
+      {
+        "name": "busy",
+        "kind": "boolean"
+      },
+      {
+        "name": "kind",
+        "kind": "enum",
+        "initial": "image",
+        "options": [
+          "audio",
+          "video",
+          "image",
+          "text",
+          "custom"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/BeforeAfterCompare/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { BeforeAfterCompare } from '@app-studio/components';\n\n// Drawn here, so nothing is loaded. Use the URLs of your own pictures.\nconst valley = (sky: string, sun: string, hills: string) =>\n  `data:image/svg+xml,${encodeURIComponent(\n    `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"360\" viewBox=\"0 0 640 360\">\n      <rect width=\"640\" height=\"360\" fill=\"${sky}\"/>\n      <circle cx=\"450\" cy=\"110\" r=\"46\" fill=\"${sun}\"/>\n      <path d=\"M0 270 L150 130 L290 250 L420 160 L640 280 V360 H0Z\" fill=\"${hills}\"/>\n    </svg>`\n  )}`;\n\nconst variants = [\n  { id: 'dusk', label: 'Dusk', value: valley('#ff9a76', '#fff1c9', '#5c3158') },\n  { id: 'night', label: 'Night', value: valley('#111b4d', '#fff', '#2b3567') },\n];\n\nexport const DefaultDemo = () => {\n  const [result, setResult] = useState('Nothing applied yet');\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={640}>\n      <BeforeAfterCompare\n        kind=\"image\"\n        alt=\"A valley between two hills\"\n        before={valley('#bfe3ff', '#ffd166', '#3f8064')}\n        variants={variants}\n        onApply={({ variantId }) => setResult(`Applied: ${variantId}`)}\n        onKeep={() => setResult('Kept the original')}\n      />\n      <Text role=\"status\">{result}</Text>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

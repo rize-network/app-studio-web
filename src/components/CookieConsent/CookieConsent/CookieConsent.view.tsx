@@ -6,10 +6,10 @@ import { useCookieConsentState } from './CookieConsent.state';
 import { getThemes } from './CookieConsent.style';
 // Defines the main functional component for displaying the cookie consent banner, accepting various props to customize its appearance and behavior.
 export const CookieConsentView: React.FC<CookieConsentProps> = ({
-  title = 'Nous utilisons des cookies',
-  description = 'Ce site utilise des cookies pour améliorer votre expérience. En continuant à naviguer sur ce site, vous acceptez notre utilisation des cookies conformément à notre politique de confidentialité.',
-  acceptButtonText = 'Accepter',
-  customizeButtonText = 'Personnaliser',
+  title = 'We use cookies',
+  description = 'This site uses cookies to improve your experience. By continuing to browse it, you accept our use of cookies as described in our privacy policy.',
+  acceptButtonText = 'Accept',
+  customizeButtonText = 'Customize',
   position = 'bottom',
   variant = 'default',
   onAccept,

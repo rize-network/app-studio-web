@@ -87,10 +87,10 @@ export const NavigationMenuItemStates = {
   // Specifies styling for an active navigation menu item using an inset bar
   // rather than adding a borderLeft width that shifts item layout by +3px.
   active: {
-    backgroundColor: 'color-blue-50',
-    color: 'color-blue-700',
+    backgroundColor: 'theme-primary-100',
+    color: 'theme-primary',
     fontWeight: '600',
-    boxShadow: 'inset 3px 0 0 var(--color-blue-600)',
+    boxShadow: 'inset 3px 0 0 var(--theme-primary)',
   },
   // Specifies styling for a navigation menu item when it is being hovered over by the user.
   hover: {
@@ -111,7 +111,7 @@ export const NavigationMenuIconStyles = {
   },
   // Specifies styling for icons when their corresponding navigation menu item is active.
   active: {
-    color: 'color-blue-600',
+    color: 'theme-primary',
     transition: 'fast' as const,
   },
 };

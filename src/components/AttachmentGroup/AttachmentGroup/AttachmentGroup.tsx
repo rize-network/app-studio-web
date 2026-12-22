@@ -3,6 +3,7 @@ import { Vertical, View, Image, Center, Button, Horizontal } from 'app-studio';
 import { FileIcon, AudioIcon } from '../../Icon/Icon';
 import { HoverCard } from '../../HoverCard/HoverCard';
 import { Text } from 'app-studio';
+import { INHERITED_FONT } from '../../../design-system/inheritFont';
 
 // Default styles extracted from ChatInput.style
 const defaultRemoveButtonStyles: any = {
@@ -147,6 +148,7 @@ export const AttachmentGroup: React.FC<AttachmentGroupProps> = ({
               {onRemove && (
                 <View
                   as="button"
+                  fontFamily={INHERITED_FONT}
                   type="button"
                   onClick={() => onRemove(index)}
                   aria-label={`Remove ${file.name}`}

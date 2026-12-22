@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, View } from 'app-studio';
 import { CloseIcon } from '../Icon/Icon';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 // Defines the properties expected by the GuideTip component.
 interface GuideTipProps {
   // Optional URL for a video guide to be displayed within the tip.
@@ -61,6 +62,7 @@ export const GuideTip: React.FC<GuideTipProps> = ({
       )}
       <View
         as="button"
+        fontFamily={INHERITED_FONT}
         type="button"
         position="absolute"
         top="8px"

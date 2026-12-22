@@ -1,0 +1,116 @@
+# From Tailwind or shadcn/ui
+
+You keep the way you think: small values, close to the markup, and components you control. What changes is that a style is a prop, so your editor completes it and TypeScript checks it.
+
+## The same card, both ways
+
+With Tailwind CSS:
+
+```html
+<div class="flex flex-col gap-3 rounded-xl p-6 transition hover:-translate-y-1">
+  <h3 class="text-xl font-bold">Pro plan</h3>
+  <p class="text-gray-600">For teams that ship every week.</p>
+</div>
+```
+
+With App Studio:
+
+```tsx
+import React from 'react';
+import { Vertical, Text } from 'app-studio';
+
+export function Plan() {
+  return (
+    <Vertical
+      gap={12}
+      padding={24}
+      borderRadius={12}
+      border="1px solid #e2e6ed"
+      interactive="lift"
+    >
+      <Text as="h3" fontSize={20} fontWeight="700">
+        Pro plan
+      </Text>
+      <Text color="color-gray-600">For teams that ship every week.</Text>
+    </Vertical>
+  );
+}
+```
+
+## From classes to props
+
+Numbers are pixels: a Tailwind step is worth 4.
+
+| Tailwind CSS              | App Studio                                             |
+| ------------------------- | ------------------------------------------------------ |
+| `p-4`                     | `padding={16}`                                         |
+| `px-4 py-2`               | `paddingHorizontal={16} paddingVertical={8}`           |
+| `size-10`                 | `widthHeight={40}`                                     |
+| `flex flex-col gap-3`     | `<Vertical gap={12}>`                                  |
+| `flex items-center`       | `<Horizontal alignItems="center">`                     |
+| `text-sm font-semibold`   | `fontSize={14} fontWeight="600"`                       |
+| `bg-blue-600 text-white`  | `backgroundColor="color-blue-600" color="color-white"` |
+| `bg-primary`              | `backgroundColor="theme-primary"`                      |
+| `bg-primary/10`           | `backgroundColor="theme-primary-100"`                  |
+| `hover:bg-blue-700`       | `_hover={{ backgroundColor: 'color-blue-700' }}`       |
+| `focus-visible:outline-2` | `_focusVisible={{ outline: '2px solid' }}`             |
+| `group-hover:underline`   | `_groupHover={{ textDecoration: 'underline' }}`        |
+| `p-4 md:p-8`              | `padding={{ base: 16, md: 32 }}`                       |
+| `transition`              | `transition="base"`                                    |
+| `animate-spin`            | `loop="spin"`                                          |
+
+Three habits you can drop:
+
+- **`dark:` on each color.** The palette flips with the mode of the theme. See [Colors & theming](/docs/theming).
+- **`motion-reduce:`.** The motion props follow the visitor's setting. See [Motion](/docs/animation).
+- **Class names built from data.** A prop takes any value: `width={progress * 2}`.
+
+## From shadcn/ui components
+
+| shadcn/ui                                                 | App Studio                                               |
+| --------------------------------------------------------- | -------------------------------------------------------- |
+| Dialog                                                    | [Modal](/docs/Modal)                                     |
+| Sheet, Drawer                                             | [Drawer](/docs/Drawer), [ActionSheet](/docs/ActionSheet) |
+| Sonner                                                    | [Toast](/docs/Toast)                                     |
+| Input, Field                                              | [TextField](/docs/TextField)                             |
+| Combobox                                                  | [ComboBox](/docs/ComboBox)                               |
+| Calendar, Date Picker                                     | [DatePicker](/docs/DatePicker)                           |
+| Input OTP                                                 | [OTPInput](/docs/OTPInput)                               |
+| Radio Group                                               | [Radio](/docs/Radio)                                     |
+| Progress                                                  | [ProgressBar](/docs/ProgressBar)                         |
+| Spinner                                                   | [Loader](/docs/Loader)                                   |
+| Empty                                                     | [StatePanel](/docs/StatePanel)                           |
+| Button, Card, Select, Switch, Tabs, Tooltip, Table, Chart | Same names                                               |
+
+Data Table, Code Block and Scroll Area have no equivalent here. Keep the ones you have.
+
+## Change a component
+
+With shadcn/ui you edit the file in your project. Here you have three ways, from the lightest:
+
+1. **Props.** Every component takes style props, a `variant` and a `size`.
+2. **`views`.** It styles one inner part by name, from the outside.
+3. **The source.** Twelve components can be copied into your project: `npx @app-studio/cli add button`. See [Component registries](/docs/registry-guide).
+
+```tsx
+import React from 'react';
+import { Button } from '@app-studio/components';
+
+export function BrandButton() {
+  return (
+    <Button
+      isAuto
+      borderRadius={99}
+      views={{ content: { letterSpacing: 0.4 } }}
+    >
+      Your brand
+    </Button>
+  );
+}
+```
+
+## Move one screen at a time
+
+Both can be on the same page. App Studio adds its own classes and leaves your stylesheet alone, and its components accept `className`. Start with one screen, compare, then go on.
+
+The comparison pages show what you gain and what you lose: [App Studio and shadcn/ui](/compare/shadcn-ui), [App Studio and Tailwind CSS](/compare/tailwind-css).

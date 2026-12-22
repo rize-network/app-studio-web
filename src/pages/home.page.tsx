@@ -1,8 +1,2 @@
-import React from 'react';
-import { HomeHero } from './HomeHero';
-
-export const HomePage = () => {
-  return <HomeHero />;
-};
-
-export default HomePage;
+// Kept for the hidden `Home` entry of the component list.
+export { default, default as HomePage } from './landing.page';

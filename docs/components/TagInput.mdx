@@ -10,7 +10,7 @@ A form input component for managing a list of tags. Users can add tags by typing
 ### **Default**
 ```tsx
 import React, { useState } from 'react';
-import { Vertical, Text } from '@app-studio/components';
+import { Vertical, Text } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const DefaultTagInput = () => {
@@ -38,7 +38,7 @@ Characters that trigger tag creation. Supports 'enter', 'comma', 'space', and 't
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const CustomSeparatorsTagInput = () => {
@@ -67,7 +67,7 @@ Maximum number of tags allowed.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const LimitedTagInput = () => {
@@ -95,7 +95,7 @@ Validation constraints for tag length.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const ValidatedTagInput = () => {
@@ -113,7 +113,7 @@ export const ValidatedTagInput = () => {
         maxTagLength={20}
         allowDuplicates={false}
         variant="outline"
-        shape="pillShaped"
+        shape="pill"
         helperText="Tags must be 3-20 characters long"
       />
     </Vertical>
@@ -126,7 +126,7 @@ Whether to allow duplicate tags.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const NoDuplicatesTagInput = () => {
@@ -171,7 +171,7 @@ Disabled and read-only states.
 
 ```tsx
 import React from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const DisabledTagInput = () => {
@@ -202,7 +202,7 @@ Visual variant of the component: 'outline', 'default', or 'none'.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const VariantTagInput = () => {
@@ -238,7 +238,7 @@ Size of the component: 'xs', 'sm', 'md', 'lg', or 'xl'.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const SizeTagInput = () => {
@@ -246,13 +246,13 @@ export const SizeTagInput = () => {
 
   return (
     <Vertical gap={15}>
-      {['xs', 'sm', 'md', 'lg', 'xl'].map((size) => (
+      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
         <TagInput
           key={size}
           label={`Size: ${size}`}
           tags={tags}
           onTagsChange={setTags}
-          size={size as any}
+          size={size}
           variant="outline"
         />
       ))}
@@ -262,11 +262,11 @@ export const SizeTagInput = () => {
 ```
 
 ### **shape**
-Shape/border radius: 'default', 'sharp', 'rounded', or 'pillShaped'.
+Shape/border radius: 'default', 'square', 'rounded', or 'pill'.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const ShapeTagInput = () => {
@@ -274,13 +274,13 @@ export const ShapeTagInput = () => {
 
   return (
     <Vertical gap={15}>
-      {['default', 'sharp', 'rounded', 'pillShaped'].map((shape) => (
+      {(['default', 'square', 'rounded', 'pill'] as const).map((shape) => (
         <TagInput
           key={shape}
           label={`Shape: ${shape}`}
           tags={tags}
           onTagsChange={setTags}
-          shape={shape as any}
+          shape={shape}
           variant="outline"
         />
       ))}
@@ -294,9 +294,8 @@ React nodes to render on the left and right sides of the input.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
-import { TagInput } from '@app-studio/components';
-import { SearchIcon, TagIcon } from '@app-studio/components';
+import { Vertical } from 'app-studio';
+import { TagInput, SearchIcon, PlusIcon } from '@app-studio/components';
 
 export const IconTagInput = () => {
   const [tags, setTags] = useState<string[]>(['search']);
@@ -308,7 +307,7 @@ export const IconTagInput = () => {
         placeholder="Search tags..."
         tags={tags}
         onTagsChange={setTags}
-        left={<SearchIcon size={16} />}
+        left={<SearchIcon widthHeight={16} />}
         variant="outline"
       />
       <TagInput
@@ -316,7 +315,7 @@ export const IconTagInput = () => {
         placeholder="Add tags..."
         tags={tags}
         onTagsChange={setTags}
-        right={<TagIcon size={16} />}
+        right={<PlusIcon widthHeight={16} />}
         variant="outline"
       />
     </Vertical>
@@ -329,7 +328,7 @@ Custom styling for different parts of the component.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const StyledTagInput = () => {
@@ -378,7 +377,7 @@ Callbacks for individual tag operations.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical, Text } from '@app-studio/components';
+import { Vertical, Text } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const CallbackTagInput = () => {
@@ -409,7 +408,7 @@ Whether tags can be removed by clicking the X button.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const NonRemovableTagInput = () => {
@@ -440,13 +439,13 @@ TagInput works seamlessly with forms and form libraries.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical, Button } from '@app-studio/components';
-import { TagInput } from '@app-studio/components';
+import { Vertical } from 'app-studio';
+import { Button, TagInput } from '@app-studio/components';
 
 export const FormTagInput = () => {
   const [formData, setFormData] = useState({
     skills: ['react', 'typescript'],
-    interests: []
+    interests: [] as string[]
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -491,7 +490,7 @@ Display validation errors and helper messages.
 
 ```tsx
 import React, { useState } from 'react';
-import { Vertical } from '@app-studio/components';
+import { Vertical } from 'app-studio';
 import { TagInput } from '@app-studio/components';
 
 export const ErrorTagInput = () => {

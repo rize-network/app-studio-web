@@ -6,10 +6,19 @@ import RadioView from '../Form/Radio/Radio/Radio.view';
 import { useFormikInput } from './Formik.Hook';
 
 const RadioComponent: React.FC<RadioProps> = (props) => {
-  let { value, ...formProps } = useFormikInput(props);
-  formProps.isChecked = value === props.value;
+  // The field holds the choice of the group; `props.value` is this option.
+  const { value: choice, ...formProps } = useFormikInput(props);
   const radioStates = useRadioState(props);
-  return <RadioView {...radioStates} {...formProps} />;
+  return (
+    <RadioView
+      {...radioStates}
+      {...formProps}
+      // The name groups the options, for the arrow keys.
+      name={props.name}
+      value={props.value}
+      isChecked={choice === props.value}
+    />
+  );
 };
 
 /**

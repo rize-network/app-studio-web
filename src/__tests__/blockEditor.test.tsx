@@ -387,11 +387,11 @@ test('block menu actions are keyboard buttons and close after a command', () => 
   const onChange = vi.fn();
   render(<BlockEditor defaultValue="Hello" onChange={onChange} />);
   fireEvent.click(screen.getByRole('button', { name: 'Drag block' }));
-  const duplicate = screen.getByRole('button', { name: 'Duplicate' });
+  const duplicate = screen.getByRole('menuitem', { name: 'Duplicate' });
   expect(duplicate.tagName).toBe('BUTTON');
   fireEvent.click(duplicate);
   expect(onChange).toHaveBeenCalledTimes(1);
-  expect(screen.queryByRole('button', { name: 'Duplicate' })).toBeNull();
+  expect(screen.queryByRole('menuitem', { name: 'Duplicate' })).toBeNull();
   expect(screen.getAllByRole('textbox')).toHaveLength(2);
 });
 

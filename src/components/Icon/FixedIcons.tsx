@@ -24,7 +24,10 @@ function fixed(Glyph: LucideIcon, defaultStroke = 1) {
     ...props
   }: Omit<IconProps, 'name' | 'fallback'>) {
     const { getColor } = useTheme();
-    const stroke = getColor(color as string);
+    // `stroke="inherit"` takes the stroke of the parent, which is none: the
+    // glyph would not be drawn. `currentColor` is the text color around it.
+    const stroke =
+      color === 'inherit' ? 'currentColor' : getColor(color as string);
     const iconSize = size || widthHeight;
     return (
       <IconWrapper widthHeight={iconSize} color={color} {...props}>

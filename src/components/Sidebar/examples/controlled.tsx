@@ -6,7 +6,6 @@ import { Button } from '../../Button/Button';
 import { Vertical } from 'app-studio';
 import { Horizontal } from 'app-studio';
 import { HomeIcon, SettingsIcon, UserIcon } from '../../Icon/Icon';
-import { SideBarNavItem } from '../Sidebar/Sidebar.view';
 
 export const ControlledSidebar = () => {
   const [isExpanded, setIsExpanded] = useState(true);
@@ -37,16 +36,16 @@ export const ControlledSidebar = () => {
             </Sidebar.Header>
             <Sidebar.Content>
               <Vertical gap={8}>
-                <SideBarNavItem
+                <Sidebar.Item
                   icon={<HomeIcon widthHeight={20} />}
                   label="Home"
                   isActive
                 />
-                <SideBarNavItem
+                <Sidebar.Item
                   icon={<UserIcon widthHeight={20} />}
                   label="Profile"
                 />
-                <SideBarNavItem
+                <Sidebar.Item
                   icon={<SettingsIcon widthHeight={20} />}
                   label="Settings"
                 />

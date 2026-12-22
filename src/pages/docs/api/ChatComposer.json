@@ -1,0 +1,639 @@
+{
+  "name": "ChatComposer",
+  "exportName": "ChatComposer",
+  "packageName": "@app-studio/components",
+  "description": "A message field for chats and AI assistants, with file attachments, dictation, and an @ menu to point at things on the page.",
+  "source": "src/components/ChatComposer/ChatComposer.tsx",
+  "groups": [
+    {
+      "name": "ChatComposer",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 110
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initial value for uncontrolled usage.",
+          "defaultValue": "''",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 111
+        },
+        {
+          "name": "onChange",
+          "type": "((text: string) => void)",
+          "required": false,
+          "description": "Called with the new field value. Check the signature for the exact payload.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 112
+        },
+        {
+          "name": "onSubmit",
+          "type": "((text: string, files: ChatAttachment[], context?: ContextItem[]) => void | Promise<void>)",
+          "required": false,
+          "description": "`context` is what the person points at: the chips, and the members named in the text. It is only\ngiven when there is some. A rejected promise keeps the text and shows its message.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 117
+        },
+        {
+          "name": "onDraftChange",
+          "type": "((draft: { text: string; files: ChatAttachment[]; }) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 122
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Field name used by forms and Formik bindings.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 123
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint displayed while the field is empty.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 124
+        },
+        {
+          "name": "inputLabel",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 125
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 126
+        },
+        {
+          "name": "micLabel",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 127
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 128
+        },
+        {
+          "name": "submitDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 129
+        },
+        {
+          "name": "working",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 130
+        },
+        {
+          "name": "workingLabel",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 131
+        },
+        {
+          "name": "stopLabel",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 132
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChatComposerLabels>",
+          "required": false,
+          "description": "Every other text, to translate it. The four labels above win over it. Keep the object stable.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 134
+        },
+        {
+          "name": "onStop",
+          "type": "(() => void | Promise<void>)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 135
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "required": false,
+          "description": "Maximum permitted input length.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 136
+        },
+        {
+          "name": "submitOnEnter",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 137
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 138
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "description": "Everything on one line that grows with the text, for a bar that floats over a canvas. Web only.",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 140
+        },
+        {
+          "name": "discussion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 141
+        },
+        {
+          "name": "tools",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 142
+        },
+        {
+          "name": "leftButtons",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 143
+        },
+        {
+          "name": "inputId",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 144
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 145
+        },
+        {
+          "name": "attachments",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 146
+        },
+        {
+          "name": "initialFiles",
+          "type": "ChatAttachment[]",
+          "required": false,
+          "description": "",
+          "defaultValue": "[]",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 147
+        },
+        {
+          "name": "onFiles",
+          "type": "((files: ChatAttachment[]) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 148
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 149
+        },
+        {
+          "name": "maxFileSizeBytes",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 150
+        },
+        {
+          "name": "acceptedExtensions",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 151
+        },
+        {
+          "name": "textExtensions",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 152
+        },
+        {
+          "name": "allowEmpty",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 153
+        },
+        {
+          "name": "sendVoice",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 154
+        },
+        {
+          "name": "allowVoice",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 155
+        },
+        {
+          "name": "maxDictationSeconds",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 156
+        },
+        {
+          "name": "recorderWorkletUrl",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 157
+        },
+        {
+          "name": "mentions",
+          "type": "ChatMentionMember[]",
+          "required": false,
+          "description": "",
+          "defaultValue": "[]",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 158
+        },
+        {
+          "name": "contextSources",
+          "type": "readonly ContextSource[]",
+          "required": false,
+          "description": "What `@` offers besides the members: elements on screen, media, library… Web only.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 160
+        },
+        {
+          "name": "contextItems",
+          "type": "readonly ContextItem[]",
+          "required": false,
+          "description": "The chips above the text. Without it, the composer keeps them itself.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 162
+        },
+        {
+          "name": "onContextChange",
+          "type": "((items: ContextItem[]) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 163
+        },
+        {
+          "name": "onContextPreview",
+          "type": "((item: ContextItem | null) => void)",
+          "required": false,
+          "description": "The item under the pointer or the arrow keys, to show it on the page. `null` when there is none.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 165
+        },
+        {
+          "name": "clearOnSubmit",
+          "type": "boolean",
+          "required": false,
+          "description": "Empty the field once the message is gone. By default when `value` is not given.",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 167
+        },
+        {
+          "name": "activeChoice",
+          "type": "ChatActiveChoice | null",
+          "required": false,
+          "description": "",
+          "defaultValue": "null",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 168
+        },
+        {
+          "name": "loadGoogleFonts",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "false",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 169
+        },
+        {
+          "name": "resolveAttachmentUrl",
+          "type": "((item: ChatAttachment) => string | undefined)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 170
+        },
+        {
+          "name": "resolveAvatarUrl",
+          "type": "((avatar: string) => string | undefined)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 171
+        },
+        {
+          "name": "onUpload",
+          "type": "((file: File, opts: { signal: AbortSignal; }) => Promise<ChatAttachment>)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 172
+        },
+        {
+          "name": "onTranscribe",
+          "type": "((pcmInt16Buffer: ArrayBuffer, opts: { signal: AbortSignal; }) => Promise<{ text?: string; }>)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 176
+        },
+        {
+          "name": "onPickFiles",
+          "type": "(() => Promise<ChatAttachment[]> | void)",
+          "required": false,
+          "description": "Optional native/custom file picker callback (used on React Native or custom bridges).",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 183
+        },
+        {
+          "name": "onVoiceCapture",
+          "type": "(() => Promise<{ text?: string; } | void> | void)",
+          "required": false,
+          "description": "Optional native/custom voice dictation trigger (used on React Native or custom bridges).",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 187
+        },
+        {
+          "name": "onError",
+          "type": "((message: string) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/ChatComposer/ChatComposer.props.ts",
+          "line": 188
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/ChatComposer/examples/default.tsx",
+      "exportName": "DefaultChatComposer",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { ChatComposer } from '@app-studio/components';\n\nexport const DefaultChatComposer = () => {\n  const [sent, setSent] = useState('');\n  return (\n    <Vertical gap={10} width=\"100%\" maxWidth={560}>\n      <ChatComposer\n        placeholder=\"Ask for a change to this page\"\n        inputLabel=\"Message\"\n        submitOnEnter\n        onSubmit={(text) => setSent(text)}\n      />\n      <Text fontSize={13} color=\"theme-muted\" role=\"status\" minHeight={20}>\n        {sent ? `Sent: ${sent}` : 'Press Enter to send.'}\n      </Text>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/ChatComposer/examples/context.tsx",
+      "exportName": "ContextChatComposer",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { ChatComposer } from '@app-studio/components';\n\nconst sources = [\n  {\n    id: 'page',\n    label: 'On this page',\n    items: [\n      { id: 'title', kind: 'element', label: 'Headline', detail: 'Hero' },\n      { id: 'photo', kind: 'element', label: 'Cover photo', detail: 'Hero' },\n      { id: 'pricing', kind: 'element', label: 'Pricing table' },\n    ],\n  },\n];\n\nconst labels = { mention: 'Point at something on the page (@)' };\n\nexport const ContextChatComposer = () => {\n  const [sent, setSent] = useState('');\n  return (\n    <Vertical gap={10} width=\"100%\" maxWidth={560}>\n      <ChatComposer\n        placeholder=\"Type @ to point at something\"\n        inputLabel=\"Message\"\n        contextSources={sources}\n        labels={labels}\n        onSubmit={(text, _files, context = []) =>\n          setSent(\n            [text, ...context.map((item) => item.label)]\n              .filter(Boolean)\n              .join(' · ')\n          )\n        }\n      />\n      <Text fontSize={13} color=\"theme-muted\" role=\"status\" minHeight={20}>\n        {sent ? `Sent: ${sent}` : 'Pick an item, then write what to change.'}\n      </Text>\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "ChatComposer",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "ChatComposer"
+    ],
+    "tag": [
+      295,
+      307
+    ],
+    "insert": 453,
+    "attributes": [
+      {
+        "name": "placeholder",
+        "start": 316,
+        "end": 359
+      },
+      {
+        "name": "inputLabel",
+        "start": 368,
+        "end": 388
+      },
+      {
+        "name": "submitOnEnter",
+        "start": 397,
+        "end": 410
+      },
+      {
+        "name": "onSubmit",
+        "start": 419,
+        "end": 453
+      }
+    ],
+    "controls": [
+      {
+        "name": "placeholder",
+        "kind": "string",
+        "initial": "Ask for a change to this page"
+      },
+      {
+        "name": "value",
+        "kind": "string"
+      },
+      {
+        "name": "defaultValue",
+        "kind": "string",
+        "initial": ""
+      },
+      {
+        "name": "name",
+        "kind": "string"
+      },
+      {
+        "name": "inputLabel",
+        "kind": "string",
+        "initial": "Message"
+      },
+      {
+        "name": "submitLabel",
+        "kind": "string"
+      },
+      {
+        "name": "micLabel",
+        "kind": "string"
+      },
+      {
+        "name": "disabled",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "submitDisabled",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "working",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "workingLabel",
+        "kind": "string"
+      },
+      {
+        "name": "stopLabel",
+        "kind": "string"
+      },
+      {
+        "name": "maxLength",
+        "kind": "number"
+      },
+      {
+        "name": "submitOnEnter",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "compact",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "inline",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "discussion",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "inputId",
+        "kind": "string"
+      },
+      {
+        "name": "required",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "attachments",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "maxFiles",
+        "kind": "number"
+      },
+      {
+        "name": "maxFileSizeBytes",
+        "kind": "number"
+      },
+      {
+        "name": "allowEmpty",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "sendVoice",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "allowVoice",
+        "kind": "boolean"
+      },
+      {
+        "name": "maxDictationSeconds",
+        "kind": "number"
+      },
+      {
+        "name": "recorderWorkletUrl",
+        "kind": "string"
+      },
+      {
+        "name": "clearOnSubmit",
+        "kind": "boolean"
+      },
+      {
+        "name": "loadGoogleFonts",
+        "kind": "boolean",
+        "initial": false
+      }
+    ],
+    "example": {
+      "file": "/src/components/ChatComposer/examples/default.tsx",
+      "exportName": "DefaultChatComposer",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { ChatComposer } from '@app-studio/components';\n\nexport const DefaultChatComposer = () => {\n  const [sent, setSent] = useState('');\n  return (\n    <Vertical gap={10} width=\"100%\" maxWidth={560}>\n      <ChatComposer\n        placeholder=\"Ask for a change to this page\"\n        inputLabel=\"Message\"\n        submitOnEnter\n        onSubmit={(text) => setSent(text)}\n      />\n      <Text fontSize={13} color=\"theme-muted\" role=\"status\" minHeight={20}>\n        {sent ? `Sent: ${sent}` : 'Press Enter to send.'}\n      </Text>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

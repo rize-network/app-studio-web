@@ -1,0 +1,307 @@
+{
+  "name": "Tooltip",
+  "exportName": "Tooltip",
+  "packageName": "@app-studio/components",
+  "description": "A tooltip component for displaying contextual information on hover or focus, with customizable positioning, styling, and behavior.",
+  "source": "src/components/Tooltip/Tooltip.tsx",
+  "groups": [
+    {
+      "name": "Tooltip",
+      "props": [
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": true,
+          "description": "",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 13
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 15
+        },
+        {
+          "name": "position",
+          "type": "Position",
+          "required": false,
+          "description": "Position of the element or notification.",
+          "values": [
+            "\"bottom\"",
+            "\"left\"",
+            "\"right\"",
+            "\"top\""
+          ],
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 17
+        },
+        {
+          "name": "align",
+          "type": "Alignment",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"start\"",
+            "\"center\"",
+            "\"end\""
+          ],
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 19
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\""
+          ],
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 21
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"light\"",
+            "\"dark\"",
+            "\"default\""
+          ],
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 23
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 25
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 27
+        },
+        {
+          "name": "showArrow",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 29
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 30
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 32
+        },
+        {
+          "name": "views",
+          "type": "TooltipStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 34
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Tooltip.Trigger",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 41
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 43
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 47
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Tooltip.Content",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 54
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; arrow?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Tooltip/Tooltip/Tooltip.props.ts",
+          "line": 56
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Tooltip/examples/default.tsx",
+      "exportName": "DefaultTooltip",
+      "code": "import React from 'react';\nimport { Tooltip } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\n\nexport const DefaultTooltip = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <Text marginBottom={10}>\n        <Tooltip content=\"This is a tooltip\">\n          <Button>Hover Me</Button>\n        </Tooltip>\n        Default Tooltip\n      </Text>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Tooltip/examples/variants.tsx",
+      "exportName": "TooltipVariants",
+      "code": "import React from 'react';\nimport { Tooltip } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\n\nexport const TooltipVariants = () => {\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={600}>\n      <Horizontal gap={20}>\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Default Variant</Text>\n          <Tooltip content=\"Default tooltip style\" variant=\"default\">\n            <Button>Default</Button>\n          </Tooltip>\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Light Variant</Text>\n          <Tooltip content=\"Light tooltip style\" variant=\"light\">\n            <Button>Light</Button>\n          </Tooltip>\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Dark Variant</Text>\n          <Tooltip content=\"Dark tooltip style\" variant=\"dark\">\n            <Button>Dark</Button>\n          </Tooltip>\n        </Vertical>\n      </Horizontal>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Tooltip/examples/sizes.tsx",
+      "exportName": "TooltipSizes",
+      "code": "import React from 'react';\nimport { Tooltip } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\n\nexport const TooltipSizes = () => {\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={600}>\n      <Horizontal gap={20}>\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Small Size</Text>\n          <Tooltip content=\"Small tooltip\" size=\"sm\">\n            <Button>Small</Button>\n          </Tooltip>\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Medium Size (Default)</Text>\n          <Tooltip content=\"Medium tooltip\" size=\"md\">\n            <Button>Medium</Button>\n          </Tooltip>\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Large Size</Text>\n          <Tooltip\n            content=\"Large tooltip with more content that might wrap to multiple lines\"\n            size=\"lg\"\n          >\n            <Button>Large</Button>\n          </Tooltip>\n        </Vertical>\n      </Horizontal>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Tooltip/examples/integration.tsx",
+      "exportName": "TooltipIntegration",
+      "code": "import React from 'react';\nimport { Tooltip } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\nimport { View } from 'app-studio';\nimport { InfoIcon } from '@app-studio/components';\nimport { Slider } from '@app-studio/components';\nimport { Alert } from '@app-studio/components';\n\nexport const TooltipIntegration = () => {\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={600}>\n      <Text fontWeight=\"bold\" marginBottom={10}>\n        Integration with Button\n      </Text>\n\n      <Horizontal gap={20}>\n        <Button>\n          Save\n          <Tooltip content=\"Save your changes\" position=\"top\">\n            <InfoIcon size={16} marginLeft={5} />\n          </Tooltip>\n        </Button>\n      </Horizontal>\n\n      <Text fontWeight=\"bold\" marginTop={20} marginBottom={10}>\n        Integration with Alert\n      </Text>\n\n      <Alert\n        title=\"Important Notice\"\n        description={\n          'This action cannot be undone'\n          // <Horizontal alignItems=\"center\">\n          //   <Text></Text>\n          //   <Tooltip content=\"Once deleted, you cannot recover this item\">\n          //     <InfoIcon size={16} marginLeft={5} cursor=\"pointer\" />\n          //   </Tooltip>\n          // </Horizontal>\n        }\n        variant=\"warning\"\n      />\n\n      <Text fontWeight=\"bold\" marginTop={20} marginBottom={10}>\n        Integration with Slider\n      </Text>\n\n      <View width=\"100%\" maxWidth={400}>\n        <Horizontal alignItems=\"center\" marginBottom={10}>\n          <Text>Volume</Text>\n          <Tooltip content=\"Adjust the volume level\" position=\"right\">\n            <InfoIcon size={16} marginLeft={5} cursor=\"pointer\" />\n          </Tooltip>\n        </Horizontal>\n        <Slider defaultValue={50} />\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Tooltip/examples/positions.tsx",
+      "exportName": "TooltipPositions",
+      "code": "import React from 'react';\nimport { Tooltip } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\n\nexport const TooltipPositions = () => {\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={600}>\n      <Text fontWeight=\"bold\" marginBottom={10}>\n        Different Positions\n      </Text>\n\n      <Horizontal gap={20} flexWrap=\"wrap\">\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Top Position</Text>\n          <Tooltip content=\"Tooltip on top\" position=\"top\">\n            <Button>Top</Button>\n          </Tooltip>\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Right Position</Text>\n          <Tooltip content=\"Tooltip on right\" position=\"right\">\n            <Button>Right</Button>\n          </Tooltip>\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Bottom Position</Text>\n          <Tooltip content=\"Tooltip on bottom\" position=\"bottom\">\n            <Button>Bottom</Button>\n          </Tooltip>\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Left Position</Text>\n          <Tooltip content=\"Tooltip on left\" position=\"left\">\n            <Button>Left</Button>\n          </Tooltip>\n        </Vertical>\n      </Horizontal>\n\n      <Text fontWeight=\"bold\" marginTop={20} marginBottom={10}>\n        Different Alignments\n      </Text>\n\n      <Horizontal gap={20} flexWrap=\"wrap\">\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Start Alignment</Text>\n          <Tooltip content=\"Start aligned tooltip\" align=\"start\">\n            <Button>Start</Button>\n          </Tooltip>\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>Center Alignment</Text>\n          <Tooltip content=\"Center aligned tooltip\" align=\"center\">\n            <Button>Center</Button>\n          </Tooltip>\n        </Vertical>\n\n        <Vertical gap={10} alignItems=\"center\">\n          <Text>End Alignment</Text>\n          <Tooltip content=\"End aligned tooltip\" align=\"end\">\n            <Button>End</Button>\n          </Tooltip>\n        </Vertical>\n      </Horizontal>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Tooltip/examples/custom.tsx",
+      "exportName": "CustomTooltip",
+      "code": "import React from 'react';\nimport { Tooltip } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\n\nexport const CustomTooltip = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <Text marginBottom={10}>Custom Styled Tooltip</Text>\n      <Tooltip\n        content={\n          <Vertical padding={5}>\n            <Text fontWeight=\"bold\">Custom Tooltip</Text>\n            <Text>With rich content and styling</Text>\n          </Vertical>\n        }\n        views={{\n          content: {\n            backgroundColor: 'theme-primary',\n            color: 'color-white',\n            borderRadius: '8px',\n          },\n          arrow: {\n            backgroundColor: 'theme-primary',\n          },\n        }}\n      >\n        <Button variant=\"outline\">Hover for Custom Tooltip</Button>\n      </Tooltip>\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Tooltip",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Tooltip"
+    ],
+    "tag": [
+      342,
+      349
+    ],
+    "closeTag": [
+      425,
+      432
+    ],
+    "insert": 377,
+    "attributes": [
+      {
+        "name": "content",
+        "start": 350,
+        "end": 377
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark",
+          "default"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      {
+        "name": "isDisabled",
+        "kind": "boolean"
+      },
+      {
+        "name": "position",
+        "kind": "enum",
+        "options": [
+          "bottom",
+          "left",
+          "right",
+          "top"
+        ]
+      },
+      {
+        "name": "align",
+        "kind": "enum",
+        "options": [
+          "start",
+          "center",
+          "end"
+        ]
+      },
+      {
+        "name": "openDelay",
+        "kind": "number"
+      },
+      {
+        "name": "closeDelay",
+        "kind": "number"
+      },
+      {
+        "name": "showArrow",
+        "kind": "boolean"
+      },
+      {
+        "name": "defaultOpen",
+        "kind": "boolean"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      }
+    ],
+    "example": {
+      "file": "/src/components/Tooltip/examples/default.tsx",
+      "exportName": "DefaultTooltip",
+      "code": "import React from 'react';\nimport { Tooltip } from '@app-studio/components';\nimport { Button } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\n\nexport const DefaultTooltip = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <Text marginBottom={10}>\n        <Tooltip content=\"This is a tooltip\">\n          <Button>Hover Me</Button>\n        </Tooltip>\n        Default Tooltip\n      </Text>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

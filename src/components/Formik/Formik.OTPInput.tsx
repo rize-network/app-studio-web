@@ -13,25 +13,6 @@ const normalizeDisplayValue = (value: unknown) => {
   return '';
 };
 
-const logFormikOTPInput = (
-  message: string,
-  payload: Record<string, unknown>
-) => {
-  console.log(`[FormikOTPInput] ${message}`, payload);
-};
-
-const summarizeValue = (value: unknown) => {
-  if (value === null || value === undefined) return value;
-  if (
-    typeof value === 'string' ||
-    typeof value === 'number' ||
-    typeof value === 'boolean'
-  ) {
-    return value;
-  }
-  return Object.prototype.toString.call(value);
-};
-
 /**
  * FormikOTPInput component for entering one-time passwords or verification codes
  * with Formik integration for form state management.
@@ -43,15 +24,6 @@ const OTPInputComponent: React.FC<OTPInputProps> = (props: OTPInputProps) => {
     0,
     props.length || 6
   );
-  logFormikOTPInput('render', {
-    name: props.name,
-    type: props.type,
-    formValue: summarizeValue(formProps.value),
-    displayValue,
-    length: props.length || 6,
-    hasFormikOnChange: !!formProps.onChange,
-    hasFormikOnChangeText: !!formProps.onChangeText,
-  });
 
   // Get OTP input state
   const {
@@ -79,13 +51,6 @@ const OTPInputComponent: React.FC<OTPInputProps> = (props: OTPInputProps) => {
         0,
         props.length || 6
       );
-      logFormikOTPInput('setValue', {
-        name: props.name,
-        incomingValue: value,
-        nextValue,
-        hasFormikOnChange: !!formProps.onChange,
-        hasFormikOnChangeText: !!formProps.onChangeText,
-      });
 
       if (formProps.onChange) {
         formProps.onChange(nextValue);
@@ -121,11 +86,6 @@ const OTPInputComponent: React.FC<OTPInputProps> = (props: OTPInputProps) => {
             e?.nativeEvent?.text ??
             '';
       const newValue = String(raw).slice(0, props.length || 6);
-      logFormikOTPInput('handleChange normalized', {
-        name: props.name,
-        raw,
-        newValue,
-      });
       setValue(newValue);
 
       // Ensure the input field value is updated directly

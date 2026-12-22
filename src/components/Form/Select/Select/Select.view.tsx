@@ -399,6 +399,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
           invisible to assistive tech and unreachable by keyboard. */}
       <Element
         as="button"
+        fontFamily="inherit"
         type="button"
         aria-label={`Remove ${option}`}
         onClick={handleClick}

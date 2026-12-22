@@ -157,11 +157,11 @@ export const NavigationMenuItem: React.FC<NavigationMenuItemProps> = ({
       bottom={0}
       left={0}
       borderRadius="8px"
-      backgroundColor="color-blue-50"
+      backgroundColor="theme-primary-100"
       boxShadow={
         orientation === 'vertical'
-          ? 'inset 3px 0 0 var(--color-blue-600)'
-          : 'inset 0 -2px 0 var(--color-blue-600)'
+          ? 'inset 3px 0 0 var(--theme-primary)'
+          : 'inset 0 -2px 0 var(--theme-primary)'
       }
       pointerEvents="none"
       zIndex={0}
@@ -238,6 +238,8 @@ export const NavigationMenuItem: React.FC<NavigationMenuItemProps> = ({
       <View
         as={item.href ? 'a' : 'div'}
         href={item.href}
+        color="inherit"
+        textDecoration="none"
         onClick={handleClick}
         position="relative"
         cursor={item.disabled ? 'not-allowed' : 'pointer'}
@@ -579,6 +581,8 @@ export const NavigationMenuLink: React.FC<NavigationMenuLinkProps> = ({
     <View
       as="a"
       href={isDisabled ? undefined : href}
+      color="inherit"
+      textDecoration="none"
       onClick={handleClick}
       cursor={isDisabled ? 'not-allowed' : 'pointer'}
       opacity={isDisabled ? 0.5 : 1}

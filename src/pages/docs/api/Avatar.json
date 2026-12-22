@@ -1,0 +1,142 @@
+{
+  "name": "Avatar",
+  "exportName": "Avatar",
+  "packageName": "@app-studio/components",
+  "description": "Displays a user's avatar, which can be an image or initials, with customizable size and styles.",
+  "source": "src/components/Avatar/Avatar.tsx",
+  "groups": [
+    {
+      "name": "Avatar",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "Source URL of the media.",
+          "source": "src/components/Avatar/Avatar/Avatar.props.ts",
+          "line": 7
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\""
+          ],
+          "source": "src/components/Avatar/Avatar/Avatar.props.ts",
+          "line": 9
+        },
+        {
+          "name": "fallback",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Avatar/Avatar/Avatar.props.ts",
+          "line": 11
+        },
+        {
+          "name": "views",
+          "type": "AvatarStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Avatar/Avatar/Avatar.props.ts",
+          "line": 13
+        },
+        {
+          "name": "onClick",
+          "type": "((event: React.MouseEvent<HTMLElement>) => void)",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "source": "src/components/Avatar/Avatar/Avatar.props.ts",
+          "line": 16
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Avatar/Avatar/Avatar.props.ts",
+          "line": 17
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Avatar/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React from 'react';\nimport { Avatar } from '@app-studio/components';\n\nexport const DefaultDemo = () => (\n  <Avatar src=\"https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg\" />\n);"
+    },
+    {
+      "file": "/src/components/Avatar/examples/size.tsx",
+      "exportName": "SizeDemo",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { Avatar } from '@app-studio/components';\n\nexport const SizeDemo = () => {\n  return (\n    <Vertical gap={10}>\n      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size, index) => (\n        <Avatar\n          key={index}\n          src=\"https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg\"\n          size={size}\n        />\n      ))}\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Avatar/examples/fallback.tsx",
+      "exportName": "FallbackDemo",
+      "code": "import React from 'react';\nimport { Avatar } from '@app-studio/components';\n\nexport const FallbackDemo = () => <Avatar src=\"\" fallback=\"ML\" />;"
+    },
+    {
+      "file": "/src/components/Avatar/examples/styles.tsx",
+      "exportName": "StylesDemo",
+      "code": "import React from 'react';\nimport { Avatar } from '@app-studio/components';\n\nexport const StylesDemo = () => {\n  return (\n    <Avatar\n      src=\"https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg\"\n      views={{\n        container: {\n          boxShadow: 'none', // Add shadow effect\n        },\n        fallback: {\n          color: 'theme-secondary',\n        },\n        image: {\n          objectFit: 'fill',\n        },\n      }}\n      onClick={() => console.log('hello')}\n    />\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Avatar",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Avatar"
+    ],
+    "tag": [
+      115,
+      121
+    ],
+    "insert": 217,
+    "attributes": [
+      {
+        "name": "src",
+        "start": 122,
+        "end": 217
+      }
+    ],
+    "controls": [
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "src",
+        "kind": "string",
+        "initial": "https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg"
+      },
+      {
+        "name": "fallback",
+        "kind": "string"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      }
+    ],
+    "example": {
+      "file": "/src/components/Avatar/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React from 'react';\nimport { Avatar } from '@app-studio/components';\n\nexport const DefaultDemo = () => (\n  <Avatar src=\"https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg\" />\n);"
+    }
+  }
+}

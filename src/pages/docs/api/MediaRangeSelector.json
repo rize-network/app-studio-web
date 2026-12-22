@@ -1,0 +1,178 @@
+{
+  "name": "MediaRangeSelector",
+  "exportName": "MediaRangeSelector",
+  "packageName": "@app-studio/components",
+  "description": "Shows a sound as a waveform and lets a person pick a passage of it, in seconds.",
+  "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+  "groups": [
+    {
+      "name": "MediaRangeSelector",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true,
+          "description": "A sound, or a video whose sound is drawn.",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 43
+        },
+        {
+          "name": "value",
+          "type": "ContextRange | null",
+          "required": true,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 44
+        },
+        {
+          "name": "onChange",
+          "type": "(range: ContextRange | null) => void",
+          "required": true,
+          "description": "Called with the new field value. Check the signature for the exact payload.",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 45
+        },
+        {
+          "name": "peaks",
+          "type": "readonly number[]",
+          "required": false,
+          "description": "Already measured on a server: nothing is decoded here.",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 47
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 48
+        },
+        {
+          "name": "words",
+          "type": "readonly TimedWord[]",
+          "required": false,
+          "description": "With their times. A click takes one, Shift extends to it.",
+          "defaultValue": "[]",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 50
+        },
+        {
+          "name": "segments",
+          "type": "readonly ContextRange[]",
+          "required": false,
+          "description": "Passages where someone speaks, drawn under the waveform.",
+          "defaultValue": "[]",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 52
+        },
+        {
+          "name": "mediaRef",
+          "type": "React.RefObject<HTMLMediaElement | null>",
+          "required": false,
+          "description": "The player of the app. Without it, one plays the sound here.",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 54
+        },
+        {
+          "name": "onTimeChange",
+          "type": "((time: number) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 55
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "defaultValue": "76",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 56
+        },
+        {
+          "name": "labels",
+          "type": "Partial<MediaRangeLabels>",
+          "required": false,
+          "description": "",
+          "source": "src/components/MediaRangeSelector/MediaRangeSelector.tsx",
+          "line": 57
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/MediaRangeSelector/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport type { ContextRange } from '@app-studio/components';\nimport { MediaRangeSelector } from '@app-studio/components';\n\n// Twelve seconds of a quiet hum, so nothing is loaded. Use the URL of your file.\nconst HUM =\n  'data:audio/wav;base64,UklGRq67AABXQVZFZm10IBAAAAABAAEAoA8AAKAPAAABAAgAanVuawIAAAAAAGRhdGGAuwAA' +\n  'gIeNkpeZmpmXko2HgHlzbmlnZmdpbnN5'.repeat(2000);\nconst peaks = Array.from({ length: 120 }, (_, i) =>\n  Math.abs(Math.sin(i / 9) * Math.cos(i * 1.7))\n);\n\nexport const DefaultDemo = () => {\n  const [range, setRange] = useState<ContextRange | null>({ start: 4, end: 7 });\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={560}>\n      <MediaRangeSelector\n        src={HUM}\n        peaks={peaks}\n        duration={12}\n        value={range}\n        onChange={setRange}\n      />\n      <Text role=\"status\">\n        {range\n          ? `Cut from ${range.start.toFixed(1)} s to ${range.end.toFixed(1)} s`\n          : 'Drag on the waveform to pick a passage'}\n      </Text>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/MediaRangeSelector/examples/words.tsx",
+      "exportName": "WordsDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport type { ContextRange } from '@app-studio/components';\nimport { MediaRangeSelector } from '@app-studio/components';\nimport { wordsInRange } from '@app-studio/components';\n\nconst HUM =\n  'data:audio/wav;base64,UklGRq67AABXQVZFZm10IBAAAAABAAEAoA8AAKAPAAABAAgAanVuawIAAAAAAGRhdGGAuwAA' +\n  'gIeNkpeZmpmXko2HgHlzbmlnZmdpbnN5'.repeat(2000);\nconst peaks = Array.from({ length: 96 }, (_, i) => Math.abs(Math.sin(i / 3)));\n// One word per second here. A speech-to-text service gives the real times.\nconst words = 'We moved the launch to Friday so the team can rest'\n  .split(' ')\n  .map((text, i) => ({ text, start: i, end: i + 0.9 }));\n\nexport const WordsDemo = () => {\n  const [range, setRange] = useState<ContextRange | null>(null);\n  const quote = range ? wordsInRange(words, range) : [];\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={560}>\n      <MediaRangeSelector\n        src={HUM}\n        peaks={peaks}\n        duration={12}\n        words={words}\n        segments={[{ start: 0, end: 10.9 }]}\n        value={range}\n        onChange={setRange}\n        labels={{ words: 'Transcript' }}\n      />\n      <Text role=\"status\">\n        {quote.length\n          ? `Quote: ${quote.map((word) => word.text).join(' ')}`\n          : 'Click a word, then Shift and click another'}\n      </Text>\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "MediaRangeSelector",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "MediaRangeSelector"
+    ],
+    "tag": [
+      743,
+      761
+    ],
+    "insert": 873,
+    "attributes": [
+      {
+        "name": "src",
+        "start": 770,
+        "end": 779
+      },
+      {
+        "name": "peaks",
+        "start": 788,
+        "end": 801
+      },
+      {
+        "name": "duration",
+        "start": 810,
+        "end": 823
+      },
+      {
+        "name": "value",
+        "start": 832,
+        "end": 845
+      },
+      {
+        "name": "onChange",
+        "start": 854,
+        "end": 873
+      }
+    ],
+    "controls": [
+      {
+        "name": "src",
+        "kind": "string"
+      },
+      {
+        "name": "duration",
+        "kind": "number",
+        "initial": 12
+      },
+      {
+        "name": "height",
+        "kind": "number",
+        "initial": 76
+      }
+    ],
+    "example": {
+      "file": "/src/components/MediaRangeSelector/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport type { ContextRange } from '@app-studio/components';\nimport { MediaRangeSelector } from '@app-studio/components';\n\n// Twelve seconds of a quiet hum, so nothing is loaded. Use the URL of your file.\nconst HUM =\n  'data:audio/wav;base64,UklGRq67AABXQVZFZm10IBAAAAABAAEAoA8AAKAPAAABAAgAanVuawIAAAAAAGRhdGGAuwAA' +\n  'gIeNkpeZmpmXko2HgHlzbmlnZmdpbnN5'.repeat(2000);\nconst peaks = Array.from({ length: 120 }, (_, i) =>\n  Math.abs(Math.sin(i / 9) * Math.cos(i * 1.7))\n);\n\nexport const DefaultDemo = () => {\n  const [range, setRange] = useState<ContextRange | null>({ start: 4, end: 7 });\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={560}>\n      <MediaRangeSelector\n        src={HUM}\n        peaks={peaks}\n        duration={12}\n        value={range}\n        onChange={setRange}\n      />\n      <Text role=\"status\">\n        {range\n          ? `Cut from ${range.start.toFixed(1)} s to ${range.end.toFixed(1)} s`\n          : 'Drag on the waveform to pick a passage'}\n      </Text>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

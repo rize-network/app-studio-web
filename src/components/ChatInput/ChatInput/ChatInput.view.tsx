@@ -19,6 +19,7 @@ import {
   AttachmentIcon,
 } from '../../Icon/Icon';
 import { AudioRecorder } from '../AudioRecorder';
+import { INHERITED_FONT } from '../../../design-system/inheritFont';
 
 const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
   ({
@@ -436,6 +437,7 @@ const ChatInputView: React.FC<ChatInputViewProps> = React.memo(
                 )}
                 <View
                   as="button"
+                  fontFamily={INHERITED_FONT}
                   type="button"
                   data-chat-submit=""
                   aria-label={submitLabel ?? (isAgentRunning ? 'Stop' : 'Send')}

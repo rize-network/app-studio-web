@@ -1,32 +1,302 @@
 # Motion
 
-App Studio v1 uses four motion props across web and React Native:
+Motion is part of the styling engine. You add it with a prop, it runs on the compositor, and it stops for people who ask their system for less motion.
 
-- `enter` for a one-time entrance such as `fade`, `fadeUp`, or `pop`;
-- `loop` for ambient motion such as `pulse`, `spin`, or `shimmer`;
-- `keyframes` for custom keyframe animations;
-- `scroll` for CSS scroll-linked motion on the web.
+The components already use it. Dialogs, menus, tabs, toasts and switches move without any setup.
 
-```tsx
-import { View } from 'app-studio';
+## Motion props
 
-<View enter="fadeUp">New content</View>
-<View loop="pulse" widthHeight={12} borderRadius={999} />
-<View keyframes={{ from: { opacity: 0 }, to: { opacity: 1 }, duration: 400 }} />
-```
+Any `View`, and any component that accepts style props, takes these:
 
-Motion respects reduced-motion preferences. Ambient loops also pause when the
-document is hidden. Native `enter`, `loop`, and `keyframes` use the optional
-`react-native-reanimated` peer; without it, content stays visible and static.
-CSS `scroll` timelines are web-only.
-
-For entrances tied to viewport visibility, use `Reveal` or `useInView`:
+| Prop          | What it does                         | Values                                                                                  |
+| ------------- | ------------------------------------ | --------------------------------------------------------------------------------------- |
+| `enter`       | Plays once, when the element appears | `fade`, `fadeUp`, `fadeDown`, `fadeLeft`, `fadeRight`, `pop`, `scale`, `blur`, `reveal` |
+| `interactive` | Answers the pointer                  | `press`, `lift`, `subtle`                                                               |
+| `loop`        | Repeats, and pauses in a hidden tab  | `float`, `pulse`, `breathe`, `spin`, `shimmer`                                          |
+| `transition`  | Animates style changes               | `fast`, `base`, `slow`, `spring`                                                        |
+| `keyframes`   | Your own steps                       | `{ from, to, duration }`                                                                |
+| `scroll`      | Follows the scroll position (web)    | `{ from, to, timeline, range }`                                                         |
 
 ```tsx
-import { Reveal } from 'app-studio';
+import React from 'react';
+import { Center, Horizontal } from 'app-studio';
 
-<Reveal enter="fadeUp">Shown as the section enters view</Reveal>
+const tile = {
+  width: 110,
+  height: 80,
+  borderRadius: 12,
+  backgroundColor: 'theme-primary',
+  color: 'color-white',
+};
+
+export function MotionProps() {
+  return (
+    <Horizontal gap={16} flexWrap="wrap">
+      <Center {...tile} enter="pop">
+        enter
+      </Center>
+      <Center {...tile} interactive="lift">
+        hover me
+      </Center>
+      <Center {...tile} loop="breathe">
+        loop
+      </Center>
+    </Horizontal>
+  );
+}
 ```
 
-See the [motion reference](https://github.com/rize-network/app-studio/blob/main/docs/Animation.md)
-and the [React Native setup](../getting-started/react-native.md).
+## Presence
+
+React removes an element at once. `Presence` keeps it for the time of its exit.
+
+```tsx
+import React from 'react';
+import { Center, Presence, Vertical } from 'app-studio';
+import { Button } from '@app-studio/components';
+
+export function PresenceExample() {
+  const [open, setOpen] = React.useState(true);
+  return (
+    <Vertical gap={16} alignItems="flex-start">
+      <Button isAuto variant="outline" onClick={() => setOpen(!open)}>
+        {open ? 'Remove it' : 'Bring it back'}
+      </Button>
+      <Center height={64}>
+        <Presence show={open} enter="pop" exit="fadeUp">
+          <Center
+            width={160}
+            height={60}
+            borderRadius={12}
+            backgroundColor="theme-primary"
+            color="color-white"
+          >
+            Still here
+          </Center>
+        </Presence>
+      </Center>
+    </Vertical>
+  );
+}
+```
+
+`onExited` is called when the element is gone. Set `unmountOnExit={false}` to keep it in the page, hidden.
+
+## Stagger and reveal
+
+`Stagger` delays each child a little more than the one before. `step` takes milliseconds, or `fine`, `base` and `card`.
+
+```tsx
+import React from 'react';
+import { Stagger, View, Vertical } from 'app-studio';
+import { Button } from '@app-studio/components';
+
+export function StaggerExample() {
+  const [run, setRun] = React.useState(0);
+  return (
+    <Vertical gap={16} alignItems="flex-start">
+      <Stagger
+        key={run}
+        enter="fadeUp"
+        step={70}
+        display="flex"
+        alignItems="flex-end"
+        gap={8}
+        height={72}
+      >
+        {[28, 46, 38, 60, 52, 70].map((height) => (
+          <View
+            key={height}
+            width={24}
+            height={height}
+            borderRadius={6}
+            backgroundColor="theme-primary"
+          />
+        ))}
+      </Stagger>
+      <Button isAuto variant="outline" onClick={() => setRun(run + 1)}>
+        Replay
+      </Button>
+    </Vertical>
+  );
+}
+```
+
+`Reveal` waits until its content scrolls into view. What is already on screen when the page opens stays visible, so nothing flashes and the server-rendered text is there from the start.
+
+```tsx
+import React from 'react';
+import { Reveal, Text } from 'app-studio';
+
+export function RevealExample() {
+  return (
+    <Reveal enter="fadeUp">
+      <Text fontSize={20} fontWeight="700">
+        Shown as you reach it
+      </Text>
+    </Reveal>
+  );
+}
+```
+
+Use `trigger="view"` on `Stagger` to combine the two.
+
+## Shared layout
+
+Give two elements the same `layoutId` inside a `SharedLayout`: when one replaces the other, it travels instead of jumping. This is how the marker of `Tabs` and `ToggleGroup` moves.
+
+```tsx
+import React from 'react';
+import { Horizontal, SharedLayout, View } from 'app-studio';
+
+export function SharedLayoutExample() {
+  const [plan, setPlan] = React.useState('Monthly');
+  return (
+    <SharedLayout>
+      <Horizontal
+        gap={4}
+        padding={4}
+        borderRadius={12}
+        backgroundColor="color-gray-100"
+        role="group"
+        aria-label="Billing"
+      >
+        {['Monthly', 'Yearly', 'Lifetime'].map((item) => (
+          <View
+            key={item}
+            as="button"
+            type="button"
+            aria-pressed={item === plan}
+            onClick={() => setPlan(item)}
+            position="relative"
+            padding="10px 18px"
+            border="none"
+            borderRadius={9}
+            backgroundColor="transparent"
+            color="color-gray-900"
+            fontFamily="inherit"
+            cursor="pointer"
+          >
+            {item === plan && (
+              <View
+                layoutId="plan"
+                position="absolute"
+                inset={0}
+                borderRadius={9}
+                backgroundColor="color-white"
+                boxShadow="0 1px 3px rgba(15, 23, 42, .18)"
+              />
+            )}
+            <View as="span" position="relative">
+              {item}
+            </View>
+          </View>
+        ))}
+      </Horizontal>
+    </SharedLayout>
+  );
+}
+```
+
+## Animated text
+
+- `Typewriter` types a text. `reserveSpace` holds its final size, so the page does not move.
+- `TextRoller` rolls through a list of words.
+- `CountUp` counts to a number.
+
+With reduced motion on, all three show their final text at once.
+
+```tsx
+import React from 'react';
+import {
+  CountUp,
+  Horizontal,
+  Text,
+  TextRoller,
+  Typewriter,
+  Vertical,
+} from 'app-studio';
+
+export function TextExample() {
+  return (
+    <Vertical gap={16}>
+      <Typewriter text="Ship the part people notice." speed={38} reserveSpace />
+      <Horizontal gap={6} fontSize={20} alignItems="center">
+        <Text>Made for</Text>
+        <TextRoller
+          interval={1800}
+          fitWidth
+          items={['web', 'iOS', 'Android'].map((name) => (
+            <Text key={name} color="theme-primary">
+              {name}
+            </Text>
+          ))}
+        />
+      </Horizontal>
+      <CountUp to={12480} separator trigger="mount" fontSize={32} />
+    </Vertical>
+  );
+}
+```
+
+## Draw
+
+`Draw` traces an SVG path. It takes one shape as its child.
+
+```tsx
+import React from 'react';
+import { Draw, Vertical } from 'app-studio';
+import { Button } from '@app-studio/components';
+
+export function DrawExample() {
+  const [run, setRun] = React.useState(0);
+  return (
+    <Vertical gap={16} alignItems="flex-start">
+      <svg
+        key={run}
+        width="120"
+        height="72"
+        viewBox="0 0 120 72"
+        fill="none"
+        stroke="var(--theme-primary)"
+        strokeWidth="5"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        <Draw>
+          <path d="M6 58 L30 34 L50 48 L78 14 L114 38" />
+        </Draw>
+      </svg>
+      <Button isAuto variant="outline" onClick={() => setRun(run + 1)}>
+        Replay
+      </Button>
+    </Vertical>
+  );
+}
+```
+
+## Timing
+
+`fast`, `base`, `slow` and `scene` are durations you can set once, for your own elements and for the components:
+
+```ts
+<ThemeProvider
+  motion={{ duration: { fast: 150, base: 240, slow: 360, scene: 800 } }}
+>
+```
+
+If your app uses `DesignSystemProvider`, pass the same object to its `motion` prop. It starts from 150, 240, 360 and 800 ms.
+
+## Less motion
+
+The system setting is followed by default: entrances are skipped, loops stop, and dialogs open and close at once. You have three more levels of control.
+
+- One component: `disableMotion`, on the components that move.
+- A part of the page: `<MotionProvider motion={{ reducedMotion: 'always' }}>`.
+- Your own code: `useReducedMotion()` tells you what the visitor prefers.
+
+## React Native
+
+`enter`, `loop` and `keyframes` need the optional `react-native-reanimated` package. Without it the content is shown, still. `scroll` is for the web only. See the [React Native setup](/docs/react-native).
+
+The [engine reference](https://github.com/rize-network/app-studio/blob/main/docs/Animation.md) also covers timelines and scenes, for product demos with several steps.

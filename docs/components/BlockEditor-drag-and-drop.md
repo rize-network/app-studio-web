@@ -1,61 +1,58 @@
-# Glisser-déposer des blocs
+# Drag and drop blocks
 
-`BlockEditor` réserve la place du bloc déplacé pendant le glisser-déposer sur le web. Les autres blocs se décalent dès que la position cible change, avant le relâchement de la souris.
+While you drag a block of `BlockEditor` on the web, its place is reserved. The other blocks move aside as soon as the target changes, before you release the mouse.
 
-## Utilisation
+## Usage
 
-```tsx
+````tsx
 import React, { useState } from 'react';
 import { BlockEditor } from '@app-studio/components';
 
 export function Document() {
   const [markdown, setMarkdown] = useState(
-    '# Projet\n\nUn paragraphe à déplacer.\n\n## Étapes\n\n- Préparer\n- Livrer\n\n```ts\nconst ready = true;\n```'
+    '# Project\n\nA paragraph to move.\n\n## Steps\n\n- Prepare\n- Ship\n\n```ts\nconst ready = true;\n```'
   );
 
   return (
     <BlockEditor
-      label="Document du projet"
+      label="Project document"
       value={markdown}
       onChange={setMarkdown}
     />
   );
 }
-```
+````
 
-Aucune propriété supplémentaire ni dépendance n'est nécessaire pour activer ce comportement.
+There is no prop to set and no dependency to add.
 
-## Déplacement
+## How a block moves
 
-1. Saisir la poignée `⠿` du bloc. La saisie et la sélection du texte restent disponibles dans le contenu du bloc.
-2. Déplacer la souris vers la position souhaitée. Un aperçu du bloc entier accompagne le curseur.
-3. Les blocs voisins se décalent avec une transition de 180 ms. Un espace teinté et délimité réserve la hauteur réelle du bloc déplacé, y compris pour un tableau ou un bloc de code.
-4. Tant que le curseur reste dans cet espace, la position cible reste stable. Passer au-delà du milieu d'un bloc voisin fait avancer ou reculer l'espace réservé.
-5. Relâcher la souris dans l'éditeur pour appliquer le nouvel ordre. Le focus revient dans le bloc déplacé.
+1. Grab the `⠿` handle of the block. Typing and selecting text still work inside the block.
+2. Move the mouse to the place you want. A preview of the whole block follows it.
+3. The neighbors move aside in 180 ms. A tinted space keeps the real height of the block, including for a table or a code block.
+4. The target is stable while the mouse stays in that space. Going past the middle of a neighbor moves it by one place.
+5. Release the mouse inside the editor to apply the new order. The focus returns to the block.
 
-Le bloc en déplacement et l'espace réservé n'ajoutent aucun contenu au Markdown. Le document garde sa hauteur pendant l'aperçu.
+The preview adds nothing to the Markdown, and the document keeps its height.
 
-## Valeur contrôlée et historique
+## Controlled value and history
 
-Le glisser-déposer ne modifie pas `value` et n'appelle pas `onChange` pendant le survol. Une dépose qui change l'ordre produit un seul appel `onChange(markdown)` et une seule étape dans l'historique. Annuler/rétablir utilise les mêmes boutons et raccourcis que la saisie.
+`value` does not change and `onChange` is not called while you drag. A drop that changes the order calls `onChange(markdown)` once and adds one step to the history. Undo and redo use the same buttons and shortcuts as typing.
 
-Déposer à la position initiale n'émet aucun changement. Échap, une fin de geste sans dépose dans l'éditeur, un redimensionnement de la fenêtre, une nouvelle valeur externe ou le passage en lecture seule/désactivée annulent l'aperçu sans modifier le document. Chaque éditeur conserve son propre déplacement ; un bloc ne peut pas être déposé dans un autre éditeur.
+A drop at the starting place changes nothing. Escape, a release outside the editor, a resize of the window, a new `value` from outside, or a switch to read-only or disabled cancels the drag and leaves the document as it was. A block cannot be dropped in another editor.
 
-## Accessibilité et plateformes
+## Accessibility and platforms
 
-La préférence système de réduction des animations supprime les transitions ; les blocs se repositionnent immédiatement et l'espace réservé reste visible.
+With reduced motion on, blocks move at once and the reserved space stays visible.
 
-Le menu de la poignée propose aussi **Move up** et **Move down**, accessibles au clavier. Les libellés se personnalisent avec `labels`. Sur React Native, les déplacements utilisent les boutons haut/bas ; l'aperçu avec espace réservé concerne la surface web.
+The menu of the handle also has **Move up** and **Move down**, which work from the keyboard. Change their text with `labels`. In React Native, blocks move with up and down buttons. The reserved space is for the web only.
 
-## Vérification
+## Tests
 
-Les tests ciblés couvrent le décalage avant la dépose, les déplacements vers le haut et le bas, les blocs de hauteurs différentes, la stabilité du curseur dans l'espace réservé, l'annulation, l'historique, les valeurs contrôlées, l'isolation entre éditeurs et la réduction des animations.
+The tests cover the shift before the drop, moves in both directions, blocks of different heights, the stable target, cancelling, history, controlled values, separate editors and reduced motion.
 
 ```sh
 npm run test:unwatch -- src/__tests__/blockEditor-drag.test.tsx
-npm run build:package
 ```
 
-La démo est disponible dans le catalogue, à la page `/blockeditor`. Le rendu du mouvement doit aussi être vérifié dans les navigateurs ciblés ; les tests DOM ne reproduisent pas le rendu d'un navigateur réel.
-
-Le dernier contrôle du geste réel a été interrompu par le verrouillage du Mac. La validation de ce comportement dans Chrome, Firefox et Safari reste donc à terminer.
+DOM tests do not reproduce a real browser. The gesture still has to be checked by hand in Chrome, Firefox and Safari.

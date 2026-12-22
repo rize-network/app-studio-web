@@ -1,4 +1,3 @@
-// Defines a collection of named color tokens, mapping descriptive color names to specific string values (e.g., CSS class names or design system tokens) for consistent styling within the Chart component.
 export const CHART_COLORS = {
   blue: 'color-blue-500',
   green: 'color-green-500',
@@ -11,16 +10,19 @@ export const CHART_COLORS = {
   yellow: 'color-yellow-500',
   cyan: 'color-cyan-500',
 };
-// Establishes a predefined sequence of colors from the CHART_COLORS palette to be used by default in charts when a specific color scheme is not explicitly provided, ensuring visual consistency.
+
+// The order matters more than the hues. Neighbouring series are the ones people
+// compare, so each pair of neighbours has to stay distinct for color-blind
+// readers too. Orange next to red, or teal next to pink, does not.
 export const DEFAULT_CHART_COLORS = [
   CHART_COLORS.blue,
-  CHART_COLORS.green,
-  CHART_COLORS.purple,
   CHART_COLORS.orange,
-  CHART_COLORS.red,
   CHART_COLORS.teal,
+  CHART_COLORS.purple,
+  CHART_COLORS.green,
   CHART_COLORS.pink,
+  CHART_COLORS.cyan,
+  CHART_COLORS.red,
   CHART_COLORS.indigo,
   CHART_COLORS.yellow,
-  CHART_COLORS.cyan,
 ];

@@ -29,6 +29,10 @@ const relative = (file) =>
 // typeToString prints types that are not in scope as
 // import("<absolute path>").Name. Keep the name and drop the machine-specific
 // qualifier.
+const REACT_ELEMENT =
+  'React.ReactElement<unknown, string | React.JSXElementConstructor<any>>';
+// typeToString spells React.ReactNode out.
+const REACT_NODE = `string | number | bigint | boolean | ${REACT_ELEMENT} | Iterable<React.ReactNode> | React.ReactPortal | Promise<string | number | bigint | boolean | React.ReactPortal | ${REACT_ELEMENT} | Iterable<React.ReactNode> | null | undefined> | null`;
 const printType = (type, node) =>
   checker
     .typeToString(
@@ -37,6 +41,8 @@ const printType = (type, node) =>
       ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias
     )
     .replace(/import\("[^"]*"\)\./g, '')
+    .replaceAll(REACT_NODE + ' | undefined', 'ReactNode')
+    .replaceAll(REACT_NODE, 'ReactNode')
     .replace(/ \| undefined$/, '');
 const canonical = (name) => name.replace(/[^a-z0-9]/gi, '').toLowerCase();
 const actual = (symbol) =>
@@ -348,12 +354,6 @@ function portableExample(file) {
     for (const local of names) {
       const target = actual(checker.getSymbolAtLocation(local));
       const exported = publicSymbols.find((item) => item.symbol === target);
-      if (!exported && ['Label', 'EditComponent'].includes(target?.name)) {
-        const imports = groups.get(module) || [];
-        imports.push(local.text);
-        groups.set(module, imports);
-        continue;
-      }
       if (!exported) return null;
       const imports = groups.get(exported.packageName) || [];
       imports.push(
@@ -563,10 +563,22 @@ function playgroundFor(example, groups) {
   }
   visit(source);
   const target = candidates.sort((a, b) => b.score - a.score)[0];
-  if (!target)
-    throw new Error(`No editable playground target in ${example.file}`);
+  if (!target) return null;
   const { score, ...playground } = target;
   return { ...playground, example };
+}
+// The first paragraph under the title, as plain text.
+function summaryOf(file) {
+  const paragraph = fs
+    .readFileSync(file, 'utf8')
+    .replace(/^---\n[\s\S]*?\n---\n/, '')
+    .split(/\n\s*\n/)
+    .map((block) => block.replace(/^#.*$/gm, '').trim())
+    .find((block) => block && !/^[<`|:>-]/.test(block.replace(/^`\w+`/, '')));
+  return (paragraph || '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[`*]/g, '')
+    .replace(/\s+/g, ' ');
 }
 const result = {};
 for (const target of targets) {
@@ -652,38 +664,51 @@ for (const target of targets) {
           Number(path.basename(b).split('.').length > 2) || a.localeCompare(b)
     );
   const examplesDir = path.join(path.dirname(source), 'examples');
+  // What a reader looks for first, then the rest by name. Design-system sheets
+  // and test fixtures are for maintainers.
+  const order = ['controlled', 'default', 'variant', 'size', 'shape'];
+  const late = /style|custom|darkmode/i;
   const candidates = files
     .filter(
       (file) =>
         path.dirname(file) === examplesDir &&
         file.endsWith('.tsx') &&
-        !/\/index\.tsx$|autofocus/i.test(file) &&
-        !(custom.length && /default/i.test(path.basename(file)))
+        !/^(index|test|autofocus|designSystem)\.tsx$/i.test(
+          path.basename(file)
+        ) &&
+        !(custom.length && /default|controlled/i.test(path.basename(file)))
     )
     .sort((a, b) => {
-      const priority = (file) =>
-        /controlled/i.test(file)
-          ? 0
-          : /default/i.test(file)
-          ? 1
-          : /variant/i.test(file)
-          ? 2
-          : 3;
+      const priority = (file) => {
+        const name = path.basename(file).toLowerCase();
+        const rank = order.findIndex((word) => name.includes(word));
+        return rank >= 0 ? rank : late.test(name) ? 99 : order.length;
+      };
       return priority(a) - priority(b) || a.localeCompare(b);
     });
-  const examples = (custom.length ? custom : candidates)
+  const topic = (file) => {
+    const name = path.basename(file, '.tsx').split('.').pop().toLowerCase();
+    return order.find((word) => name.includes(word)) || name;
+  };
+  const examples = [...custom, ...candidates]
+    .filter(
+      (file, index, all) =>
+        all.findIndex((other) => topic(other) === topic(file)) === index
+    )
     .map(portableExample)
     .filter(Boolean)
-    .slice(0, 3);
+    .slice(0, 6);
   const playgroundFile = extraFiles.find(
     (file) =>
       canonical(path.basename(file).split('.')[0]) === canonical(target.name) &&
       file.endsWith('.playground.tsx')
   );
-  const playground = playgroundFor(
-    playgroundFile ? portableExample(playgroundFile) : examples[0],
-    [api, ...parts]
-  );
+  // Some components are only useful with parts of the page around them: their
+  // examples have no single element to edit, and no playground.
+  const sources = playgroundFile ? [portableExample(playgroundFile)] : examples;
+  let playground = null;
+  for (const source of sources)
+    playground ??= playgroundFor(source, [api, ...parts]);
   const docFile = fs
     .readdirSync('docs/components')
     .find(
@@ -711,15 +736,10 @@ for (const target of targets) {
         'Render a route from the shared history store. Navigate between screens and optionally synchronize the browser address bar.',
       EditComponent:
         'Attach an editing toolbar to a selected DOM element in the repository editor. Choose a target element and handle tool actions explicitly.',
-    }[target.name] ||
-    (docFile
-      ? fs
-          .readFileSync('docs/components/' + docFile, 'utf8')
-          .split('\n')
-          .find((line) => line.trim() && !line.startsWith('#'))
-      : '');
-  result[docFile?.replace(/\.[^.]+$/, '') || name] = {
-    name: target.name === 'Textfield' ? 'TextField' : target.name,
+    }[target.name] || (docFile ? summaryOf('docs/components/' + docFile) : '');
+  const key = docFile?.replace(/\.[^.]+$/, '') || name;
+  result[key] = {
+    name: key,
     exportName: exported.name,
     packageName: exported.packageName,
     description:
@@ -730,25 +750,38 @@ for (const target of targets) {
     playground,
   };
 }
-const output = 'src/pages/docs/component-api.json';
-const json = JSON.stringify(result, null, 2) + '\n';
+// One file per component: a page only loads the reference it shows.
+const output = 'src/pages/docs/api';
 const namesOutput = 'src/pages/docs/component-reference-names.json';
-const names = JSON.stringify(Object.keys(result), null, 2) + '\n';
+const outputs = new Map([
+  ...Object.entries(result).map(([name, item]) => [
+    `${output}/${name}.json`,
+    JSON.stringify(item, null, 2) + '\n',
+  ]),
+  [namesOutput, JSON.stringify(Object.keys(result), null, 2) + '\n'],
+]);
+const existing = fs.existsSync(output)
+  ? fs.readdirSync(output).map((file) => `${output}/${file}`)
+  : [];
+const stale = existing.filter((file) => !outputs.has(file));
 if (process.argv.includes('--check')) {
   if (
-    !fs.existsSync(output) ||
-    fs.readFileSync(output, 'utf8') !== json ||
-    !fs.existsSync(namesOutput) ||
-    fs.readFileSync(namesOutput, 'utf8') !== names
+    stale.length ||
+    [...outputs].some(
+      ([file, content]) =>
+        !fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== content
+    )
   )
     throw new Error('Component API is stale. Run npm run docs:api.');
 } else {
-  fs.writeFileSync(output, json);
-  fs.writeFileSync(namesOutput, names);
+  fs.mkdirSync(output, { recursive: true });
+  for (const file of stale) fs.rmSync(file);
+  for (const [file, content] of outputs) fs.writeFileSync(file, content);
 }
+const missing = Object.values(result)
+  .filter((item) => !item.examples.length)
+  .map((item) => item.name);
 console.log(
-  `${Object.keys(result).length} component references; ${Object.values(result)
-    .filter((item) => !item.examples.length)
-    .map((item) => item.name)
-    .join(', ')} need examples.`
+  `${Object.keys(result).length} component references` +
+    (missing.length ? `; ${missing.join(', ')} need examples.` : '.')
 );

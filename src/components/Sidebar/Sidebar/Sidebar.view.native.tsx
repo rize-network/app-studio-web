@@ -7,6 +7,7 @@ import {
   SidebarHeaderProps,
   SidebarContentProps,
   SidebarFooterProps,
+  SidebarItemProps,
 } from './Sidebar.props';
 import {
   SidebarSizes,
@@ -210,14 +211,6 @@ export const SidebarView: React.FC<SidebarProps> = ({
   );
 };
 
-interface SideBarNavItemProps {
-  icon: React.ReactNode;
-  label: string;
-  isActive?: boolean;
-  ariaLabel?: string;
-  badge?: number;
-}
-
 export const SideBarNavItem = ({
   icon,
   label,
@@ -226,8 +219,10 @@ export const SideBarNavItem = ({
   badge,
   views,
   ariaLabel,
+  // A link of the web build; native screens navigate from onClick.
+  href: _href,
   ...props
-}: SideBarNavItemProps & any) => {
+}: SidebarItemProps) => {
   const { isExpanded } = useSidebarContext();
   return (
     <Horizontal
@@ -237,9 +232,15 @@ export const SideBarNavItem = ({
       paddingVertical={8}
       paddingHorizontal={12}
       borderRadius={4}
-      backgroundColor={isActive ? 'color-blue-50' : 'transparent'}
+      backgroundColor={isActive ? 'theme-primary-100' : 'transparent'}
       opacity={isDisabled ? 0.6 : 1}
+      {...{
+        accessibilityRole: 'button',
+        accessibilityLabel: ariaLabel ?? label,
+        accessibilityState: { selected: isActive, disabled: isDisabled },
+      }}
       {...props}
+      onClick={isDisabled ? undefined : props.onClick}
     >
       {icon}
       {isExpanded && (
@@ -248,7 +249,7 @@ export const SideBarNavItem = ({
             isDisabled
               ? 'color-gray-400'
               : isActive
-              ? 'color-blue-600'
+              ? 'theme-primary'
               : 'color-gray-700'
           }
           fontWeight={isActive ? 'bold' : 'normal'}

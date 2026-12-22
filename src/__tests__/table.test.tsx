@@ -38,7 +38,7 @@ describe('Table Component', () => {
       </Table>
     );
 
-    const table = getByRole('Table');
+    const table = getByRole('table');
     const withinTable = within(table);
 
     columns.forEach((column) => {

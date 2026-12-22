@@ -33,6 +33,14 @@ import {
   OverlaySide,
   useComponentMotion,
 } from 'src/design-system/motion';
+import {
+  focusEdge,
+  handleMenuKey,
+  menuControl,
+  MenuFocus,
+  useOpenedLater,
+} from 'src/design-system/menuKeyboard';
+import { holdsItem, Submenu } from './Submenu';
 
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -72,18 +80,47 @@ export const DropdownMenuTrigger: React.FC<DropdownMenuTriggerProps> = ({
   views,
   ...props
 }) => {
-  const { isOpen, setIsOpen, triggerRef } = useDropdownMenuContext();
+  const { isOpen, setIsOpen, triggerRef, menuId } = useDropdownMenuContext();
+  // The button inside says what it opens. Without one, this element is the button.
+  const [isButton, setIsButton] = useState(false);
+  useIsomorphicLayoutEffect(() => {
+    const control = menuControl(triggerRef.current);
+    setIsButton(control === triggerRef.current);
+    if (!control || control === triggerRef.current) return;
+    control.setAttribute('aria-haspopup', 'menu');
+    control.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen && menuId) control.setAttribute('aria-controls', menuId);
+    else control.removeAttribute('aria-controls');
+  });
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsOpen(!isOpen);
   };
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const opens = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+    const presses = isButton && (event.key === 'Enter' || event.key === ' ');
+    if (event.defaultPrevented || (!opens && !presses)) return;
+    event.preventDefault();
+    if (isOpen) {
+      if (menuId)
+        focusEdge(document.getElementById(menuId), event.key === 'ArrowUp');
+    } else setIsOpen(true);
+  };
   return (
     <View
       ref={triggerRef}
-      id="dropdown-trigger"
-      aria-expanded={isOpen}
+      {...(isButton
+        ? {
+            role: 'button',
+            tabIndex: 0,
+            'aria-haspopup': 'menu',
+            'aria-expanded': isOpen,
+            'aria-controls': isOpen ? menuId : undefined,
+          }
+        : {})}
       data-state={isOpen ? 'open' : 'closed'}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
       cursor="pointer"
       position="relative"
       display="inline-block"
@@ -101,8 +138,14 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
   views,
   ...props
 }) => {
-  const { isOpen, variant, triggerRef } = useDropdownMenuContext();
+  const { isOpen, setIsOpen, setActiveSubmenuId, variant, triggerRef, menuId } =
+    useDropdownMenuContext();
   const contentRef = useRef<HTMLDivElement>(null);
+  const openedLater = useOpenedLater(isOpen);
+  const close = () => {
+    setIsOpen(false);
+    setActiveSubmenuId(null);
+  };
   const { ref: positionRef, relation } = useElementPosition({
     trackChanges: true,
     trackOnHover: true,
@@ -268,77 +311,86 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
     >
       <View
         ref={contentRef}
-        id="dropdown-menu"
+        id={menuId}
         role="menu"
+        tabIndex={-1}
+        outline="none"
+        padding={4}
+        onKeyDown={(event: React.KeyboardEvent<HTMLElement>) =>
+          handleMenuKey(event, { onClose: close })
+        }
         aria-hidden={!isOpen || undefined}
         data-state={isOpen ? 'open' : 'closed'}
         data-side={placementSide}
         borderRadius={8}
         boxShadow="0px 4px 16px rgba(0, 0, 0, 0.14)"
-        overflow="hidden"
         style={positionStyles}
         {...DropdownMenuVariants[variant]}
         {...views?.menu}
         {...props}
       >
-        {items.map((item, index) => {
-          if (item.divider) {
-            return (
-              <DropdownMenuDivider key={`divider-${index}`} views={views} />
-            );
-          }
-          return <DropdownMenuItem key={item.id} item={item} views={views} />;
-        })}
+        <MenuFocus
+          menu={contentRef}
+          isOpen={isOpen}
+          enabled={openedLater}
+          trigger={triggerRef}
+        />
+        <DropdownMenuItems items={items} views={views} />
       </View>
     </Presence>
   );
 };
 export const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
   item,
+  parentId = null,
   views,
   ...props
 }) => {
-  const { setIsOpen, activeSubmenuId, setActiveSubmenuId, size } =
+  const { setIsOpen, activeSubmenuId, setActiveSubmenuId, size, variant } =
     useDropdownMenuContext();
   const { transition } = useComponentMotion();
-  const [isHovered, setIsHovered] = useState(false);
-  const hasSubmenu = item.items && item.items.length > 0;
-  const isSubmenuActive = activeSubmenuId === item.id;
+  const hasSubmenu = Boolean(item.items?.length);
+  const isSubmenuOpen =
+    hasSubmenu && !item.disabled && holdsItem(item, activeSubmenuId);
   const itemRef = useRef<HTMLDivElement>(null);
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-    if (hasSubmenu) {
-      setActiveSubmenuId(item.id);
-    }
-  };
-  const handleMouseLeave = () => {
-    setIsHovered(false);
+  const close = () => {
+    setIsOpen(false);
+    setActiveSubmenuId(null);
   };
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (item.disabled) return;
-    if (!hasSubmenu && item.onClick) {
-      item.onClick();
-      setIsOpen(false);
+    if (hasSubmenu) {
+      setActiveSubmenuId(item.id);
+    } else {
+      item.onClick?.();
+      close();
     }
   };
   return (
     <View
       ref={itemRef}
-      role={views?.item?.as === 'button' ? undefined : 'menuitem'}
+      role="menuitem"
+      tabIndex={-1}
+      aria-disabled={item.disabled || undefined}
+      aria-haspopup={hasSubmenu ? 'menu' : undefined}
+      aria-expanded={hasSubmenu ? isSubmenuOpen : undefined}
       display="flex"
       alignItems="center"
       cursor={item.disabled ? 'not-allowed' : 'pointer'}
       opacity={item.disabled ? 0.5 : 1}
       position="relative"
+      borderRadius={5}
+      outline="none"
       transition={transition('fast')}
       {...DropdownMenuSizes[size]}
+      backgroundColor={isSubmenuOpen ? 'color-gray-100' : 'transparent'}
       _hover={!item.disabled ? DropdownMenuItemStates.hover : {}}
-      backgroundColor={
-        isHovered && !item.disabled ? 'color-gray-100' : 'transparent'
+      _focus={!item.disabled ? DropdownMenuItemStates.hover : {}}
+      // Another item closes the submenu that was open.
+      onMouseEnter={() =>
+        setActiveSubmenuId(hasSubmenu && !item.disabled ? item.id : parentId)
       }
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
       onClick={handleClick}
       {...views?.item}
       {...props}
@@ -359,23 +411,55 @@ export const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
           />
         </View>
       )}
-      {isSubmenuActive && hasSubmenu && (
-        <DropdownMenuContent
-          items={item.items || []}
-          side="right"
-          align="start"
-          views={views}
-        />
+      {isSubmenuOpen && (
+        <Submenu
+          aria-label={item.label}
+          onClose={close}
+          onBack={() => {
+            setActiveSubmenuId(parentId);
+            itemRef.current?.focus({ preventScroll: true });
+          }}
+          {...DropdownMenuVariants[variant]}
+          {...views?.menu}
+          {...views?.submenu}
+        >
+          <DropdownMenuItems
+            items={item.items ?? []}
+            parentId={item.id}
+            views={views}
+          />
+        </Submenu>
       )}
     </View>
   );
 };
+const DropdownMenuItems: React.FC<{
+  items: DropdownMenuItemType[];
+  parentId?: string | null;
+  views?: DropdownMenuContentProps['views'];
+}> = ({ items, parentId, views }) => (
+  <>
+    {items.map((item, index) =>
+      item.divider ? (
+        <DropdownMenuDivider key={`divider-${index}`} views={views} />
+      ) : (
+        <DropdownMenuItem
+          key={item.id}
+          item={item}
+          parentId={parentId}
+          views={views}
+        />
+      )
+    )}
+  </>
+);
 export const DropdownMenuDivider: React.FC<DropdownMenuDividerProps> = ({
   views,
   ...props
 }) => {
   return (
     <View
+      role="separator"
       height="1px"
       backgroundColor="color-gray-200"
       margin="4px 0"

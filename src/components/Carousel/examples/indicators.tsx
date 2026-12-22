@@ -3,7 +3,6 @@ import { Carousel } from '../Carousel';
 import { View } from 'app-studio';
 import { Text } from 'app-studio';
 import { Vertical } from 'app-studio';
-import { IndicatorVariant } from '../Carousel/Carousel.type';
 
 export const IndicatorsDemo = () => {
   // Create an array of slides with different background colors
@@ -14,7 +13,7 @@ export const IndicatorsDemo = () => {
   ];
 
   // Different indicator variants
-  const indicatorVariants: IndicatorVariant[] = ['dot', 'line', 'number'];
+  const indicatorVariants = ['dot', 'line', 'number'] as const;
 
   return (
     <Vertical gap={40}>

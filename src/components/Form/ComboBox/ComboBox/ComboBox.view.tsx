@@ -546,9 +546,9 @@ const ComboBoxView: React.FC<ComboBoxViewProps> = ({
                           {...optionStyles}
                           backgroundColor={
                             isSelected && isHighlighted
-                              ? 'color-blue-100'
+                              ? 'theme-primary-160'
                               : isSelected
-                              ? 'color-blue-50'
+                              ? 'theme-primary-100'
                               : isHighlighted
                               ? 'color-gray-100'
                               : 'transparent'

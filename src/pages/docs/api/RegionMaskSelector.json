@@ -1,0 +1,224 @@
+{
+  "name": "RegionMaskSelector",
+  "exportName": "RegionMaskSelector",
+  "packageName": "@app-studio/components",
+  "description": "Lets a person draw on a picture to show which part of it should change.",
+  "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+  "groups": [
+    {
+      "name": "RegionMaskSelector",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "The picture, or anything drawn at its ratio.",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 47
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "Source URL of the media.",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 48
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "defaultValue": "''",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 49
+        },
+        {
+          "name": "naturalWidth",
+          "type": "number",
+          "required": false,
+          "description": "Size of the file, for the mask. Read from `src` when there is one.",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 51
+        },
+        {
+          "name": "naturalHeight",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 52
+        },
+        {
+          "name": "strokes",
+          "type": "readonly MaskStroke[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 53
+        },
+        {
+          "name": "onChange",
+          "type": "(selection: RegionSelection | null) => void",
+          "required": true,
+          "description": "Called with the new field value. Check the signature for the exact payload.",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 54
+        },
+        {
+          "name": "tools",
+          "type": "readonly MaskTool[]",
+          "required": false,
+          "description": "",
+          "defaultValue": "['rect', 'brush', 'lasso']",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 55
+        },
+        {
+          "name": "tool",
+          "type": "MaskTool",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"rect\"",
+            "\"brush\"",
+            "\"lasso\""
+          ],
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 56
+        },
+        {
+          "name": "onToolChange",
+          "type": "((tool: MaskTool) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 57
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "defaultValue": "false",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 58
+        },
+        {
+          "name": "toolbar",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "defaultValue": "true",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 59
+        },
+        {
+          "name": "labels",
+          "type": "Partial<RegionMaskLabels>",
+          "required": false,
+          "description": "",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 60
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": "",
+          "source": "src/components/RegionMaskSelector/RegionMaskSelector.tsx",
+          "line": 61
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/RegionMaskSelector/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { RegionMaskSelector } from '@app-studio/components';\nimport type { RegionSelection } from '@app-studio/components';\n\n// Drawn here, so nothing is loaded. Use the URL of your own picture.\nconst room = `data:image/svg+xml,${encodeURIComponent(\n  `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"400\" viewBox=\"0 0 640 400\">\n    <path fill=\"#f3e3d0\" d=\"M0 0H640V270H0Z\"/><path fill=\"#b98b64\" d=\"M0 270H640V400H0Z\"/>\n    <path fill=\"#9ecbe8\" d=\"M70 40H230V170H70Z\"/><path fill=\"#3f6f73\" d=\"M290 170H590V295H290Z\"/>\n  </svg>`\n)}`;\n\nconst percent = (share: number) => `${Math.round(share * 100)}%`;\n\nexport const DefaultDemo = () => {\n  const [selection, setSelection] = useState<RegionSelection | null>(null);\n  const region = selection?.region;\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={560}>\n      <RegionMaskSelector\n        src={room}\n        alt=\"A living room with a window and a green sofa\"\n        onChange={setSelection}\n      />\n      <Text role=\"status\">\n        {region\n          ? `Selected ${percent(region.width)} by ${percent(region.height)}`\n          : 'Draw around the sofa'}\n      </Text>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/RegionMaskSelector/examples/mask.tsx",
+      "exportName": "MaskDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical, View } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { RegionMaskSelector } from '@app-studio/components';\nimport type { RegionSelection } from '@app-studio/components';\n\nconst poster = `data:image/svg+xml,${encodeURIComponent(\n  `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"400\" viewBox=\"0 0 640 400\">\n    <path fill=\"#ffd9a0\" d=\"M0 0H640V400H0Z\"/><circle cx=\"320\" cy=\"150\" r=\"100\" fill=\"#e4572e\"/>\n  </svg>`\n)}`;\n\nexport const MaskDemo = () => {\n  const [selection, setSelection] = useState<RegionSelection | null>(null);\n  const [mask, setMask] = useState('');\n  return (\n    <Vertical gap={12} width=\"100%\" maxWidth={420}>\n      <RegionMaskSelector\n        src={poster}\n        alt=\"A poster with a red circle\"\n        tools={['brush', 'lasso']}\n        onChange={(next) => {\n          setSelection(next);\n          setMask('');\n        }}\n        labels={{ canvas: 'Paint over the circle' }}\n      />\n      <Button\n        isDisabled={!selection}\n        onClick={() => selection && setMask(selection.toMask())}\n      >\n        Make the mask\n      </Button>\n      {mask ? <View as=\"img\" src={mask} alt=\"The mask\" width=\"100%\" /> : null}\n      <Text>{mask ? 'White is the part to change.' : 'No mask yet.'}</Text>\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "RegionMaskSelector",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "RegionMaskSelector"
+    ],
+    "tag": [
+      915,
+      933
+    ],
+    "insert": 1043,
+    "attributes": [
+      {
+        "name": "src",
+        "start": 942,
+        "end": 952
+      },
+      {
+        "name": "alt",
+        "start": 961,
+        "end": 1011
+      },
+      {
+        "name": "onChange",
+        "start": 1020,
+        "end": 1043
+      }
+    ],
+    "controls": [
+      {
+        "name": "src",
+        "kind": "string"
+      },
+      {
+        "name": "alt",
+        "kind": "string",
+        "initial": "A living room with a window and a green sofa"
+      },
+      {
+        "name": "naturalWidth",
+        "kind": "number"
+      },
+      {
+        "name": "naturalHeight",
+        "kind": "number"
+      },
+      {
+        "name": "tool",
+        "kind": "enum",
+        "options": [
+          "rect",
+          "brush",
+          "lasso"
+        ]
+      },
+      {
+        "name": "disabled",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "toolbar",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "style",
+        "kind": "json"
+      }
+    ],
+    "example": {
+      "file": "/src/components/RegionMaskSelector/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React, { useState } from 'react';\nimport { Text, Vertical } from 'app-studio';\nimport { RegionMaskSelector } from '@app-studio/components';\nimport type { RegionSelection } from '@app-studio/components';\n\n// Drawn here, so nothing is loaded. Use the URL of your own picture.\nconst room = `data:image/svg+xml,${encodeURIComponent(\n  `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"400\" viewBox=\"0 0 640 400\">\n    <path fill=\"#f3e3d0\" d=\"M0 0H640V270H0Z\"/><path fill=\"#b98b64\" d=\"M0 270H640V400H0Z\"/>\n    <path fill=\"#9ecbe8\" d=\"M70 40H230V170H70Z\"/><path fill=\"#3f6f73\" d=\"M290 170H590V295H290Z\"/>\n  </svg>`\n)}`;\n\nconst percent = (share: number) => `${Math.round(share * 100)}%`;\n\nexport const DefaultDemo = () => {\n  const [selection, setSelection] = useState<RegionSelection | null>(null);\n  const region = selection?.region;\n  return (\n    <Vertical gap={8} width=\"100%\" maxWidth={560}>\n      <RegionMaskSelector\n        src={room}\n        alt=\"A living room with a window and a green sofa\"\n        onChange={setSelection}\n      />\n      <Text role=\"status\">\n        {region\n          ? `Selected ${percent(region.width)} by ${percent(region.height)}`\n          : 'Draw around the sofa'}\n      </Text>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

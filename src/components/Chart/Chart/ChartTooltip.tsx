@@ -1,107 +1,101 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { View, ViewProps } from 'app-studio';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Horizontal, Text, Vertical, View, ViewProps } from 'app-studio';
 import { TooltipStyles } from './Chart.style';
-// Defines the shape of properties accepted by the ChartTooltip component.
+
+const useIsomorphicLayoutEffect =
+  typeof document === 'undefined' ? useEffect : useLayoutEffect;
+
+const TOOLTIP_OFFSET = 12;
+
 interface ChartTooltipProps {
-  // Determines whether the tooltip should be displayed.
   visible: boolean;
-  // Specifies the X-coordinate for positioning the tooltip's anchor.
+  // Position of the hovered mark, in pixels from the top left of the plot.
   x: number;
-  // Specifies the Y-coordinate for positioning the tooltip's anchor.
   y: number;
-  // The content to be rendered inside the tooltip.
   content: React.ReactNode;
-  // An optional property indicating the maximum distance from the anchor point (not directly used in this code snippet).
-  maxDistance?: number;
-  // An optional object to pass custom props to internal View components.
   views?: {
-    // Optional props to apply to the main tooltip View component.
     tooltip?: ViewProps;
   };
 }
-// The ChartTooltip component displays a customizable tooltip at specified coordinates, adjusting its position to stay within the viewport.
+// This is the functional component definition for ChartTooltip, which conditionally renders an interactive tooltip based on its `visible` prop and dynamically positions itself relative to provided coordinates, ensuring it stays inside the plot.
 export const ChartTooltip: React.FC<ChartTooltipProps> = ({
-  // Destructures the 'visible' prop from ChartTooltipProps.
   visible,
-  // Destructures the 'x' prop from ChartTooltipProps.
   x,
-  // Destructures the 'y' prop from ChartTooltipProps.
   y,
-  // Destructures the 'content' prop from ChartTooltipProps.
   content,
-  // Destructures the 'maxDistance' prop, providing a default value if not specified.
-  maxDistance = 100,
-  // Destructures the 'views' prop from ChartTooltipProps.
   views,
 }) => {
-  // Creates a ref to attach to the tooltip's DOM element for direct measurements.
   const tooltipRef = useRef<HTMLDivElement>(null);
-  // Initializes state to store the calculated `left` and `top` CSS positions of the tooltip.
-  const [position, setPosition] = useState({ left: 0, top: 0 });
-  // A React hook to recalculate and update the tooltip's position whenever its visibility or coordinates change.
-  useEffect(() => {
-    // Exits the effect if the tooltip is not visible or the ref to its DOM element is not yet available.
-    if (!visible || !tooltipRef.current) return;
-    // Guards against non-DOM environments (e.g. React Native) where window
-    // and getBoundingClientRect are unavailable.
-    if (typeof window === 'undefined') return;
-    if (typeof tooltipRef.current.getBoundingClientRect !== 'function') return;
-    // Gets the current DOM element of the tooltip.
+  const [position, setPosition] = useState({ left: x, top: y });
+  useIsomorphicLayoutEffect(() => {
     const tooltip = tooltipRef.current;
-    // Obtains the size and position of the tooltip relative to the viewport.
-    const tooltipRect = tooltip.getBoundingClientRect();
-    // Determines the tooltip's width, falling back to 200px if not available.
-    const tooltipWidth = tooltipRect.width || 200;
-    // Determines the tooltip's height, falling back to 100px if not available.
-    const tooltipHeight = tooltipRect.height || 100;
-    // Defines a spacing offset for positioning the tooltip relative to its anchor point.
-    const offset = 20;
-    // Defines a padding value to keep the tooltip away from the viewport edges.
-    const viewportPadding = 16;
-    // Calculates the initial horizontal position to center the tooltip around the `x` coordinate.
-    let left = x - tooltipWidth / 2;
-    // Calculates the initial vertical position, placing the tooltip above the `y` coordinate.
-    let top = y - tooltipHeight - offset;
-    // Checks if the tooltip's calculated top position is too high (collides with the top viewport padding).
-    if (top < viewportPadding) {
-      // If the tooltip is too high, repositions it to appear below the `y` coordinate.
-      top = y + offset;
-    }
-    // Checks if the tooltip extends beyond the right edge of the viewport.
-    if (left + tooltipWidth > window.innerWidth - viewportPadding) {
-      // Adjusts the `left` position to ensure the tooltip remains within the right viewport boundary.
-      left = window.innerWidth - tooltipWidth - viewportPadding;
-      // Checks if the tooltip extends beyond the left edge of the viewport.
-    } else if (left < viewportPadding) {
-      // Adjusts the `left` position to ensure the tooltip remains within the left viewport boundary.
-      left = viewportPadding;
-    }
-    // Clamps the `top` position to ensure the tooltip stays within the vertical viewport boundaries.
-    top = Math.max(
-      viewportPadding,
-      Math.min(top, window.innerHeight - tooltipHeight - viewportPadding)
-    );
-    // Updates the component's state with the final calculated `left` and `top` positions, triggering a re-render.
-    setPosition({ left, top });
-    // Dependencies array for `useEffect`, ensuring the position recalculation runs when `visible`, `x`, or `y` change.
-  }, [visible, x, y]);
-  // If the `visible` prop is false, the component renders nothing.
+    if (!visible || !tooltip) return;
+    if (typeof tooltip.getBoundingClientRect !== 'function') return;
+    const plotWidth = tooltip.offsetParent?.clientWidth ?? 0;
+    const width = tooltip.offsetWidth;
+    const height = tooltip.offsetHeight;
+
+    // Beside the mark, on the side that has room, so it never covers the value
+    // it describes.
+    const right = x + TOOLTIP_OFFSET;
+    const left = x - TOOLTIP_OFFSET - width;
+    const fitsRight = !plotWidth || right + width <= plotWidth;
+    setPosition({
+      left: fitsRight ? right : Math.max(0, left),
+      top: Math.max(0, y - height / 2),
+    });
+  }, [visible, x, y, content]);
   if (!visible) return null;
   return (
     <View
       ref={tooltipRef}
-      position="fixed"
+      role="status"
+      {...TooltipStyles}
       left={`${position.left}px`}
       top={`${position.top}px`}
-      {...TooltipStyles}
       {...views?.tooltip}
-      style={{
-        ...TooltipStyles?.style,
-        pointerEvents: 'none',
-        transition: 'all 0.1s ease-out',
-      }}
     >
       {content}
     </View>
   );
 };
+
+export interface ChartTooltipRow {
+  name: string;
+  value: string;
+  detail?: string;
+  color?: string;
+}
+
+// The readout shown inside the tooltip: one title, then one line per series.
+export const ChartTooltipContent: React.FC<{
+  title?: string;
+  rows: ChartTooltipRow[];
+}> = ({ title, rows }) => (
+  <Vertical gap={6}>
+    {title && (
+      <Text fontSize="12px" color="color-gray-500">
+        {title}
+      </Text>
+    )}
+    {rows.map((row, index) => (
+      <Horizontal
+        key={`${row.name}-${index}`}
+        gap={8}
+        alignItems="center"
+        whiteSpace="nowrap"
+      >
+        <View
+          width="10px"
+          height="3px"
+          borderRadius="2px"
+          flexShrink={0}
+          backgroundColor={row.color}
+        />
+        <Text fontWeight="600">{row.value}</Text>
+        <Text color="color-gray-500">{row.name}</Text>
+        {row.detail && <Text color="color-gray-500">{row.detail}</Text>}
+      </Horizontal>
+    ))}
+  </Vertical>
+);

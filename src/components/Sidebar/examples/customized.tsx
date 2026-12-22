@@ -5,7 +5,6 @@ import { Text } from 'app-studio';
 import { Vertical } from 'app-studio';
 import { Horizontal } from 'app-studio';
 import { HomeIcon, SettingsIcon, UserIcon } from '../../Icon/Icon';
-import { SideBarNavItem } from '../Sidebar/Sidebar.view';
 
 export const CustomizedSidebar = () => {
   return (
@@ -56,16 +55,16 @@ export const CustomizedSidebar = () => {
           </Sidebar.Header>
           <Sidebar.Content>
             <Vertical gap={12}>
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<HomeIcon widthHeight={20} color="white" />}
                 label="Home"
                 isActive
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<UserIcon widthHeight={20} color="white" />}
                 label="Profile"
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<SettingsIcon widthHeight={20} color="white" />}
                 label="Settings"
               />

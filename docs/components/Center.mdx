@@ -4,16 +4,14 @@ A layout component that centers its children both horizontally and vertically wi
 
 ### **Import**
   ```tsx
-  import { Center } from '@app-studio/components';
+  import { Center } from 'app-studio';
   // or from app-studio
-  import { Center } from '@app-studio/components';
   ```
 
 ### **Basic Usage**
 ```tsx
 import React from 'react';
-import { Center } from '@app-studio/components';
-import { Text } from '@app-studio/components';
+import { Center, Text } from 'app-studio';
 
 export const BasicCenter = () => (
   <Center height={200} backgroundColor="color-gray-100">
@@ -27,9 +25,8 @@ export const BasicCenter = () => (
 ### **Loading State Example**
 ```tsx
 import React from 'react';
-import { Center } from '@app-studio/components';
+import { Center, Text, Vertical } from 'app-studio';
 import { Loader } from '@app-studio/components';
-import { Text, Vertical } from '@app-studio/components';
 
 export const LoadingCenter = () => (
   <Center height="100vh" backgroundColor="color-white">
@@ -44,10 +41,8 @@ export const LoadingCenter = () => (
 ### **Empty State Example**
 ```tsx
 import React from 'react';
-import { Center } from '@app-studio/components';
-import { Button } from '@app-studio/components';
-import { Text, Vertical } from '@app-studio/components';
-import { FolderIcon } from '@app-studio/components';
+import { Center, Text, Vertical } from 'app-studio';
+import { Button, FolderIcon } from '@app-studio/components';
 
 export const EmptyStateCenter = () => (
   <Center height={400} backgroundColor="color-gray-50" borderRadius={12}>
@@ -72,9 +67,8 @@ export const EmptyStateCenter = () => (
 ### **Modal Content Example**
 ```tsx
 import React from 'react';
-import { Center } from '@app-studio/components';
+import { Center, Text, Vertical, Horizontal } from 'app-studio';
 import { Modal, Button } from '@app-studio/components';
-import { Text, Vertical, Horizontal } from '@app-studio/components';
 
 export const ModalCenter = () => {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -120,9 +114,8 @@ export const ModalCenter = () => {
 ### **Hero Section Example**
 ```tsx
 import React from 'react';
-import { Center } from '@app-studio/components';
+import { Center, Text, Vertical, Horizontal } from 'app-studio';
 import { Button } from '@app-studio/components';
-import { Text, Vertical, Horizontal } from '@app-studio/components';
 
 export const HeroCenter = () => (
   <Center
@@ -167,8 +160,7 @@ export const HeroCenter = () => (
 ### **Card Center Example**
 ```tsx
 import React from 'react';
-import { Center } from '@app-studio/components';
-import { View, Text, Vertical } from '@app-studio/components';
+import { Center, View, Text, Vertical } from 'app-studio';
 import { StarIcon } from '@app-studio/components';
 
 export const CardCenter = () => (
@@ -216,8 +208,7 @@ The Center component extends ViewProps from app-studio, inheriting all standard 
 ### **Responsive Centering**
 ```tsx
 import React from 'react';
-import { Center } from '@app-studio/components';
-import { Text, Vertical } from '@app-studio/components';
+import { Center, Text, Vertical } from 'app-studio';
 
 export const ResponsiveCenter = () => (
   <Center
@@ -250,8 +241,7 @@ export const ResponsiveCenter = () => (
 ### **Multiple Children with Gap**
 ```tsx
 import React from 'react';
-import { Center } from '@app-studio/components';
-import { View } from '@app-studio/components';
+import { Center, View } from 'app-studio';
 
 export const CenterWithGap = () => (
   <Center height={300} gap={16}>
@@ -280,10 +270,8 @@ export const CenterWithGap = () => (
 ### **Error State Example**
 ```tsx
 import React from 'react';
-import { Center } from '@app-studio/components';
-import { Button } from '@app-studio/components';
-import { Text, Vertical } from '@app-studio/components';
-import { ErrorIcon } from '@app-studio/components';
+import { Center, Text, Vertical } from 'app-studio';
+import { Button, ErrorIcon } from '@app-studio/components';
 
 export const ErrorStateCenter = () => (
   <Center
@@ -319,8 +307,7 @@ export const ErrorStateCenter = () => (
 ### **Image Placeholder Example**
 ```tsx
 import React from 'react';
-import { Center } from '@app-studio/components';
-import { Text } from '@app-studio/components';
+import { Center, Text, Vertical } from 'app-studio';
 import { ImageIcon } from '@app-studio/components';
 
 export const ImagePlaceholder = () => (
@@ -383,7 +370,7 @@ export const ImagePlaceholder = () => (
 <Center height="100vh" backgroundColor="theme-primary">
   <Vertical gap={24} alignItems="center">
     <Logo size="lg" />
-    <Loader color="color-white" />
+    <Loader loaderColor="color-white" />
   </Vertical>
 </Center>
 ```
@@ -414,7 +401,12 @@ export const ImagePlaceholder = () => (
 The Center component works well with other layout components:
 
 ```tsx
-import { Center, Vertical, Horizontal } from '@app-studio/components';
+import React from 'react';
+import { Center, Text, Vertical } from 'app-studio';
+
+const Header = () => <Text>Header</Text>;
+const MainContent = () => <Text>Main content</Text>;
+const Footer = () => <Text>Footer</Text>;
 
 // Centered content within a larger layout
 <Vertical height="100vh">
@@ -424,6 +416,16 @@ import { Center, Vertical, Horizontal } from '@app-studio/components';
   </Center>
   <Footer />
 </Vertical>
+```
+
+```tsx
+import React from 'react';
+import { Center, Text, Vertical, Horizontal } from 'app-studio';
+
+const Sidebar = () => <Text>Sidebar</Text>;
+const Title = () => <Text>Title</Text>;
+const Content = () => <Text>Content</Text>;
+const Actions = () => <Text>Actions</Text>;
 
 // Horizontally centered, vertically stacked
 <Horizontal height="100vh">

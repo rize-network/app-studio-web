@@ -53,11 +53,11 @@ export interface ToastProps extends Omit<ViewProps, 'theme' | 'position'> {
 }
 // Defines properties for the container responsible for managing and displaying multiple toasts.
 export interface ToastContainerProps {
-  // The desired screen position for the toast container (e.g., 'top-right', 'bottom-left').
+  /** Where toasts without a position of their own appear. */
   position?: ToastPosition;
-  // The spacing in pixels between individual toasts within the container.
+  /** Space between two toasts, in pixels. */
   gap?: number;
-  // The maximum number of toasts that can be displayed simultaneously in the container.
+  /** How many toasts one position shows at most. The oldest go first. */
   limit?: number;
   containerStyle?: React.CSSProperties;
   /** Disable enter/exit/reflow motion for all toasts in this container. */

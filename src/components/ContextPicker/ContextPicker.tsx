@@ -7,14 +7,16 @@ import {
   type ContextItem,
   type ContextSource,
 } from './ContextPicker.type';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 
-const seconds = (value: number) => `${value.toFixed(1).replace('.', ',')} s`;
+const secondsRange = (start: number, end: number) =>
+  `${start.toFixed(1)} s to ${end.toFixed(1)} s`;
 
-export const contextDetail = (item: ContextItem): string =>
-  [
-    item.detail,
-    item.range && `${seconds(item.range.start)} à ${seconds(item.range.end)}`,
-  ]
+export const contextDetail = (
+  item: ContextItem,
+  range: (start: number, end: number) => string = secondsRange
+): string =>
+  [item.detail, item.range && range(item.range.start, item.range.end)]
     .filter(Boolean)
     .join(' · ');
 
@@ -59,6 +61,8 @@ export interface ContextChipProps {
   onRemove?: () => void;
   onPreview?: (item: ContextItem | null) => void;
   removeLabel?: string;
+  /** Writes a passage of sound or video, as `labels.range` of the picker. */
+  rangeLabel?: (start: number, end: number) => string;
 }
 
 /** What the person is talking about, shown next to what they write. */
@@ -66,9 +70,10 @@ export const ContextChip: React.FC<ContextChipProps> = ({
   item,
   onRemove,
   onPreview,
-  removeLabel = 'Retirer',
+  removeLabel = 'Remove',
+  rangeLabel,
 }) => {
-  const detail = contextDetail(item);
+  const detail = contextDetail(item, rangeLabel);
   return (
     <Horizontal
       data-context-chip={contextKey(item)}
@@ -118,6 +123,7 @@ export const ContextChip: React.FC<ContextChipProps> = ({
       {onRemove ? (
         <View
           as="button"
+          fontFamily={INHERITED_FONT}
           type="button"
           aria-label={`${removeLabel} ${item.label}`}
           title={removeLabel}
@@ -143,19 +149,25 @@ export const ContextChip: React.FC<ContextChipProps> = ({
 };
 
 export interface ContextPickerLabels {
+  /** Name of the group of source filters. */
+  filter: string;
   all: string;
   list: string;
   empty: string;
   loading: string;
   failed: (sources: string) => string;
+  /** A passage of sound or video, in seconds. */
+  range: (start: number, end: number) => string;
 }
 
 export const CONTEXT_PICKER_LABELS: ContextPickerLabels = {
-  all: 'Tout',
-  list: 'Éléments à citer',
-  empty: 'Aucun résultat',
-  loading: 'Recherche…',
-  failed: (sources) => `Indisponible pour le moment : ${sources}`,
+  filter: 'Filter',
+  all: 'All',
+  list: 'Items to mention',
+  empty: 'No results',
+  loading: 'Searching…',
+  failed: (sources) => `Unavailable for now: ${sources}`,
+  range: secondsRange,
 };
 
 export interface ContextPickerProps {
@@ -203,7 +215,7 @@ export const ContextPicker: React.FC<ContextPickerProps> = ({
       {onFilter && sources.length > 1 ? (
         <Horizontal
           role="group"
-          aria-label="Filtrer"
+          aria-label={labels.filter}
           gap={2}
           padding={6}
           position="sticky"
@@ -230,7 +242,7 @@ export const ContextPicker: React.FC<ContextPickerProps> = ({
                 flexShrink={0}
                 border="none"
                 borderRadius={9}
-                fontFamily="inherit"
+                fontFamily={INHERITED_FONT}
                 fontSize={13}
                 fontWeight={600}
                 cursor="pointer"
@@ -262,7 +274,7 @@ export const ContextPicker: React.FC<ContextPickerProps> = ({
               index += 1;
               const own = index;
               const active = own === activeIndex;
-              const detail = contextDetail(item);
+              const detail = contextDetail(item, labels.range);
               return (
                 <Horizontal
                   key={contextKey(item)}
@@ -284,7 +296,7 @@ export const ContextPicker: React.FC<ContextPickerProps> = ({
                   border="none"
                   borderRadius={10}
                   textAlign="left"
-                  fontFamily="inherit"
+                  fontFamily={INHERITED_FONT}
                   cursor="pointer"
                   color="theme-text"
                   backgroundColor={active ? 'color-gray-100' : 'transparent'}

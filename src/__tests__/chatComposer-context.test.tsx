@@ -255,7 +255,7 @@ describe('ChatComposer context', () => {
     );
     type('@');
     expect(
-      await screen.findByText(/Indisponible pour le moment : Médias/)
+      await screen.findByText(/Unavailable for now: Médias/)
     ).toBeInTheDocument();
   });
 

@@ -23,6 +23,8 @@ interface PieChartProps {
   width: number | string;
   height: number | string;
   animationProgress: number;
+  label?: string;
+  formatValue?: (value: number) => string;
   isDonut?: boolean;
   onSliceClick?: (dataPoint: ChartDataPoint, index: number) => void;
   showTooltip: (x: number, y: number, content: React.ReactNode) => void;

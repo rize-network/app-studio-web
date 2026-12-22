@@ -1,5 +1,6 @@
 import React from 'react';
 import { ContextMenu } from '../ContextMenu';
+import { ContextMenuProps } from '../ContextMenu/ContextMenu.props';
 import { Text, Vertical, View } from 'app-studio';
 import {
   CopyIcon,
@@ -8,7 +9,6 @@ import {
   DownloadIcon,
   ShareIcon,
 } from '../../Icon/Icon';
-import { ContextMenuItem } from '../ContextMenu/ContextMenu.type';
 
 export const DefaultContextMenu = () => {
   const handleCopy = () => alert('Copy clicked');
@@ -17,7 +17,7 @@ export const DefaultContextMenu = () => {
   const handleDownload = () => alert('Download clicked');
   const handleShare = () => alert('Share clicked');
 
-  const items: ContextMenuItem[] = [
+  const items: ContextMenuProps['items'] = [
     {
       id: 'copy',
       label: 'Copy',
@@ -30,10 +30,6 @@ export const DefaultContextMenu = () => {
       icon: <EditIcon widthHeight={16} />,
       onClick: handleEdit,
     },
-    // {
-    //   id: 'divider-1',
-    //   divider: true
-    // },
     {
       id: 'delete',
       label: 'Delete',

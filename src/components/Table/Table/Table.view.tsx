@@ -133,7 +133,7 @@ export const TableView: React.FC<TableViewProps> = ({
   const minWidth = Math.max(columns.length * 140, 320);
   return (
     <TableScroll>
-      <TableContainer role="Table" minWidth={minWidth}>
+      <TableContainer minWidth={minWidth}>
         {caption && <TableCaption>{caption}</TableCaption>}
         <TableHead>
           <TableRow>

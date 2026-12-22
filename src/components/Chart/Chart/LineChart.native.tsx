@@ -11,7 +11,10 @@ interface LineChartProps {
   width: number;
   height: number;
   animationProgress: number;
+  label?: string;
+  formatValue?: (value: number) => string;
   showGrid?: boolean;
+  filled?: boolean;
   onPointClick?: (seriesName: string, index: number) => void;
   showTooltip: (x: number, y: number, content: React.ReactNode) => void;
   hideTooltip: () => void;

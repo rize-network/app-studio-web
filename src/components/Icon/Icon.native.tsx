@@ -44,6 +44,8 @@ export interface IconProps
   name?: IconName;
   icon?: IconComponent | React.ReactElement;
   icons?: IconMap;
+  /** Web only: React Native ships its Lucide glyphs with the app. */
+  loader?: IconLoader;
   strokeWidth?: ViewProps['strokeWidth'];
   size?: number | string;
   fallback?: React.ReactNode;
@@ -92,6 +94,7 @@ export const Icon: React.FC<IconProps> = React.memo(
     name,
     icon,
     icons,
+    loader: _loader,
     widthHeight = 24,
     color = 'currentColor',
     filled = false,

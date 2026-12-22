@@ -20,7 +20,6 @@ import { HomeIcon,
   UserIcon,
   NotificationIcon,
   HelpIcon, } from '@app-studio/components';
-import { SideBarNavItem } from '@app-studio/components';
 
 export const DefaultSidebar = () => {
   return (
@@ -40,24 +39,24 @@ export const DefaultSidebar = () => {
           </Sidebar.Header>
           <Sidebar.Content>
             <Vertical gap={8}>
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<HomeIcon widthHeight={20} />}
                 label="Home"
                 isActive
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<UserIcon widthHeight={20} />}
                 label="Profile"
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<NotificationIcon widthHeight={20} />}
                 label="Notifications"
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<SettingsIcon widthHeight={20} />}
                 label="Settings"
               />
-              <SideBarNavItem
+              <Sidebar.Item
                 icon={<HelpIcon widthHeight={20} />}
                 label="Help"
               />
@@ -84,3 +83,14 @@ export const DefaultSidebar = () => {
 };
 ```
 
+### **Sidebar.Item**
+An entry of the navigation. It is a button, or a link when `href` is set.
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `label` | `string` | Required. Text of the item, and its accessible name when the sidebar is collapsed. |
+| `icon` | `ReactNode` | Shown at all times. It is what stays when the sidebar is collapsed. |
+| `isActive` | `boolean` | Marks the current page. |
+| `isDisabled` | `boolean` | The item cannot be used. |
+| `badge` | `number` | Count shown after the label. |
+| `href` | `string` | Makes the item a link (web). |

@@ -23,7 +23,6 @@ import {
   ChartIcon,
   StarIcon,
 } from '../../Icon/Icon';
-import { SideBarNavItem } from '../Sidebar/Sidebar.view';
 
 export const DesignSystemSidebar = () => {
   return (
@@ -49,40 +48,40 @@ export const DesignSystemSidebar = () => {
               </Sidebar.Header>
               <Sidebar.Content>
                 <Vertical gap={8}>
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<HomeIcon widthHeight={20} />}
                     label="Home"
                     isActive
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<ChartIcon widthHeight={20} />}
                     label="Dashboard"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<UserIcon widthHeight={20} />}
                     label="Profile"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<NotificationIcon widthHeight={20} />}
                     label="Notifications"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<SettingsIcon widthHeight={20} />}
                     label="Settings"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<DocumentIcon widthHeight={20} />}
                     label="Documents"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<SearchIcon widthHeight={20} />}
                     label="Search"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<StarIcon widthHeight={20} />}
                     label="Favorites"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<HelpIcon widthHeight={20} />}
                     label="Help"
                     isDisabled
@@ -135,16 +134,16 @@ export const DesignSystemSidebar = () => {
               </Sidebar.Header>
               <Sidebar.Content>
                 <Vertical gap={8}>
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<HomeIcon widthHeight={20} />}
                     label="Home"
                     isActive
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<UserIcon widthHeight={20} />}
                     label="Profile"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<SettingsIcon widthHeight={20} />}
                     label="Settings"
                   />
@@ -173,16 +172,16 @@ export const DesignSystemSidebar = () => {
               </Sidebar.Header>
               <Sidebar.Content>
                 <Vertical gap={8}>
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<HomeIcon widthHeight={20} />}
                     label="Home"
                     isActive
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<UserIcon widthHeight={20} />}
                     label="Profile"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<SettingsIcon widthHeight={20} />}
                     label="Settings"
                   />
@@ -211,16 +210,16 @@ export const DesignSystemSidebar = () => {
               </Sidebar.Header>
               <Sidebar.Content>
                 <Vertical gap={8}>
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<HomeIcon widthHeight={20} />}
                     label="Home"
                     isActive
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<UserIcon widthHeight={20} />}
                     label="Profile"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<SettingsIcon widthHeight={20} />}
                     label="Settings"
                   />
@@ -257,21 +256,18 @@ export const DesignSystemSidebar = () => {
               </Sidebar.Header>
               <Sidebar.Content>
                 <Vertical gap={8}>
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<HomeIcon widthHeight={16} />}
                     label="Home"
                     isActive
-                    size="sm"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<UserIcon widthHeight={16} />}
                     label="Profile"
-                    size="sm"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<SettingsIcon widthHeight={16} />}
                     label="Settings"
-                    size="sm"
                   />
                 </Vertical>
               </Sidebar.Content>
@@ -298,16 +294,16 @@ export const DesignSystemSidebar = () => {
               </Sidebar.Header>
               <Sidebar.Content>
                 <Vertical gap={8}>
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<HomeIcon widthHeight={20} />}
                     label="Home"
                     isActive
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<UserIcon widthHeight={20} />}
                     label="Profile"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<SettingsIcon widthHeight={20} />}
                     label="Settings"
                   />
@@ -336,21 +332,18 @@ export const DesignSystemSidebar = () => {
               </Sidebar.Header>
               <Sidebar.Content>
                 <Vertical gap={8}>
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<HomeIcon widthHeight={24} />}
                     label="Home"
                     isActive
-                    size="lg"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<UserIcon widthHeight={24} />}
                     label="Profile"
-                    size="lg"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<SettingsIcon widthHeight={24} />}
                     label="Settings"
-                    size="lg"
                   />
                 </Vertical>
               </Sidebar.Content>
@@ -378,16 +371,16 @@ export const DesignSystemSidebar = () => {
               </Sidebar.Header>
               <Sidebar.Content>
                 <Vertical gap={8}>
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<HomeIcon widthHeight={20} />}
                     label="Home"
                     isActive
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<UserIcon widthHeight={20} />}
                     label="Profile"
                   />
-                  <SideBarNavItem
+                  <Sidebar.Item
                     icon={<SettingsIcon widthHeight={20} />}
                     label="Settings"
                   />

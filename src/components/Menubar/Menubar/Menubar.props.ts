@@ -66,6 +66,10 @@ export interface MenubarTriggerProps {
   menuId: string;
   // If true, the trigger will be disabled and cannot be activated.
   disabled?: boolean;
+  // Set to false for an entry of the bar that acts at once and opens nothing.
+  hasMenu?: boolean;
+  // Called when the entry is chosen.
+  onClick?: () => void;
   // Custom styles for both the trigger element and its potential icon.
   views?: {
     // Custom `ViewProps` to apply to the trigger button element.

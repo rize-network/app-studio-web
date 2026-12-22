@@ -1,0 +1,354 @@
+{
+  "name": "Tabs",
+  "exportName": "Tabs",
+  "packageName": "@app-studio/components",
+  "description": "A versatile component for organizing and displaying content in separate, selectable sections.",
+  "source": "src/components/Tabs/Tabs.tsx",
+  "groups": [
+    {
+      "name": "Tabs",
+      "props": [
+        {
+          "name": "tabs",
+          "type": "Tab[]",
+          "required": false,
+          "description": "Array of tab objects to be displayed. Each tab needs a unique `value`. (Data-driven approach)",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 11
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number",
+          "required": false,
+          "description": "Optional value of the tab to be active initially. Defaults to the first tab if not provided or not found.",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 13
+        },
+        {
+          "name": "onTabChange",
+          "type": "((activeTab: Tab) => void)",
+          "required": false,
+          "description": "Optional callback function triggered when the active tab changes. Receives the newly active tab object.",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 15
+        },
+        {
+          "name": "views",
+          "type": "TabsStyles",
+          "required": false,
+          "description": "Optional styles object to customize the appearance of the tabs container, headers, text, and content area.",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 17
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the data-driven tab list.",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 19
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "description": "ID of the element naming the data-driven tab list.",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 21
+        },
+        {
+          "name": "variant",
+          "type": "TabsVariant",
+          "required": false,
+          "description": "Visual presentation style for the tab list.",
+          "values": [
+            "\"pill\"",
+            "\"underline\"",
+            "\"segmented\""
+          ],
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 23
+        },
+        {
+          "name": "iconPosition",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "required": false,
+          "description": "Optional position of the icon relative to the text in tab headers.",
+          "values": [
+            "\"bottom\"",
+            "\"left\"",
+            "\"right\"",
+            "\"top\""
+          ],
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 25
+        },
+        {
+          "name": "renderTab",
+          "type": "((tab: Tab, isActive: boolean, onClick: () => void) => React.ReactNode)",
+          "required": false,
+          "description": "Optional custom renderer for a single tab header.\nReceives the tab data, whether it's currently active, and an onClick handler to activate the tab.",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 30
+        },
+        {
+          "name": "renderContent",
+          "type": "((activeTab: Tab) => React.ReactNode)",
+          "required": false,
+          "description": "Optional custom renderer for the content area.\nReceives the currently active tab object.\nIf not provided, the `content` property from the active tab object will be rendered.",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 40
+        },
+        {
+          "name": "keepMounted",
+          "type": "boolean",
+          "required": false,
+          "description": "By default only the ACTIVE tab's content is mounted — inactive tabs do\nnot exist in the DOM (their state resets on switch, and tests must\nactivate a tab before asserting on its content). Set `keepMounted` to\nmount every tab's content up front and toggle visibility with\n`display: none`, preserving internal state across switches. Only applies\nto the data-driven `tabs` path; `renderContent` still receives the active\ntab only.",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 51
+        },
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": false,
+          "description": "Current value for controlled compound component pattern",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 54
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string | number) => void)",
+          "required": false,
+          "description": "Callback when tab value changes in compound component pattern. Receives\nthe tab's value — matching `Tabs.type.ts` and `Tabs.state.ts`, which\nalready declared `string | number` while this one said `any`.",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 60
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children for compound component pattern",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 62
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable sliding active indicator and panel enter animations.",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 64
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Tabs.List",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 106
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 107
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Children (TabsTrigger components)",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 109
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; }",
+          "required": false,
+          "description": "Custom styles for the list container",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 111
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Tabs.Trigger",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Unique value for this tab",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 121
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Children content for the trigger",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 123
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether this trigger is disabled",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 125
+        },
+        {
+          "name": "views",
+          "type": "{ trigger?: ViewProps; activeState?: ViewProps; }",
+          "required": false,
+          "description": "Custom styles for the trigger",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 127
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Tabs.Content",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Value that this content corresponds to",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 138
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Children content to display when this tab is active",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 140
+        },
+        {
+          "name": "views",
+          "type": "{ content?: ViewProps; }",
+          "required": false,
+          "description": "Custom styles for the content",
+          "source": "src/components/Tabs/Tabs/Tabs.props.ts",
+          "line": 142
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Tabs/examples/ControlledTabs.tsx",
+      "exportName": "ControlledTabs",
+      "code": "import React, { useState } from 'react';\nimport { View, Text } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { Tabs } from '@app-studio/components';\n\nexport const ControlledTabs = () => {\n  const [activeTab, setActiveTab] = useState<string | number>('profile');\n\n  const tabs = [\n    {\n      title: 'Profile',\n      value: 'profile',\n      content: (\n        <View padding={20}>\n          <Text fontWeight=\"600\" marginBottom={12} fontSize={18}>\n            Profile Settings\n          </Text>\n          <Text color=\"color-gray-600\">\n            Manage your public profile, bio, and avatar.\n          </Text>\n        </View>\n      ),\n    },\n    {\n      title: 'Account',\n      value: 'account',\n      content: (\n        <View padding={20}>\n          <Text fontWeight=\"600\" marginBottom={12} fontSize={18}>\n            Account Details\n          </Text>\n          <Text color=\"color-gray-600\">\n            Update your email, password, and security preferences.\n          </Text>\n        </View>\n      ),\n    },\n    {\n      title: 'Notifications',\n      value: 'notifications',\n      content: (\n        <View padding={20}>\n          <Text fontWeight=\"600\" marginBottom={12} fontSize={18}>\n            Notification Preferences\n          </Text>\n          <Text color=\"color-gray-600\">\n            Configure how and when you want to be notified.\n          </Text>\n        </View>\n      ),\n    },\n  ];\n\n  return (\n    <View width=\"100%\">\n      <View\n        marginBottom={20}\n        padding={16}\n        backgroundColor=\"color-blue-50\"\n        borderRadius={8}\n        border=\"1px dashed\"\n        borderColor=\"color-blue-200\"\n      >\n        <Text marginBottom={12}>\n          Current Active Value: <Text fontWeight=\"bold\">{activeTab}</Text>\n        </Text>\n        <View display=\"flex\" flexDirection=\"row\" gap={10}>\n          <Button\n            size=\"sm\"\n            variant={activeTab === 'profile' ? 'primary' : 'outline'}\n            onClick={() => setActiveTab('profile')}\n          >\n            Select Profile\n          </Button>\n          <Button\n            size=\"sm\"\n            variant={activeTab === 'account' ? 'primary' : 'outline'}\n            onClick={() => setActiveTab('account')}\n          >\n            Select Account\n          </Button>\n          <Button\n            size=\"sm\"\n            variant={activeTab === 'notifications' ? 'primary' : 'outline'}\n            onClick={() => setActiveTab('notifications')}\n          >\n            Select Notifications\n          </Button>\n        </View>\n      </View>\n\n      <Tabs\n        tabs={tabs}\n        value={activeTab}\n        onTabChange={(tab) => {\n          console.log('Tab changed:', tab);\n          if (tab.value) setActiveTab(tab.value);\n        }}\n      />\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Tabs/examples/default.tsx",
+      "exportName": "Default",
+      "code": "import React from 'react';\nimport { Text, Vertical, View } from 'app-studio';\nimport { Tabs } from '@app-studio/components';\n\nconst EmptyContent = () => <View minHeight={8} />;\n\nexport const Default = () => {\n  const topTabs = [\n    { title: 'Overview', value: 'overview', content: <EmptyContent /> },\n    { title: 'Activity', value: 'activity', content: <EmptyContent /> },\n    { title: 'Files', value: 'files', content: <EmptyContent /> },\n    { title: 'Settings', value: 'settings', content: <EmptyContent /> },\n  ];\n\n  const periodTabs = [\n    { title: 'Day', value: 'day', content: <EmptyContent /> },\n    { title: 'Week', value: 'week', content: <EmptyContent /> },\n    { title: 'Month', value: 'month', content: <EmptyContent /> },\n    { title: 'Year', value: 'year', content: <EmptyContent /> },\n  ];\n\n  const categoryTabs = [\n    { title: 'All', value: 'all', content: <EmptyContent /> },\n    { title: 'Buttons', value: 'buttons', content: <EmptyContent /> },\n    { title: 'Forms', value: 'forms', content: <EmptyContent /> },\n    { title: 'Overlays', value: 'overlays', content: <EmptyContent /> },\n    { title: 'Feedback', value: 'feedback', content: <EmptyContent /> },\n  ];\n\n  return (\n    <Vertical gap={28} width=\"100%\" padding={24}>\n      <Vertical gap={12}>\n        <Text fontSize={12} color=\"color-gray-500\" textTransform=\"uppercase\">\n          Underline\n        </Text>\n        <Tabs\n          tabs={topTabs}\n          defaultValue=\"overview\"\n          variant=\"underline\"\n          views={{\n            container: { width: '100%' },\n            headerTabs: { gap: 36 },\n            content: { display: 'none' },\n          }}\n        />\n      </Vertical>\n\n      <Vertical gap={12}>\n        <Text fontSize={12} color=\"color-gray-500\" textTransform=\"uppercase\">\n          Segmented\n        </Text>\n        <Tabs\n          tabs={periodTabs}\n          defaultValue=\"week\"\n          variant=\"segmented\"\n          views={{\n            content: { display: 'none' },\n          }}\n        />\n      </Vertical>\n\n      <Vertical gap={12}>\n        <Text fontSize={12} color=\"color-gray-500\" textTransform=\"uppercase\">\n          Pill\n        </Text>\n        <Tabs\n          tabs={categoryTabs}\n          defaultValue=\"all\"\n          variant=\"pill\"\n          views={{\n            content: { display: 'none' },\n          }}\n        />\n      </Vertical>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Tabs/examples/compound.tsx",
+      "exportName": "CompoundTabs",
+      "code": "import React from 'react';\nimport { View, Text } from 'app-studio';\nimport { Tabs } from '@app-studio/components';\n\n/**\n * Example demonstrating the compound component pattern for Tabs\n */\nexport const CompoundTabs = () => {\n  return (\n    <View\n      border=\"1px solid\"\n      borderColor=\"color-gray-200\"\n      borderRadius=\"8px\"\n      overflow=\"hidden\"\n    >\n      <Tabs defaultValue=\"default\">\n        <Tabs.List>\n          <Tabs.Trigger value=\"default\">Default Usage</Tabs.Trigger>\n          <Tabs.Trigger value=\"minimal\">Minimal</Tabs.Trigger>\n          <Tabs.Trigger value=\"customized\">Customized</Tabs.Trigger>\n          <Tabs.Trigger value=\"functions\">Function Calls</Tabs.Trigger>\n        </Tabs.List>\n\n        <Tabs.Content value=\"default\">\n          <View>\n            <Text fontSize={18} fontWeight=\"600\" marginBottom={16}>\n              Default Usage\n            </Text>\n            <Text color=\"color-gray-600\">\n              This demonstrates the default usage of the AgentChat component\n              with all standard features enabled. The component provides a\n              complete chat interface for interacting with ADK agents.\n            </Text>\n          </View>\n        </Tabs.Content>\n\n        <Tabs.Content value=\"minimal\">\n          <View>\n            <Text fontSize={18} fontWeight=\"600\" marginBottom={16}>\n              Minimal Configuration\n            </Text>\n            <Text color=\"color-gray-600\">\n              This shows a minimal setup with only the essential features\n              enabled. Perfect for simple chat interfaces where you don&apos;t\n              need advanced features.\n            </Text>\n          </View>\n        </Tabs.Content>\n\n        <Tabs.Content value=\"customized\">\n          <View>\n            <Text fontSize={18} fontWeight=\"600\" marginBottom={16}>\n              Customized Styling\n            </Text>\n            <Text color=\"color-gray-600\">\n              This example demonstrates how to customize the appearance and\n              behavior of the AgentChat component to match your\n              application&apos;s design system.\n            </Text>\n          </View>\n        </Tabs.Content>\n\n        <Tabs.Content value=\"functions\">\n          <View>\n            <Text fontSize={18} fontWeight=\"600\" marginBottom={16}>\n              Function Calls Demo\n            </Text>\n            <Text color=\"color-gray-600\">\n              This showcases the function calling capabilities of the AgentChat\n              component, including visualization of function calls and their\n              results.\n            </Text>\n          </View>\n        </Tabs.Content>\n      </Tabs>\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Tabs/examples/customHeader.tsx",
+      "exportName": "CustomHeaderExample",
+      "code": "import React from 'react';\nimport { View, Text } from 'app-studio';\nimport { Tabs } from '@app-studio/components';\nimport { HomeIcon, SettingsIcon, UserIcon } from '@app-studio/components';\n\nexport const CustomHeaderExample = () => {\n  const tabs = [\n    {\n      title: 'Home',\n      icon: <HomeIcon widthHeight={16} />,\n      content: (\n        <View padding={20}>\n          <Text fontWeight=\"bold\">Home Content</Text>\n          <Text marginTop={10}>This is the home tab content.</Text>\n        </View>\n      ),\n    },\n    {\n      title: 'Profile',\n      icon: <UserIcon widthHeight={16} />,\n      content: (\n        <View padding={20}>\n          <Text fontWeight=\"bold\">Profile Content</Text>\n          <Text marginTop={10}>This is the profile tab content.</Text>\n        </View>\n      ),\n    },\n    {\n      title: 'Settings',\n      icon: <SettingsIcon widthHeight={16} />,\n      content: (\n        <View padding={20}>\n          <Text fontWeight=\"bold\">Settings Content</Text>\n          <Text marginTop={10}>This is the settings tab content.</Text>\n        </View>\n      ),\n    },\n  ];\n\n  return (\n    <View border=\"1px solid color-gray-200\" borderRadius={4} overflow=\"hidden\">\n      <Tabs\n        tabs={tabs}\n        iconPosition=\"left\"\n        views={{\n          container: {\n            height: 300,\n          },\n          headerTabs: {\n            backgroundColor: 'color-gray-100',\n            padding: '8px 8px 0',\n          },\n          tab: {\n            minWidth: 120,\n            textAlign: 'center',\n          },\n          activeTab: {\n            backgroundColor: 'color-white',\n            borderColor: 'color-gray-200',\n          },\n          activeText: {\n            color: 'theme-primary',\n            fontWeight: 'bold',\n          },\n          content: {\n            backgroundColor: 'color-white',\n            padding: 16,\n          },\n        }}\n      />\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Tabs/examples/styles.tsx",
+      "exportName": "StylesTabs",
+      "code": "import React from 'react';\nimport { Text, useTheme } from 'app-studio'; // Adjust path as needed\nimport { Tabs } from '@app-studio/components'; // Adjust path as needed\n\n// Example demonstrating how to style the Tabs component using the 'styles' prop.\nexport const StylesTabs = () => {\n  const { themeMode } = useTheme();\n\n  // Custom styling tokens based on theme\n  const customColors =\n    themeMode === 'light'\n      ? {\n          containerBg: 'color-indigo-50',\n          headerBg: 'color-indigo-100',\n          tabColor: 'color-indigo-600',\n          activeTabBg: 'color-white',\n          activeTabColor: 'color-indigo-600',\n          contentBg: 'color-white',\n          contentBorder: 'color-indigo-200',\n        }\n      : {\n          containerBg: 'color-gray-900',\n          headerBg: 'color-gray-800',\n          tabColor: 'color-gray-400',\n          activeTabBg: 'color-gray-700',\n          activeTabColor: 'color-white',\n          contentBg: 'color-gray-800',\n          contentBorder: 'color-gray-700',\n        };\n\n  const tabs = [\n    {\n      title: 'Product',\n      value: 'product',\n      content: (\n        <Text\n          heading=\"h5\"\n          color={themeMode === 'light' ? 'color-gray-800' : 'color-white'}\n        >\n          Product Tab Content\n        </Text>\n      ),\n    },\n    {\n      title: 'Services',\n      value: 'services',\n      content: (\n        <Text\n          heading=\"h5\"\n          color={themeMode === 'light' ? 'color-gray-800' : 'color-white'}\n        >\n          Services Tab Content\n        </Text>\n      ),\n    },\n    {\n      title: 'Playground',\n      value: 'playground',\n      content: (\n        <Text\n          heading=\"h5\"\n          color={themeMode === 'light' ? 'color-gray-800' : 'color-white'}\n        >\n          Playground Tab Content\n        </Text>\n      ),\n    },\n    {\n      title: 'Content',\n      value: 'content',\n      content: (\n        <Text\n          heading=\"h5\"\n          color={themeMode === 'light' ? 'color-gray-800' : 'color-white'}\n        >\n          Content Tab Content\n        </Text>\n      ),\n    },\n    {\n      title: 'Random',\n      value: 'random',\n      content: (\n        <Text\n          heading=\"h5\"\n          color={themeMode === 'light' ? 'color-gray-800' : 'color-white'}\n        >\n          Random Tab Content\n        </Text>\n      ),\n    },\n  ];\n\n  return (\n    <Tabs\n      tabs={tabs}\n      defaultValue=\"playground\"\n      views={{\n        container: {\n          backgroundColor: customColors.containerBg,\n          borderRadius: '16px',\n          padding: '8px',\n          border: '1px solid',\n          borderColor: customColors.contentBorder,\n        },\n        headerTabs: {\n          backgroundColor: customColors.headerBg,\n          width: '100%',\n          borderRadius: '12px',\n          padding: '4px',\n          display: 'flex',\n          gap: '4px',\n        },\n        // Styles for each individual tab button (inactive state)\n        tab: {\n          borderRadius: '8px',\n          backgroundColor: 'transparent',\n          color: customColors.tabColor,\n          flexGrow: 1,\n          padding: '8px 16px',\n          transition: 'all 0.2s',\n        },\n        // Styles specifically for the active tab button (merged with 'tab' styles)\n        activeTab: {\n          backgroundColor: customColors.activeTabBg,\n          color: customColors.activeTabColor,\n          boxShadow: '0 1px 3px rgba(0,0,0,0.1)',\n        },\n        // Styles for the text inside any tab button\n        title: {\n          fontWeight: '500',\n        },\n        // Styles specifically for the text inside the active tab button (merged with 'title' styles)\n        activeText: {\n          fontWeight: '600',\n        },\n        // Styles for the content area below the tabs\n        content: {\n          height: '200px',\n          marginTop: '16px',\n          display: 'flex',\n          justifyContent: 'center',\n          alignItems: 'center',\n          backgroundColor: customColors.contentBg,\n          borderRadius: '12px',\n          border: '1px solid',\n          borderColor: customColors.contentBorder,\n        },\n      }}\n    />\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Tabs",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Tabs"
+    ],
+    "tag": [
+      2558,
+      2562
+    ],
+    "insert": 2745,
+    "attributes": [
+      {
+        "name": "tabs",
+        "start": 2571,
+        "end": 2582
+      },
+      {
+        "name": "value",
+        "start": 2591,
+        "end": 2608
+      },
+      {
+        "name": "onTabChange",
+        "start": 2617,
+        "end": 2745
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "pill",
+          "underline",
+          "segmented"
+        ]
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "aria-label",
+        "kind": "string"
+      },
+      {
+        "name": "aria-labelledby",
+        "kind": "string"
+      },
+      {
+        "name": "iconPosition",
+        "kind": "enum",
+        "options": [
+          "bottom",
+          "left",
+          "right",
+          "top"
+        ]
+      },
+      {
+        "name": "keepMounted",
+        "kind": "boolean"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      }
+    ],
+    "example": {
+      "file": "/src/components/Tabs/examples/ControlledTabs.tsx",
+      "exportName": "ControlledTabs",
+      "code": "import React, { useState } from 'react';\nimport { View, Text } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { Tabs } from '@app-studio/components';\n\nexport const ControlledTabs = () => {\n  const [activeTab, setActiveTab] = useState<string | number>('profile');\n\n  const tabs = [\n    {\n      title: 'Profile',\n      value: 'profile',\n      content: (\n        <View padding={20}>\n          <Text fontWeight=\"600\" marginBottom={12} fontSize={18}>\n            Profile Settings\n          </Text>\n          <Text color=\"color-gray-600\">\n            Manage your public profile, bio, and avatar.\n          </Text>\n        </View>\n      ),\n    },\n    {\n      title: 'Account',\n      value: 'account',\n      content: (\n        <View padding={20}>\n          <Text fontWeight=\"600\" marginBottom={12} fontSize={18}>\n            Account Details\n          </Text>\n          <Text color=\"color-gray-600\">\n            Update your email, password, and security preferences.\n          </Text>\n        </View>\n      ),\n    },\n    {\n      title: 'Notifications',\n      value: 'notifications',\n      content: (\n        <View padding={20}>\n          <Text fontWeight=\"600\" marginBottom={12} fontSize={18}>\n            Notification Preferences\n          </Text>\n          <Text color=\"color-gray-600\">\n            Configure how and when you want to be notified.\n          </Text>\n        </View>\n      ),\n    },\n  ];\n\n  return (\n    <View width=\"100%\">\n      <View\n        marginBottom={20}\n        padding={16}\n        backgroundColor=\"color-blue-50\"\n        borderRadius={8}\n        border=\"1px dashed\"\n        borderColor=\"color-blue-200\"\n      >\n        <Text marginBottom={12}>\n          Current Active Value: <Text fontWeight=\"bold\">{activeTab}</Text>\n        </Text>\n        <View display=\"flex\" flexDirection=\"row\" gap={10}>\n          <Button\n            size=\"sm\"\n            variant={activeTab === 'profile' ? 'primary' : 'outline'}\n            onClick={() => setActiveTab('profile')}\n          >\n            Select Profile\n          </Button>\n          <Button\n            size=\"sm\"\n            variant={activeTab === 'account' ? 'primary' : 'outline'}\n            onClick={() => setActiveTab('account')}\n          >\n            Select Account\n          </Button>\n          <Button\n            size=\"sm\"\n            variant={activeTab === 'notifications' ? 'primary' : 'outline'}\n            onClick={() => setActiveTab('notifications')}\n          >\n            Select Notifications\n          </Button>\n        </View>\n      </View>\n\n      <Tabs\n        tabs={tabs}\n        value={activeTab}\n        onTabChange={(tab) => {\n          console.log('Tab changed:', tab);\n          if (tab.value) setActiveTab(tab.value);\n        }}\n      />\n    </View>\n  );\n};"
+    }
+  }
+}

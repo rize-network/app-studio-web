@@ -17,7 +17,6 @@ import { CopyIcon,
   DeleteIcon,
   DownloadIcon,
   ShareIcon, } from '@app-studio/components';
-import { ContextMenuItem } from '@app-studio/components';
 
 export const DefaultContextMenu = () => {
   const handleCopy = () => alert('Copy clicked');
@@ -26,7 +25,7 @@ export const DefaultContextMenu = () => {
   const handleDownload = () => alert('Download clicked');
   const handleShare = () => alert('Share clicked');
 
-  const items: ContextMenuItem[] = [
+  const items: React.ComponentProps<typeof ContextMenu>['items'] = [
     {
       id: 'copy',
       label: 'Copy',
@@ -93,3 +92,8 @@ export const DefaultContextMenu = () => {
 };
 ```
 
+### **Keyboard**
+- The arrow keys, Home, End and the first letter of a label move between items.
+- Enter and Space choose the item.
+- The right arrow opens a submenu. The left arrow closes it.
+- Escape closes the menu and the focus returns to the trigger.

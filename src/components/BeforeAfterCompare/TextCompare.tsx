@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Horizontal, Vertical, View } from 'app-studio';
 import { diffWords } from './diffWords';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 
 export interface TextBlock {
   id: string;
@@ -53,12 +54,24 @@ export const TextDiff: React.FC<TextDiffProps> = ({ before, after, style }) => {
   );
 };
 
+export interface TextCompareLabels {
+  accept: string;
+  keep: string;
+  undo: string;
+}
+
+const LABELS: TextCompareLabels = {
+  accept: 'Accept',
+  keep: 'Keep the original',
+  undo: 'Undo this choice',
+};
+
 export interface TextCompareProps {
   before: ReadonlyArray<TextBlock>;
   after: ReadonlyArray<TextBlock>;
   decisions: Readonly<Record<string, BlockDecision | undefined>>;
   onDecide: (blockId: string, decision: BlockDecision | undefined) => void;
-  labels?: { accept: string; keep: string; undo: string };
+  labels?: Partial<TextCompareLabels>;
   /** To keep the look of the document: a title stays a title. */
   renderBlock?: (block: TextBlock, content: React.ReactNode) => React.ReactNode;
 }
@@ -69,73 +82,72 @@ export const TextCompare: React.FC<TextCompareProps> = ({
   after,
   decisions,
   onDecide,
-  labels = {
-    accept: 'Accepter',
-    keep: 'Garder l’original',
-    undo: 'Revenir sur ce choix',
-  },
+  labels: given,
   renderBlock = (_block, content) => content,
-}) => (
-  <Vertical gap={14}>
-    {before.map((block) => {
-      const next = after.find((entry) => entry.id === block.id);
-      const changed = next !== undefined && next.text !== block.text;
-      const decision = decisions[block.id];
-      const content = !changed ? (
-        block.text
-      ) : decision ? (
-        decision === 'accepted' ? (
-          next.text
-        ) : (
+}) => {
+  const labels = { ...LABELS, ...given };
+  return (
+    <Vertical gap={14}>
+      {before.map((block) => {
+        const next = after.find((entry) => entry.id === block.id);
+        const changed = next !== undefined && next.text !== block.text;
+        const decision = decisions[block.id];
+        const content = !changed ? (
           block.text
-        )
-      ) : (
-        <TextDiff before={block.text} after={next.text} />
-      );
-      return (
-        <Vertical
-          key={block.id}
-          role={changed ? 'group' : undefined}
-          aria-label={changed ? block.label : undefined}
-          data-diff-block={changed ? decision ?? 'pending' : undefined}
-          gap={8}
-        >
-          {renderBlock(block, content)}
-          {changed ? (
-            <Horizontal gap={6}>
-              {(decision
-                ? [{ to: undefined, label: labels.undo }]
-                : [
-                    { to: 'accepted' as const, label: labels.accept },
-                    { to: 'kept' as const, label: labels.keep },
-                  ]
-              ).map(({ to, label }) => (
-                <View
-                  key={label}
-                  as="button"
-                  type="button"
-                  onClick={() => onDecide(block.id, to)}
-                  height={34}
-                  padding="0 12px"
-                  border="1px solid"
-                  borderColor="theme-border"
-                  borderRadius={9}
-                  fontFamily="inherit"
-                  fontSize={13}
-                  fontWeight={600}
-                  cursor="pointer"
-                  color={to === 'accepted' ? 'theme-surface' : 'theme-text'}
-                  backgroundColor={
-                    to === 'accepted' ? 'theme-text' : 'theme-surface'
-                  }
-                >
-                  {label}
-                </View>
-              ))}
-            </Horizontal>
-          ) : null}
-        </Vertical>
-      );
-    })}
-  </Vertical>
-);
+        ) : decision ? (
+          decision === 'accepted' ? (
+            next.text
+          ) : (
+            block.text
+          )
+        ) : (
+          <TextDiff before={block.text} after={next.text} />
+        );
+        return (
+          <Vertical
+            key={block.id}
+            role={changed ? 'group' : undefined}
+            aria-label={changed ? block.label : undefined}
+            data-diff-block={changed ? decision ?? 'pending' : undefined}
+            gap={8}
+          >
+            {renderBlock(block, content)}
+            {changed ? (
+              <Horizontal gap={6}>
+                {(decision
+                  ? [{ to: undefined, label: labels.undo }]
+                  : [
+                      { to: 'accepted' as const, label: labels.accept },
+                      { to: 'kept' as const, label: labels.keep },
+                    ]
+                ).map(({ to, label }) => (
+                  <View
+                    key={label}
+                    as="button"
+                    type="button"
+                    onClick={() => onDecide(block.id, to)}
+                    height={34}
+                    padding="0 12px"
+                    border="1px solid"
+                    borderColor="theme-border"
+                    borderRadius={9}
+                    fontFamily={INHERITED_FONT}
+                    fontSize={13}
+                    fontWeight={600}
+                    cursor="pointer"
+                    color={to === 'accepted' ? 'theme-surface' : 'theme-text'}
+                    backgroundColor={
+                      to === 'accepted' ? 'theme-text' : 'theme-surface'
+                    }
+                  >
+                    {label}
+                  </View>
+                ))}
+              </Horizontal>
+            ) : null}
+          </Vertical>
+        );
+      })}
+    </Vertical>
+  );
+};

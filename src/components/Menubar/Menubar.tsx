@@ -1,4 +1,4 @@
-import React, { useId, useRef } from 'react';
+import React, { useId } from 'react';
 import { MenubarProps, MenubarType } from './Menubar/Menubar.props';
 import { useMenubarState } from './Menubar/Menubar.state';
 import {
@@ -32,8 +32,8 @@ const MenubarComponent: React.FC<MenubarProps> = ({
     setOpenMenuId,
     isMenuOpen,
     toggleMenu,
+    triggerRefs,
   } = useMenubarState(defaultActiveMenuId, defaultOpenMenuId);
-  const triggerRefs = useRef<Record<string, HTMLElement | null>>({});
   return (
     <MotionScope disableMotion={disableMotion}>
       <MenubarProvider

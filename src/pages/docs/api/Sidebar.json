@@ -1,0 +1,508 @@
+{
+  "name": "Sidebar",
+  "exportName": "Sidebar",
+  "packageName": "@app-studio/components",
+  "description": "A versatile layout component for navigation or content, typically positioned at the screen edges.",
+  "source": "src/components/Sidebar/Sidebar.tsx",
+  "groups": [
+    {
+      "name": "Sidebar",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 16
+        },
+        {
+          "name": "position",
+          "type": "Position",
+          "required": false,
+          "description": "Position of the element or notification.",
+          "values": [
+            "\"left\"",
+            "\"right\""
+          ],
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 18
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\""
+          ],
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 20
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"default\"",
+            "\"elevated\"",
+            "\"subtle\"",
+            "\"filled\""
+          ],
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 22
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 24
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 26
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((expanded: boolean) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 28
+        },
+        {
+          "name": "fixed",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 30
+        },
+        {
+          "name": "hasBackdrop",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 32
+        },
+        {
+          "name": "showToggleButton",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 34
+        },
+        {
+          "name": "expandedWidth",
+          "type": "string | number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 36
+        },
+        {
+          "name": "collapsedWidth",
+          "type": "string | number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 38
+        },
+        {
+          "name": "breakpoint",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 40
+        },
+        {
+          "name": "breakpointBehavior",
+          "type": "BreakpointBehavior",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"overlay\"",
+            "\"collapse\"",
+            "\"hide\""
+          ],
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 42
+        },
+        {
+          "name": "elevation",
+          "type": "Elevation",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"none\"",
+            "\"medium\"",
+            "\"low\"",
+            "\"high\""
+          ],
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 44
+        },
+        {
+          "name": "transitionPreset",
+          "type": "TransitionPreset",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"normal\"",
+            "\"fast\"",
+            "\"slow\"",
+            "\"bounce\""
+          ],
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 46
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the control, especially when it has no visible label.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 48
+        },
+        {
+          "name": "views",
+          "type": "SidebarStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 50
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 52
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Sidebar.Header",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 58
+        },
+        {
+          "name": "showToggleButton",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 60
+        },
+        {
+          "name": "views",
+          "type": "{ header?: ViewProps; toggleButton?: ViewProps; toggleButtonIcon?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 62
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Sidebar.Content",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 75
+        },
+        {
+          "name": "views",
+          "type": "{ content?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 77
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Sidebar.Footer",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 86
+        },
+        {
+          "name": "views",
+          "type": "{ footer?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 88
+        }
+      ],
+      "inherited": []
+    },
+    {
+      "name": "Sidebar.Item",
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Shown at all times: it is what remains of the item once collapsed.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 98
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Text of the item, and its accessible name once collapsed.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 100
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the current page.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 102
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 103
+        },
+        {
+          "name": "badge",
+          "type": "number",
+          "required": false,
+          "description": "Count shown after the label.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 105
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Makes the item a link (web). Without it the item is a button.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 107
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name, when the label is not enough.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 109
+        },
+        {
+          "name": "views",
+          "type": "{ navItemBagde?: Partial<BadgeProps>; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Sidebar/Sidebar/Sidebar.props.ts",
+          "line": 110
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/pages/docs/examples/Sidebar.tsx",
+      "exportName": "SidebarExample",
+      "code": "import React, { useState } from 'react';\nimport { Horizontal, Text, View } from 'app-studio';\nimport { Sidebar } from '@app-studio/components';\nimport { HomeIcon, FolderIcon, SettingsIcon } from '@app-studio/components';\n\nconst pages = [\n  { label: 'Overview', icon: <HomeIcon widthHeight={18} /> },\n  { label: 'Projects', icon: <FolderIcon widthHeight={18} />, badge: 3 },\n  { label: 'Settings', icon: <SettingsIcon widthHeight={18} /> },\n];\n\nexport function SidebarExample() {\n  const [page, setPage] = useState('Overview');\n  return (\n    <Horizontal height={280} width=\"100%\" overflow=\"hidden\">\n      <Sidebar fixed={false} size=\"sm\">\n        <Sidebar.Header>\n          <Text fontWeight=\"bold\">Workspace</Text>\n        </Sidebar.Header>\n        <Sidebar.Content>\n          {pages.map((item) => (\n            <Sidebar.Item\n              key={item.label}\n              {...item}\n              isActive={page === item.label}\n              onClick={() => setPage(item.label)}\n            />\n          ))}\n        </Sidebar.Content>\n      </Sidebar>\n      <View flex={1} padding={24}>\n        <Text role=\"status\">Current page: {page}</Text>\n      </View>\n    </Horizontal>\n  );\n}"
+    },
+    {
+      "file": "/src/components/Sidebar/examples/variants.tsx",
+      "exportName": "SidebarVariants",
+      "code": "import React from 'react';\nimport { Sidebar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon } from '@app-studio/components';\n\nexport const SidebarVariants = () => {\n  return (\n    <Vertical gap={30} width=\"100%\">\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Default Variant\n        </Text>\n        <View\n          height=\"300px\"\n          position=\"relative\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Horizontal width=\"100%\" height=\"100%\">\n            <Sidebar variant=\"default\" fixed={false}>\n              <Sidebar.Header>\n                <Text fontWeight=\"bold\">Default</Text>\n              </Sidebar.Header>\n              <Sidebar.Content>\n                <Vertical gap={8}>\n                  <Sidebar.Item\n                    icon={<HomeIcon widthHeight={20} />}\n                    label=\"Home\"\n                    isActive\n                  />\n                  <Sidebar.Item\n                    icon={<UserIcon widthHeight={20} />}\n                    label=\"Profile\"\n                  />\n                  <Sidebar.Item\n                    icon={<SettingsIcon widthHeight={20} />}\n                    label=\"Settings\"\n                  />\n                </Vertical>\n              </Sidebar.Content>\n            </Sidebar>\n            <View flex=\"1\" padding=\"16px\" backgroundColor=\"color-gray-50\">\n              <Text>Main Content</Text>\n            </View>\n          </Horizontal>\n        </View>\n      </View>\n\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Filled Variant\n        </Text>\n        <View\n          height=\"300px\"\n          position=\"relative\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Horizontal width=\"100%\" height=\"100%\">\n            <Sidebar variant=\"filled\" fixed={false}>\n              <Sidebar.Header>\n                <Text fontWeight=\"bold\">Filled</Text>\n              </Sidebar.Header>\n              <Sidebar.Content>\n                <Vertical gap={8}>\n                  <Sidebar.Item\n                    icon={<HomeIcon widthHeight={20} />}\n                    label=\"Home\"\n                    isActive\n                  />\n                  <Sidebar.Item\n                    icon={<UserIcon widthHeight={20} />}\n                    label=\"Profile\"\n                  />\n                  <Sidebar.Item\n                    icon={<SettingsIcon widthHeight={20} />}\n                    label=\"Settings\"\n                  />\n                </Vertical>\n              </Sidebar.Content>\n            </Sidebar>\n            <View flex=\"1\" padding=\"16px\" backgroundColor=\"color-gray-50\">\n              <Text>Main Content</Text>\n            </View>\n          </Horizontal>\n        </View>\n      </View>\n\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Outline Variant\n        </Text>\n        <View\n          height=\"300px\"\n          position=\"relative\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Horizontal width=\"100%\" height=\"100%\">\n            <Sidebar variant=\"outline\" fixed={false}>\n              <Sidebar.Header>\n                <Text fontWeight=\"bold\">Outline</Text>\n              </Sidebar.Header>\n              <Sidebar.Content>\n                <Vertical gap={8}>\n                  <Sidebar.Item\n                    icon={<HomeIcon widthHeight={20} />}\n                    label=\"Home\"\n                    isActive\n                  />\n                  <Sidebar.Item\n                    icon={<UserIcon widthHeight={20} />}\n                    label=\"Profile\"\n                  />\n                  <Sidebar.Item\n                    icon={<SettingsIcon widthHeight={20} />}\n                    label=\"Settings\"\n                  />\n                </Vertical>\n              </Sidebar.Content>\n            </Sidebar>\n            <View flex=\"1\" padding=\"16px\" backgroundColor=\"color-gray-50\">\n              <Text>Main Content</Text>\n            </View>\n          </Horizontal>\n        </View>\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Sidebar/examples/sizes.tsx",
+      "exportName": "SidebarSizes",
+      "code": "import React from 'react';\nimport { Sidebar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon } from '@app-studio/components';\n\nexport const SidebarSizes = () => {\n  return (\n    <Vertical gap={30} width=\"100%\">\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Small Size\n        </Text>\n        <View\n          height=\"300px\"\n          position=\"relative\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Horizontal width=\"100%\" height=\"100%\">\n            <Sidebar size=\"sm\" fixed={false}>\n              <Sidebar.Header>\n                <Text fontWeight=\"bold\">Small</Text>\n              </Sidebar.Header>\n              <Sidebar.Content>\n                <Vertical gap={8}>\n                  <Sidebar.Item\n                    icon={<HomeIcon widthHeight={20} />}\n                    label=\"Home\"\n                    isActive\n                  />\n                  <Sidebar.Item\n                    icon={<UserIcon widthHeight={20} />}\n                    label=\"Profile\"\n                  />\n                  <Sidebar.Item\n                    icon={<SettingsIcon widthHeight={20} />}\n                    label=\"Settings\"\n                  />\n                </Vertical>\n              </Sidebar.Content>\n            </Sidebar>\n            <View flex=\"1\" padding=\"16px\" backgroundColor=\"color-gray-50\">\n              <Text>Main Content</Text>\n            </View>\n          </Horizontal>\n        </View>\n      </View>\n\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Medium Size (Default)\n        </Text>\n        <View\n          height=\"300px\"\n          position=\"relative\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Horizontal width=\"100%\" height=\"100%\">\n            <Sidebar size=\"md\" fixed={false}>\n              <Sidebar.Header>\n                <Text fontWeight=\"bold\">Medium</Text>\n              </Sidebar.Header>\n              <Sidebar.Content>\n                <Vertical gap={8}>\n                  <Sidebar.Item\n                    icon={<HomeIcon widthHeight={20} />}\n                    label=\"Home\"\n                    isActive\n                  />\n                  <Sidebar.Item\n                    icon={<UserIcon widthHeight={20} />}\n                    label=\"Profile\"\n                  />\n                  <Sidebar.Item\n                    icon={<SettingsIcon widthHeight={20} />}\n                    label=\"Settings\"\n                  />\n                </Vertical>\n              </Sidebar.Content>\n            </Sidebar>\n            <View flex=\"1\" padding=\"16px\" backgroundColor=\"color-gray-50\">\n              <Text>Main Content</Text>\n            </View>\n          </Horizontal>\n        </View>\n      </View>\n\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Large Size\n        </Text>\n        <View\n          height=\"300px\"\n          position=\"relative\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Horizontal width=\"100%\" height=\"100%\">\n            <Sidebar size=\"lg\" fixed={false}>\n              <Sidebar.Header>\n                <Text fontWeight=\"bold\">Large</Text>\n              </Sidebar.Header>\n              <Sidebar.Content>\n                <Vertical gap={8}>\n                  <Sidebar.Item\n                    icon={<HomeIcon widthHeight={20} />}\n                    label=\"Home\"\n                    isActive\n                  />\n                  <Sidebar.Item\n                    icon={<UserIcon widthHeight={20} />}\n                    label=\"Profile\"\n                  />\n                  <Sidebar.Item\n                    icon={<SettingsIcon widthHeight={20} />}\n                    label=\"Settings\"\n                  />\n                </Vertical>\n              </Sidebar.Content>\n            </Sidebar>\n            <View flex=\"1\" padding=\"16px\" backgroundColor=\"color-gray-50\">\n              <Text>Main Content</Text>\n            </View>\n          </Horizontal>\n        </View>\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Sidebar/examples/accessibleSidebar.tsx",
+      "exportName": "AccessibleSidebar",
+      "code": "import React from 'react';\nimport { Sidebar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon, HelpIcon, NotificationIcon } from '@app-studio/components';\nimport { Separator } from '@app-studio/components';\n\nexport const AccessibleSidebar = () => {\n  return (\n    <View\n      height=\"500px\"\n      position=\"relative\"\n      border=\"1px solid #e2e8f0\"\n      borderRadius=\"8px\"\n      overflow=\"hidden\"\n    >\n      <Horizontal width=\"100%\" height=\"100%\">\n        <Sidebar\n          fixed={false}\n          variant=\"subtle\"\n          elevation=\"medium\"\n          transitionPreset=\"bounce\"\n          ariaLabel=\"Main navigation\"\n          views={{\n            container: {\n              borderRight: 'none',\n            },\n            content: {\n              padding: '12px',\n            },\n            divider: {\n              marginTop: '12px',\n            },\n            navItem: {\n              padding: '10px 12px',\n              borderRadius: '6px',\n              marginBottom: '4px',\n              transition: 'all 0.2s ease',\n            },\n            navItemActive: {\n              backgroundColor: 'color-blue-50',\n              color: 'color-blue-600',\n            },\n            navItemIcon: {\n              color: 'color-gray-500',\n              marginRight: '12px',\n            },\n            navItemText: {\n              fontWeight: 'medium',\n            },\n          }}\n        >\n          <Sidebar.Header>\n            <Text fontWeight=\"bold\" size=\"lg\">\n              Enhanced Sidebar\n            </Text>\n          </Sidebar.Header>\n          <Sidebar.Content>\n            <Vertical gap={2}>\n              <Text\n                color=\"color-gray-500\"\n                fontWeight=\"medium\"\n                marginBottom=\"8px\"\n              >\n                MAIN NAVIGATION\n              </Text>\n\n              <Sidebar.Item\n                icon={<HomeIcon widthHeight={20} />}\n                label=\"Dashboard\"\n                isActive\n                ariaLabel=\"Go to Dashboard\"\n              />\n              <Sidebar.Item\n                icon={<UserIcon widthHeight={20} />}\n                label=\"Profile\"\n                ariaLabel=\"Go to Profile\"\n              />\n              <Sidebar.Item\n                icon={<NotificationIcon widthHeight={20} />}\n                label=\"Notifications\"\n                ariaLabel=\"Go to Notifications\"\n                badge={3}\n              />\n\n              <Separator marginTop=\"12px\" />\n\n              <Text color=\"color-gray-500\" fontWeight=\"medium\" marginTop=\"8px\">\n                SETTINGS\n              </Text>\n\n              <Sidebar.Item\n                icon={<SettingsIcon widthHeight={20} />}\n                label=\"Preferences\"\n                ariaLabel=\"Go to Preferences\"\n              />\n              <Sidebar.Item\n                icon={<HelpIcon widthHeight={20} />}\n                label=\"Help & Support\"\n                ariaLabel=\"Go to Help and Support\"\n              />\n            </Vertical>\n          </Sidebar.Content>\n          <Sidebar.Footer>\n            <Horizontal alignItems=\"center\" gap={8}>\n              <View\n                width=\"32px\"\n                height=\"32px\"\n                borderRadius=\"full\"\n                backgroundColor=\"color-blue-100\"\n                display=\"flex\"\n                alignItems=\"center\"\n                justifyContent=\"center\"\n              >\n                <Text fontWeight=\"bold\" color=\"color-blue-600\">\n                  JS\n                </Text>\n              </View>\n              <Vertical gap={0}>\n                <Text fontWeight=\"medium\" size=\"sm\">\n                  John Smith\n                </Text>\n                <Text size=\"xs\" color=\"color-gray-500\">\n                  john@example.com\n                </Text>\n              </Vertical>\n            </Horizontal>\n          </Sidebar.Footer>\n        </Sidebar>\n        <View flex=\"1\" padding=\"24px\" backgroundColor=\"color-gray-50\">\n          <Text fontWeight=\"bold\" size=\"xl\" marginBottom=\"16px\">\n            Enhanced Sidebar Example\n          </Text>\n          <Text marginBottom=\"12px\">\n            This sidebar demonstrates the following enhancements:\n          </Text>\n          <Vertical gap={8} marginLeft=\"16px\">\n            <Text>• Improved accessibility with ARIA attributes</Text>\n            <Text>• Custom animation with bounce transition preset</Text>\n            <Text>• Medium elevation shadow effect</Text>\n            <Text>• Subtle variant with section Separators</Text>\n            <Text>• Enhanced navigation items with badges</Text>\n          </Vertical>\n        </View>\n      </Horizontal>\n    </View>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Sidebar/examples/positions.tsx",
+      "exportName": "SidebarPositions",
+      "code": "import React from 'react';\nimport { Sidebar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon } from '@app-studio/components';\n\nexport const SidebarPositions = () => {\n  return (\n    <Vertical gap={30} width=\"100%\">\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Left Position (Default)\n        </Text>\n        <View\n          height=\"300px\"\n          position=\"relative\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Horizontal width=\"100%\" height=\"100%\">\n            <Sidebar position=\"left\" fixed={false}>\n              <Sidebar.Header>\n                <Text fontWeight=\"bold\">Left Sidebar</Text>\n              </Sidebar.Header>\n              <Sidebar.Content>\n                <Vertical gap={8}>\n                  <Sidebar.Item\n                    icon={<HomeIcon widthHeight={20} />}\n                    label=\"Home\"\n                    isActive\n                  />\n                  <Sidebar.Item\n                    icon={<UserIcon widthHeight={20} />}\n                    label=\"Profile\"\n                  />\n                  <Sidebar.Item\n                    icon={<SettingsIcon widthHeight={20} />}\n                    label=\"Settings\"\n                  />\n                </Vertical>\n              </Sidebar.Content>\n            </Sidebar>\n            <View flex=\"1\" padding=\"16px\" backgroundColor=\"color-gray-50\">\n              <Text>Main Content</Text>\n            </View>\n          </Horizontal>\n        </View>\n      </View>\n\n      <View>\n        <Text fontWeight=\"bold\" marginBottom={10}>\n          Right Position\n        </Text>\n        <View\n          height=\"300px\"\n          position=\"relative\"\n          border=\"1px solid #e2e8f0\"\n          borderRadius=\"8px\"\n          overflow=\"hidden\"\n        >\n          <Horizontal width=\"100%\" height=\"100%\">\n            <View flex=\"1\" padding=\"16px\" backgroundColor=\"color-gray-50\">\n              <Text>Main Content</Text>\n            </View>\n            <Sidebar position=\"right\" fixed={false}>\n              <Sidebar.Header>\n                <Text fontWeight=\"bold\">Right Sidebar</Text>\n              </Sidebar.Header>\n              <Sidebar.Content>\n                <Vertical gap={8}>\n                  <Sidebar.Item\n                    icon={<HomeIcon widthHeight={20} />}\n                    label=\"Home\"\n                    isActive\n                  />\n                  <Sidebar.Item\n                    icon={<UserIcon widthHeight={20} />}\n                    label=\"Profile\"\n                  />\n                  <Sidebar.Item\n                    icon={<SettingsIcon widthHeight={20} />}\n                    label=\"Settings\"\n                  />\n                </Vertical>\n              </Sidebar.Content>\n            </Sidebar>\n          </Horizontal>\n        </View>\n      </View>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Sidebar/examples/customized.tsx",
+      "exportName": "CustomizedSidebar",
+      "code": "import React from 'react';\nimport { Sidebar } from '@app-studio/components';\nimport { View } from 'app-studio';\nimport { Text } from 'app-studio';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\nimport { HomeIcon, SettingsIcon, UserIcon } from '@app-studio/components';\n\nexport const CustomizedSidebar = () => {\n  return (\n    <View\n      height=\"400px\"\n      position=\"relative\"\n      border=\"1px solid #e2e8f0\"\n      borderRadius=\"8px\"\n      overflow=\"hidden\"\n    >\n      <Horizontal width=\"100%\" height=\"100%\">\n        <Sidebar\n          fixed={false}\n          expandedWidth=\"300px\"\n          collapsedWidth=\"80px\"\n          views={{\n            container: {\n              backgroundColor: 'color-blue-800',\n              color: 'color-white',\n              borderRight: 'none',\n            },\n            header: {\n              borderBottomColor: 'color-blue-700',\n              backgroundColor: 'color-blue-900',\n            },\n            content: {\n              padding: '20px',\n            },\n            footer: {\n              borderTopColor: 'color-blue-700',\n              backgroundColor: 'color-blue-900',\n            },\n            toggleButton: {\n              backgroundColor: 'color-blue-700',\n              on: {\n                hover: { backgroundColor: 'color-blue-600' },\n              },\n            },\n            toggleButtonIcon: {\n              color: 'color-white',\n            },\n          }}\n        >\n          <Sidebar.Header>\n            <Text fontWeight=\"bold\" size=\"lg\">\n              Custom Theme\n            </Text>\n          </Sidebar.Header>\n          <Sidebar.Content>\n            <Vertical gap={12}>\n              <Sidebar.Item\n                icon={<HomeIcon widthHeight={20} color=\"white\" />}\n                label=\"Home\"\n                isActive\n              />\n              <Sidebar.Item\n                icon={<UserIcon widthHeight={20} color=\"white\" />}\n                label=\"Profile\"\n              />\n              <Sidebar.Item\n                icon={<SettingsIcon widthHeight={20} color=\"white\" />}\n                label=\"Settings\"\n              />\n            </Vertical>\n          </Sidebar.Content>\n          <Sidebar.Footer>\n            <Text size=\"sm\" color=\"color-blue-300\">\n              Custom themed sidebar\n            </Text>\n          </Sidebar.Footer>\n        </Sidebar>\n        <View flex=\"1\" padding=\"16px\" backgroundColor=\"color-gray-50\">\n          <Text fontWeight=\"bold\" size=\"xl\" marginBottom=\"16px\">\n            Main Content\n          </Text>\n          <Text>\n            This sidebar has custom styling applied through the views prop.\n          </Text>\n        </View>\n      </Horizontal>\n    </View>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Sidebar",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Sidebar"
+    ],
+    "tag": [
+      606,
+      613
+    ],
+    "closeTag": [
+      1040,
+      1047
+    ],
+    "insert": 637,
+    "attributes": [
+      {
+        "name": "fixed",
+        "start": 614,
+        "end": 627
+      },
+      {
+        "name": "size",
+        "start": 628,
+        "end": 637
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "outline",
+          "default",
+          "elevated",
+          "subtle",
+          "filled"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "initial": "sm",
+        "options": [
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "position",
+        "kind": "enum",
+        "options": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "name": "defaultExpanded",
+        "kind": "boolean"
+      },
+      {
+        "name": "expanded",
+        "kind": "boolean"
+      },
+      {
+        "name": "fixed",
+        "kind": "boolean",
+        "initial": false
+      },
+      {
+        "name": "hasBackdrop",
+        "kind": "boolean"
+      },
+      {
+        "name": "showToggleButton",
+        "kind": "boolean"
+      },
+      {
+        "name": "breakpoint",
+        "kind": "number"
+      },
+      {
+        "name": "breakpointBehavior",
+        "kind": "enum",
+        "options": [
+          "overlay",
+          "collapse",
+          "hide"
+        ]
+      },
+      {
+        "name": "elevation",
+        "kind": "enum",
+        "options": [
+          "none",
+          "medium",
+          "low",
+          "high"
+        ]
+      },
+      {
+        "name": "transitionPreset",
+        "kind": "enum",
+        "options": [
+          "normal",
+          "fast",
+          "slow",
+          "bounce"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "kind": "string"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      }
+    ],
+    "example": {
+      "file": "/src/pages/docs/examples/Sidebar.tsx",
+      "exportName": "SidebarExample",
+      "code": "import React, { useState } from 'react';\nimport { Horizontal, Text, View } from 'app-studio';\nimport { Sidebar } from '@app-studio/components';\nimport { HomeIcon, FolderIcon, SettingsIcon } from '@app-studio/components';\n\nconst pages = [\n  { label: 'Overview', icon: <HomeIcon widthHeight={18} /> },\n  { label: 'Projects', icon: <FolderIcon widthHeight={18} />, badge: 3 },\n  { label: 'Settings', icon: <SettingsIcon widthHeight={18} /> },\n];\n\nexport function SidebarExample() {\n  const [page, setPage] = useState('Overview');\n  return (\n    <Horizontal height={280} width=\"100%\" overflow=\"hidden\">\n      <Sidebar fixed={false} size=\"sm\">\n        <Sidebar.Header>\n          <Text fontWeight=\"bold\">Workspace</Text>\n        </Sidebar.Header>\n        <Sidebar.Content>\n          {pages.map((item) => (\n            <Sidebar.Item\n              key={item.label}\n              {...item}\n              isActive={page === item.label}\n              onClick={() => setPage(item.label)}\n            />\n          ))}\n        </Sidebar.Content>\n      </Sidebar>\n      <View flex={1} padding={24}>\n        <Text role=\"status\">Current page: {page}</Text>\n      </View>\n    </Horizontal>\n  );\n}"
+    }
+  }
+}

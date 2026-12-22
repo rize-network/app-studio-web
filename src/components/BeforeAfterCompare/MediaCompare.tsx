@@ -2,6 +2,15 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Horizontal, Text, View } from 'app-studio';
 import { Pause, Play } from 'lucide-react';
 import type { ContextRange } from '../ContextPicker';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
+
+export interface MediaCompareLabels {
+  play: string;
+  pause: string;
+  before: string;
+  after: string;
+  failed: string;
+}
 
 export interface MediaCompareProps {
   kind: 'audio' | 'video';
@@ -13,14 +22,16 @@ export interface MediaCompareProps {
   range?: ContextRange;
   /** Where the new file starts in the original, when it holds the passage alone. */
   afterStart?: number;
-  labels?: {
-    play: string;
-    pause: string;
-    before: string;
-    after: string;
-    failed: string;
-  };
+  labels?: Partial<MediaCompareLabels>;
 }
+
+const LABELS: MediaCompareLabels = {
+  play: 'Play the passage',
+  pause: 'Pause',
+  before: 'Before',
+  after: 'After',
+  failed: 'This file cannot be played.',
+};
 
 /** The same passage, before and after, in step: switching sides never loses the place. */
 export const MediaCompare: React.FC<MediaCompareProps> = ({
@@ -30,14 +41,9 @@ export const MediaCompare: React.FC<MediaCompareProps> = ({
   side,
   range,
   afterStart = 0,
-  labels = {
-    play: 'Écouter le passage',
-    pause: 'Pause',
-    before: 'Avant',
-    after: 'Après',
-    failed: 'Ce fichier ne peut pas être lu.',
-  },
+  labels: given,
 }) => {
+  const labels = { ...LABELS, ...given };
   const beforeRef = useRef<HTMLVideoElement>(null);
   const afterRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -137,6 +143,7 @@ export const MediaCompare: React.FC<MediaCompareProps> = ({
       >
         <View
           as="button"
+          fontFamily={INHERITED_FONT}
           type="button"
           onClick={() => void toggle()}
           aria-label={playing ? labels.pause : labels.play}

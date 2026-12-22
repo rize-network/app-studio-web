@@ -62,10 +62,7 @@ export function DocumentationCode({ className = '', children, ...props }: any) {
     );
   return (
     <div className="docs-static-code">
-      <div>
-        <span>{language}</span>
-        <CopyCode code={original} />
-      </div>
+      <CopyCode code={original} />
       <pre tabIndex={0} data-language={language}>
         <HighlightedCode code={original} language={language} />
       </pre>

@@ -14,7 +14,9 @@ export const DefaultInput = () => {
         <FieldLabel color="color-gray-700">Email</FieldLabel>
         <BaseInput
           value={value}
-          onChangeText={setValue}
+          onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+            setValue(event.target.value)
+          }
           placeholder="you@example.com"
           paddingVertical={10}
           paddingHorizontal={12}
@@ -24,7 +26,6 @@ export const DefaultInput = () => {
           borderColor="color-gray-200"
           backgroundColor="color-white"
           color="color-gray-900"
-          placeholderTextColor="color-gray-400"
         />
       </FieldContainer>
 
@@ -42,7 +43,6 @@ export const DefaultInput = () => {
           borderColor="color-red-500"
           backgroundColor="color-white"
           color="color-gray-900"
-          placeholderTextColor="color-gray-400"
         />
       </FieldContainer>
     </Vertical>

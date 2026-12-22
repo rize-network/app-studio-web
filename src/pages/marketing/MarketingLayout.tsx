@@ -83,13 +83,20 @@ export function CodeWindow({
   );
 }
 
-export function SiteHeader({
-  product = 'components',
-  documentation = false,
-}: {
-  product?: 'components' | 'studio';
-  documentation?: boolean;
-}) {
+export type SiteSection = 'components' | 'docs' | 'compare' | 'engine';
+
+const navigation: Array<[SiteSection, string, string]> = [
+  ['components', 'Components', '/components'],
+  ['docs', 'Docs', '/docs'],
+  ['compare', 'Compare', '/compare/shadcn-ui'],
+  ['engine', 'Styling engine', '/app-studio'],
+];
+const repository = (section?: SiteSection) =>
+  `https://github.com/rize-network/${
+    section === 'engine' ? 'app-studio' : 'app-studio-components'
+  }`;
+
+export function SiteHeader({ current }: { current?: SiteSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -117,11 +124,6 @@ export function SiteHeader({
       document.removeEventListener('pointerdown', dismiss);
     };
   }, [menuOpen]);
-  const studio = product === 'studio';
-  const repo = `https://github.com/rize-network/${
-    studio ? 'app-studio' : 'app-studio-components'
-  }`;
-  const docs = '/docs';
   return (
     <header className="m-header" ref={header}>
       <div className="m-container m-header-inner">
@@ -129,10 +131,7 @@ export function SiteHeader({
           <span className="m-brand-mark">
             <Layers size={23} strokeWidth={2.4} />
           </span>
-          app studio<span className="m-brand-divider">/</span>
-          <span className="m-brand-product">
-            {documentation ? 'docs' : studio ? 'core' : 'components'}
-          </span>
+          app studio
         </a>
         <Button
           className="m-menu-toggle"
@@ -151,35 +150,28 @@ export function SiteHeader({
           aria-label="Main navigation"
           onClick={() => setMenuOpen(false)}
         >
-          <a
-            href="/"
-            aria-current={!documentation && studio ? 'page' : undefined}
-          >
-            App Studio
-          </a>
-          <a
-            href="/components"
-            aria-current={!documentation && !studio ? 'page' : undefined}
-          >
-            Components
-          </a>
-          <a href={docs} aria-current={documentation ? 'page' : undefined}>
-            Documentation
-          </a>
+          {navigation.map(([section, label, href]) => (
+            <a
+              key={section}
+              href={href}
+              aria-current={current === section ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))}
           <a
             className="m-github"
-            href={repo}
+            href={repository(current)}
             aria-label="View source on GitHub"
           >
             <Github size={18} />
             <span>GitHub</span>
-            <ArrowUpRight size={13} />
           </a>
           <a
             className="m-link-button m-link-button-small"
-            href={documentation ? '/docs/installation' : '#get-started'}
+            href="/docs/installation"
           >
-            Start building <ArrowRight size={15} />
+            Get started
           </a>
         </nav>
       </div>
@@ -188,23 +180,20 @@ export function SiteHeader({
 }
 
 export function MarketingLayout({
-  product,
+  current,
   children,
 }: {
-  product: 'components' | 'studio';
+  current?: SiteSection;
   children: React.ReactNode;
 }) {
-  const studio = product === 'studio';
-  const repo = `https://github.com/rize-network/${
-    studio ? 'app-studio' : 'app-studio-components'
-  }`;
-  const docs = studio ? '/docs/core' : '/docs/installation';
   return (
-    <div className={`marketing ${studio ? 'marketing-studio' : ''}`}>
+    <div
+      className={`marketing ${current === 'engine' ? 'marketing-studio' : ''}`}
+    >
       <a className="m-skip" href="#main">
         Skip to content
       </a>
-      <SiteHeader product={product} />
+      <SiteHeader current={current} />
       <main id="main">{children}</main>
       <footer className="m-footer m-container">
         <div>
@@ -214,31 +203,32 @@ export function MarketingLayout({
             </span>
             app studio
           </a>
-          <p>A thoughtful foundation for what comes next.</p>
-          <span className="m-mono">
-            {studio
-              ? 'Open source. MIT licensed. Yours to build with.'
-              : 'Source available. Built in the open.'}
-          </span>
+          <p>React components for web and native, styled with typed props.</p>
         </div>
         <div>
-          <span className="m-footer-title">THE ECOSYSTEM</span>
-          <a href="/">App Studio core</a>
+          <span className="m-footer-title">Library</span>
           <a href="/components">Components</a>
+          <a href="/docs/animation">Motion</a>
           <a href="/design-system">Design system</a>
+          <a href="/app-studio">Styling engine</a>
         </div>
         <div>
-          <span className="m-footer-title">FOR DEVELOPERS</span>
+          <span className="m-footer-title">Documentation</span>
+          <a href="/docs/installation">Installation</a>
           <a href="/docs/quick-start">Quick start</a>
-          <a href="/docs/Button">Component reference</a>
-          <a href="/docs/ai-assistants">AI documentation</a>
-          <a href={repo}>
-            Source code <ArrowUpRight size={12} />
-          </a>
+          <a href="/docs/react-native">React Native</a>
+          <a href="/docs/ai-assistants">For coding assistants</a>
+        </div>
+        <div>
+          <span className="m-footer-title">Compare</span>
+          <a href="/compare/shadcn-ui">shadcn/ui</a>
+          <a href="/compare/tailwind-css">Tailwind CSS</a>
+          <a href="/docs/performance">Benchmarks</a>
+          <a href={repository(current)}>Source code</a>
         </div>
         <div className="m-footer-bottom">
           <span>© {new Date().getFullYear()} App Studio</span>
-          <span>Built with our own components ↗</span>
+          <span>This site is built with its own components.</span>
         </div>
       </footer>
     </div>
@@ -383,7 +373,7 @@ export function DeveloperResources({ studio = false }: { studio?: boolean }) {
           '03',
           'Understand the engine',
           'See how App Studio handles styling, themes, and responsive layouts.',
-          '/',
+          '/app-studio',
         ],
       ];
   return (

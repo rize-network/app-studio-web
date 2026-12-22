@@ -181,6 +181,7 @@ const ChatWidgetView: React.FC<ChatWidgetViewProps> = ({
                 </Text>
                 <View
                   as="button"
+                  fontFamily="inherit"
                   type="button"
                   onClick={() => onRemoveContextElement?.(element.id)}
                   cursor="pointer"
@@ -377,7 +378,7 @@ const ChatBubble: React.FC<ChatBubbleProps> = ({
     >
       <View {...bubbleStyles}>
         {}
-        {showTimestamp && (
+        {showTimestamp && message.timestamp && (
           <View {...timestampStyles}>
             {message.timestamp.toLocaleTimeString([], {
               hour: '2-digit',
@@ -406,6 +407,7 @@ const ChatBubble: React.FC<ChatBubbleProps> = ({
           >
             <Horizontal
               as="button"
+              fontFamily="inherit"
               onClick={() => setIsReasoningOpen(!isReasoningOpen)}
               cursor="pointer"
               gap={4}

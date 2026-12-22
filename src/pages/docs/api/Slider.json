@@ -1,0 +1,802 @@
+{
+  "name": "Slider",
+  "exportName": "Slider",
+  "packageName": "@app-studio/components",
+  "description": "The Slider component allows users to select a single value from a predefined range by dragging a thumb.",
+  "source": "src/components/Slider/Slider.tsx",
+  "groups": [
+    {
+      "name": "Slider",
+      "props": [
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "description": "Minimum allowed value.",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 9
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "description": "Maximum allowed value.",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 11
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "Current controlled value. Update it from the matching change callback.",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 13
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "description": "Initial value for uncontrolled usage.",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 15
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "description": "Increment between allowed values.",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 17
+        },
+        {
+          "name": "stepValues",
+          "type": "number[]",
+          "required": false,
+          "description": "",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 19
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "required": false,
+          "description": "Shape preset for the component.",
+          "values": [
+            "\"square\"",
+            "\"rounded\"",
+            "\"pill\""
+          ],
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 21
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for the component.",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\"",
+            "\"lg\"",
+            "\"xl\""
+          ],
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 23
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual treatment of the component.",
+          "values": [
+            "\"outline\"",
+            "\"default\""
+          ],
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 25
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"horizontal\"",
+            "\"vertical\""
+          ],
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 27
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction.",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 29
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 31
+        },
+        {
+          "name": "showTooltip",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 33
+        },
+        {
+          "name": "label",
+          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null",
+          "required": false,
+          "description": "Visible label rendered alongside the input. Form-library wrappers (Switch,\nTextField, Checkbox, …) consume this. Not a native HTML attribute on\n<input>, but conventionally part of the form-control prop surface.",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 35
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "required": false,
+          "description": "Helper text rendered below the input (hint / error / explanation).",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 37
+        },
+        {
+          "name": "onChange",
+          "type": "((value: number) => void)",
+          "required": false,
+          "description": "Called with the new field value. Check the signature for the exact payload.",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 39
+        },
+        {
+          "name": "onDrag",
+          "type": "((value: number) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 41
+        },
+        {
+          "name": "views",
+          "type": "SliderStyles",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 43
+        },
+        {
+          "name": "shadow",
+          "type": "ViewProps",
+          "required": false,
+          "description": "Shadow or elevation styling.",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 45
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/ariaLabel)",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 47
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/Slider/Slider/Slider.props.ts",
+          "line": 49
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "file": "/src/components/Slider/examples/controlled.tsx",
+      "exportName": "ControlledDemo",
+      "code": "import React, { useState } from 'react';\nimport { Slider } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\n\nexport const ControlledDemo = () => {\n  const [volume, setVolume] = useState(75);\n\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <Text>Controlled Slider (Value: {volume})</Text>\n      <Slider\n        value={volume}\n        onChange={setVolume}\n        min={0}\n        max={100}\n        step={1}\n        ariaLabel=\"Controlled volume\"\n        showTooltip\n      />\n      <Horizontal gap={10}>\n        <Button onClick={() => setVolume(0)}>Mute</Button>\n        <Button onClick={() => setVolume(50)}>50%</Button>\n        <Button onClick={() => setVolume(100)}>Max</Button>\n      </Horizontal>\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Slider/examples/default.tsx",
+      "exportName": "DefaultDemo",
+      "code": "import React, { useState } from 'react';\nimport { Vertical } from 'app-studio';\nimport { Slider } from '@app-studio/components';\n\nexport const DefaultDemo = () => {\n  const [value, setValue] = useState(50);\n\n  const handleChange = (newValue: number) => {\n    setValue(newValue);\n  };\n\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <Slider\n        label=\"Default Slider\"\n        value={value}\n        onChange={handleChange}\n        showValue\n        helperText=\"Drag the slider to change the value\"\n      />\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Slider/examples/variants.tsx",
+      "exportName": "VariantsDemo",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { Slider } from '@app-studio/components';\n\nexport const VariantsDemo = () => {\n  const variants = ['default', 'outline'] as const;\n\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={400}>\n      {variants.map((variant) => (\n        <Slider\n          key={variant}\n          label={`${variant} Variant`}\n          variant={variant}\n          value={50}\n          showValue\n        />\n      ))}\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Slider/examples/sizes.tsx",
+      "exportName": "SizesDemo",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { Slider } from '@app-studio/components';\n\nexport const SizesDemo = () => {\n  const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;\n\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={400}>\n      {sizes.map((size) => (\n        <Slider\n          key={size}\n          label={`${size.toUpperCase()} Size`}\n          size={size}\n          value={50}\n          showValue\n        />\n      ))}\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Slider/examples/shapes.tsx",
+      "exportName": "ShapesDemo",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { Slider } from '@app-studio/components';\n\nexport const ShapesDemo = () => {\n  const shapes = ['square', 'rounded', 'pill'] as const;\n\n  return (\n    <Vertical gap={30} width=\"100%\" maxWidth={400}>\n      {shapes.map((shape) => (\n        <Slider\n          key={shape}\n          label={`${shape} Shape`}\n          shape={shape}\n          value={50}\n          showValue\n        />\n      ))}\n    </Vertical>\n  );\n};"
+    },
+    {
+      "file": "/src/components/Slider/examples/disabled.tsx",
+      "exportName": "DisabledDemo",
+      "code": "import React from 'react';\nimport { Vertical } from 'app-studio';\nimport { Slider } from '@app-studio/components';\n\nexport const DisabledDemo = () => {\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <Slider\n        label=\"Disabled Slider\"\n        value={30}\n        isDisabled\n        showValue\n        helperText=\"This slider is disabled and cannot be interacted with\"\n      />\n    </Vertical>\n  );\n};"
+    }
+  ],
+  "playground": {
+    "name": "Slider",
+    "module": "@app-studio/components",
+    "exportPath": [
+      "Slider"
+    ],
+    "tag": [
+      463,
+      469
+    ],
+    "insert": 630,
+    "attributes": [
+      {
+        "name": "value",
+        "start": 478,
+        "end": 492
+      },
+      {
+        "name": "onChange",
+        "start": 501,
+        "end": 521
+      },
+      {
+        "name": "min",
+        "start": 530,
+        "end": 537
+      },
+      {
+        "name": "max",
+        "start": 546,
+        "end": 555
+      },
+      {
+        "name": "step",
+        "start": 564,
+        "end": 572
+      },
+      {
+        "name": "ariaLabel",
+        "start": 581,
+        "end": 610
+      },
+      {
+        "name": "showTooltip",
+        "start": 619,
+        "end": 630
+      }
+    ],
+    "controls": [
+      {
+        "name": "variant",
+        "kind": "enum",
+        "options": [
+          "outline",
+          "default"
+        ]
+      },
+      {
+        "name": "size",
+        "kind": "enum",
+        "options": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "shape",
+        "kind": "enum",
+        "options": [
+          "square",
+          "rounded",
+          "pill"
+        ]
+      },
+      {
+        "name": "isDisabled",
+        "kind": "boolean"
+      },
+      {
+        "name": "min",
+        "kind": "number",
+        "initial": 0
+      },
+      {
+        "name": "max",
+        "kind": "number",
+        "initial": 100
+      },
+      {
+        "name": "defaultValue",
+        "kind": "number"
+      },
+      {
+        "name": "step",
+        "kind": "number",
+        "initial": 1
+      },
+      {
+        "name": "orientation",
+        "kind": "enum",
+        "options": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      {
+        "name": "showValue",
+        "kind": "boolean"
+      },
+      {
+        "name": "showTooltip",
+        "kind": "boolean",
+        "initial": true
+      },
+      {
+        "name": "helperText",
+        "kind": "string"
+      },
+      {
+        "name": "views",
+        "kind": "json"
+      },
+      {
+        "name": "ariaLabel",
+        "kind": "string",
+        "initial": "Controlled volume"
+      },
+      {
+        "name": "disableMotion",
+        "kind": "boolean"
+      },
+      {
+        "name": "as",
+        "kind": "enum",
+        "options": [
+          "symbol",
+          "object",
+          "clipPath",
+          "filter",
+          "marker",
+          "mask",
+          "base",
+          "slot",
+          "style",
+          "title",
+          "pattern",
+          "form",
+          "a",
+          "abbr",
+          "address",
+          "area",
+          "article",
+          "aside",
+          "audio",
+          "b",
+          "bdi",
+          "bdo",
+          "big",
+          "blockquote",
+          "body",
+          "br",
+          "button",
+          "canvas",
+          "caption",
+          "center",
+          "cite",
+          "code",
+          "col",
+          "colgroup",
+          "data",
+          "datalist",
+          "dd",
+          "del",
+          "details",
+          "dfn",
+          "dialog",
+          "div",
+          "dl",
+          "dt",
+          "em",
+          "embed",
+          "fieldset",
+          "figcaption",
+          "figure",
+          "footer",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "head",
+          "header",
+          "hgroup",
+          "hr",
+          "html",
+          "i",
+          "iframe",
+          "img",
+          "input",
+          "ins",
+          "kbd",
+          "keygen",
+          "label",
+          "legend",
+          "li",
+          "link",
+          "main",
+          "map",
+          "mark",
+          "menu",
+          "menuitem",
+          "meta",
+          "meter",
+          "nav",
+          "noindex",
+          "noscript",
+          "ol",
+          "optgroup",
+          "option",
+          "output",
+          "p",
+          "param",
+          "picture",
+          "pre",
+          "progress",
+          "q",
+          "rp",
+          "rt",
+          "ruby",
+          "s",
+          "samp",
+          "search",
+          "script",
+          "section",
+          "select",
+          "small",
+          "source",
+          "span",
+          "strong",
+          "sub",
+          "summary",
+          "sup",
+          "table",
+          "template",
+          "tbody",
+          "td",
+          "textarea",
+          "tfoot",
+          "th",
+          "thead",
+          "time",
+          "tr",
+          "track",
+          "u",
+          "ul",
+          "var",
+          "video",
+          "wbr",
+          "webview",
+          "svg",
+          "animate",
+          "animateMotion",
+          "animateTransform",
+          "circle",
+          "defs",
+          "desc",
+          "ellipse",
+          "feBlend",
+          "feColorMatrix",
+          "feComponentTransfer",
+          "feComposite",
+          "feConvolveMatrix",
+          "feDiffuseLighting",
+          "feDisplacementMap",
+          "feDistantLight",
+          "feDropShadow",
+          "feFlood",
+          "feFuncA",
+          "feFuncB",
+          "feFuncG",
+          "feFuncR",
+          "feGaussianBlur",
+          "feImage",
+          "feMerge",
+          "feMergeNode",
+          "feMorphology",
+          "feOffset",
+          "fePointLight",
+          "feSpecularLighting",
+          "feSpotLight",
+          "feTile",
+          "feTurbulence",
+          "foreignObject",
+          "g",
+          "image",
+          "line",
+          "linearGradient",
+          "metadata",
+          "mpath",
+          "path",
+          "polygon",
+          "polyline",
+          "radialGradient",
+          "rect",
+          "set",
+          "stop",
+          "switch",
+          "text",
+          "textPath",
+          "tspan",
+          "use",
+          "view"
+        ]
+      },
+      {
+        "name": "themeMode",
+        "kind": "enum",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "example": {
+      "file": "/src/components/Slider/examples/controlled.tsx",
+      "exportName": "ControlledDemo",
+      "code": "import React, { useState } from 'react';\nimport { Slider } from '@app-studio/components';\nimport { Text } from 'app-studio';\nimport { Button } from '@app-studio/components';\nimport { Vertical } from 'app-studio';\nimport { Horizontal } from 'app-studio';\n\nexport const ControlledDemo = () => {\n  const [volume, setVolume] = useState(75);\n\n  return (\n    <Vertical gap={20} width=\"100%\" maxWidth={400}>\n      <Text>Controlled Slider (Value: {volume})</Text>\n      <Slider\n        value={volume}\n        onChange={setVolume}\n        min={0}\n        max={100}\n        step={1}\n        ariaLabel=\"Controlled volume\"\n        showTooltip\n      />\n      <Horizontal gap={10}>\n        <Button onClick={() => setVolume(0)}>Mute</Button>\n        <Button onClick={() => setVolume(50)}>50%</Button>\n        <Button onClick={() => setVolume(100)}>Max</Button>\n      </Horizontal>\n    </Vertical>\n  );\n};"
+    }
+  }
+}

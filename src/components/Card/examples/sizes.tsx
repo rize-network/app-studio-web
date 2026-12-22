@@ -2,10 +2,9 @@ import React from 'react';
 import { Card } from '../Card';
 import { Text } from 'app-studio';
 import { Vertical } from 'app-studio';
-import { Size } from '../Card/Card.type';
 
 export const SizesDemo = () => {
-  const sizes: Size[] = ['sm', 'md', 'lg'];
+  const sizes = ['sm', 'md', 'lg'] as const;
 
   return (
     <Vertical gap={20}>

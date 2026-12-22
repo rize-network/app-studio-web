@@ -44,15 +44,20 @@ test('every public page has unique indexable metadata and safe server-rendered h
     '/docs/installation'
   );
   expect(getPageMetadata('/docs/AppStudio').path).toBe('/docs/core');
-  expect(getPageMetadata('/').title).toBe(
-    'App Studio — Typed CSS style props for React'
-  );
+  expect(getPageMetadata('/').title).toContain('React components');
   expect(getPageMetadata('/components').title).toContain(
     'App Studio Components'
   );
-  expect(getPageMetadata('/app-studio').path).toBe('/');
-  expect(publicPaths).toContain('/components');
-  expect(publicPaths).not.toContain('/app-studio');
+  // The gallery filter is not a page of its own.
+  expect(getPageMetadata('/components').path).toBe('/components');
+  for (const path of [
+    '/components',
+    '/app-studio',
+    '/compare/shadcn-ui',
+    '/compare/tailwind-css',
+    '/docs/migrate',
+  ])
+    expect(publicPaths).toContain(path);
   expect(publicPaths).toContain('/docs/ai-assistants');
   expect(getPageMetadata('/docs/not-a-component').noindex).toBe(true);
   const $ = load(

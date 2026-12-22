@@ -1,0 +1,131 @@
+# BeforeAfterCompare
+
+Shows a proposed change next to the original, so a person can compare them and then apply or refuse the change.
+
+### **Import**
+
+```tsx
+import { BeforeAfterCompare } from '@app-studio/components';
+```
+
+The same component is also exported from the smaller entry `@app-studio/components/ai-editing`.
+
+### **When to use it**
+
+Use it when an AI, a filter or a colleague proposes a new version of a picture, a text, a sound, a video or a part of a page. The component changes nothing by itself: it tells you what the person decided, and your code applies it. For a plain list of past versions, a simple list is enough.
+
+### **Default**
+
+```tsx
+import React from 'react';
+import { BeforeAfterCompare } from '@app-studio/components';
+
+export const DefaultDemo = () => (
+  <BeforeAfterCompare
+    kind="image"
+    alt="A valley with two hills"
+    before="/photos/valley-day.jpg"
+    variants={[
+      { id: 'night', label: 'Night', value: '/photos/valley-night.jpg' },
+    ]}
+    onApply={({ variantId }) => console.log('Apply', variantId)}
+    onKeep={() => console.log('Keep the original')}
+  />
+);
+```
+
+### **What it can compare**
+
+`kind` sets what `before` and the `value` of each variant hold.
+
+- `image`: the URL of a picture. Both pictures should have the same size.
+- `text`: a list of blocks, each with an `id` and a `text`. Blocks are matched by `id`.
+- `audio` and `video`: the URL of a file. `range` limits the comparison to a passage, in seconds, and plays it in a loop.
+- `custom`: any value. You draw it with `render`, which receives the value and `'before'` or `'after'`.
+
+With several variants, a button for each one appears under the comparison.
+
+### **Text**
+
+Changed words are marked in place. Each changed block has its own buttons to accept it or to keep the original. Keep the `before` list in a constant or in state: a new list clears the choices already made.
+
+```tsx
+import React from 'react';
+import { BeforeAfterCompare } from '@app-studio/components';
+
+const before = [{ id: 'title', text: 'Our new opening hours' }];
+const shorter = [{ id: 'title', text: 'New opening hours' }];
+
+export const TextDemo = () => (
+  <BeforeAfterCompare
+    kind="text"
+    before={before}
+    variants={[{ id: 'shorter', label: 'Shorter', value: shorter }]}
+    onApply={({ acceptedBlocks }) => console.log('Change', acceptedBlocks)}
+    onKeep={() => console.log('Keep the original')}
+  />
+);
+```
+
+### **Interaction**
+
+- **Mouse and touch:** on a picture, press or drag anywhere to move the divider. The buttons under it show the original, both, or the new version.
+- **Keyboard:** Tab reaches the divider and the buttons. On the divider, the arrow keys move it by one percent.
+- **Space:** hold it to see the original, and release it to go back. This works for pictures, videos and custom content. It does nothing while a field, a button or a link has the focus.
+- **Sound and video:** both files play together, so changing sides keeps the same moment.
+
+A picture and custom content start with both versions visible. The other kinds start on the new version. `defaultView` changes the starting view, except for a text, which always shows its changes in place.
+
+### **What the callbacks return**
+
+`onApply` receives one object:
+
+```ts
+{
+  variantId: string;
+  // Only for a text: the ids of the changed blocks that were not refused.
+  acceptedBlocks?: string[];
+}
+```
+
+A block without a decision counts as accepted. `onKeep` receives nothing. `onSelectVariant` and `onRefine` receive the id of the variant.
+
+### **More actions**
+
+- `onAnother` adds a button to ask for one more version.
+- `onRefine` adds a button to work on the selected version.
+- `stale` says that the original changed since the proposal, and disables the apply button. Add `onRebase` to offer a button that makes the proposal again.
+- `busy` disables the actions while your code works.
+
+### **Labels**
+
+Pass `labels` to translate or change the texts. You only need the ones you change. These are the defaults:
+
+```tsx
+const labels = {
+  before: 'Before',
+  split: 'Split',
+  after: 'After',
+  views: 'Compare',
+  variants: 'Versions',
+  another: 'Another version',
+  refine: 'Refine',
+  keep: 'Keep the original',
+  apply: 'Apply',
+  stale: 'The original has changed since this proposal.',
+  rebase: 'Redo',
+  // Pictures
+  slider: 'Position of the divider',
+  // Texts
+  accept: 'Accept',
+  undo: 'Undo this choice',
+  // Sound and video
+  play: 'Play the passage',
+  pause: 'Pause',
+  failed: 'This file cannot be played.',
+};
+```
+
+### **Platform support**
+
+Web only. It is not part of the React Native entry.

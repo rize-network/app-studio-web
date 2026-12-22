@@ -5,7 +5,12 @@ import type {
   ChatAttachment,
   ChatAttachmentsProps,
 } from './ChatComposer.props';
+import {
+  useChatComposerLabels,
+  type ChatComposerLabels,
+} from './ChatComposer.labels';
 import { COMPOSER_FOCUS_RING, sanitizeSafeHref } from './ChatComposer.utils';
+import { INHERITED_FONT } from '../../design-system/inheritFont';
 
 export interface CircleActionButtonProps
   extends React.ComponentProps<typeof Horizontal> {
@@ -24,6 +29,7 @@ export const CircleActionButton: React.FC<CircleActionButtonProps> = ({
 }) => (
   <Horizontal
     as="button"
+    fontFamily={INHERITED_FONT}
     type="button"
     title={label}
     aria-label={label}
@@ -65,6 +71,7 @@ export interface ChatAttachmentStripProps {
   disabled: boolean;
   resolveAttachmentUrl?: (item: ChatAttachment) => string | undefined;
   onRemove: (item: ChatAttachment) => void;
+  labels?: Partial<ChatComposerLabels>;
 }
 
 export const ChatAttachmentStrip: React.FC<ChatAttachmentStripProps> = ({
@@ -72,7 +79,9 @@ export const ChatAttachmentStrip: React.FC<ChatAttachmentStripProps> = ({
   disabled,
   resolveAttachmentUrl,
   onRemove,
+  labels: given,
 }) => {
+  const labels = useChatComposerLabels(given);
   const stripRef = useRef<HTMLDivElement>(null);
   const prevCountRef = useRef(0);
 
@@ -94,7 +103,7 @@ export const ChatAttachmentStrip: React.FC<ChatAttachmentStripProps> = ({
       overflowX="auto"
       paddingVertical={2}
       role="list"
-      aria-label="Pièces jointes"
+      aria-label={labels.files}
     >
       {files.map((item) => {
         const href = sanitizeSafeHref(
@@ -152,19 +161,17 @@ export const ChatAttachmentStrip: React.FC<ChatAttachmentStripProps> = ({
                 color="theme-muted"
                 fontSize={11}
                 title={
-                  item.readable
-                    ? 'Seul un extrait est utilisé comme contexte'
-                    : 'Fichier joint sans analyse du contenu'
+                  item.readable ? labels.excerptHint : labels.notAnalyzedHint
                 }
               >
                 <Text media={{ xs: { display: 'none' } }}>
-                  {Math.max(1, Math.ceil(item.size / 1024))} Ko ·{' '}
+                  {labels.fileSize(Math.max(1, Math.ceil(item.size / 1024)))} ·{' '}
                 </Text>
-                {item.readable ? 'Extrait' : 'Sans analyse'}
+                {item.readable ? labels.excerpt : labels.notAnalyzed}
               </Text>
             </Vertical>
             <CircleActionButton
-              label={`Retirer ${item.name}`}
+              label={labels.removeFile(item.name)}
               disabled={disabled}
               onClick={() => onRemove(item)}
             >
@@ -180,7 +187,9 @@ export const ChatAttachmentStrip: React.FC<ChatAttachmentStripProps> = ({
 export const ChatAttachments: React.FC<ChatAttachmentsProps> = ({
   files,
   resolveAttachmentUrl,
+  labels: given,
 }) => {
+  const labels = useChatComposerLabels(given);
   if (!files?.length) return null;
 
   return (
@@ -195,7 +204,7 @@ export const ChatAttachments: React.FC<ChatAttachmentsProps> = ({
             key={item.id}
             href={href}
             download={href ? item.name : undefined}
-            title={`Télécharger ${item.name}`}
+            title={labels.downloadFile(item.name)}
             alignItems="center"
             gap={5}
             minWidth={0}

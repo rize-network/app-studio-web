@@ -344,7 +344,8 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
     // An effect hook to automatically focus the content-editable input element if the `autoFocus` prop is true when the component mounts or `autoFocus` changes.
     useEffect(() => {
       if (autoFocus && localEditableRef.current) {
-        localEditableRef.current.focus();
+        // The caret goes there, the page stays where the reader is.
+        localEditableRef.current.focus({ preventScroll: true });
       }
     }, [autoFocus]);
     // A utility function to accurately determine the current cursor (caret) position within the content-editable div.
@@ -726,6 +727,7 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
                 <View
                   key={mention.id}
                   as="button"
+                  fontFamily="inherit"
                   type="button"
                   width="100%"
                   padding="12px 16px"
@@ -804,6 +806,7 @@ export const EditableInput = forwardRef<HTMLDivElement, EditableInputProps>(
                   <View
                     key={suggestion.id}
                     as="button"
+                    fontFamily="inherit"
                     type="button"
                     width="100%"
                     padding="12px 16px"

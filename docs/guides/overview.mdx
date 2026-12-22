@@ -1,53 +1,68 @@
-# Build with App Studio
+# Introduction
 
-A shared foundation for React and React Native. Start with ready-made UI, or build your own components with the styling framework underneath it.
+App Studio gives you finished React components and the styling engine they are built with. The same code style works on the web and in React Native.
 
 <div className="docs-start-grid">
   <a href="/docs/installation">
-    <span className="docs-label">START HERE</span>
-    <strong>Install the packages</strong>
-    <span>Requirements, peer dependencies, and provider setup.</span>
+    <strong>Install it</strong>
+    <span>Two packages, one provider, a first screen.</span>
   </a>
   <a href="/docs/components">
-    <span className="docs-label">EXPLORE THE LIBRARY</span>
-    <strong>Find a component</strong>
-    <span>Browse categories, try controls, and open working examples.</span>
+    <strong>Browse the components</strong>
+    <span>Every one is running, in your accent and in dark mode.</span>
+  </a>
+  <a href="/docs/migrate">
+    <strong>Come from Tailwind or shadcn/ui</strong>
+    <span>What each class and each component becomes.</span>
+  </a>
+  <a href="/docs/animation">
+    <strong>Add motion</strong>
+    <span>Entrances, exits, springs and shared layouts, as props.</span>
   </a>
 </div>
 
-## Two packages, one foundation
+## Two packages
 
-**`app-studio`** is the framework: layout primitives such as `View`, `Horizontal`, and `Vertical`, typed style props, theme tokens, responsive rules, hooks, and animation presets.
+**`@app-studio/components`** is the library: buttons, fields, dialogs, charts, chat and AI editing. Start here when you want a screen that works today.
 
-**`@app-studio/components`** is the component library built on that framework: buttons, inputs, navigation, feedback, overlays, and other interface controls.
+**`app-studio`** is the engine under it: `View`, `Text`, `Horizontal` and `Vertical`, typed style props, themes, breakpoints and motion. Use it alone to build a design system of your own.
 
-Use the framework on its own when you want to create your own controls. Install both packages when you want ready-made components. You do not need to replace your existing React state management or application architecture.
+They follow the same rules, so a component you write and a component you import take the same props.
 
-## Your path to a first interface
+## What a component looks like
 
-1. **Install:** choose your platform and add compatible dependencies in [Installation](/docs/installation).
-2. **Configure:** wrap the app in `ThemeProvider` and `ResponsiveProvider`.
-3. **Build:** follow the [Quick start](/docs/quick-start) to connect real state to your first controls.
-4. **Customize:** learn [styling](/docs/styling), [themes](/docs/theming), and [responsive layouts](/docs/responsive).
-5. **Explore:** use the [component browser](/docs/components) to find reference material and existing examples.
+Styles are props, named after CSS. Colors are tokens from your theme. A misspelled prop fails the type check.
 
-## Conventions to know
+```tsx
+import React from 'react';
+import { Vertical, Text } from 'app-studio';
+import { Button } from '@app-studio/components';
 
-- Import layout primitives and providers from `app-studio`.
-- Import ready-made controls from `@app-studio/components`.
-- Pass familiar styling properties directly as props.
-- Resolve `theme-*` and `color-*` tokens through `ThemeProvider`.
-- Input callbacks use values: `TextField` returns a string; `Checkbox` and `Switch` return booleans.
-- Platform support depends on the component. Read [React Native](/docs/react-native) before sharing a screen.
+export function Invite() {
+  const [sent, setSent] = React.useState(false);
+  return (
+    <Vertical gap={12} padding={24} borderRadius={12} enter="fadeUp">
+      <Text fontSize={20} fontWeight="700">
+        Bring your team
+      </Text>
+      <Button isAuto isDisabled={sent} onClick={() => setSent(true)}>
+        {sent ? 'Invitation sent' : 'Send the invitation'}
+      </Button>
+    </Vertical>
+  );
+}
+```
 
-## How to use this documentation
+## Rules that hold everywhere
 
-**Getting started** takes you from installation to your first working interface. **Foundations** explains the styling model. **Guides** covers common implementation decisions.
+- Layout and text come from `app-studio`, controls from `@app-studio/components`.
+- Change callbacks receive the value: a string from `TextField`, a boolean from `Checkbox` and `Switch`.
+- `theme-primary` is a role you define. `color-blue-600` is a fixed color of the palette. Both follow light and dark mode.
+- `views` styles the inner parts of a component, by name.
+- Most components also have a React Native build. Their page says so.
 
-The **component library** is grouped by category. A component's **Reference** page contains its existing documentation, while **Examples** opens its interactive demonstration page. The component browser exposes both, so you can inspect behavior before using it.
+## Find your way
 
-Component references include import instructions, interactive examples with copyable source, and searchable props tables. Required props, literal implementation defaults, and compound parts are listed together. Shared styling props link back to the foundations guides.
+**Getting started** goes from an empty project to a first screen. **Foundations** explains styles, themes and breakpoints. **Guides** answers one question at a time: motion, forms, accessibility, coding assistants.
 
-## Build in the open
-
-Explore [the component source](https://github.com/rize-network/app-studio-components) and [the framework source](https://github.com/rize-network/app-studio). Refer to each package's included `LICENSE` for its terms of use.
+A component page starts with the component running. Its import, its examples and their code follow, then a playground and the list of its props.
