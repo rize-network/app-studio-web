@@ -30,6 +30,8 @@ export type {
   ChatChoiceTypography,
   ChatComposerHandle,
   ChatComposerProps,
+  ChatContextItem,
+  ChatContextSource,
   ChatMentionMember,
   ChoiceCardLayoutKind,
   InlineChoiceDeckProps,

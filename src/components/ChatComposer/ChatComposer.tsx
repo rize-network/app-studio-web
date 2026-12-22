@@ -4,7 +4,6 @@ import React, {
   useEffect,
   useId,
   useImperativeHandle,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -18,14 +17,24 @@ import {
   useTheme,
 } from 'app-studio';
 import { ArrowUp, AtSign, Mic, Plus, Square, X } from 'lucide-react';
+import { AnchoredLayer } from '../AnchoredLayer';
 import { Avatar } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
+import {
+  ContextChip,
+  ContextPicker,
+  contextKey,
+  findMention,
+  foldText,
+  useContextOptions,
+  type ContextItem,
+  type ContextSource,
+} from '../ContextPicker';
 import { ChatAttachmentStrip, CircleActionButton } from './ChatAttachments';
 import type {
   ChatAttachment,
   ChatComposerHandle,
   ChatComposerProps,
-  ChatMentionMember,
 } from './ChatComposer.props';
 import {
   ACCEPTED_EXTENSIONS,
@@ -37,12 +46,15 @@ import {
   TEXT_EXTENSIONS,
   acceptsExtension,
   encodeChunksToPcm16,
-  foldMentionName,
   getInitials,
   insertDictationText,
   sanitizeFontFamilyName,
 } from './ChatComposer.utils';
 import { InlineChoiceDeck } from './InlineChoiceDeck';
+
+const MEMBER = 'member';
+const NO_ITEMS: ReadonlyArray<ContextItem> = [];
+const NO_SOURCES: ReadonlyArray<ContextSource> = [];
 
 const PILL_SURFACE = {
   width: '100%',
@@ -60,77 +72,13 @@ const PILL_SURFACE = {
   _focusWithin: { borderColor: 'color-gray-400' },
 } as const;
 
-function useMentionPosition(
-  anchorRef: React.RefObject<HTMLDivElement | null>,
-  open: boolean
-): { down: boolean; height: number } | null {
-  const [position, setPosition] = useState<{
-    down: boolean;
-    height: number;
-  } | null>(null);
-
-  useLayoutEffect(() => {
-    if (!open || typeof window === 'undefined') {
-      setPosition(null);
-      return;
-    }
-    const field = anchorRef.current;
-    if (!field) return;
-
-    const viewport = window.visualViewport;
-    const bounds: HTMLElement[] = [];
-    for (let node = field.parentElement; node; node = node.parentElement) {
-      if (getComputedStyle(node).overflowY !== 'visible') {
-        bounds.push(node);
-      }
-      if (node.getAttribute('role') === 'dialog') break;
-    }
-
-    const measure = () => {
-      let top = viewport?.offsetTop ?? 0;
-      let bottom = top + (viewport?.height ?? window.innerHeight);
-      for (const node of bounds) {
-        const start = node.getBoundingClientRect().top + node.clientTop;
-        top = Math.max(top, start);
-        bottom = Math.min(bottom, start + node.clientHeight);
-      }
-      const rect = field.getBoundingClientRect();
-      const above = rect.top - top;
-      const below = bottom - rect.bottom;
-      const down = below >= above;
-      const height = Math.max(
-        0,
-        Math.min(240, Math.floor(Math.max(above, below)) - 12)
-      );
-      setPosition((prev) =>
-        prev?.down === down && prev.height === height ? prev : { down, height }
-      );
-    };
-
-    measure();
-    const observer =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(measure)
-        : null;
-    if (observer) {
-      for (const node of [field, ...bounds]) observer.observe(node);
-    }
-    window.addEventListener('scroll', measure, true);
-    window.addEventListener('resize', measure);
-    viewport?.addEventListener('scroll', measure);
-    viewport?.addEventListener('resize', measure);
-
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('scroll', measure, true);
-      window.removeEventListener('resize', measure);
-      viewport?.removeEventListener('scroll', measure);
-      viewport?.removeEventListener('resize', measure);
-    };
-  }, [anchorRef, open]);
-
-  return position;
-}
+/** On a single line, every button is as tall as the line. */
+const INLINE_BUTTON = {
+  width: 38,
+  height: 38,
+  border: 'none',
+  media: {},
+} as const;
 
 export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
   function ChatComposer(
@@ -154,6 +102,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
       maxLength,
       submitOnEnter = false,
       compact = false,
+      inline = false,
       discussion = false,
       tools,
       leftButtons,
@@ -172,6 +121,11 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
       maxDictationSeconds = MAX_DICTATION_SECONDS,
       recorderWorkletUrl,
       mentions = [],
+      contextSources = NO_SOURCES,
+      contextItems,
+      onContextChange,
+      onContextPreview,
+      clearOnSubmit,
       activeChoice = null,
       loadGoogleFonts = false,
       resolveAttachmentUrl,
@@ -195,6 +149,11 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
       query: string;
       index: number;
     } | null>(null);
+    const [mentionFilter, setMentionFilter] = useState<string | null>(null);
+    const [ownContext, setOwnContext] =
+      useState<ReadonlyArray<ContextItem>>(NO_ITEMS);
+    /** Members chosen in the menu: their name stays in the text, their id is sent with it. */
+    const named = useRef(new Map<string, ContextItem>());
 
     const [voicePhase, setVoicePhase] = useState<
       'idle' | 'initializing' | 'recording' | 'transcribing'
@@ -218,6 +177,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
 
     const listId = useId();
     const text = value ?? draft;
+    const context = contextItems ?? ownContext;
 
     const setTextValue = useCallback(
       (nextText: string, currentFiles = files) => {
@@ -263,75 +223,141 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
       };
     }, [cancelDictation]);
 
+    const setContextValue = useCallback(
+      (next: ContextItem[]) => {
+        if (contextItems === undefined) setOwnContext(next);
+        onContextChange?.(next);
+      },
+      [contextItems, onContextChange]
+    );
+
+    const memberKey = mentions
+      .map(({ id, name: label, role, avatar }) =>
+        [id, label, role, avatar].join('\u0001')
+      )
+      .join('\u0000');
+    const sources = useMemo<ReadonlyArray<ContextSource>>(
+      () =>
+        mentions.length
+          ? [
+              ...contextSources,
+              {
+                id: 'members',
+                label: 'Équipe',
+                limit: contextSources.length ? 6 : 50,
+                items: mentions.map((member) => ({
+                  id: member.id,
+                  kind: MEMBER,
+                  label: member.name,
+                  detail: member.role,
+                  data: { member },
+                })),
+              },
+            ]
+          : contextSources,
+      // `memberKey` stands for the members: callers often rebuild the list at each render.
+      [memberKey, contextSources]
+    );
+    const canMention = sources.length > 0;
+
+    const options = useContextOptions({
+      sources,
+      query: mentionState?.query ?? '',
+      open: mentionState !== null,
+      filter: mentionFilter,
+      exclude: context,
+    });
+    const candidates = options.items;
+    const menuOpen =
+      mentionState !== null &&
+      (candidates.length > 0 ||
+        // Nothing found: the menu stays while a filter or a search explains it, never in the way of a sentence.
+        (!mentionState.query.includes(' ') &&
+          (mentionFilter !== null ||
+            options.loading ||
+            options.failed.length > 0)));
+    const activeIndex = Math.min(
+      mentionState?.index ?? 0,
+      Math.max(0, candidates.length - 1)
+    );
+
+    const closeMentions = useCallback(() => {
+      setMentionState(null);
+      setMentionFilter(null);
+      onContextPreview?.(null);
+    }, [onContextPreview]);
+
+    const detectMention = useCallback(
+      (el: HTMLTextAreaElement | null) => {
+        const found =
+          el && canMention
+            ? findMention(el.value, el.selectionStart ?? el.value.length)
+            : null;
+        const done =
+          found &&
+          [...named.current.values()].some(
+            (item) =>
+              foldText(found.query).trim() === foldText(item.label).trim()
+          );
+        if (!found || done) {
+          closeMentions();
+          return;
+        }
+        setMentionState({ ...found, index: 0 });
+      },
+      [canMention, closeMentions]
+    );
+
+    const insertMention = useCallback(
+      (item?: ContextItem) => {
+        const el = editorRef.current;
+        if (!el) return;
+        const replaced = item && mentionState;
+        const start = replaced
+          ? mentionState.start
+          : el.selectionStart ?? text.length;
+        const end = replaced
+          ? mentionState.end
+          : el.selectionEnd ?? text.length;
+        let insertion = '';
+        if (!item) {
+          insertion = `${start > 0 && !/\s/.test(text[start - 1]) ? ' ' : ''}@`;
+        } else if (item.kind === MEMBER) {
+          insertion = `@${item.label} `;
+          named.current.set(item.id, item);
+        } else {
+          setContextValue([...context, item]);
+        }
+        const next = text.slice(0, start) + insertion + text.slice(end);
+        const caret = start + insertion.length;
+        setTextValue(next);
+        closeMentions();
+        requestAnimationFrame(() => {
+          if (!editorRef.current) return;
+          editorRef.current.focus();
+          editorRef.current.setSelectionRange(caret, caret);
+          if (!item) detectMention(editorRef.current);
+        });
+      },
+      [
+        closeMentions,
+        context,
+        detectMention,
+        mentionState,
+        setContextValue,
+        setTextValue,
+        text,
+      ]
+    );
+
     useImperativeHandle(
       ref,
       () => ({
         focus: () => editorRef.current?.focus(),
         cancelDictation,
+        openMentions: () => insertMention(),
       }),
-      [cancelDictation]
-    );
-
-    const candidates = useMemo(() => {
-      if (!mentionState) return [];
-      return mentions.filter((member) =>
-        foldMentionName(member.name).startsWith(mentionState.query)
-      );
-    }, [mentionState, mentions]);
-
-    const mentionMenu = useMentionPosition(anchorRef, candidates.length > 0);
-
-    const detectMention = useCallback(
-      (el: HTMLTextAreaElement | null) => {
-        if (!el || !mentions.length) {
-          setMentionState(null);
-          return;
-        }
-        const end = el.selectionStart ?? el.value.length;
-        const match = el.value
-          .slice(0, end)
-          .match(/(?<![\p{L}\p{N}._%+-])@([\p{L}\p{M}\p{N}_-]*)$/u);
-        setMentionState(
-          match && match.index !== undefined
-            ? {
-                start: match.index,
-                end,
-                query: foldMentionName(match[1]),
-                index: 0,
-              }
-            : null
-        );
-      },
-      [mentions.length]
-    );
-
-    const insertMention = useCallback(
-      (member?: ChatMentionMember) => {
-        const el = editorRef.current;
-        if (!el) return;
-        const start =
-          member && mentionState
-            ? mentionState.start
-            : el.selectionStart ?? text.length;
-        const end =
-          member && mentionState
-            ? mentionState.end
-            : el.selectionEnd ?? text.length;
-        const prefix =
-          start > 0 && !/\s/.test(text[start - 1] || '') && !member ? ' ' : '';
-        const insertion = `${prefix}@${member ? `${member.name} ` : ''}`;
-        const next = text.slice(0, start) + insertion + text.slice(end);
-        const caret = start + insertion.length;
-        setTextValue(next);
-        setMentionState(null);
-        requestAnimationFrame(() => {
-          if (!editorRef.current) return;
-          editorRef.current.focus();
-          editorRef.current.setSelectionRange(caret, caret);
-          if (!member) detectMention(editorRef.current);
-        });
-      },
-      [detectMention, mentionState, setTextValue, text]
+      [cancelDictation, insertMention]
     );
 
     const drawWaveform = useCallback(() => {
@@ -450,13 +476,44 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
         }
         if (editorRef.current && !editorRef.current.reportValidity()) return;
         if (onSubmit) {
-          void Promise.resolve(onSubmit(finalText, finalFiles))
+          const pointed = [
+            ...context,
+            ...[...named.current.values()].filter((item) =>
+              finalText.includes(`@${item.label}`)
+            ),
+          ];
+          setError('');
+          // The call is inside the promise: a handler that throws at once is told like one that rejects.
+          void Promise.resolve()
+            .then(() =>
+              pointed.length
+                ? onSubmit(finalText, finalFiles, pointed)
+                : onSubmit(finalText, finalFiles)
+            )
             .then(() => {
-              if (overrideFiles === undefined && finalFiles.length > 0) {
-                setFilesValue([]);
+              named.current.clear();
+              if (finalFiles.length > 0) {
+                setFiles((current) =>
+                  current.filter((file) => !finalFiles.includes(file))
+                );
+                onFiles?.([]);
+              }
+              if (contextItems === undefined) setOwnContext(NO_ITEMS);
+              if (clearOnSubmit ?? value === undefined) {
+                // What was typed while the message was leaving is kept.
+                if (editorRef.current?.value === finalText)
+                  setTextValue('', []);
+              } else if (finalFiles.length > 0) {
+                onDraftChange?.({ text: finalText, files: [] });
               }
             })
-            .catch(() => undefined);
+            .catch((reason) => {
+              reportError(
+                reason instanceof Error && reason.message
+                  ? reason.message
+                  : 'Message non envoyé. Réessayez.'
+              );
+            });
         } else {
           editorRef.current?.form?.requestSubmit();
         }
@@ -466,13 +523,20 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
         disabled,
         files,
         isVoiceBusy,
+        clearOnSubmit,
+        context,
+        contextItems,
         maxLength,
+        onDraftChange,
+        onFiles,
         onSubmit,
         pendingUpload,
+        reportError,
         required,
-        setFilesValue,
+        setTextValue,
         submitDisabled,
         text,
+        value,
       ]
     );
 
@@ -992,15 +1056,18 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
           </Horizontal>
         ) : (
           <Responsive container>
-            <Vertical
+            <View
+              display="flex"
               {...PILL_SURFACE}
               ref={anchorRef}
               position="relative"
-              alignItems="stretch"
+              alignItems={inline ? 'flex-end' : 'stretch'}
+              flexDirection={inline ? 'row' : 'column'}
+              flexWrap={inline ? 'wrap' : 'nowrap'}
               borderRadius={18}
-              padding="12px 12px 10px"
-              gap={8}
-              media={{ xs: { padding: '9px 10px 8px', gap: 6 } }}
+              padding={inline ? 8 : '12px 12px 10px'}
+              gap={inline ? 4 : 8}
+              media={inline ? {} : { xs: { padding: '9px 10px 8px', gap: 6 } }}
               borderColor={dragActive ? 'theme-secondary' : 'theme-border'}
               backgroundColor={dragActive ? 'color-blue-50' : 'theme-surface'}
             >
@@ -1022,103 +1089,119 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
               {activeChoice &&
               (activeChoice.options.length > 0 ||
                 Boolean(activeChoice.onRevise)) ? (
-                <InlineChoiceDeck
-                  activeChoice={activeChoice}
-                  disabled={disabled}
-                />
+                <View width="100%" minWidth={0}>
+                  <InlineChoiceDeck
+                    activeChoice={activeChoice}
+                    disabled={disabled}
+                  />
+                </View>
               ) : null}
 
-              {candidates.length > 0 && mentionMenu ? (
-                <Vertical
-                  id={listId}
-                  role="listbox"
-                  aria-label="Membres à mentionner"
-                  position="absolute"
-                  left={0}
-                  zIndex={10}
-                  top={mentionMenu.down ? 'calc(100% + 6px)' : undefined}
-                  bottom={mentionMenu.down ? undefined : 'calc(100% + 6px)'}
-                  width="min(100%, 300px)"
-                  maxHeight={mentionMenu.height}
-                  overflowY="auto"
-                  overscrollBehavior="contain"
-                  boxSizing="border-box"
-                  padding={5}
-                  backgroundColor="theme-surface"
-                  borderRadius={14}
-                  border="1px solid"
-                  borderColor="theme-border"
-                  boxShadow="0 6px 25px rgba(0, 0, 0, 0.08)"
+              {context.length > 0 ? (
+                <Horizontal
+                  role="list"
+                  aria-label="Contexte du message"
+                  gap={6}
+                  flexWrap={inline ? 'nowrap' : 'wrap'}
+                  minWidth={0}
+                  width={inline && context.length === 1 ? 'auto' : '100%'}
+                  // One thing sits on the line, before the words. Several take a line of their own.
+                  style={
+                    !inline
+                      ? undefined
+                      : context.length > 1
+                      ? { overflowX: 'auto', scrollbarWidth: 'none' }
+                      : {
+                          order: 1,
+                          maxWidth: '62%',
+                          minHeight: 38,
+                          overflowX: 'auto',
+                          scrollbarWidth: 'none',
+                        }
+                  }
                 >
-                  {candidates.map((member, index) => {
-                    const resolvedAvatar = member.avatar
-                      ? member.avatar.startsWith('/') ||
-                        /^https?:\/\//i.test(member.avatar)
-                        ? member.avatar
-                        : resolveAvatarUrl?.(member.avatar)
-                      : undefined;
-                    return (
-                      <Horizontal
-                        key={member.id}
-                        id={`${listId}-${index}`}
-                        as="button"
-                        type="button"
-                        role="option"
-                        tabIndex={-1}
-                        aria-selected={index === mentionState?.index}
-                        flexShrink={0}
-                        onMouseDown={(e: React.MouseEvent) =>
-                          e.preventDefault()
-                        }
-                        onClick={() => insertMention(member)}
-                        alignItems="center"
-                        gap={8}
-                        padding="7px 10px"
-                        border="none"
-                        borderRadius={9}
-                        color="theme-text"
-                        fontFamily="inherit"
-                        fontSize={14}
-                        cursor="pointer"
-                        backgroundColor={
-                          index === mentionState?.index
-                            ? 'color-blue-50'
-                            : 'theme-surface'
-                        }
-                        _hover={{ backgroundColor: 'color-gray-100' }}
-                      >
-                        <Avatar
-                          size="xs"
-                          src={resolvedAvatar}
-                          fallback={getInitials(member.name)}
-                          views={{
-                            container: {
-                              width: 28,
-                              height: 28,
-                              borderRadius: '50%',
-                              flexShrink: 0,
-                            },
-                            image: {
-                              width: 28,
-                              height: 28,
-                              objectFit: 'cover',
-                            },
-                            fallback: { fontSize: 11 },
-                          }}
-                        />
-                        <Text fontWeight={600} color="theme-text">
-                          {member.name}
-                        </Text>
-                        {member.role ? (
-                          <Text color="theme-muted" fontSize={12}>
-                            {member.role}
-                          </Text>
-                        ) : null}
-                      </Horizontal>
-                    );
-                  })}
-                </Vertical>
+                  {context.map((item) => (
+                    <ContextChip
+                      key={contextKey(item)}
+                      item={item}
+                      onPreview={onContextPreview}
+                      onRemove={
+                        disabled
+                          ? undefined
+                          : () => {
+                              onContextPreview?.(null);
+                              setContextValue(
+                                context.filter((entry) => entry !== item)
+                              );
+                              editorRef.current?.focus();
+                            }
+                      }
+                    />
+                  ))}
+                </Horizontal>
               ) : null}
+
+              <AnchoredLayer
+                anchor={anchorRef}
+                open={menuOpen}
+                side="top"
+                offset={6}
+                onClose={closeMentions}
+                data-mention-menu=""
+                width={contextSources.length ? 400 : 300}
+                maxHeight={380}
+                backgroundColor="theme-surface"
+                borderRadius={14}
+                border="1px solid"
+                borderColor="theme-border"
+                boxShadow="0 12px 36px rgba(0, 0, 0, 0.16)"
+              >
+                <ContextPicker
+                  listId={listId}
+                  sources={sources}
+                  groups={options.groups}
+                  loading={options.loading}
+                  failed={options.failed}
+                  activeIndex={activeIndex}
+                  filter={mentionFilter}
+                  onFilter={(next) => {
+                    setMentionFilter(next);
+                    setMentionState((prev) => prev && { ...prev, index: 0 });
+                  }}
+                  onSelect={insertMention}
+                  onActivate={(index) =>
+                    setMentionState((prev) => prev && { ...prev, index })
+                  }
+                  onPreview={onContextPreview}
+                  renderGlyph={(item) => {
+                    const avatar = mentions.find(
+                      (member) => item.kind === MEMBER && member.id === item.id
+                    )?.avatar;
+                    if (item.kind !== MEMBER) return null;
+                    return (
+                      <Avatar
+                        size="xs"
+                        src={
+                          !avatar || /^(\/|https?:\/\/)/i.test(avatar)
+                            ? avatar
+                            : resolveAvatarUrl?.(avatar)
+                        }
+                        fallback={getInitials(item.label)}
+                        views={{
+                          container: {
+                            width: 28,
+                            height: 28,
+                            borderRadius: '50%',
+                            flexShrink: 0,
+                          },
+                          image: { width: 28, height: 28, objectFit: 'cover' },
+                          fallback: { fontSize: 11 },
+                        }}
+                      />
+                    );
+                  }}
+                />
+              </AnchoredLayer>
 
               <View
                 as="textarea"
@@ -1126,18 +1209,18 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 data-chat-text=""
                 id={inputId}
                 name={name}
-                aria-autocomplete={mentions.length ? 'list' : undefined}
-                aria-controls={candidates.length ? listId : undefined}
+                aria-autocomplete={canMention ? 'list' : undefined}
+                aria-controls={menuOpen ? listId : undefined}
                 aria-activedescendant={
-                  candidates.length && mentionState
-                    ? `${listId}-${mentionState.index}`
+                  menuOpen && candidates.length
+                    ? `${listId}-${activeIndex}`
                     : undefined
                 }
-                onBlur={() => setMentionState(null)}
+                onBlur={closeMentions}
                 onClick={(e: React.MouseEvent<HTMLTextAreaElement>) =>
                   detectMention(e.currentTarget)
                 }
-                rows={discussion ? 2 : compact ? 1 : 3}
+                rows={discussion ? 2 : compact || inline ? 1 : 3}
                 value={text}
                 readOnly={disabled}
                 required={required}
@@ -1146,11 +1229,17 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 aria-label={inputLabel || placeholder}
                 aria-keyshortcuts="Meta+Enter Control+Enter"
                 display="block"
-                width="100%"
+                width={inline ? 0 : '100%'}
                 boxSizing="border-box"
                 minWidth={0}
-                fieldSizing="content"
-                minHeight={discussion ? 44 : compact ? 32 : 66}
+                style={
+                  {
+                    fieldSizing: 'content',
+                    // One line: the tools stay before the text, the microphone and the arrow after.
+                    ...(inline ? { flex: '1 1 90px', order: 1 } : {}),
+                  } as React.CSSProperties
+                }
+                minHeight={discussion ? 44 : inline ? 38 : compact ? 32 : 66}
                 maxHeight={
                   discussion ? 'min(144px, 18dvh)' : 'min(220px, 32dvh)'
                 }
@@ -1160,10 +1249,10 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 outline="none"
                 backgroundColor="transparent"
                 color="theme-text"
-                padding="0 3px"
+                padding={inline ? '8px 6px' : '0 3px'}
                 margin={0}
                 fontFamily="inherit"
-                fontSize={15}
+                fontSize={inline ? 16 : 15}
                 lineHeight="22px"
                 overflowWrap="anywhere"
                 onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -1174,48 +1263,55 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 onKeyDown={(e: React.KeyboardEvent<HTMLTextAreaElement>) => {
                   if (e.nativeEvent.isComposing) return;
                   if (
-                    candidates.length &&
+                    menuOpen &&
                     mentionState &&
                     !e.shiftKey &&
                     !e.metaKey &&
                     !e.ctrlKey
                   ) {
+                    if (e.key === 'Escape') {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      closeMentions();
+                      return;
+                    }
                     if (
-                      [
-                        'Enter',
-                        'Tab',
-                        'ArrowDown',
-                        'ArrowUp',
-                        'Escape',
-                      ].includes(e.key)
+                      candidates.length &&
+                      ['Enter', 'Tab', 'ArrowDown', 'ArrowUp'].includes(e.key)
                     ) {
                       e.preventDefault();
                       e.stopPropagation();
-                      if (e.key === 'Escape') {
-                        setMentionState(null);
-                        return;
-                      }
                       if (e.key === 'Enter' || e.key === 'Tab') {
-                        insertMention(candidates[mentionState.index]);
+                        insertMention(candidates[activeIndex]);
                         return;
                       }
                       const nextIndex =
-                        (mentionState.index +
+                        (activeIndex +
                           (e.key === 'ArrowDown' ? 1 : -1) +
                           candidates.length) %
                         candidates.length;
                       setMentionState({ ...mentionState, index: nextIndex });
+                      onContextPreview?.(candidates[nextIndex]);
                       document
                         .getElementById(`${listId}-${nextIndex}`)
-                        ?.scrollIntoView({ block: 'nearest' });
+                        ?.scrollIntoView?.({ block: 'nearest' });
                       return;
                     }
+                  }
+                  if (
+                    e.key === 'Backspace' &&
+                    context.length &&
+                    !e.currentTarget.value
+                  ) {
+                    e.preventDefault();
+                    setContextValue(context.slice(0, -1));
+                    return;
                   }
                   if (
                     mentionState &&
                     ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)
                   ) {
-                    setMentionState(null);
+                    closeMentions();
                   }
                   if (
                     e.key === 'Enter' &&
@@ -1230,8 +1326,14 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 }}
               />
 
-              <Horizontal alignItems="center" gap={8} minWidth={0}>
+              <View
+                alignItems="center"
+                gap={8}
+                minWidth={0}
+                display={inline ? 'contents' : 'flex'}
+              >
                 <CircleActionButton
+                  {...(inline ? INLINE_BUTTON : {})}
                   label={attachLabel}
                   disabled={
                     disabled || pendingUpload || files.length >= maxFiles
@@ -1248,9 +1350,14 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                   <Plus size={18} />
                 </CircleActionButton>
 
-                {mentions.length > 0 ? (
+                {canMention ? (
                   <CircleActionButton
-                    label="Mentionner un ou plusieurs membres"
+                    {...(inline ? INLINE_BUTTON : {})}
+                    label={
+                      contextSources.length
+                        ? 'Citer un élément, un média ou un membre (@)'
+                        : 'Mentionner un ou plusieurs membres'
+                    }
                     disabled={disabled || pendingUpload}
                     border="none"
                     onClick={() => insertMention()}
@@ -1260,66 +1367,89 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 ) : null}
 
                 {tools}
-                <View flex={1} />
+                {inline ? null : <View flex={1} />}
 
-                {voiceSupported ? (
-                  <CircleActionButton
-                    label={micLabel}
-                    data-mic=""
-                    disabled={disabled || pendingUpload}
-                    title={`Dicter · ${maxDictationSeconds} secondes maximum`}
-                    border="none"
-                    onClick={() => void startDictation()}
-                  >
-                    <Mic size={18} />
-                  </CircleActionButton>
-                ) : null}
-
-                {working ? (
-                  <Horizontal alignItems="center" gap={8} data-chat-working="">
-                    <Horizontal alignItems="center" gap={6}>
-                      <View
-                        width={7}
-                        height={7}
-                        borderRadius={999}
-                        backgroundColor="color-blue-600"
-                        flexShrink={0}
-                        aria-hidden="true"
-                      />
-                      <Text
-                        fontSize={12}
-                        fontWeight={500}
-                        color="theme-muted"
-                        whiteSpace="nowrap"
-                      >
-                        {workingLabel || 'Traitement en cours…'}
-                      </Text>
-                    </Horizontal>
+                <Horizontal
+                  alignItems="center"
+                  gap={8}
+                  flexShrink={0}
+                  style={{ order: 2 }}
+                >
+                  {voiceSupported ? (
                     <CircleActionButton
-                      label={stopLabel}
-                      primary
-                      data-chat-stop=""
-                      disabled={false}
-                      backgroundColor="color-gray-900"
-                      _hover={{ backgroundColor: 'color-red-600' }}
-                      onClick={() => void onStop?.()}
+                      {...(inline ? INLINE_BUTTON : {})}
+                      label={micLabel}
+                      data-mic=""
+                      disabled={disabled || pendingUpload}
+                      title={`Dicter · ${maxDictationSeconds} secondes maximum`}
+                      border="none"
+                      onClick={() => void startDictation()}
                     >
-                      <Square size={11} fill="currentColor" strokeWidth={0} />
+                      <Mic size={18} />
                     </CircleActionButton>
-                  </Horizontal>
-                ) : (
-                  <CircleActionButton
-                    label={submitLabel}
-                    primary
-                    data-chat-submit=""
-                    disabled={blocked}
-                    onClick={() => submit()}
-                  >
-                    <ArrowUp size={18} strokeWidth={1.8} />
-                  </CircleActionButton>
-                )}
-              </Horizontal>
-            </Vertical>
+                  ) : null}
+
+                  {working ? (
+                    <Horizontal
+                      alignItems="center"
+                      gap={8}
+                      data-chat-working=""
+                    >
+                      <Horizontal alignItems="center" gap={6}>
+                        <View
+                          width={7}
+                          height={7}
+                          borderRadius={999}
+                          backgroundColor="color-blue-600"
+                          flexShrink={0}
+                          aria-hidden="true"
+                        />
+                        <Text
+                          fontSize={12}
+                          fontWeight={500}
+                          color="theme-muted"
+                          whiteSpace="nowrap"
+                          // On one line, a long status would push the bar onto a second one.
+                          {...(inline
+                            ? {
+                                maxWidth: 200,
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                                title: workingLabel,
+                              }
+                            : {})}
+                        >
+                          {workingLabel || 'Traitement en cours…'}
+                        </Text>
+                      </Horizontal>
+                      <CircleActionButton
+                        {...(inline ? INLINE_BUTTON : {})}
+                        label={stopLabel}
+                        primary
+                        data-chat-stop=""
+                        disabled={false}
+                        backgroundColor="color-gray-900"
+                        _hover={{ backgroundColor: 'color-red-600' }}
+                        onClick={() => void onStop?.()}
+                      >
+                        <Square size={11} fill="currentColor" strokeWidth={0} />
+                      </CircleActionButton>
+                    </Horizontal>
+                  ) : (
+                    <CircleActionButton
+                      {...(inline ? INLINE_BUTTON : {})}
+                      label={submitLabel}
+                      primary
+                      data-chat-submit=""
+                      disabled={blocked}
+                      onClick={() => submit()}
+                    >
+                      <ArrowUp size={18} strokeWidth={1.8} />
+                    </CircleActionButton>
+                  )}
+                </Horizontal>
+              </View>
+            </View>
           </Responsive>
         )}
 

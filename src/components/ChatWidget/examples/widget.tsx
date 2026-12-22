@@ -72,6 +72,9 @@ export function WidgetDemo() {
           <View pointerEvents="auto">
             <ChatWidgetWidget
               bubbleSize="md"
+              onSendMessage={(_message, elements) =>
+                `Demo reply: ${elements.length} element(s) received.`
+              }
               initialMessages={[
                 {
                   id: 'welcome',

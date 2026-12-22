@@ -1,244 +1,139 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { View, useElementPosition } from 'app-studio';
-import { EditToolbar, ToolbarItem } from './EditToolbar';
-import { EditPanel } from './EditPanel';
+import React, { useEffect, useMemo, useState } from 'react';
+import { View } from 'app-studio';
+import {
+  AnchoredLayer,
+  anchorRect,
+  type AnchoredSide,
+  type LayerAnchor,
+} from '../AnchoredLayer';
+import { EditToolbar, type ToolbarItem } from './EditToolbar';
 
-const TOOLBAR_ITEMS: ToolbarItem[] = [
-  { id: 'download', icon: 'download', special: true },
-  { id: 'style', icon: 'palette' },
-  { id: 'text', icon: 'type' },
-  { id: 'actions', icon: 'zap' },
-  { id: 'format', icon: 'brush' },
-  { id: 'move', icon: 'move' },
-  { id: 'sync', icon: 'refresh-cw' },
-  { id: 'info', icon: 'info' },
-];
-
-interface EditComponentProps {
-  targetElement: HTMLElement | null;
-  defaultToolId?: string;
-  onClose?: () => void;
-  side?: 'top' | 'bottom' | 'left' | 'right';
-  sideOffset?: number;
-  variant?: 'floating' | 'overlay';
-  items?: ToolbarItem[];
+export interface EditComponentProps {
+  /** What is being edited. An element of a same-origin iframe is followed too. */
+  targetElement?: Element | null;
+  /** For what is not an element: a range of text, several objects at once, a point of a 3D scene. */
+  anchor?: LayerAnchor;
+  items?: ReadonlyArray<ToolbarItem>;
   onToolAction?: (id: string) => void;
+  /** What opens under the bar for a tool that is not `actionOnly`. Without it, every tool is an action. */
+  renderPanel?: (id: string, close: () => void) => React.ReactNode;
+  defaultToolId?: string;
+  /** Escape. A click elsewhere is left to the app, which knows what is selected. */
+  onClose?: () => void;
+  side?: AnchoredSide;
+  sideOffset?: number;
+  /** The part of the screen the bar may cover, such as the canvas. By default, all of it. */
+  boundary?: LayerAnchor;
+  /** `overlay`: inside the element, for one that fills the screen. */
+  variant?: 'floating' | 'overlay';
+  maxVisible?: number;
+  /** The AI is at work: the bar stays in place, its actions wait. */
+  busy?: boolean;
+  label?: string;
+  moreLabel?: string;
+  /** Follow the target at every frame, for a scene that moves. */
+  followFrames?: boolean;
+  children?: React.ReactNode;
 }
 
+const NO_ITEMS: ReadonlyArray<ToolbarItem> = [];
+
+/** The light bar that floats next to what is selected. Nothing shows as long as nothing is. */
 export const EditComponent: React.FC<EditComponentProps> = ({
   targetElement,
+  anchor,
+  items = NO_ITEMS,
+  onToolAction,
+  renderPanel,
   defaultToolId,
   onClose,
-  side = 'right',
+  side = 'top',
   sideOffset = 12,
+  boundary,
   variant = 'floating',
-  items = TOOLBAR_ITEMS,
-  onToolAction,
+  maxVisible,
+  busy = false,
+  label = 'Modifier la sélection',
+  moreLabel,
+  followFrames = true,
+  children,
 }) => {
-  const [activeToolId, setActiveToolId] = useState<string | undefined>(
-    undefined
+  const [activeToolId, setActiveToolId] = useState(defaultToolId);
+  const target = anchor ?? targetElement ?? null;
+  useEffect(() => setActiveToolId(defaultToolId), [target, defaultToolId]);
+
+  const placed = useMemo<LayerAnchor>(
+    () =>
+      variant === 'floating'
+        ? target
+        : {
+            // The top edge of the element, read from the inside.
+            getBoundingClientRect: () => {
+              const rect = anchorRect(target);
+              return rect && { ...rect, height: 0 };
+            },
+          },
+    [target, variant]
   );
-  const containerRef = useRef<HTMLDivElement>(null);
 
-  const isOverlay = variant === 'overlay';
+  if (!target || (!items.length && !children)) return null;
 
-  // Use useElementPosition for intelligent positioning logic
-  // mimicking HoverCard implementation
-  const { ref: positionRef, relation } = useElementPosition({
-    trackChanges: true,
-    trackOnHover: false,
-    trackOnScroll: true,
-    trackOnResize: true,
-  });
-
-  // Sync the position ref with the target element
-  useEffect(() => {
-    if (targetElement && positionRef) {
-      (positionRef as any).current = targetElement;
-    }
-    // Reset the active form when the element changes
-    setActiveToolId(undefined);
-  }, [targetElement, positionRef]);
-
-  // Force re-render on scroll to update position
-  const [, forceUpdate] = useState(0);
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const handleScroll = () => forceUpdate((n) => n + 1);
-    window.addEventListener('scroll', handleScroll, true);
-    window.addEventListener('resize', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll, true);
-      window.removeEventListener('resize', handleScroll);
-    };
-  }, []);
-
-  // Lock the placement when target element changes (prevents shift when panel opens)
-  const [lockedPlacement, setLockedPlacement] = useState<
-    'top' | 'bottom' | 'left' | 'right' | null
-  >(null);
-
-  useEffect(() => {
-    if (targetElement && typeof window !== 'undefined') {
-      const rect = targetElement.getBoundingClientRect();
-      const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
-      const spaces = {
-        right: viewportWidth - rect.right,
-        left: rect.left,
-        top: rect.top,
-        bottom: viewportHeight - rect.bottom,
-      };
-      const sorted = Object.entries(spaces).sort(([, a], [, b]) => b - a);
-      setLockedPlacement(sorted[0][0] as 'top' | 'bottom' | 'left' | 'right');
-    } else {
-      setLockedPlacement(null);
-    }
-  }, [targetElement]);
-
-  // Calculate position style
-  const getPositionStyles = (): React.CSSProperties => {
-    if (!targetElement) return { display: 'none' };
-
-    const triggerRect = targetElement.getBoundingClientRect();
-
-    if (isOverlay) {
-      // Inner Top positioning
-      return {
-        position: 'fixed',
-        left: triggerRect.left + 16,
-        top: triggerRect.top + 16,
-        zIndex: 9999,
-      };
-    }
-
-    // Use locked placement (calculated once when target changes)
-    const placement = lockedPlacement || 'right';
-
-    let x = 0;
-    let y = 0;
-    let transform = 'None';
-
-    switch (placement) {
-      case 'bottom':
-        x = triggerRect.left + triggerRect.width / 2;
-        y = triggerRect.bottom + sideOffset;
-        transform = 'translateX(-50%)';
-        break;
-      case 'top':
-        x = triggerRect.left + triggerRect.width / 2;
-        y = triggerRect.top - sideOffset;
-        transform = 'translate(-50%, -100%)';
-        break;
-      case 'right':
-        x = triggerRect.right + sideOffset;
-        y = triggerRect.top;
-        transform = 'none';
-        break;
-      case 'left':
-        x = triggerRect.left - sideOffset;
-        y = triggerRect.top;
-        transform = 'translateX(-100%)';
-        break;
-    }
-
-    return {
-      position: 'fixed',
-      left: x,
-      top: y,
-      zIndex: 9999,
-      transform,
-    };
-  };
-
-  const getPanelStyle = (): React.CSSProperties => {
-    if (isOverlay) {
-      return { position: 'absolute', top: '100%', left: 0, marginTop: '12px' };
-    }
-
-    const placement = lockedPlacement || 'right';
-    switch (placement) {
-      case 'top':
-        return {
-          position: 'absolute',
-          bottom: '100%',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          marginBottom: '12px',
-        };
-      case 'bottom':
-        return {
-          position: 'absolute',
-          top: '100%',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          marginTop: '12px',
-        };
-      case 'left':
-        return {
-          position: 'absolute',
-          right: '100%',
-          top: 0,
-          marginRight: '12px',
-        };
-      case 'right':
-        return {
-          position: 'absolute',
-          left: '100%',
-          top: 0,
-          marginLeft: '12px',
-        };
-      default:
-        return {};
-    }
-  };
-
-  const handleToolSelect = (id: string) => {
-    const tool = items.find((t) => t.id === id);
-
-    if (tool?.actionOnly) {
-      setActiveToolId(undefined); // Close pre-existing form
-      onToolAction && onToolAction(id);
-      return;
-    }
-
-    if (activeToolId === id) {
-      // keep open or toggle logic
-    } else {
-      setActiveToolId(id);
-    }
-  };
-
-  const handlePanelClose = () => {
-    setActiveToolId(undefined);
-    onClose && onClose();
-  };
-
-  if (!targetElement) return null;
+  const close = () => setActiveToolId(undefined);
+  const active = items.find((item) => item.id === activeToolId);
+  const panel =
+    active && !active.actionOnly ? renderPanel?.(active.id, close) : null;
 
   return (
-    <View
-      ref={containerRef}
-      pointerEvents="auto"
-      style={getPositionStyles()}
-      onClick={(e) => e.stopPropagation()}
+    <AnchoredLayer
+      anchor={placed}
+      side={variant === 'overlay' ? 'bottom' : side}
+      align="center"
+      offset={sideOffset}
+      boundary={boundary}
+      closeOnOutside={false}
+      followFrames={followFrames}
+      onClose={panel ? close : onClose}
+      zIndex={9000}
+      data-edit-component=""
+      data-studio-ignore=""
+      aria-busy={busy}
+      backgroundColor="theme-surface"
+      color="theme-text"
+      border="1px solid"
+      borderColor="theme-border"
+      borderRadius={14}
+      boxShadow="0 10px 32px rgba(0, 0, 0, 0.2)"
+      onClick={(event: React.MouseEvent) => event.stopPropagation()}
     >
       <EditToolbar
         items={items}
-        activeToolId={activeToolId}
-        onSelectTool={handleToolSelect}
-        orientation={
-          isOverlay || lockedPlacement === 'top' || lockedPlacement === 'bottom'
-            ? 'horizontal'
-            : 'vertical'
-        }
-      />
-
-      {activeToolId && (
-        <View animation="fadeIn 0.2s" style={getPanelStyle()}>
-          <EditPanel activeToolId={activeToolId} onClose={handlePanelClose} />
+        activeToolId={panel ? activeToolId : undefined}
+        disabled={busy}
+        maxVisible={maxVisible}
+        label={label}
+        moreLabel={moreLabel}
+        onSelectTool={(id) => {
+          const item = items.find((entry) => entry.id === id);
+          if (!renderPanel || item?.actionOnly) {
+            close();
+            onToolAction?.(id);
+          } else {
+            setActiveToolId((current) => (current === id ? undefined : id));
+          }
+        }}
+      >
+        {children}
+      </EditToolbar>
+      {panel ? (
+        <View
+          padding={12}
+          borderTop="1px solid"
+          borderColor="theme-border"
+          minWidth={240}
+        >
+          {panel}
         </View>
-      )}
-    </View>
+      ) : null}
+    </AnchoredLayer>
   );
 };

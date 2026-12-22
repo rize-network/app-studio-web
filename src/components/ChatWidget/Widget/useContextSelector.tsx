@@ -7,6 +7,28 @@ export interface ContextElement {
   rect: DOMRect;
 }
 
+/** The same element always gets the same id: its own, or its place in the page. */
+export function elementId(element: Element): string {
+  const own = element.getAttribute('data-studio-entity') || element.id;
+  if (own) return own;
+  const path: string[] = [];
+  for (
+    let node: Element | null = element;
+    node && node !== document.body;
+    node = node.parentElement
+  ) {
+    if (node !== element && node.id) {
+      path.unshift(`#${node.id}`);
+      break;
+    }
+    const same = node.parentElement
+      ? Array.from(node.parentElement.children).indexOf(node) + 1
+      : 1;
+    path.unshift(`${node.tagName.toLowerCase()}:nth-child(${same})`);
+  }
+  return path.join('>');
+}
+
 interface UseContextSelectorProps {
   onSelect: (element: ContextElement) => void;
   onCancel: () => void;
@@ -22,10 +44,14 @@ export function useContextSelector({
     useState<ContextElement | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
+  // Where the pointer was last: the outline is measured again when the page scrolls under it.
+  const pointer = useRef<{ clientX: number; clientY: number } | null>(null);
+
   // Handle mouse move to consistently highlight elements
   const handleMouseMove = useCallback(
-    (e: MouseEvent) => {
+    (e: { clientX: number; clientY: number }) => {
       if (!active) return;
+      pointer.current = { clientX: e.clientX, clientY: e.clientY };
 
       const target = document.elementFromPoint(
         e.clientX,
@@ -46,8 +72,12 @@ export function useContextSelector({
       const rect = target.getBoundingClientRect();
 
       // Compute a helpful name
-      let name = target.tagName.toLowerCase();
-      if (target.id) name += `#${target.id}`;
+      let name =
+        target.getAttribute('data-studio-label') ??
+        target.tagName.toLowerCase();
+      if (target.hasAttribute('data-studio-label')) {
+        // The app named it: nothing to add.
+      } else if (target.id) name += `#${target.id}`;
       else if (target.className && typeof target.className === 'string') {
         // Just take the first class for brevity
         const firstClass = target.className.split(' ')[0];
@@ -55,11 +85,12 @@ export function useContextSelector({
       }
 
       // Get some text content if available for better context
-      const text = target.innerText?.slice(0, 20);
-      if (text) name += ` ("${text}...")`;
+      const text = target.innerText?.trim().slice(0, 20);
+      if (text && !target.hasAttribute('data-studio-label'))
+        name += ` ("${text}...")`;
 
       setHighlightedElement({
-        id: target.id || `el-${Date.now()}`,
+        id: elementId(target),
         name,
         tagName: target.tagName.toLowerCase(),
         rect,
@@ -104,14 +135,19 @@ export function useContextSelector({
   useEffect(() => {
     // `document` is web-only; the inspector overlay is a no-op on React Native.
     if (typeof document === 'undefined') return;
+    const handleScroll = () => {
+      if (pointer.current) handleMouseMove(pointer.current);
+    };
     if (active) {
       document.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('scroll', handleScroll, true);
       document.addEventListener('click', handleClick, true); // Capture phase to prevent default
       document.addEventListener('keydown', handleKeyDown);
       document.body.style.cursor = 'crosshair';
     } else {
       setHighlightedElement(null);
       document.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', handleScroll, true);
       document.removeEventListener('click', handleClick, true);
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.cursor = '';
@@ -119,6 +155,7 @@ export function useContextSelector({
 
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', handleScroll, true);
       document.removeEventListener('click', handleClick, true);
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.cursor = '';

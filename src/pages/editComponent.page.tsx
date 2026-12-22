@@ -70,22 +70,36 @@ export const EditComponentPage = () => {
     { id: 'download', icon: 'download', special: true, actionOnly: true },
   ];
 
+  const textTools = [
+    { id: 'rewrite', icon: 'pencil', label: 'Rewrite', actionOnly: true },
+    { id: 'style', icon: 'palette', label: 'Style' },
+    { id: 'info', icon: 'info', actionOnly: true },
+  ];
+
   // Logic to determine props based on selected ID
   const getComponentProps = (id: string) => {
     switch (id) {
       // FLOATING EXAMPLES
       case 'float-std':
-        return { variant: 'floating' as const };
+        return { variant: 'floating' as const, items: textTools };
       case 'float-action':
         return { variant: 'floating' as const, items: actionTools };
       case 'float-top':
-        return { variant: 'floating' as const, side: 'top' as const };
+        return {
+          variant: 'floating' as const,
+          side: 'top' as const,
+          items: textTools,
+        };
       case 'float-bottom':
-        return { variant: 'floating' as const, side: 'bottom' as const };
+        return {
+          variant: 'floating' as const,
+          side: 'bottom' as const,
+          items: textTools,
+        };
 
       // OVERLAY EXAMPLES
       case 'overlay-std':
-        return { variant: 'overlay' as const };
+        return { variant: 'overlay' as const, items: textTools };
       case 'overlay-media':
         return { variant: 'overlay' as const, items: mediaTools };
       case 'overlay-minimal':
@@ -130,7 +144,7 @@ export const EditComponentPage = () => {
             'float-std',
             'Standard Text',
             '#3B82F6',
-            'Opens "Fonts" by default'
+            'Two actions and a panel'
           )}
           {renderSelectable(
             'float-action',
@@ -185,6 +199,7 @@ export const EditComponentPage = () => {
         <EditComponent
           targetElement={selectedElement}
           onClose={handleClose}
+          renderPanel={(id) => <Text>Options of "{id}" go here.</Text>}
           // Determine props dynamically based on the ID selected
           {...getComponentProps(selectedId)}
           onToolAction={(toolId) => {

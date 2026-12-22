@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text } from 'app-studio';
 import { ChatWidget } from '../ChatWidget';
 import { PanelIcon, CloseIcon } from '../../Icon/Icon';
@@ -11,9 +11,34 @@ import type { Message } from '../ChatWidget/ChatWidget.type';
 
 interface ChatWidgetWidgetProps {
   initialMessages?: Message[];
-  onSendMessage?: (message: string, contextElements: ContextElement[]) => void;
+  /**
+   * Answers the message. What it returns, or what its promise resolves to, is shown as the reply; nothing
+   * is shown when it returns nothing. A rejection is shown as an error, with its message.
+   */
+  onSendMessage?: (
+    message: string,
+    contextElements: ContextElement[]
+  ) => ChatWidgetReply | Promise<ChatWidgetReply>;
   bubbleSize?: 'sm' | 'md' | 'lg';
+  title?: string;
+  labels?: Partial<ChatWidgetWidgetLabels>;
 }
+
+export type ChatWidgetReply = void | string | Partial<Message>;
+
+export interface ChatWidgetWidgetLabels {
+  open: string;
+  close: string;
+  picking: string;
+  failed: string;
+}
+
+const LABELS: ChatWidgetWidgetLabels = {
+  open: 'Open the chat',
+  close: 'Close the chat',
+  picking: 'Click the elements to talk about. Press Esc when done.',
+  failed: 'The message could not be answered. Try again.',
+};
 
 /**
  * ChatWidget Widget Component
@@ -23,92 +48,84 @@ export const ChatWidgetWidget: React.FC<ChatWidgetWidgetProps> = ({
   initialMessages = [],
   onSendMessage,
   bubbleSize = 'md',
+  title = 'ChatWidget Assistant',
+  labels: givenLabels,
 }) => {
+  const labels = { ...LABELS, ...givenLabels };
   const [isOpen, setIsOpen] = useState(false);
   const [isContextPickerActive, setIsContextPickerActive] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [contextElements, setContextElements] = useState<ContextElement[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const count = useRef(0);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   // Hook for context selection
   const { highlightedElement } = useContextSelector({
     active: isContextPickerActive,
-    onSelect: (element) => {
-      setContextElements((prev) => [...prev, element]);
-      setIsContextPickerActive(false);
-      setIsOpen(true); // Re-open chat after selection
-    },
-    onCancel: () => {
-      setIsContextPickerActive(false);
-      setIsOpen(true);
-    },
+    // The chat stays open and the picker too: several elements are chosen in a row, a second click removes one.
+    onSelect: (element) =>
+      setContextElements((prev) =>
+        prev.some((entry) => entry.id === element.id)
+          ? prev.filter((entry) => entry.id !== element.id)
+          : [...prev, element]
+      ),
+    onCancel: () => setIsContextPickerActive(false),
   });
 
   const toggleOpen = () => setIsOpen(!isOpen);
 
   const handleContextPickerClick = () => {
-    setIsContextPickerActive(true);
-    setIsOpen(false); // Minimize chat while picking
+    setIsContextPickerActive((active) => !active);
   };
 
   const handleRemoveContextElement = (id: string) => {
     setContextElements((prev) => prev.filter((el) => el.id !== id));
   };
 
-  const handleSubmit = (content: string) => {
-    // Add user message
-    const newMessage: Message = {
-      id: Date.now().toString(),
-      role: 'user',
-      content,
-      timestamp: new Date(),
-      contextElements: [...contextElements],
-    };
-
-    setMessages((prev) => [...prev, newMessage]);
-    onSendMessage?.(content, contextElements);
-
-    // Clear context after sending
-    setContextElements([]);
-
-    // Simulate assistant response
-    setTimeout(() => {
-      const isToolCall = Math.random() > 0.7;
-      const hasReasoning = Math.random() > 0.4;
-
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
+  const addMessage = (message: Partial<Message>) => {
+    count.current += 1;
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: `message-${Date.now()}-${count.current}`,
         role: 'assistant',
+        content: '',
         timestamp: new Date(),
-        content: isToolCall
-          ? 'I will highlight the selected element.'
-          : `I received your message regarding: ${
-              newMessage.contextElements?.map((e) => e.name).join(', ') ||
-              'general context'
-            }. How can I assist you further?`,
-        messageType: isToolCall ? 'tool' : 'text',
-        reasoning: hasReasoning
-          ? 'Analyzing the user input and context... The user seems to be asking about specific elements. I should tailor my response to the selected context.'
-          : undefined,
-      };
+        ...message,
+      },
+    ]);
+  };
 
-      setMessages((prev) => [...prev, assistantMessage]);
-
-      if (isToolCall) {
-        // Add a follow-up system message after a tool call
-        setTimeout(() => {
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: (Date.now() + 2).toString(),
-              role: 'assistant',
-              messageType: 'system',
-              content: 'Tool "highlightElement" executed successfully.',
-              timestamp: new Date(),
-            },
-          ]);
-        }, 800);
-      }
-    }, 1000);
+  const handleSubmit = async (content: string) => {
+    const elements = contextElements;
+    addMessage({ role: 'user', content, contextElements: elements });
+    setContextElements([]);
+    setIsContextPickerActive(false);
+    if (!onSendMessage) return;
+    setIsLoading(true);
+    try {
+      const reply = await onSendMessage(content, elements);
+      if (!mounted.current || !reply) return;
+      addMessage(typeof reply === 'string' ? { content: reply } : { ...reply });
+    } catch (error) {
+      if (!mounted.current) return;
+      addMessage({
+        messageType: 'error',
+        content:
+          error instanceof Error && error.message
+            ? error.message
+            : labels.failed,
+      });
+    } finally {
+      if (mounted.current) setIsLoading(false);
+    }
   };
 
   return (
@@ -116,7 +133,7 @@ export const ChatWidgetWidget: React.FC<ChatWidgetWidgetProps> = ({
       {/* Context Picker Overlay */}
       <ContextOverlay element={highlightedElement} />
 
-      {/* Picking Mode Indicator (when chat is hidden) */}
+      {/* Picking mode: said once, at the top of the page */}
       {isContextPickerActive && (
         <View
           position="fixed"
@@ -131,7 +148,7 @@ export const ChatWidgetWidget: React.FC<ChatWidgetWidgetProps> = ({
           boxShadow="0 4px 6px rgba(0,0,0,0.1)"
         >
           <Text fontWeight="600" fontSize="14px">
-            Click an element to select it. Press ESC to cancel.
+            {labels.picking}
           </Text>
         </View>
       )}
@@ -140,6 +157,7 @@ export const ChatWidgetWidget: React.FC<ChatWidgetWidgetProps> = ({
       {isOpen && (
         <View
           position="absolute"
+          data-chatwidget-ignore="true"
           bottom={60}
           right={0}
           width="400px"
@@ -166,10 +184,12 @@ export const ChatWidgetWidget: React.FC<ChatWidgetWidgetProps> = ({
             alignItems="center"
           >
             <Text fontWeight="bold" color="color-gray-800">
-              ChatWidget Assistant
+              {title}
             </Text>
             <View
               as="button"
+              type="button"
+              aria-label={labels.close}
               onClick={() => setIsOpen(false)}
               cursor="pointer"
               padding="4px"
@@ -185,7 +205,8 @@ export const ChatWidgetWidget: React.FC<ChatWidgetWidgetProps> = ({
           {/* Chat Component */}
           <ChatWidget
             messages={messages}
-            onSubmit={handleSubmit}
+            onSubmit={(content) => void handleSubmit(content)}
+            isLoading={isLoading}
             size={bubbleSize}
             variant="minimal"
             enableContextPicker
@@ -208,9 +229,12 @@ export const ChatWidgetWidget: React.FC<ChatWidgetWidgetProps> = ({
       )}
 
       {/* Floating Toggle Button */}
-      {!isContextPickerActive && (
+      {(isOpen || !isContextPickerActive) && (
         <View
           as="button"
+          type="button"
+          aria-label={isOpen ? labels.close : labels.open}
+          aria-expanded={isOpen}
           onClick={toggleOpen}
           width="56px"
           height="56px"

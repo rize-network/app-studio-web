@@ -14,9 +14,15 @@ import { View, Text, Vertical, Horizontal, Input } from 'app-studio';
 import { PanelIcon, CloseIcon, SendIcon } from '../../Icon/Icon';
 import type { Message } from '../ChatWidget/ChatWidget.type';
 
+export type ChatWidgetReply = void | string | Partial<Message>;
+
 interface ChatWidgetWidgetProps {
   initialMessages?: Message[];
-  onSendMessage?: (message: string, contextElements: any[]) => void;
+  /** What it returns, or what its promise resolves to, is shown as the reply. */
+  onSendMessage?: (
+    message: string,
+    contextElements: any[]
+  ) => ChatWidgetReply | Promise<ChatWidgetReply>;
   bubbleSize?: 'sm' | 'md' | 'lg';
 }
 
@@ -40,21 +46,36 @@ export const ChatWidgetWidget: React.FC<ChatWidgetWidgetProps> = ({
     } as Message;
     setMessages((prev) => [...prev, userMessage]);
     setDraft('');
-    onSendMessage?.(content, []);
-
-    // Simulated assistant echo so the demo is interactive.
-    setTimeout(() => {
+    if (!onSendMessage) return;
+    const answer = (message: Partial<Message>) => {
       setMessages((prev) => [
         ...prev,
         {
-          id: (Date.now() + 1).toString(),
+          id: `${Date.now()}-reply`,
           role: 'assistant',
-          content: `You said: "${content}"`,
+          content: '',
           timestamp: new Date(),
+          ...message,
         } as Message,
       ]);
       scrollRef.current?.scrollToEnd?.({ animated: true });
-    }, 600);
+    };
+    Promise.resolve()
+      .then(() => onSendMessage(content, []))
+      .then(
+        (reply) => {
+          if (reply)
+            answer(typeof reply === 'string' ? { content: reply } : reply);
+        },
+        (error) =>
+          answer({
+            messageType: 'error',
+            content:
+              error instanceof Error && error.message
+                ? error.message
+                : 'The message could not be answered. Try again.',
+          })
+      );
   };
 
   return (

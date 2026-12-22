@@ -1,4 +1,13 @@
 import type React from 'react';
+import type {
+  ContextItem,
+  ContextSource,
+} from '../ContextPicker/ContextPicker.type';
+
+export type {
+  ContextItem as ChatContextItem,
+  ContextSource as ChatContextSource,
+} from '../ContextPicker/ContextPicker.type';
 
 export interface ChatAttachment {
   id: string;
@@ -89,13 +98,23 @@ export interface ChatAttachmentsProps {
 export interface ChatComposerHandle {
   focus: () => void;
   cancelDictation: () => void;
+  /** Open the `@` menu where the caret is. */
+  openMentions?: () => void;
 }
 
 export interface ChatComposerProps {
   value?: string;
   defaultValue?: string;
   onChange?: (text: string) => void;
-  onSubmit?: (text: string, files: ChatAttachment[]) => void | Promise<void>;
+  /**
+   * `context` is what the person points at: the chips, and the members named in the text. It is only
+   * given when there is some. A rejected promise keeps the text and shows its message.
+   */
+  onSubmit?: (
+    text: string,
+    files: ChatAttachment[],
+    context?: ContextItem[]
+  ) => void | Promise<void>;
   onDraftChange?: (draft: { text: string; files: ChatAttachment[] }) => void;
   name?: string;
   placeholder?: string;
@@ -111,6 +130,8 @@ export interface ChatComposerProps {
   maxLength?: number;
   submitOnEnter?: boolean;
   compact?: boolean;
+  /** Everything on one line that grows with the text, for a bar that floats over a canvas. Web only. */
+  inline?: boolean;
   discussion?: boolean;
   tools?: React.ReactNode;
   leftButtons?: React.ReactNode;
@@ -129,6 +150,15 @@ export interface ChatComposerProps {
   maxDictationSeconds?: number;
   recorderWorkletUrl?: string;
   mentions?: ChatMentionMember[];
+  /** What `@` offers besides the members: elements on screen, media, library… Web only. */
+  contextSources?: ReadonlyArray<ContextSource>;
+  /** The chips above the text. Without it, the composer keeps them itself. */
+  contextItems?: ReadonlyArray<ContextItem>;
+  onContextChange?: (items: ContextItem[]) => void;
+  /** The item under the pointer or the arrow keys, to show it on the page. `null` when there is none. */
+  onContextPreview?: (item: ContextItem | null) => void;
+  /** Empty the field once the message is gone. By default when `value` is not given. */
+  clearOnSubmit?: boolean;
   activeChoice?: ChatActiveChoice | null;
   loadGoogleFonts?: boolean;
   resolveAttachmentUrl?: (item: ChatAttachment) => string | undefined;

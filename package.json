@@ -1,6 +1,6 @@
 {
   "name": "@app-studio/components",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "sideEffects": false,
   "main": "dist/web.cjs.js",
   "module": "dist/web.esm.mjs",
@@ -92,6 +92,17 @@
     "./native/Uploader": {
       "types": "./dist/native/components/Uploader/Uploader.d.ts",
       "default": "./dist/native/components/Uploader/Uploader.js"
+    },
+    "./ai-editing": {
+      "import": {
+        "types": "./dist/ai-editing.esm.d.mts",
+        "default": "./dist/ai-editing.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/types/components/pilot/ai-editing.d.ts",
+        "default": "./dist/ai-editing.cjs.js"
+      },
+      "default": "./dist/ai-editing.esm.mjs"
     },
     "./button": {
       "react-native": {
