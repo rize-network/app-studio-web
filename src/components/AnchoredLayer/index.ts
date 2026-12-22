@@ -4,6 +4,7 @@ export { anchorRect, computeAnchoredPosition } from './AnchoredLayer.utils';
 export type {
   AnchorRect,
   AnchoredAlign,
+  AnchoredFlip,
   AnchoredPosition,
   AnchoredSide,
   LayerAnchor,

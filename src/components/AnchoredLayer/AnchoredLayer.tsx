@@ -7,6 +7,7 @@ import {
   computeAnchoredPosition,
   visiblePart,
   type AnchoredAlign,
+  type AnchoredFlip,
   type AnchoredPosition,
   type AnchoredSide,
   type LayerAnchor,
@@ -18,6 +19,8 @@ export interface AnchoredLayerProps
   open?: boolean;
   side?: AnchoredSide;
   align?: AnchoredAlign;
+  /** `any`: next to something tall rather than over it. */
+  flip?: AnchoredFlip;
   /** Distance to the anchor. */
   offset?: number;
   /** Distance kept with the edges of the screen, or of the boundary. */
@@ -52,6 +55,7 @@ export const AnchoredLayer: React.FC<AnchoredLayerProps> = ({
   open = true,
   side = 'bottom',
   align = 'start',
+  flip,
   offset = 8,
   margin = 8,
   boundary,
@@ -105,6 +109,7 @@ export const AnchoredLayer: React.FC<AnchoredLayerProps> = ({
           inside && inside.width > 0 && inside.height > 0 ? inside : screen,
         side,
         align,
+        flip,
         offset,
         margin,
       });
@@ -161,6 +166,7 @@ export const AnchoredLayer: React.FC<AnchoredLayerProps> = ({
     anchor,
     side,
     align,
+    flip,
     offset,
     margin,
     followFrames,

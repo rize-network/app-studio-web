@@ -22,6 +22,7 @@ import {
   MediaRangeSelector,
   RegionMaskSelector,
   clampRange,
+  computeAnchoredPosition,
   createScreenSource,
   diffWords,
   entityProps,
@@ -308,6 +309,27 @@ describe('ContextSelector', () => {
 });
 
 describe('AnchoredLayer', () => {
+  it('goes next to what fills the height, rather than over it', () => {
+    const tall = { top: 60, left: 400, width: 200, height: 700 };
+    const viewport = { top: 0, left: 0, width: 1200, height: 800 };
+    const layer = { width: 300, height: 240 };
+    const beside = computeAnchoredPosition({
+      anchor: tall,
+      layer,
+      viewport,
+      flip: 'any',
+    });
+    expect([beside.side, beside.left]).toEqual(['right', 608]);
+    expect(
+      computeAnchoredPosition({ anchor: tall, layer, viewport }).left
+    ).toBe(400);
+    const small = { ...tall, height: 100 };
+    expect(
+      computeAnchoredPosition({ anchor: small, layer, viewport, flip: 'any' })
+        .side
+    ).toBe('bottom');
+  });
+
   it('leaves an app that has its own colours the last word', () => {
     const target = document.createElement('button');
     const app = document.createElement('div');

@@ -96,6 +96,9 @@ export const ContextChip: React.FC<ContextChipProps> = ({
         overflow="hidden"
         textOverflow="ellipsis"
         whiteSpace="nowrap"
+        // The name is the last thing to be cut: the detail gives way first.
+        minWidth={0}
+        flexShrink={1}
       >
         {item.label}
       </Text>
@@ -106,6 +109,8 @@ export const ContextChip: React.FC<ContextChipProps> = ({
           whiteSpace="nowrap"
           overflow="hidden"
           textOverflow="ellipsis"
+          minWidth={0}
+          flexShrink={1000}
         >
           {detail}
         </Text>

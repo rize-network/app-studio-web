@@ -1,5 +1,7 @@
 export type AnchoredSide = 'top' | 'bottom' | 'left' | 'right';
 export type AnchoredAlign = 'start' | 'center' | 'end';
+/** Where to go when there is no room on the asked side: across the anchor only, or on any side of it. */
+export type AnchoredFlip = 'opposite' | 'any';
 
 export interface AnchorRect {
   top: number;
@@ -61,6 +63,7 @@ export function computeAnchoredPosition({
   align = 'start',
   offset = 8,
   margin = 8,
+  flip = 'opposite',
 }: {
   anchor: AnchorRect;
   layer: { width: number; height: number };
@@ -69,6 +72,7 @@ export function computeAnchoredPosition({
   align?: AnchoredAlign;
   offset?: number;
   margin?: number;
+  flip?: AnchoredFlip;
 }): AnchoredPosition {
   const right = viewport.left + viewport.width;
   const bottom = viewport.top + viewport.height;
@@ -78,6 +82,25 @@ export function computeAnchoredPosition({
     left: anchor.left - viewport.left - offset - margin,
     right: right - (anchor.left + anchor.width) - offset - margin,
   };
+  // Something tall, such as a person standing in a scene, leaves its room on its sides.
+  const beyond = Math.max(room[side], room[OPPOSITE[side]]);
+  const sideways =
+    flip === 'any' &&
+    (side === 'top' || side === 'bottom') &&
+    beyond < layer.height
+      ? (['right', 'left'] as const).find((next) => room[next] >= layer.width)
+      : undefined;
+  if (sideways) {
+    return computeAnchoredPosition({
+      anchor,
+      layer,
+      viewport,
+      side: sideways,
+      align,
+      offset,
+      margin,
+    });
+  }
   const vertical = side === 'top' || side === 'bottom';
   const needed = vertical ? layer.height : layer.width;
   const other = OPPOSITE[side];

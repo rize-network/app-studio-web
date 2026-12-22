@@ -88,6 +88,7 @@ export const EditComponent: React.FC<EditComponentProps> = ({
       anchor={placed}
       side={variant === 'overlay' ? 'bottom' : side}
       align="center"
+      flip="any"
       offset={sideOffset}
       boundary={boundary}
       closeOnOutside={false}
