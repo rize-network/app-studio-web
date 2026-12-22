@@ -109,19 +109,28 @@ const around = (outer: Box, inner: Box) =>
   outer.right >= inner.right &&
   outer.bottom >= inner.bottom;
 
-/** What a selection rectangle takes: what it touches, but neither the backdrop it is drawn on nor the holder of something it already takes. */
+/**
+ * What a selection rectangle takes: what it touches, but neither the backdrop it is drawn on nor the holder of
+ * something it already takes. A drawing has no holders, only things in front of others: there, the one behind is left.
+ */
 export function entitiesInBox(root: Element, box: Box): string[] {
-  const touched = entityElements(root).filter((element) => {
-    const own = element.getBoundingClientRect();
-    if (!own.width && !own.height) return false;
-    return !around(own, box) && gap(own, box) === 0;
-  });
+  const touched = entityElements(root)
+    .map((element) => ({ element, own: element.getBoundingClientRect() }))
+    .filter(
+      ({ own }) =>
+        (own.width || own.height) && !around(own, box) && gap(own, box) === 0
+    );
   return touched
     .filter(
-      (element) =>
-        !touched.some((other) => other !== element && element.contains(other))
+      ({ element, own }) =>
+        !touched.some(
+          (other) =>
+            other.element !== element &&
+            (element.contains(other.element) ||
+              (!around(box, own) && around(own, other.own)))
+        )
     )
-    .map(idOf);
+    .map(({ element }) => idOf(element));
 }
 
 /** Distance under which two things are said to be side by side, in pixels. */

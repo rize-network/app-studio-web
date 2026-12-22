@@ -195,6 +195,43 @@ describe('ContextSelector', () => {
     expect(chosen()).toBe('title sub');
   });
 
+  it('leaves the background of a drawing, even when the drag goes past its edge', () => {
+    const Drawing = () => {
+      const [value, onChange] = React.useState<string[]>([]);
+      return (
+        <ContextSelector value={value} onChange={onChange}>
+          <output data-testid="taken">{value.join(' ')}</output>
+          <i
+            data-box="0,0,400,400"
+            data-testid="back"
+            {...entityProps({ id: 'back', label: 'Fond' })}
+          />
+          <i
+            data-box="50,50,200,40"
+            {...entityProps({ id: 'words', label: 'Titre' })}
+          />
+        </ContextSelector>
+      );
+    };
+    wrap(<Drawing />);
+    const back = screen.getByTestId('back');
+    const at = (clientX: number, clientY: number) => ({
+      clientX,
+      clientY,
+      button: 0,
+      pointerId: 1,
+    });
+    const drag = (x: number) => {
+      fireEvent.pointerDown(back, at(x, 30));
+      fireEvent.pointerMove(back, at(420, 120));
+      fireEvent.pointerUp(back, at(420, 120));
+      return screen.getByTestId('taken').textContent;
+    };
+    expect(drag(20)).toBe('words');
+    // Nothing in front of it there: the background is what was meant.
+    expect(drag(300)).toBe('back');
+  });
+
   it('leaves a scene its own drag, and does not take the end of it for a click', () => {
     const onChange = vi.fn();
     wrap(
