@@ -365,7 +365,8 @@ function measureUntransformedDocBox(node: HTMLElement): LayoutBox {
   };
 }
 
-export interface MotionSharedLayoutProps extends ViewProps {
+export interface MotionSharedLayoutProps
+  extends Omit<ViewProps, 'duration' | 'ease'> {
   /** FLIP animation duration token or ms. Default `'base'`. */
   duration?: 'fast' | 'base' | 'slow' | number;
   /** FLIP easing curve token or CSS timing function. Default `'spring'`. */
@@ -437,11 +438,13 @@ export const MotionSharedLayout = React.forwardRef<
       const nextRects = new Map<string, LayoutBox>();
       const nextNodes = new Map<string, HTMLElement>();
 
+      const durationKey: 'fast' | 'base' | 'slow' =
+        duration === 'fast' || duration === 'slow' ? duration : 'base';
       const durationMs =
         typeof duration === 'number'
           ? duration
-          : tokens.duration?.[duration] ??
-            (duration === 'fast' ? 150 : duration === 'slow' ? 360 : 240);
+          : tokens.duration?.[durationKey] ??
+            (durationKey === 'fast' ? 150 : durationKey === 'slow' ? 360 : 240);
 
       const easing =
         ease === 'spring'

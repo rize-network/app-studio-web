@@ -8,9 +8,11 @@ const ToggleGroupComponent = ({
   items,
   // Destructure 'shape' prop to define the shape of the toggle buttons
   shape,
-
   // Destructure 'variant' prop to determine the visual style of the toggle group
   variant,
+  // Selection mode defaults to single when variant="segmented"
+  selectionMode,
+  allowDeselect,
   // Destructure 'onToggleChange' prop for the callback when toggle state changes
   onToggleChange,
   views,
@@ -24,6 +26,8 @@ const ToggleGroupComponent = ({
       items={items}
       shape={shape}
       variant={variant}
+      selectionMode={selectionMode}
+      allowDeselect={allowDeselect}
       activeToggles={activeToggles}
       setActiveToggles={setActiveToggles}
       onToggleChange={onToggleChange}

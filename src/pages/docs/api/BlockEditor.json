@@ -71,11 +71,11 @@
         },
         {
           "name": "toolbarIconsOnly",
-          "type": "boolean",
+          "type": "boolean | \"auto\"",
           "required": false,
-          "description": "Use icons with accessible labels and tooltips in the top toolbar.",
+          "description": "Use icons with accessible labels and tooltips in the top toolbar.\nPass `'auto'` to automatically collapse toolbar controls into 44×44\nicon buttons when the editor container is narrower than 480px.",
           "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-          "line": 32
+          "line": 36
         },
         {
           "name": "renderSelectionActions",
@@ -83,7 +83,7 @@
           "required": false,
           "description": "Append application actions to the toolbar for a non-empty selection.",
           "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-          "line": 34
+          "line": 38
         },
         {
           "name": "onSave",
@@ -91,7 +91,7 @@
           "required": false,
           "description": "",
           "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-          "line": 37
+          "line": 41
         },
         {
           "name": "uploadMedia",
@@ -99,7 +99,7 @@
           "required": false,
           "description": "Upload one user-selected file. The application owns storage and authorization.",
           "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-          "line": 39
+          "line": 43
         },
         {
           "name": "pickMedia",
@@ -107,7 +107,7 @@
           "required": false,
           "description": "Native applications supply their real picker; null means user cancellation.",
           "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-          "line": 44
+          "line": 48
         },
         {
           "name": "generate",
@@ -115,7 +115,7 @@
           "required": false,
           "description": "",
           "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-          "line": 45
+          "line": 49
         },
         {
           "name": "status",
@@ -123,7 +123,7 @@
           "required": false,
           "description": "",
           "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-          "line": 50
+          "line": 54
         },
         {
           "name": "labels",
@@ -131,7 +131,7 @@
           "required": false,
           "description": "",
           "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-          "line": 51
+          "line": 55
         },
         {
           "name": "views",
@@ -139,7 +139,7 @@
           "required": false,
           "description": "Style overrides for the named internal parts.",
           "source": "src/components/BlockEditor/BlockEditor/BlockEditor.props.ts",
-          "line": 52
+          "line": 56
         }
       ],
       "inherited": [
@@ -445,10 +445,6 @@
           "always",
           "focus"
         ]
-      },
-      {
-        "name": "toolbarIconsOnly",
-        "kind": "boolean"
       },
       {
         "name": "views",

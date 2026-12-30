@@ -13,7 +13,10 @@ import { TextArea } from '../../Form/TextArea/TextArea';
 import { Portal } from '../../Portal/Portal';
 import { DragHandleIcon } from '../../Icon/Icon';
 import { BlockContent } from './BlockEditor.content';
-import { BlockEditorControls } from './BlockEditor.controls';
+import {
+  AutoResponsiveToolbarSlot,
+  BlockEditorControls,
+} from './BlockEditor.controls';
 import {
   readEditorSelection,
   restoreEditorSelection,
@@ -499,30 +502,42 @@ export function BlockEditorView({
     >
       {!isReadOnly &&
         (toolbarMode === 'always' || (toolbarMode === 'focus' && hasFocus)) && (
-          <Vertical
-            position="sticky"
-            top={0}
-            zIndex={10}
-            backgroundColor={
-              themeMode === 'dark' ? 'color-gray-900' : 'color-white'
-            }
-            borderWidth={1}
-            borderColor="color-gray-200"
-            borderStyle="solid"
-            borderRadius={8}
-            padding={8}
-            gap={4}
+          <AutoResponsiveToolbarSlot
+            enabled={props.toolbarIconsOnly === 'auto'}
+            style={{ position: 'sticky', top: 0, zIndex: 10 }}
           >
-            <BlockEditorControls state={s} props={props} preserve={preserve} />
-            {s.source && (
-              <BlockEditorControls
-                state={s}
-                props={props}
-                formatting
-                preserve={preserve}
-              />
+            {(resolvedIconsOnly) => (
+              <Vertical
+                position="sticky"
+                top={0}
+                zIndex={10}
+                backgroundColor={
+                  themeMode === 'dark' ? 'color-gray-900' : 'color-white'
+                }
+                borderWidth={1}
+                borderColor="color-gray-200"
+                borderStyle="solid"
+                borderRadius={8}
+                padding={8}
+                gap={4}
+              >
+                <BlockEditorControls
+                  state={s}
+                  props={props}
+                  preserve={preserve}
+                  resolvedIconsOnly={resolvedIconsOnly}
+                />
+                {s.source && (
+                  <BlockEditorControls
+                    state={s}
+                    props={props}
+                    formatting
+                    preserve={preserve}
+                  />
+                )}
+              </Vertical>
             )}
-          </Vertical>
+          </AutoResponsiveToolbarSlot>
         )}
       {s.document.sourceMode && (
         <Text role="status" {...views.notice}>

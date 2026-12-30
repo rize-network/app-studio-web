@@ -36,7 +36,7 @@ export const DefaultAvatarStyles = {
     backgroundColor: 'theme-primary',
     transition:
       'background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease',
-  } as ViewProps,
+  } as unknown as ViewProps,
   fallback: {
     fontWeight: '600',
     color: 'color-white',
@@ -45,5 +45,5 @@ export const DefaultAvatarStyles = {
   image: {
     objectFit: 'cover',
     transition: 'opacity 0.2s ease',
-  } as ViewProps,
+  } as unknown as ViewProps,
 };

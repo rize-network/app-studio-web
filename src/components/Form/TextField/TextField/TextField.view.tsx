@@ -57,6 +57,7 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
   onBlur = () => {},
   themeMode: elementMode,
   inputRef,
+  preventMobileZoom = true,
   ...props
 }) => {
   const generatedId = React.useId();
@@ -107,11 +108,43 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
     },
   } as const;
   const fieldView = views?.field || {};
+  const hasExplicitFontSize =
+    (props as any).fontSize !== undefined ||
+    (fieldView as any).fontSize !== undefined;
+  const shouldPreventMobileZoom =
+    preventMobileZoom &&
+    !hasExplicitFontSize &&
+    fieldSizeStyles[size].fontSize < 16;
+  const existingFieldMedia = (fieldView as any).media;
+  const existingPropMedia = (props as any).media;
+  const mergedMedia = shouldPreventMobileZoom
+    ? {
+        ...existingFieldMedia,
+        ...existingPropMedia,
+        xs: {
+          fontSize: 16,
+          ...(existingFieldMedia?.xs ?? {}),
+          ...(existingPropMedia?.xs ?? {}),
+        },
+        sm: {
+          fontSize: 16,
+          ...(existingFieldMedia?.sm ?? {}),
+          ...(existingPropMedia?.sm ?? {}),
+        },
+      }
+    : existingFieldMedia || existingPropMedia
+    ? {
+        ...existingFieldMedia,
+        ...existingPropMedia,
+      }
+    : undefined;
   const autofillShadow = '0 0 0 1000px var(--theme-canvas) inset';
   const fieldStyles = {
     margin: 0,
     paddingVertical: 0,
-    paddingHorizontal: 0,
+    paddingLeft: 0,
+    paddingRight: 0,
+    boxSizing: 'border-box' as const,
     width: '100%',
     minHeight: 'auto',
     border: 'none',
@@ -251,6 +284,7 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
             autoComplete="off"
             {...fieldStyles}
             {...props}
+            {...(mergedMedia ? { media: mergedMedia } : {})}
             onChange={handleChange}
             value={value}
           />

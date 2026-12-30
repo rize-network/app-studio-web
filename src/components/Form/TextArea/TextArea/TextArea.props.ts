@@ -60,6 +60,12 @@ export interface TextAreaProps
   // Formik focus chain (FormikForm autoFocus) to register the field. A plain
   // prop (not React `ref`) so fields that ignore it stay wireable.
   inputRef?: (node: { focus: () => void } | null) => void;
+  /**
+   * Enforce `fontSize >= 16` on mobile breakpoints (`xs` / `sm`) when the
+   * field size uses a smaller desktop font size, preventing iOS Safari
+   * auto-zoom on focus. Set to `false` to disable. Default: `true`.
+   */
+  preventMobileZoom?: boolean;
 }
 export interface TextAreaViewProps extends TextAreaProps {
   hint?: string;

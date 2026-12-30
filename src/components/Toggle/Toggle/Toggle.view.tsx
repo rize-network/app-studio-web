@@ -102,6 +102,10 @@ const ToggleView: React.FC<Props> = React.memo(
               }),
           color: mainTone,
         })}
+        _focusVisible={{
+          outline: '2px solid theme-primary',
+          outlineOffset: 2,
+        }}
         {...props}
         {...views?.container}
       >

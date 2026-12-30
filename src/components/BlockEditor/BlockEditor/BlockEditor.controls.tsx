@@ -1,5 +1,11 @@
 import React from 'react';
-import { Horizontal, Text, Vertical } from 'app-studio';
+import {
+  Horizontal,
+  Responsive,
+  Text,
+  Vertical,
+  useResponsive,
+} from 'app-studio';
 import { Button } from '../../Button/Button';
 import { EmojiPicker } from '../../EmojiPicker/EmojiPicker';
 import {
@@ -17,10 +23,20 @@ import { TextField } from '../../Form/TextField/TextField';
 import { TextArea } from '../../Form/TextArea/TextArea';
 import { Tooltip } from '../../Tooltip/Tooltip';
 import { useTooltipContext } from '../../Tooltip/Tooltip/Tooltip.view';
+import { readAppStudioExport } from '../../../design-system/motion';
 import { BlockEditorLabels, BlockEditorProps } from './BlockEditor.props';
 import { BlockEditorState } from './BlockEditor.state';
 import { Inline } from './BlockEditor.model';
 import { BlockEditorUpload } from './BlockEditor.upload';
+
+export const BLOCK_EDITOR_COMPACT_TOOLBAR_BREAKPOINT = 480;
+export const AUTO_TOOLBAR_BREAKPOINTS = {
+  xs: 0,
+  sm: BLOCK_EDITOR_COMPACT_TOOLBAR_BREAKPOINT,
+  md: 768,
+  lg: 1024,
+  xl: 1280,
+};
 
 const toolbarIcons: Partial<
   Record<keyof BlockEditorLabels, React.FC<Omit<IconProps, 'name'>>>
@@ -68,6 +84,7 @@ export function BlockEditorControls({
   formatting = false,
   selectionActions = false,
   native = false,
+  resolvedIconsOnly,
 }: {
   state: BlockEditorState;
   props: BlockEditorProps;
@@ -75,11 +92,13 @@ export function BlockEditorControls({
   formatting?: boolean;
   selectionActions?: boolean;
   native?: boolean;
+  resolvedIconsOnly?: boolean;
 }) {
   const { start, end } = s.selection;
   const selected = start !== end;
-  const iconsOnly = !formatting && props.toolbarIconsOnly;
-  const controlSize = preserve ? 36 : 44;
+  const iconsOnly =
+    !formatting && (resolvedIconsOnly ?? props.toolbarIconsOnly === true);
+  const controlSize = iconsOnly ? 44 : preserve ? 36 : 44;
   const button = (
     key: keyof typeof s.labels,
     action: () => void,
@@ -97,7 +116,7 @@ export function BlockEditorControls({
         variant="outline"
         minWidth={controlSize}
         minHeight={controlSize}
-        paddingHorizontal={10}
+        paddingHorizontal={ToolbarIcon ? 0 : 10}
         views={{
           content: {
             fontSize: 14,
@@ -179,6 +198,7 @@ export function BlockEditorControls({
     <Horizontal
       role="toolbar"
       aria-label={s.labels.selectionToolbar}
+      data-toolbar-icons-only={iconsOnly ? 'true' : 'false'}
       gap={4}
       flexWrap="wrap"
       alignItems="center"
@@ -234,6 +254,90 @@ export function BlockEditorControls({
         </Horizontal>
       )}
     </Horizontal>
+  );
+}
+
+function AutoResponsiveBlockEditorControlsInner(controlProps: {
+  state: BlockEditorState;
+  props: BlockEditorProps;
+  preserve?: React.PointerEventHandler;
+  native?: boolean;
+}) {
+  const useResponsiveHook = readAppStudioExport(() => useResponsive);
+  const responsive =
+    typeof useResponsiveHook === 'function' ? useResponsiveHook() : undefined;
+  const width = responsive?.currentWidth;
+  const isCompact =
+    responsive?.screen === 'xs' ||
+    (typeof width === 'number' &&
+      width > 0 &&
+      width < BLOCK_EDITOR_COMPACT_TOOLBAR_BREAKPOINT);
+  return (
+    <BlockEditorControls {...controlProps} resolvedIconsOnly={isCompact} />
+  );
+}
+
+export function AutoResponsiveBlockEditorControls(controlProps: {
+  state: BlockEditorState;
+  props: BlockEditorProps;
+  preserve?: React.PointerEventHandler;
+  native?: boolean;
+}) {
+  const ResponsiveBoundary = readAppStudioExport(() => Responsive);
+  if (!ResponsiveBoundary) {
+    return <BlockEditorControls {...controlProps} resolvedIconsOnly={false} />;
+  }
+  return (
+    <ResponsiveBoundary
+      container
+      breakpoints={AUTO_TOOLBAR_BREAKPOINTS}
+      style={{ width: '100%' }}
+    >
+      <AutoResponsiveBlockEditorControlsInner {...controlProps} />
+    </ResponsiveBoundary>
+  );
+}
+
+function AutoResponsiveToolbarSlotInner({
+  children,
+}: {
+  children: (iconsOnly: boolean) => React.ReactNode;
+}) {
+  const useResponsiveHook = readAppStudioExport(() => useResponsive);
+  const responsive =
+    typeof useResponsiveHook === 'function' ? useResponsiveHook() : undefined;
+  const width = responsive?.currentWidth;
+  const isCompact =
+    responsive?.screen === 'xs' ||
+    (typeof width === 'number' &&
+      width > 0 &&
+      width < BLOCK_EDITOR_COMPACT_TOOLBAR_BREAKPOINT);
+  return <>{children(isCompact)}</>;
+}
+
+export function AutoResponsiveToolbarSlot({
+  enabled,
+  style,
+  children,
+}: {
+  enabled: boolean;
+  style?: React.CSSProperties;
+  children: (iconsOnly: boolean | undefined) => React.ReactNode;
+}) {
+  const ResponsiveBoundary = readAppStudioExport(() => Responsive);
+  if (!enabled || !ResponsiveBoundary) {
+    return <>{children(undefined)}</>;
+  }
+  return (
+    <ResponsiveBoundary
+      container
+      breakpoints={AUTO_TOOLBAR_BREAKPOINTS}
+      style={{ width: '100%', ...style }}
+    >
+      <AutoResponsiveToolbarSlotInner>
+        {(isCompact) => children(isCompact)}
+      </AutoResponsiveToolbarSlotInner>
+    </ResponsiveBoundary>
   );
 }
 

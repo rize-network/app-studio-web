@@ -1,0 +1,564 @@
+{
+  "name": "WorkspaceShell",
+  "exportName": "WorkspaceShell",
+  "packageName": "@app-studio/components",
+  "description": "A composable multi-studio workspace shell built on app-studio primitives, Drawer, Resizable, DropdownMenu, and StudioNotice, with Web and React Native parity and zero custom CSS.",
+  "source": "src/components/WorkspaceShell/WorkspaceShell.tsx",
+  "groups": [
+    {
+      "name": "WorkspaceShell",
+      "props": [
+        {
+          "name": "topbar",
+          "type": "React.ReactNode | WorkspaceShellTopbarConfig",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 136
+        },
+        {
+          "name": "rail",
+          "type": "React.ReactNode | WorkspaceShellRailConfig",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 137
+        },
+        {
+          "name": "railOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 138
+        },
+        {
+          "name": "defaultRailOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 139
+        },
+        {
+          "name": "onRailOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 140
+        },
+        {
+          "name": "railWidth",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 141
+        },
+        {
+          "name": "railLabel",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 142
+        },
+        {
+          "name": "stage",
+          "type": "React.ReactNode | WorkspaceShellStageConfig",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 143
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component.",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 144
+        },
+        {
+          "name": "surfaceTone",
+          "type": "WorkspaceShellSurfaceTone",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"inherit\"",
+            "\"light-paper\"",
+            "\"dark-canvas\""
+          ],
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 145
+        },
+        {
+          "name": "dock",
+          "type": "React.ReactNode | WorkspaceShellDockConfig",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 146
+        },
+        {
+          "name": "dockOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 147
+        },
+        {
+          "name": "defaultDockOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 148
+        },
+        {
+          "name": "onDockOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 149
+        },
+        {
+          "name": "floatingBar",
+          "type": "ReactNode",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 150
+        },
+        {
+          "name": "floatingBarMaxWidth",
+          "type": "string | number",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 151
+        },
+        {
+          "name": "notice",
+          "type": "React.ReactNode | StudioNoticeProps",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 152
+        },
+        {
+          "name": "mobileBreakpoint",
+          "type": "WorkspaceShellBreakpoint",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"xs\"",
+            "\"sm\"",
+            "\"md\""
+          ],
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 153
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 154
+        },
+        {
+          "name": "views",
+          "type": "WorkspaceShellViews",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/WorkspaceShell/WorkspaceShell/WorkspaceShell.props.ts",
+          "line": 155
+        }
+      ],
+      "inherited": [
+        {
+          "name": "_hover",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 849
+        },
+        {
+          "name": "_active",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 850
+        },
+        {
+          "name": "_focus",
+          "type": "string | PseudoStyleProps",
+          "required": false,
+          "description": "",
+          "line": 851
+        },
+        {
+          "name": "onClick",
+          "type": "any",
+          "required": false,
+          "description": "Called when the user activates the component.",
+          "line": 967
+        },
+        {
+          "name": "media",
+          "type": "Record<string, CssProps>",
+          "required": false,
+          "description": "",
+          "line": 963
+        },
+        {
+          "name": "as",
+          "type": "keyof JSX.IntrinsicElements",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"symbol\"",
+            "\"object\"",
+            "\"clipPath\"",
+            "\"filter\"",
+            "\"marker\"",
+            "\"mask\"",
+            "\"base\"",
+            "\"slot\"",
+            "\"style\"",
+            "\"title\"",
+            "\"pattern\"",
+            "\"form\"",
+            "\"a\"",
+            "\"abbr\"",
+            "\"address\"",
+            "\"area\"",
+            "\"article\"",
+            "\"aside\"",
+            "\"audio\"",
+            "\"b\"",
+            "\"bdi\"",
+            "\"bdo\"",
+            "\"big\"",
+            "\"blockquote\"",
+            "\"body\"",
+            "\"br\"",
+            "\"button\"",
+            "\"canvas\"",
+            "\"caption\"",
+            "\"center\"",
+            "\"cite\"",
+            "\"code\"",
+            "\"col\"",
+            "\"colgroup\"",
+            "\"data\"",
+            "\"datalist\"",
+            "\"dd\"",
+            "\"del\"",
+            "\"details\"",
+            "\"dfn\"",
+            "\"dialog\"",
+            "\"div\"",
+            "\"dl\"",
+            "\"dt\"",
+            "\"em\"",
+            "\"embed\"",
+            "\"fieldset\"",
+            "\"figcaption\"",
+            "\"figure\"",
+            "\"footer\"",
+            "\"h1\"",
+            "\"h2\"",
+            "\"h3\"",
+            "\"h4\"",
+            "\"h5\"",
+            "\"h6\"",
+            "\"head\"",
+            "\"header\"",
+            "\"hgroup\"",
+            "\"hr\"",
+            "\"html\"",
+            "\"i\"",
+            "\"iframe\"",
+            "\"img\"",
+            "\"input\"",
+            "\"ins\"",
+            "\"kbd\"",
+            "\"keygen\"",
+            "\"label\"",
+            "\"legend\"",
+            "\"li\"",
+            "\"link\"",
+            "\"main\"",
+            "\"map\"",
+            "\"mark\"",
+            "\"menu\"",
+            "\"menuitem\"",
+            "\"meta\"",
+            "\"meter\"",
+            "\"nav\"",
+            "\"noindex\"",
+            "\"noscript\"",
+            "\"ol\"",
+            "\"optgroup\"",
+            "\"option\"",
+            "\"output\"",
+            "\"p\"",
+            "\"param\"",
+            "\"picture\"",
+            "\"pre\"",
+            "\"progress\"",
+            "\"q\"",
+            "\"rp\"",
+            "\"rt\"",
+            "\"ruby\"",
+            "\"s\"",
+            "\"samp\"",
+            "\"search\"",
+            "\"script\"",
+            "\"section\"",
+            "\"select\"",
+            "\"small\"",
+            "\"source\"",
+            "\"span\"",
+            "\"strong\"",
+            "\"sub\"",
+            "\"summary\"",
+            "\"sup\"",
+            "\"table\"",
+            "\"template\"",
+            "\"tbody\"",
+            "\"td\"",
+            "\"textarea\"",
+            "\"tfoot\"",
+            "\"th\"",
+            "\"thead\"",
+            "\"time\"",
+            "\"tr\"",
+            "\"track\"",
+            "\"u\"",
+            "\"ul\"",
+            "\"var\"",
+            "\"video\"",
+            "\"wbr\"",
+            "\"webview\"",
+            "\"svg\"",
+            "\"animate\"",
+            "\"animateMotion\"",
+            "\"animateTransform\"",
+            "\"circle\"",
+            "\"defs\"",
+            "\"desc\"",
+            "\"ellipse\"",
+            "\"feBlend\"",
+            "\"feColorMatrix\"",
+            "\"feComponentTransfer\"",
+            "\"feComposite\"",
+            "\"feConvolveMatrix\"",
+            "\"feDiffuseLighting\"",
+            "\"feDisplacementMap\"",
+            "\"feDistantLight\"",
+            "\"feDropShadow\"",
+            "\"feFlood\"",
+            "\"feFuncA\"",
+            "\"feFuncB\"",
+            "\"feFuncG\"",
+            "\"feFuncR\"",
+            "\"feGaussianBlur\"",
+            "\"feImage\"",
+            "\"feMerge\"",
+            "\"feMergeNode\"",
+            "\"feMorphology\"",
+            "\"feOffset\"",
+            "\"fePointLight\"",
+            "\"feSpecularLighting\"",
+            "\"feSpotLight\"",
+            "\"feTile\"",
+            "\"feTurbulence\"",
+            "\"foreignObject\"",
+            "\"g\"",
+            "\"image\"",
+            "\"line\"",
+            "\"linearGradient\"",
+            "\"metadata\"",
+            "\"mpath\"",
+            "\"path\"",
+            "\"polygon\"",
+            "\"polyline\"",
+            "\"radialGradient\"",
+            "\"rect\"",
+            "\"set\"",
+            "\"stop\"",
+            "\"switch\"",
+            "\"text\"",
+            "\"textPath\"",
+            "\"tspan\"",
+            "\"use\"",
+            "\"view\""
+          ],
+          "line": 971
+        },
+        {
+          "name": "themeMode",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "",
+          "values": [
+            "\"light\"",
+            "\"dark\""
+          ],
+          "line": 993
+        }
+      ]
+    },
+    {
+      "name": "WorkspaceShell.Topbar",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "WorkspaceShell.Rail",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "WorkspaceShell.Stage",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "WorkspaceShell.Dock",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "WorkspaceShell.FloatingBar",
+      "props": [],
+      "inherited": []
+    },
+    {
+      "name": "WorkspaceShell.Notice",
+      "props": [
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": true,
+          "description": "Controls whether the component is open.",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 26
+        },
+        {
+          "name": "message",
+          "type": "ReactNode",
+          "required": true,
+          "description": "",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 27
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Secondary text describing the control or its current state.",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 28
+        },
+        {
+          "name": "tone",
+          "type": "StudioNoticeTone",
+          "required": false,
+          "description": "",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 29
+        },
+        {
+          "name": "primaryAction",
+          "type": "StudioNoticeAction",
+          "required": false,
+          "description": "",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 30
+        },
+        {
+          "name": "secondaryAction",
+          "type": "StudioNoticeAction",
+          "required": false,
+          "description": "",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 31
+        },
+        {
+          "name": "duration",
+          "type": "number | null",
+          "required": false,
+          "description": "Auto-dismiss delay in ms. Pass `null` or `0` to keep the notice open. Default: `6000`.",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 33
+        },
+        {
+          "name": "onDismiss",
+          "type": "(() => void)",
+          "required": false,
+          "description": "",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 34
+        },
+        {
+          "name": "isDismissible",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 35
+        },
+        {
+          "name": "dismissLabel",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 36
+        },
+        {
+          "name": "pauseOnHover",
+          "type": "boolean",
+          "required": false,
+          "description": "Pause the auto-dismiss timer while hovered or focused. Default: `true`.",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 38
+        },
+        {
+          "name": "placement",
+          "type": "StudioNoticePlacement",
+          "required": false,
+          "description": "Placement relative to its trigger or container.",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 39
+        },
+        {
+          "name": "disableMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 40
+        },
+        {
+          "name": "views",
+          "type": "{ container?: ViewProps; content?: ViewProps; actions?: ViewProps; dismissButton?: ViewProps; }",
+          "required": false,
+          "description": "Style overrides for the named internal parts.",
+          "source": "src/components/StudioNotice/StudioNotice/StudioNotice.props.ts",
+          "line": 41
+        }
+      ],
+      "inherited": []
+    }
+  ],
+  "examples": [],
+  "playground": null
+}

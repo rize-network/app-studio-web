@@ -5,7 +5,11 @@ import { Button } from '../../Button/Button';
 import { ActionSheet } from '../../ActionSheet/ActionSheet';
 import { TextArea } from '../../Form/TextArea/TextArea';
 import { BlockContent } from './BlockEditor.content';
-import { BlockEditorControls, BlockEditorPanels } from './BlockEditor.controls';
+import {
+  AutoResponsiveBlockEditorControls,
+  BlockEditorControls,
+  BlockEditorPanels,
+} from './BlockEditor.controls';
 import { blockKinds } from './BlockEditor.model';
 import { BlockEditorProps } from './BlockEditor.props';
 import { BlockEditorState } from './BlockEditor.state';
@@ -100,8 +104,11 @@ export function BlockEditorView({
               s.ai ||
               s.media ||
               s.commandId))) && (
-          <BlockEditorControls state={s} props={props} native />
-        )}
+          props.toolbarIconsOnly === 'auto' ? (
+            <AutoResponsiveBlockEditorControls state={s} props={props} native />
+          ) : (
+            <BlockEditorControls state={s} props={props} native />
+          ))}
       {s.document.sourceMode && (
         <Text accessibilityLiveRegion="polite" {...views.notice}>
           {s.labels.sourceFallback}

@@ -1,0 +1,68 @@
+# WorkspaceShell
+
+A composable multi-studio workspace shell built on `app-studio` primitives, `Drawer`, `Resizable`, `DropdownMenu`, and `StudioNotice`, with Web and React Native parity and zero custom CSS.
+
+### **Import**
+
+```tsx
+import { WorkspaceShell } from '@app-studio/components';
+```
+
+### **Default**
+
+```tsx
+import React, { useState } from 'react';
+import { WorkspaceShell } from '@app-studio/components';
+
+export function StudioApp() {
+  const [active, setActive] = useState('canvas');
+  const [dockOpen, setDockOpen] = useState(true);
+  const [noticeOpen, setNoticeOpen] = useState(false);
+
+  return (
+    <WorkspaceShell
+      topbar={{
+        height: 'md',
+        switcher: <strong>My Studio</strong>,
+        quickItems: [{ id: 'new', label: 'New scene', onClick: () => {} }],
+        status: { label: 'Generating…', isRunning: true, onStop: () => {} },
+        themeSwitch: { mode: 'dark', onToggle: () => {} },
+      }}
+      rail={{
+        activeId: active,
+        onSelect: setActive,
+        items: [
+          { id: 'canvas', label: 'Canvas', icon: <span>◆</span> },
+          { id: 'media', label: 'Media', icon: <span>▣</span> },
+        ],
+      }}
+      stage={{
+        surfaceTone: 'light-paper',
+        content: <div>Canvas work area</div>,
+      }}
+      dock={{
+        title: 'Inspector',
+        isOpen: dockOpen,
+        onOpenChange: setDockOpen,
+        content: <div>Panel controls</div>,
+      }}
+      floatingBar={<div>Prompt bar</div>}
+      notice={{
+        isOpen: noticeOpen,
+        message: 'Scene removed',
+        primaryAction: { label: 'Undo', onClick: () => setNoticeOpen(false) },
+        onDismiss: () => setNoticeOpen(false),
+      }}
+    />
+  );
+}
+```
+
+### **Slots and responsive behavior**
+
+- **topbar**: Height-tokened masthead (`'sm'` = 44px, `'md'` = 52px, `'lg'` = 60px, or number) with switcher, `quickItems` dropdown menu, center tool strip, live `role="status"` pill + optional Stop button, theme switch, utility buttons, and automatic mobile menu / dock toggle controls.
+- **rail**: Renders once inside a `<nav>` landmark on desktop and moves that single section list into a mobile `Drawer` at `mobileBreakpoint` (`'xs' | 'sm' | 'md'`, default `'sm'`) without cloning DOM nodes.
+- **stage**: Full-bleed `<main>` work area. Setting `surfaceTone="light-paper"` isolates a light canvas inside a dark shell using an inner `<ThemeProvider mode="light" transparentWrapper>` and `colorScheme: 'light'`.
+- **dock**: Collapsible and resizable desktop `<aside>` panel (`Resizable`) that preserves stage state when toggled and becomes a mobile `Drawer` sheet (`'bottom'` or `'right'`) on narrow screens.
+- **floatingBar**: Bottom-centered floating dock wrapped with `pointerEvents="none"` pass-through (`'box-none'` on React Native) so the canvas stays clickable around it.
+- **notice**: Positioned cleanly above `floatingBar`, accepts either `StudioNoticeProps` or a custom node.

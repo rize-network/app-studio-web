@@ -455,3 +455,35 @@ test.each([ControlledBlockEditor, MarkdownExamples])(
     ).toBeInTheDocument();
   }
 );
+
+test('Markdown defaults to safe wrapping, readable line-height, and horizontal-scroll code blocks', () => {
+  const { container } = render(
+    <Markdown
+      label="Prose"
+      value={
+        'Supercalifragilisticexpialidociouslongunbrokenword\n\n```ts\nconst veryLongLine = "x".repeat(200);\n```'
+      }
+    />
+  );
+
+  const region = screen.getByRole('region', { name: 'Prose' });
+  expect(region).toHaveStyle({
+    minWidth: '0px',
+    overflowWrap: 'anywhere',
+    lineHeight: '1.6',
+  });
+
+  const paragraph = container.querySelector('p');
+  expect(paragraph).toHaveStyle({
+    overflowWrap: 'anywhere',
+    lineHeight: '1.6',
+  });
+
+  const pre = container.querySelector('pre');
+  expect(pre).toHaveStyle({
+    overflowX: 'auto',
+    maxWidth: '100%',
+    minWidth: '0px',
+    whiteSpace: 'pre',
+  });
+});

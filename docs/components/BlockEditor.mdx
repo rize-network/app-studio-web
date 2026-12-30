@@ -22,14 +22,14 @@ To display this value without editing controls and with activatable links, use `
 
 ## Top toolbar and selection actions
 
-`toolbarMode` accepts `'always'` (the default), `'focus'`, and `'hidden'`. The focus mode shows the top toolbar while focus is inside the web editor or while a native editor field is active. Set `toolbarIconsOnly` to show compact icons with localized accessible labels and tooltips. On web, tooltips open on hover or keyboard focus. On native, touch and hold an icon.
+`toolbarMode` accepts `'always'` (the default), `'focus'`, and `'hidden'`. The focus mode shows the top toolbar while focus is inside the web editor or while a native editor field is active. Set `toolbarIconsOnly` to `true` to show compact 44×44 icons with localized accessible labels and tooltips, or `'auto'` to collapse automatically via `<Responsive container>` whenever the editor's own container is narrower than `480px`. On web, tooltips open on hover or keyboard focus. On native, touch and hold an icon.
 
 `renderSelectionActions` adds your own controls to the floating toolbar for a visual text selection on web and to the selection actions row on native. It receives the selected Markdown and its `start` and `end` offsets in the editor value. The selection toolbar is available with a hidden top toolbar.
 
 ```tsx
 <BlockEditor
   toolbarMode="focus"
-  toolbarIconsOnly
+  toolbarIconsOnly="auto"
   renderSelectionActions={(selection) => (
     <>
       <Button onClick={() => openComment(selection)}>Comment</Button>

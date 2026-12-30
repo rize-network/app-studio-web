@@ -62,4 +62,56 @@ describe('ToggleGroup Component', () => {
     expect(button('B')).toHaveAttribute('aria-pressed', 'false');
     expect(button('D')).toHaveAttribute('aria-pressed', 'true');
   });
+
+  test('segmented variant renders pill track with single-select switching and optional allowDeselect', () => {
+    const onToggleChange = vi.fn();
+    const segmentedItems = [
+      { id: 'grid', value: 'Grid', isActive: true },
+      { id: 'list', value: 'List' },
+      { id: 'off', value: 'Locked', isDisabled: true },
+    ];
+
+    const { rerender } = render(
+      <ToggleGroup
+        variant="segmented"
+        items={segmentedItems}
+        onToggleChange={onToggleChange}
+      />
+    );
+
+    const group = screen.getByRole('group');
+    expect(group).toHaveAttribute('data-variant', 'segmented');
+    const grid = screen.getByRole('button', { name: 'Grid' });
+    const list = screen.getByRole('button', { name: 'List' });
+    const locked = screen.getByRole('button', { name: 'Locked' });
+
+    expect(grid).toHaveAttribute('aria-pressed', 'true');
+    expect(list).toHaveAttribute('aria-pressed', 'false');
+    expect(locked).toBeDisabled();
+
+    // Active segmented item does not deselect by default.
+    fireEvent.click(grid);
+    expect(grid).toHaveAttribute('aria-pressed', 'true');
+    expect(onToggleChange).not.toHaveBeenCalled();
+
+    // Selecting another option switches exclusively.
+    fireEvent.click(list);
+    expect(onToggleChange).toHaveBeenLastCalledWith(['list']);
+    expect(grid).toHaveAttribute('aria-pressed', 'false');
+    expect(list).toHaveAttribute('aria-pressed', 'true');
+
+    // allowDeselect enables clearing the active segment.
+    rerender(
+      <ToggleGroup
+        variant="segmented"
+        allowDeselect
+        items={segmentedItems}
+        onToggleChange={onToggleChange}
+      />
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Grid' }));
+    expect(onToggleChange).toHaveBeenLastCalledWith(['grid']);
+    fireEvent.click(screen.getByRole('button', { name: 'Grid' }));
+    expect(onToggleChange).toHaveBeenLastCalledWith([]);
+  });
 });

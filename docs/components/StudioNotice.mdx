@@ -1,0 +1,47 @@
+# StudioNotice
+
+A transient undo/action notice bar with polite/assertive live-region semantics, timed auto-dismiss, hover/focus pause, and Web + React Native parity.
+
+### **Import**
+
+```tsx
+import { StudioNotice } from '@app-studio/components';
+```
+
+### **Default**
+
+```tsx
+import React, { useState } from 'react';
+import { StudioNotice } from '@app-studio/components';
+
+export function UndoExample() {
+  const [open, setOpen] = useState(true);
+  return (
+    <StudioNotice
+      isOpen={open}
+      message="Block deleted"
+      primaryAction={{ label: 'Undo', onClick: () => setOpen(false) }}
+      secondaryAction={{ label: 'Details', onClick: () => {} }}
+      duration={6000}
+      onDismiss={() => setOpen(false)}
+    />
+  );
+}
+```
+
+### **Props**
+
+| Prop            | Type                                                             | Default           | Description                                                |
+| --------------- | ---------------------------------------------------------------- | ----------------- | ---------------------------------------------------------- |
+| isOpen          | boolean                                                          | required          | Controls visibility of the notice bar.                     |
+| message         | ReactNode                                                        | required          | Primary message announced by assistive technology.         |
+| description     | ReactNode                                                        |                   | Optional secondary line of text.                           |
+| tone            | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'error'`       | `'neutral'`       | Sets surface styling and live-region urgency (`error` uses `role="alert"` / `assertive`). |
+| primaryAction   | `{ label, onClick, ariaLabel?, isDisabled? }`                    |                   | Primary action button (e.g., Undo).                        |
+| secondaryAction | `{ label, onClick, ariaLabel?, isDisabled? }`                    |                   | Optional secondary action button.                          |
+| duration        | `number \| null`                                                 | `6000`            | Auto-dismiss delay in milliseconds (`null`/`0` disables).  |
+| onDismiss       | `() => void`                                                     |                   | Called when dismissed or when the timer expires.           |
+| isDismissible   | boolean                                                          | `true`            | Shows the 44×44 dismiss icon button when `onDismiss` is set. |
+| dismissLabel    | string                                                           | `'Dismiss notice'`| Accessible label for the dismiss button.                   |
+| pauseOnHover    | boolean                                                          | `true`            | Pauses auto-dismiss while hovered or focused (web).        |
+| placement       | `'bottom-center' \| 'bottom-left' \| 'bottom-right' \| 'top-center' \| 'inline'` | `'bottom-center'` | Fixed overlay placement or `'inline'` for embedded slots. |

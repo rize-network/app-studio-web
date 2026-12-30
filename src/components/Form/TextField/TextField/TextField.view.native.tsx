@@ -55,6 +55,7 @@ const TextFieldView: React.FC<TextFieldViewProps> = ({
   onFocus,
   onBlur = () => {},
   themeMode: elementMode,
+  preventMobileZoom: _preventMobileZoom = true,
   ...props
 }) => {
   const { getColor } = useTheme();

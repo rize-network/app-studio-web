@@ -254,3 +254,9 @@ export const MultilineInput = () => {
   );
 };
 ```
+
+### **preventMobileZoom**
+On web, enforces `fontSize >= 16` at mobile breakpoints (`xs` / `sm`) when the field size uses a smaller font size (`xs`, `sm`, `md`) so iOS Safari does not auto-zoom on focus. Pass `preventMobileZoom={false}` or an explicit `fontSize` to opt out.
+
+- **Type:** `boolean`
+- **Default:** `true`

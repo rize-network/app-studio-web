@@ -52,6 +52,7 @@ const TextAreaView: React.FC<TextAreaViewProps> = ({
   setIsHovered = () => {},
   onChangeText,
   inputRef,
+  preventMobileZoom: _preventMobileZoom = true,
   views = { label: {}, helperText: {} },
   ...props
 }) => {

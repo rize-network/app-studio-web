@@ -227,7 +227,10 @@ export function InlineContent({
       );
     if (node.kind === 'code')
       return (
-        <code key={index}>
+        <code
+          key={index}
+          style={isDisplay ? { overflowWrap: 'anywhere' } : undefined}
+        >
           <span
             data-source-start={node.contentStart ?? node.start + 1}
             data-source-end={
@@ -363,7 +366,14 @@ export function BlockContent({
           borderRadius={8}
           backgroundColor="color-gray-100"
           fontFamily={codeFontFamily}
-          style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
+          maxWidth="100%"
+          minWidth={0}
+          boxSizing="border-box"
+          style={
+            isDisplay
+              ? { overflowX: 'auto', whiteSpace: 'pre', lineHeight: 1.55 }
+              : { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }
+          }
         >
           {isDisplay ? (
             <code>{block.body}</code>
@@ -524,10 +534,19 @@ export function BlockContent({
       );
     });
     if (native) return <View>{rows}</View>;
+    const listStyle = isDisplay
+      ? {
+          margin: 0,
+          paddingLeft: 24,
+          maxWidth: '100%',
+          overflowWrap: 'anywhere' as const,
+          lineHeight: 1.6,
+        }
+      : { margin: 0, paddingLeft: 24 };
     return block.kind === 'number' ? (
-      <ol style={{ margin: 0, paddingLeft: 24 }}>{rows}</ol>
+      <ol style={listStyle}>{rows}</ol>
     ) : (
-      <ul style={{ margin: 0, paddingLeft: 24 }}>{rows}</ul>
+      <ul style={listStyle}>{rows}</ul>
     );
   }
   if (block.kind === 'quote') {
@@ -549,42 +568,69 @@ export function BlockContent({
       </View>
     ) : (
       <blockquote
-        style={{ margin: 0, borderLeft: '3px solid #d1d5db', paddingLeft: 12 }}
+        style={
+          isDisplay
+            ? {
+                margin: 0,
+                borderLeft: '3px solid #d1d5db',
+                paddingLeft: 12,
+                maxWidth: '100%',
+                overflowWrap: 'anywhere',
+                lineHeight: 1.6,
+              }
+            : { margin: 0, borderLeft: '3px solid #d1d5db', paddingLeft: 12 }
+        }
       >
         {rows}
       </blockquote>
     );
   }
-  if (native)
+  if (native) {
+    const fontSize =
+      block.kind === 'h1'
+        ? 28
+        : block.kind === 'h2'
+        ? 24
+        : block.kind === 'h3'
+        ? 20
+        : block.kind === 'h4'
+        ? 18
+        : block.kind === 'h5'
+        ? 16
+        : block.kind === 'h6'
+        ? 14
+        : 16;
     return (
       <Text
         accessibilityRole={
           isDisplay && block.kind !== 'paragraph' ? 'header' : undefined
         }
-        fontSize={
-          block.kind === 'h1'
-            ? 28
-            : block.kind === 'h2'
-            ? 24
-            : block.kind === 'h3'
-            ? 20
-            : block.kind === 'h4'
-            ? 18
-            : block.kind === 'h5'
-            ? 16
-            : block.kind === 'h6'
-            ? 14
-            : 16
+        fontSize={fontSize}
+        lineHeight={
+          isDisplay
+            ? Math.round(fontSize * (block.kind === 'paragraph' ? 1.6 : 1.3))
+            : undefined
         }
         fontWeight={block.kind === 'paragraph' ? '400' : '700'}
       >
         {inline(block.body, block.bodyStart)}
       </Text>
     );
+  }
   const tag = block.kind === 'paragraph' ? 'p' : block.kind;
   return React.createElement(
     tag,
-    { style: { margin: 0, minHeight: 24 } },
+    {
+      style: isDisplay
+        ? {
+            margin: 0,
+            minHeight: 24,
+            maxWidth: '100%',
+            overflowWrap: 'anywhere',
+            lineHeight: block.kind === 'paragraph' ? 1.6 : 1.3,
+          }
+        : { margin: 0, minHeight: 24 },
+    },
     block.body ? (
       inline(block.body, block.bodyStart)
     ) : (

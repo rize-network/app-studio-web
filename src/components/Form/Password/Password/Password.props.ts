@@ -25,6 +25,16 @@ export interface PasswordProps extends TextFieldProps {
    * Icon to Indicate that the password is hidden
    */
   hiddenIcon?: React.ReactNode;
+  /**
+   * Accessible label for the visibility toggle button when the password is hidden.
+   * Default: `'Show password'`.
+   */
+  showPasswordLabel?: string;
+  /**
+   * Accessible label for the visibility toggle button when the password is visible.
+   * Default: `'Hide password'`.
+   */
+  hidePasswordLabel?: string;
 }
 
 export interface PasswordViewProps extends PasswordProps {

@@ -70,6 +70,7 @@ export const FieldContent: React.FC<ContentProps> = ({
       // relying on a host `* { box-sizing: border-box }` reset, whose absence
       // otherwise makes every field overflow its parent by padding + border.
       boxSizing="border-box"
+      position="relative"
       display="flex"
       flexWrap="nowrap"
       alignItems="center"

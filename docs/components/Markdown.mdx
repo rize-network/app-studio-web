@@ -137,6 +137,8 @@ const { displayedText, isTyping } = useMarkdownTyping(content, {
 
 ### **Styles**
 
+By default, `Markdown` constrains itself cleanly inside flex layouts (`minWidth: 0`, `width: '100%'`, `maxWidth: '100%'`), wraps long tokens safely (`overflowWrap: 'anywhere'`), uses a readable `lineHeight` of `1.6` for prose (`1.3` on headings), and renders display fenced code blocks with horizontal scroll (`overflowX: 'auto'`, `whiteSpace: 'pre'`) so wide code never blows out parent containers.
+
 Style props apply to the container. `views` styles the parts `container`, `block`, `source` and `notice`. In React Native, code and source text use Menlo on iOS and monospace on Android.
 
 ### **What has been checked**

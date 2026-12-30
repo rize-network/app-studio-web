@@ -281,6 +281,14 @@
           "description": "",
           "source": "src/components/Form/TextField/TextField/TextField.props.ts",
           "line": 95
+        },
+        {
+          "name": "preventMobileZoom",
+          "type": "boolean",
+          "required": false,
+          "description": "Enforce `fontSize >= 16` on mobile breakpoints (`xs` / `sm`) when the\nfield size uses a smaller desktop font size, preventing iOS Safari\nauto-zoom on focus. Set to `false` to disable. Default: `true`.",
+          "source": "src/components/Form/TextField/TextField/TextField.props.ts",
+          "line": 101
         }
       ],
       "inherited": [
@@ -660,6 +668,10 @@
       {
         "name": "rows",
         "kind": "number"
+      },
+      {
+        "name": "preventMobileZoom",
+        "kind": "boolean"
       },
       {
         "name": "as",

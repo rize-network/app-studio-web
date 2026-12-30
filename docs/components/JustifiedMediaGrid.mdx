@@ -1,0 +1,45 @@
+# JustifiedMediaGrid
+
+An aspect-ratio-preserving media gallery that packs images and video previews into equal-height rows on Web (`ResizeObserver` + flex fallback for SSR) and React Native (`onLayout`).
+
+### **Import**
+
+```tsx
+import { JustifiedMediaGrid } from '@app-studio/components';
+```
+
+### **Default**
+
+```tsx
+import React from 'react';
+import { JustifiedMediaGrid } from '@app-studio/components';
+
+export function Gallery({ items, onSelect }) {
+  return (
+    <JustifiedMediaGrid
+      items={items}
+      targetRowHeight={200}
+      gap={8}
+      lastRowBehavior="left"
+      onItemPress={onSelect}
+    />
+  );
+}
+```
+
+### **Props**
+
+| Prop            | Type                                 | Default           | Description                                                      |
+| --------------- | ------------------------------------ | ----------------- | ---------------------------------------------------------------- |
+| items           | `JustifiedMediaItem[]`               | required          | Media items with `id`, `src`, optional `width`/`height`/`aspectRatio`, `type`, `poster`, `caption`, and `badge`. |
+| targetRowHeight | number                               | `200`             | Preferred row height in pixels.                                  |
+| minRowHeight    | number                               | `120`             | Lower clamp for computed row heights.                            |
+| maxRowHeight    | number                               | `360`             | Upper clamp for computed row heights.                            |
+| gap             | number                               | `8`               | Spacing between tiles and rows in pixels.                        |
+| tileRadius      | number                               | `8`               | Corner radius for each tile.                                     |
+| lastRowBehavior | `'left' \| 'justify' \| 'center'`    | `'left'`          | Alignment/scaling behavior for an incomplete final row.          |
+| initialWidth    | number                               | `0`               | Optional width seed for SSR or tests before measurement.         |
+| label           | string                               | `'Media gallery'` | Accessible group label.                                          |
+| onItemPress     | `(item, index) => void`              |                   | Turns each tile into an accessible 44px minimum `<button>`.      |
+| renderItem      | `(item, index, layout) => ReactNode` |                   | Custom media renderer per tile.                                  |
+| renderOverlay   | `(item, index) => ReactNode`         |                   | Custom overlay positioned on top of each tile.                   |

@@ -137,6 +137,90 @@ test('icon-only toolbar keeps localized labels, shows tooltips, and switches to 
   expect(screen.getByRole('textbox', { name: 'Editor' }).tagName).toBe('DIV');
 });
 
+test('toolbarIconsOnly="auto" collapses to 44x44 icon buttons below 480px container width and restores labels above', async () => {
+  let containerWidth = 640;
+  let observerCallback: ResizeObserverCallback | undefined;
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(callback: ResizeObserverCallback) {
+        observerCallback = callback;
+      }
+      observe() {}
+      disconnect() {}
+    }
+  );
+  const originalRect = HTMLElement.prototype.getBoundingClientRect;
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+    function (this: HTMLElement) {
+      if (this.querySelector('[role="toolbar"]')) {
+        return {
+          x: 0,
+          y: 0,
+          top: 0,
+          bottom: 56,
+          left: 0,
+          right: containerWidth,
+          width: containerWidth,
+          height: 56,
+          toJSON: () => ({}),
+        } as DOMRect;
+      }
+      return originalRect.call(this);
+    }
+  );
+
+  try {
+    render(
+      <BlockEditor
+        label="Editor"
+        defaultValue="Example"
+        toolbarIconsOnly="auto"
+        labels={{ save: 'Enregistrer' }}
+        onSave={vi.fn()}
+      />
+    );
+    const toolbar = screen.getByRole('toolbar');
+    expect(toolbar).toHaveAttribute('data-toolbar-icons-only', 'false');
+    expect(
+      within(toolbar).getByRole('button', { name: 'Enregistrer' })
+    ).toHaveTextContent('Enregistrer');
+
+    // Resize below 480px -> collapses to 44x44 icons with localized aria-labels.
+    containerWidth = 420;
+    act(() => {
+      observerCallback?.(
+        [{ contentRect: { width: 420, height: 56 } } as ResizeObserverEntry],
+        {} as ResizeObserver
+      );
+    });
+    expect(toolbar).toHaveAttribute('data-toolbar-icons-only', 'true');
+    const saveButton = within(toolbar).getByRole('button', {
+      name: 'Enregistrer',
+    });
+    expect(saveButton).toHaveTextContent(/^$/);
+    expect(saveButton).toHaveStyle({ minWidth: '44px', minHeight: '44px' });
+    await waitFor(() =>
+      expect(saveButton.querySelector('svg')).toBeInTheDocument()
+    );
+
+    // Resize back above 480px -> restores text labels.
+    containerWidth = 520;
+    act(() => {
+      observerCallback?.(
+        [{ contentRect: { width: 520, height: 56 } } as ResizeObserverEntry],
+        {} as ResizeObserver
+      );
+    });
+    expect(toolbar).toHaveAttribute('data-toolbar-icons-only', 'false');
+    expect(
+      within(toolbar).getByRole('button', { name: 'Enregistrer' })
+    ).toHaveTextContent('Enregistrer');
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
 test('hidden top toolbar keeps selection actions in the existing bubble and keyboard shortcuts active', () => {
   const save = vi.fn();
   const comment = vi.fn();

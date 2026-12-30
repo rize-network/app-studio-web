@@ -93,6 +93,12 @@ export interface TextFieldProps
   // can move focus to it. A plain prop (not React `ref`) so non-text fields
   // that ignore it stay wireable without ref warnings.
   inputRef?: (node: { focus: () => void } | null) => void;
+  /**
+   * Enforce `fontSize >= 16` on mobile breakpoints (`xs` / `sm`) when the
+   * field size uses a smaller desktop font size, preventing iOS Safari
+   * auto-zoom on focus. Set to `false` to disable. Default: `true`.
+   */
+  preventMobileZoom?: boolean;
 }
 // The TextFieldViewProps interface extends TextFieldProps and adds props specific to the view-layer customization of the component.
 export interface TextFieldViewProps extends TextFieldProps {

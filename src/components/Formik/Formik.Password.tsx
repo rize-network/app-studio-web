@@ -1,38 +1,22 @@
 import React from 'react';
 
 import { PasswordProps } from '../Form/Password/Password/Password.props';
-import { usePasswordState } from '../Form/Password/Password/Password.state';
-import { View } from 'app-studio';
-import { CloseEyeIcon, OpenEyeIcon } from '../Icon/Icon';
-import TextFieldView from '../Form/TextField/TextField/TextField.view';
+import { Password } from '../Form/Password/Password';
 import { useFormikInput } from './Formik.Hook';
 
 const PasswordComponent: React.FC<PasswordProps> = ({
-  visibleIcon = <OpenEyeIcon widthHeight={14} />,
-  hiddenIcon = <CloseEyeIcon widthHeight={14} />,
+  visibleIcon,
+  hiddenIcon,
   ...props
 }) => {
   const formProps = useFormikInput(props, { focusable: true });
 
-  const { isVisible, setIsVisible, ...passwordProps } =
-    usePasswordState(formProps);
-
   return (
-    <TextFieldView
-      {...passwordProps}
-      type={isVisible ? 'text' : 'password'}
-      isClearable={false}
-      right={
-        <View
-          onClick={() => {
-            if (!props.isDisabled) {
-              setIsVisible(!isVisible);
-            }
-          }}
-        >
-          {isVisible ? visibleIcon : hiddenIcon}
-        </View>
-      }
+    <Password
+      {...formProps}
+      name={props.name}
+      visibleIcon={visibleIcon}
+      hiddenIcon={hiddenIcon}
     />
   );
 };

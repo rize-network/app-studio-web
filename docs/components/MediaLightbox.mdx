@@ -1,0 +1,49 @@
+# MediaLightbox
+
+A fullscreen modal media preview overlay supporting images, videos, and audio with keyboard navigation (`Escape`, `ArrowLeft`, `ArrowRight`, `Home`, `End`), focus containment and restoration, live counter announcements, optional thumbnail strip, and Web + React Native parity.
+
+### **Import**
+
+```tsx
+import { MediaLightbox } from '@app-studio/components';
+```
+
+### **Default**
+
+```tsx
+import React, { useState } from 'react';
+import { MediaLightbox } from '@app-studio/components';
+
+export function LightboxDemo({ items }) {
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+
+  return (
+    <MediaLightbox
+      isOpen={open}
+      items={items}
+      activeIndex={index}
+      onIndexChange={setIndex}
+      onClose={() => setOpen(false)}
+      showThumbnails
+    />
+  );
+}
+```
+
+### **Props**
+
+| Prop                 | Type                           | Default | Description                                                  |
+| -------------------- | ------------------------------ | ------- | ------------------------------------------------------------ |
+| isOpen               | boolean                        | required| Opens or closes the fullscreen overlay.                      |
+| items                | `MediaLightboxItem[]`          | required| Ordered list of images, videos, or audio items.              |
+| activeIndex          | number                         |         | Controlled item index.                                       |
+| defaultIndex         | number                         | `0`     | Initial index when uncontrolled.                             |
+| onIndexChange        | `(index: number) => void`      |         | Called when navigation changes the active item.              |
+| onClose              | `() => void`                   | required| Called on Close button, `Escape`, or backdrop click.         |
+| loop                 | boolean                        | `true`  | Wraps past first/last items during navigation.               |
+| closeOnBackdropClick | boolean                        | `true`  | Closes when clicking directly on the dark backdrop (web).    |
+| showThumbnails       | boolean                        | `false` | Displays a clickable thumbnail strip below the media (web).  |
+| renderMedia          | `(item, index) => ReactNode`   |         | Overrides default `<img>`, `<video>`, or `<audio>` rendering.|
+| renderActions        | `(item, index) => ReactNode`   |         | Renders custom actions in the header beside Close.           |
+| labels               | `MediaLightboxLabels`          |         | Localizes dialog, close, previous, next, counter, thumbnails.|

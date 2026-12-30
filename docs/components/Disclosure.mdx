@@ -1,0 +1,40 @@
+# Disclosure
+
+A lightweight accessible disclosure widget replacing styled `<details><summary>` blocks with a native 44px trigger button, animated chevron, keyboard focus ring, and collapsible content panel on Web and React Native.
+
+### **Import**
+
+```tsx
+import { Disclosure } from '@app-studio/components';
+```
+
+### **Default**
+
+```tsx
+import React from 'react';
+import { Disclosure } from '@app-studio/components';
+
+export function AdvancedOptions() {
+  return (
+    <Disclosure trigger="Advanced settings" defaultOpen={false}>
+      <p>Configure additional workspace defaults here.</p>
+    </Disclosure>
+  );
+}
+```
+
+### **Props**
+
+| Prop            | Type                                               | Default     | Description                                              |
+| --------------- | -------------------------------------------------- | ----------- | -------------------------------------------------------- |
+| trigger         | ReactNode                                          | required    | Label rendered inside the 44px trigger button.           |
+| children        | ReactNode                                          | required    | Collapsible panel content.                               |
+| isOpen          | boolean                                            |             | Controlled open state.                                   |
+| defaultOpen     | boolean                                            | `false`     | Initial open state when uncontrolled.                    |
+| onOpenChange    | `(isOpen: boolean) => void`                        |             | Called whenever the disclosure toggles.                  |
+| isDisabled      | boolean                                            | `false`     | Disables interaction and marks the trigger disabled.     |
+| variant         | `'default' \| 'subtle' \| 'ghost' \| 'bordered'`   | `'default'` | Visual container style.                                  |
+| chevronPosition | `'left' \| 'right'`                                | `'right'`   | Places the rotating chevron before or after the label.   |
+| meta            | ReactNode                                          |             | Optional badge/summary shown beside the trigger.         |
+| keepMounted     | boolean                                            | `true`      | Keeps collapsed content mounted (hidden from Tab and AT).|
+| disableMotion   | boolean                                            | `false`     | Disables chevron and panel expand/collapse animations.   |

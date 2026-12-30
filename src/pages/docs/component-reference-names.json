@@ -75,16 +75,21 @@
   "ContextPicker",
   "ContextSelector",
   "DataState",
+  "Disclosure",
   "File",
   "Form",
   "Horizontal",
+  "JustifiedMediaGrid",
   "Label",
+  "MediaLightbox",
   "MediaRangeSelector",
   "PageHeader",
   "Radio",
   "RegionMaskSelector",
   "ShareButton",
   "StatePanel",
+  "StudioNotice",
   "Text",
-  "Vertical"
+  "Vertical",
+  "WorkspaceShell"
 ]

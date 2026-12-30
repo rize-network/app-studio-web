@@ -9,7 +9,7 @@ import {
 } from '@testing-library/react';
 import { Formik } from 'formik';
 import { ThemeProvider } from 'app-studio';
-import { FormikForm, FormikRadio } from 'src/components/Formik';
+import { FormikForm, FormikPassword, FormikRadio } from 'src/components/Formik';
 
 afterEach(() => {
   cleanup();
@@ -51,4 +51,38 @@ test('FormikRadio stores the value of the option people pick', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Save' }));
   await waitFor(() => expect(onSubmit).toHaveBeenCalled());
   expect(onSubmit.mock.calls[0][0]).toEqual({ plan: 'team' });
+});
+
+test('FormikPassword exposes accessible visibility toggle button and preserves Formik state', async () => {
+  const onSubmit = vi.fn();
+  render(
+    <ThemeProvider>
+      <Formik initialValues={{ password: '' }} onSubmit={onSubmit}>
+        <FormikForm>
+          <FormikPassword
+            name="password"
+            type="password"
+            label="Account password"
+            showPasswordLabel="Show account password"
+            hidePasswordLabel="Hide account password"
+          />
+        </FormikForm>
+      </Formik>
+    </ThemeProvider>
+  );
+
+  const input = screen.getByLabelText('Account password') as HTMLInputElement;
+  const toggle = screen.getByRole('button', { name: 'Show account password' });
+  expect(toggle).toHaveAttribute('type', 'button');
+  expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  expect(input.type).toBe('password');
+
+  fireEvent.change(input, { target: { value: 's3cr3t!' } });
+  await waitFor(() => expect(input).toHaveValue('s3cr3t!'));
+
+  fireEvent.click(toggle);
+  expect(input.type).toBe('text');
+  expect(toggle).toHaveAttribute('aria-label', 'Hide account password');
+  expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  expect(onSubmit).not.toHaveBeenCalled();
 });

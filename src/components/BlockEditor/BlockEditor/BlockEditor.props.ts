@@ -28,8 +28,12 @@ export interface BlockEditorProps
   isReadOnly?: boolean;
   /** Controls visibility of the top toolbar. Defaults to 'always'. */
   toolbarMode?: 'always' | 'focus' | 'hidden';
-  /** Use icons with accessible labels and tooltips in the top toolbar. */
-  toolbarIconsOnly?: boolean;
+  /**
+   * Use icons with accessible labels and tooltips in the top toolbar.
+   * Pass `'auto'` to automatically collapse toolbar controls into 44×44
+   * icon buttons when the editor container is narrower than 480px.
+   */
+  toolbarIconsOnly?: boolean | 'auto';
   /** Append application actions to the toolbar for a non-empty selection. */
   renderSelectionActions?: (
     selection: BlockEditorSelectionContext

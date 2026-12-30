@@ -267,6 +267,15 @@
           "description": "",
           "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
           "line": 62
+        },
+        {
+          "name": "preventMobileZoom",
+          "type": "boolean",
+          "required": false,
+          "description": "Enforce `fontSize >= 16` on mobile breakpoints (`xs` / `sm`) when the\nfield size uses a smaller desktop font size, preventing iOS Safari\nauto-zoom on focus. Set to `false` to disable. Default: `true`.",
+          "defaultValue": "true",
+          "source": "src/components/Form/TextArea/TextArea/TextArea.props.ts",
+          "line": 68
         }
       ],
       "inherited": [
@@ -669,6 +678,11 @@
       {
         "name": "required",
         "kind": "boolean"
+      },
+      {
+        "name": "preventMobileZoom",
+        "kind": "boolean",
+        "initial": true
       },
       {
         "name": "as",

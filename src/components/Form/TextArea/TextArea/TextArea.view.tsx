@@ -73,6 +73,7 @@ const TextAreaView: React.FC<TextAreaViewProps> = ({
   setIsHovered = () => {},
   onChangeText,
   inputRef,
+  preventMobileZoom = true,
   views = { label: {}, helperText: {} },
   ...props
 }) => {
@@ -117,6 +118,36 @@ const TextAreaView: React.FC<TextAreaViewProps> = ({
     },
   } as const;
   const fieldView = views?.field || {};
+  const hasExplicitFontSize =
+    (props as any).fontSize !== undefined ||
+    (fieldView as any).fontSize !== undefined;
+  const shouldPreventMobileZoom =
+    preventMobileZoom &&
+    !hasExplicitFontSize &&
+    fieldSizeStyles[size].fontSize < 16;
+  const existingFieldMedia = (fieldView as any).media;
+  const existingPropMedia = (props as any).media;
+  const mergedMedia = shouldPreventMobileZoom
+    ? {
+        ...existingFieldMedia,
+        ...existingPropMedia,
+        xs: {
+          fontSize: 16,
+          ...(existingFieldMedia?.xs ?? {}),
+          ...(existingPropMedia?.xs ?? {}),
+        },
+        sm: {
+          fontSize: 16,
+          ...(existingFieldMedia?.sm ?? {}),
+          ...(existingPropMedia?.sm ?? {}),
+        },
+      }
+    : existingFieldMedia || existingPropMedia
+    ? {
+        ...existingFieldMedia,
+        ...existingPropMedia,
+      }
+    : undefined;
   const fieldShellView = views?.container || {};
   const textAreaRadius = getTextAreaRadius(
     (fieldShellView as any).borderRadius,
@@ -134,7 +165,9 @@ const TextAreaView: React.FC<TextAreaViewProps> = ({
   const fieldStyles = {
     margin: 0,
     paddingVertical: 0,
-    paddingHorizontal: 0,
+    paddingLeft: 0,
+    paddingRight: 0,
+    boxSizing: 'border-box' as const,
     width: '100%',
     minHeight: fieldSizeStyles[size].minHeight,
     maxHeight: 'calc(100vh - 100px)',
@@ -236,6 +269,7 @@ const TextAreaView: React.FC<TextAreaViewProps> = ({
             onChange={(e) => handleChange(e as any)}
             {...fieldStyles}
             {...props}
+            {...(mergedMedia ? { media: mergedMedia } : {})}
             style={{
               resize:
                 isDisabled || isReadOnly || !isEditable ? 'none' : 'vertical',

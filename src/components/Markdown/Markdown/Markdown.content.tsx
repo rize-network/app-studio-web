@@ -38,14 +38,25 @@ export function MarkdownContent({
     previous.current = parsed.blocks;
     return parsed;
   }, [displayedText]);
+  const { style: propStyle, ...restProps } = props;
   return (
     <Vertical
       gap={12}
       minWidth={0}
+      width="100%"
+      maxWidth="100%"
       {...(native
         ? { accessibilityLabel: label }
-        : { role: label ? 'region' : undefined, 'aria-label': label })}
-      {...props}
+        : {
+            role: label ? 'region' : undefined,
+            'aria-label': label,
+            lineHeight: 1.6,
+            style: {
+              overflowWrap: 'anywhere',
+              ...(propStyle as React.CSSProperties | undefined),
+            },
+          })}
+      {...(native ? props : restProps)}
       {...views.container}
     >
       {document.sourceMode ? (
@@ -56,10 +67,16 @@ export function MarkdownContent({
           </Text>
           <Text
             fontFamily={codeFontFamily}
+            minWidth={0}
+            maxWidth="100%"
             {...(native
               ? { selectable: true }
               : {
-                  style: { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' },
+                  style: {
+                    whiteSpace: 'pre-wrap',
+                    overflowWrap: 'anywhere',
+                    overflowX: 'auto',
+                  },
                 })}
             {...views.source}
           >
@@ -70,7 +87,12 @@ export function MarkdownContent({
         document.blocks
           .filter((block) => block.raw)
           .map((block) => (
-            <View key={block.id} minWidth={0} {...views.block}>
+            <View
+              key={block.id}
+              minWidth={0}
+              maxWidth="100%"
+              {...views.block}
+            >
               <BlockContent
                 block={block}
                 native={native}
