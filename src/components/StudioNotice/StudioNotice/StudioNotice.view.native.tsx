@@ -10,7 +10,12 @@ import type {
 
 const TONE_SURFACE: Record<
   StudioNoticeTone,
-  { backgroundColor: string; borderColor: string; color: string; accent: string }
+  {
+    backgroundColor: string;
+    borderColor: string;
+    color: string;
+    accent: string;
+  }
 > = {
   neutral: {
     backgroundColor: '#111827',
@@ -44,12 +49,19 @@ const TONE_SURFACE: Record<
   },
 };
 
-const getPlacementProps = (placement: Exclude<StudioNoticePlacement, 'inline'>) => {
+const getPlacementProps = (
+  placement: Exclude<StudioNoticePlacement, 'inline'>
+) => {
   if (placement === 'top-center') {
     return { top: 16, left: 16, right: 16, alignItems: 'center' as const };
   }
   if (placement === 'bottom-left') {
-    return { bottom: 16, left: 16, right: 16, alignItems: 'flex-start' as const };
+    return {
+      bottom: 16,
+      left: 16,
+      right: 16,
+      alignItems: 'flex-start' as const,
+    };
   }
   if (placement === 'bottom-right') {
     return { bottom: 16, left: 16, right: 16, alignItems: 'flex-end' as const };
@@ -117,7 +129,8 @@ export const StudioNoticeView: React.FC<StudioNoticeProps> = ({
           message
         )}
         {description != null &&
-          (typeof description === 'string' || typeof description === 'number' ? (
+          (typeof description === 'string' ||
+          typeof description === 'number' ? (
             <Text color={palette.color} opacity={0.8} fontSize={12}>
               {description}
             </Text>
@@ -131,7 +144,9 @@ export const StudioNoticeView: React.FC<StudioNoticeProps> = ({
           {secondaryAction && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={secondaryAction.ariaLabel ?? secondaryAction.label}
+              accessibilityLabel={
+                secondaryAction.ariaLabel ?? secondaryAction.label
+              }
               disabled={secondaryAction.isDisabled}
               onPress={secondaryAction.onClick}
               style={{
@@ -153,7 +168,9 @@ export const StudioNoticeView: React.FC<StudioNoticeProps> = ({
           {primaryAction && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={primaryAction.ariaLabel ?? primaryAction.label}
+              accessibilityLabel={
+                primaryAction.ariaLabel ?? primaryAction.label
+              }
               disabled={primaryAction.isDisabled}
               onPress={primaryAction.onClick}
               style={{

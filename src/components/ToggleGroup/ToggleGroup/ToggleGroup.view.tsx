@@ -97,9 +97,7 @@ export const ToggleGroupView = ({
       };
 
   const toggleVariant = isSegmented ? 'ghost' : variant;
-  const rawToggleViews = views?.toggle as
-    | { container?: ViewProps }
-    | undefined;
+  const rawToggleViews = views?.toggle as { container?: ViewProps } | undefined;
   const userToggleContainer = rawToggleViews?.container;
 
   return (

@@ -99,16 +99,12 @@ export function BlockEditorView({
       {!isReadOnly &&
         (toolbarMode === 'always' ||
           (toolbarMode === 'focus' &&
-            (focusedInput ||
-              s.linkOpen ||
-              s.ai ||
-              s.media ||
-              s.commandId))) && (
-          props.toolbarIconsOnly === 'auto' ? (
-            <AutoResponsiveBlockEditorControls state={s} props={props} native />
-          ) : (
-            <BlockEditorControls state={s} props={props} native />
-          ))}
+            (focusedInput || s.linkOpen || s.ai || s.media || s.commandId))) &&
+        (props.toolbarIconsOnly === 'auto' ? (
+          <AutoResponsiveBlockEditorControls state={s} props={props} native />
+        ) : (
+          <BlockEditorControls state={s} props={props} native />
+        ))}
       {s.document.sourceMode && (
         <Text accessibilityLiveRegion="polite" {...views.notice}>
           {s.labels.sourceFallback}

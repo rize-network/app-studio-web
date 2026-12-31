@@ -73,7 +73,10 @@ export const JustifiedMediaGridView: React.FC<JustifiedMediaGridProps> = ({
           renderItem(item, index, layout)
         ) : (
           <Image
-            source={{ uri: item.type === 'video' && item.poster ? item.poster : item.src }}
+            source={{
+              uri:
+                item.type === 'video' && item.poster ? item.poster : item.src,
+            }}
             accessibilityLabel={item.alt ?? item.title ?? ''}
             resizeMode="cover"
             style={{ width: '100%', height: '100%' }}

@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Element, Horizontal, Presence, Text, Vertical, View } from 'app-studio';
+import {
+  Element,
+  Horizontal,
+  Presence,
+  Text,
+  Vertical,
+  View,
+} from 'app-studio';
 import { CloseIcon } from '../../Icon/FixedIcons';
 import {
   MotionScope,
@@ -14,7 +21,12 @@ import type {
 
 const TONE_SURFACE: Record<
   StudioNoticeTone,
-  { backgroundColor: string; borderColor: string; color: string; accent: string }
+  {
+    backgroundColor: string;
+    borderColor: string;
+    color: string;
+    accent: string;
+  }
 > = {
   neutral: {
     backgroundColor: '#111827',
@@ -157,7 +169,11 @@ export const StudioNoticeView: React.FC<StudioNoticeProps> = ({
       onBlur={
         pauseOnHover
           ? (event: React.FocusEvent<HTMLDivElement>) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              if (
+                !event.currentTarget.contains(
+                  event.relatedTarget as Node | null
+                )
+              ) {
                 setIsFocused(false);
               }
             }
@@ -241,9 +257,7 @@ export const StudioNoticeView: React.FC<StudioNoticeProps> = ({
               fontWeight={600}
               cursor={primaryAction.isDisabled ? 'not-allowed' : 'pointer'}
               opacity={primaryAction.isDisabled ? 0.5 : 1}
-              _hover={
-                primaryAction.isDisabled ? undefined : { opacity: 0.9 }
-              }
+              _hover={primaryAction.isDisabled ? undefined : { opacity: 0.9 }}
               _focusVisible={FOCUS_RING}
               style={{ fontFamily: 'inherit', whiteSpace: 'nowrap' }}
             >
@@ -275,7 +289,11 @@ export const StudioNoticeView: React.FC<StudioNoticeProps> = ({
               _focusVisible={FOCUS_RING}
               {...views?.dismissButton}
             >
-              <CloseIcon widthHeight={16} color={palette.color} aria-hidden="true" />
+              <CloseIcon
+                widthHeight={16}
+                color={palette.color}
+                aria-hidden="true"
+              />
             </Element>
           )}
         </Horizontal>

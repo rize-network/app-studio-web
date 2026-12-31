@@ -21,8 +21,15 @@ vi.mock('react-native', () => ({
   },
   Easing: { bezier: () => () => 0 },
   Dimensions: { get: () => ({ width: 390, height: 844 }) },
-  Modal: ({ visible, children }: any) => (visible ? <div>{children}</div> : null),
-  Pressable: ({ children, onPress, accessibilityLabel, accessibilityRole, disabled }: any) => (
+  Modal: ({ visible, children }: any) =>
+    visible ? <div>{children}</div> : null,
+  Pressable: ({
+    children,
+    onPress,
+    accessibilityLabel,
+    accessibilityRole,
+    disabled,
+  }: any) => (
     <button
       type="button"
       role={accessibilityRole}
@@ -36,7 +43,11 @@ vi.mock('react-native', () => ({
 }));
 
 vi.mock('app-studio', () => {
-  const Box = ({ children, accessibilityLabel, accessibilityLiveRegion }: any) => (
+  const Box = ({
+    children,
+    accessibilityLabel,
+    accessibilityLiveRegion,
+  }: any) => (
     <div aria-label={accessibilityLabel} aria-live={accessibilityLiveRegion}>
       {children}
     </div>

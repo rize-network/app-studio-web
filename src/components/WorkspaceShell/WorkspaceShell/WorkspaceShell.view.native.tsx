@@ -140,7 +140,12 @@ export const WorkspaceShellView: React.FC<WorkspaceShellProps> = ({
   const hasDock = dock !== undefined && dock !== null;
 
   const railSectionList: React.ReactNode = railConfig ? (
-    <Vertical gap={6} padding={8} flex={1} alignItems={isMobile ? 'stretch' : 'center'}>
+    <Vertical
+      gap={6}
+      padding={8}
+      flex={1}
+      alignItems={isMobile ? 'stretch' : 'center'}
+    >
       {railConfig.items.map((item) => {
         const isActive = railConfig.activeId === item.id;
         return (
@@ -261,37 +266,37 @@ export const WorkspaceShellView: React.FC<WorkspaceShellProps> = ({
     </View>
   );
 
-  const statusNode = topbarConfig?.status
-    ? isStatusConfig(topbarConfig.status)
-      ? (
-          <Horizontal alignItems="center" gap={6}>
-            <Text fontSize={12} color="theme-text">
-              {topbarConfig.status.label}
+  const statusNode = topbarConfig?.status ? (
+    isStatusConfig(topbarConfig.status) ? (
+      <Horizontal alignItems="center" gap={6}>
+        <Text fontSize={12} color="theme-text">
+          {topbarConfig.status.label}
+        </Text>
+        {topbarConfig.status.onStop && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={topbarConfig.status.stopLabel ?? 'Stop'}
+            onPress={topbarConfig.status.onStop}
+            style={{
+              minHeight: 44,
+              minWidth: 44,
+              justifyContent: 'center',
+              alignItems: 'center',
+              flexDirection: 'row',
+              gap: 4,
+            }}
+          >
+            <StopIcon widthHeight={12} />
+            <Text fontSize={12} fontWeight="600" color="theme-text">
+              {topbarConfig.status.stopLabel ?? 'Stop'}
             </Text>
-            {topbarConfig.status.onStop && (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={topbarConfig.status.stopLabel ?? 'Stop'}
-                onPress={topbarConfig.status.onStop}
-                style={{
-                  minHeight: 44,
-                  minWidth: 44,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  flexDirection: 'row',
-                  gap: 4,
-                }}
-              >
-                <StopIcon widthHeight={12} />
-                <Text fontSize={12} fontWeight="600" color="theme-text">
-                  {topbarConfig.status.stopLabel ?? 'Stop'}
-                </Text>
-              </Pressable>
-            )}
-          </Horizontal>
-        )
-      : topbarConfig.status
-    : null;
+          </Pressable>
+        )}
+      </Horizontal>
+    ) : (
+      topbarConfig.status
+    )
+  ) : null;
 
   return (
     <Vertical
@@ -318,7 +323,11 @@ export const WorkspaceShellView: React.FC<WorkspaceShellProps> = ({
         >
           {topbarConfig ? (
             <>
-              <Horizontal alignItems="center" gap={8} {...topbarConfig.views?.left}>
+              <Horizontal
+                alignItems="center"
+                gap={8}
+                {...topbarConfig.views?.left}
+              >
                 {hasRail && isMobile && (
                   <Pressable
                     accessibilityRole="button"
@@ -348,29 +357,33 @@ export const WorkspaceShellView: React.FC<WorkspaceShellProps> = ({
               >
                 {topbarConfig.center}
               </Horizontal>
-              <Horizontal alignItems="center" gap={6} {...topbarConfig.views?.right}>
+              <Horizontal
+                alignItems="center"
+                gap={6}
+                {...topbarConfig.views?.right}
+              >
                 {statusNode}
-                {topbarConfig.themeSwitch
-                  ? isThemeSwitchConfig(topbarConfig.themeSwitch)
-                    ? (
-                        <Pressable
-                          accessibilityRole="button"
-                          accessibilityLabel={
-                            topbarConfig.themeSwitch.label ?? 'Toggle color theme'
-                          }
-                          onPress={topbarConfig.themeSwitch.onToggle}
-                          style={{
-                            minWidth: 44,
-                            minHeight: 44,
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                          }}
-                        >
-                          <MoonIcon widthHeight={16} />
-                        </Pressable>
-                      )
-                    : topbarConfig.themeSwitch
-                  : null}
+                {topbarConfig.themeSwitch ? (
+                  isThemeSwitchConfig(topbarConfig.themeSwitch) ? (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={
+                        topbarConfig.themeSwitch.label ?? 'Toggle color theme'
+                      }
+                      onPress={topbarConfig.themeSwitch.onToggle}
+                      style={{
+                        minWidth: 44,
+                        minHeight: 44,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <MoonIcon widthHeight={16} />
+                    </Pressable>
+                  ) : (
+                    topbarConfig.themeSwitch
+                  )
+                ) : null}
                 {isUtilityList(topbarConfig.utilities)
                   ? topbarConfig.utilities.map((utility) => (
                       <Pressable

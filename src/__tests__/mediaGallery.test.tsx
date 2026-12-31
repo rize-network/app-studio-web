@@ -21,10 +21,34 @@ afterEach(() => {
 });
 
 const sampleItems = [
-  { id: '1', src: '/img/1.jpg', alt: 'Sunset over water', width: 1600, height: 900 },
-  { id: '2', src: '/img/2.jpg', alt: 'Portrait sketch', width: 600, height: 900 },
-  { id: '3', src: '/img/3.jpg', alt: 'Wide studio shot', width: 1200, height: 800 },
-  { id: '4', src: '/img/4.jpg', alt: 'Square thumbnail', width: 800, height: 800 },
+  {
+    id: '1',
+    src: '/img/1.jpg',
+    alt: 'Sunset over water',
+    width: 1600,
+    height: 900,
+  },
+  {
+    id: '2',
+    src: '/img/2.jpg',
+    alt: 'Portrait sketch',
+    width: 600,
+    height: 900,
+  },
+  {
+    id: '3',
+    src: '/img/3.jpg',
+    alt: 'Wide studio shot',
+    width: 1200,
+    height: 800,
+  },
+  {
+    id: '4',
+    src: '/img/4.jpg',
+    alt: 'Square thumbnail',
+    width: 800,
+    height: 800,
+  },
 ];
 
 test('computeJustifiedMediaRows preserves aspect ratios and equal heights per row', () => {
@@ -76,7 +100,9 @@ test('JustifiedMediaGrid renders equal-height rows and 44px accessible button ti
   );
 
   const group = screen.getByRole('group', { name: 'Media gallery' });
-  expect(group.querySelectorAll('[data-justified-row]').length).toBeGreaterThan(0);
+  expect(group.querySelectorAll('[data-justified-row]').length).toBeGreaterThan(
+    0
+  );
 
   const tile = screen.getByRole('button', { name: 'Sunset over water' });
   expect(tile).toHaveAttribute('type', 'button');
@@ -90,8 +116,20 @@ test('JustifiedMediaGrid renders equal-height rows and 44px accessible button ti
 test('MediaLightbox supports modal semantics, focus return, keyboard navigation, editable target guard, and thumbnails', async () => {
   const onClose = vi.fn();
   const lightboxItems = [
-    { id: 'a', src: '/a.jpg', title: 'Frame A', alt: 'Alt A', caption: 'Caption A' },
-    { id: 'b', src: '/b.mp4', type: 'video' as const, title: 'Clip B', caption: 'Caption B' },
+    {
+      id: 'a',
+      src: '/a.jpg',
+      title: 'Frame A',
+      alt: 'Alt A',
+      caption: 'Caption A',
+    },
+    {
+      id: 'b',
+      src: '/b.mp4',
+      type: 'video' as const,
+      title: 'Clip B',
+      caption: 'Caption B',
+    },
     { id: 'c', src: '/c.mp3', type: 'audio' as const, title: 'Track C' },
   ];
 
@@ -126,7 +164,9 @@ test('MediaLightbox supports modal semantics, focus return, keyboard navigation,
   expect(dialog).toHaveAttribute('aria-modal', 'true');
   expect(screen.getByRole('status')).toHaveTextContent('1 / 3');
   expect(screen.getByText('Caption A')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Close media preview' })).toHaveStyle({
+  expect(
+    screen.getByRole('button', { name: 'Close media preview' })
+  ).toHaveStyle({
     minWidth: '44px',
     minHeight: '44px',
   });

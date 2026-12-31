@@ -145,15 +145,21 @@ test('WorkspaceShell renders topbar slots, single-DOM desktop rail, light-paper 
   // Stage state survives dock collapse/expand.
   const counterButton = screen.getByRole('button', { name: 'Stage count: 0' });
   fireEvent.click(counterButton);
-  expect(screen.getByRole('button', { name: 'Stage count: 1' })).toBeInTheDocument();
+  expect(
+    screen.getByRole('button', { name: 'Stage count: 1' })
+  ).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Toggle inspector' }));
   expect(screen.queryByText('Dock body')).toBeNull();
-  expect(screen.getByRole('button', { name: 'Stage count: 1' })).toBeInTheDocument();
+  expect(
+    screen.getByRole('button', { name: 'Stage count: 1' })
+  ).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Toggle inspector' }));
   expect(screen.getByText('Dock body')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Stage count: 1' })).toBeInTheDocument();
+  expect(
+    screen.getByRole('button', { name: 'Stage count: 1' })
+  ).toBeInTheDocument();
 });
 
 test('WorkspaceShell moves single rail section list into mobile Drawer and dock into mobile sheet without cloning DOM', () => {

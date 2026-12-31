@@ -102,11 +102,7 @@ export function isDockConfig(
 }
 
 export function isNoticeProps(value: unknown): value is StudioNoticeProps {
-  return (
-    isPlainConfigObject(value) &&
-    'isOpen' in value &&
-    'message' in value
-  );
+  return isPlainConfigObject(value) && 'isOpen' in value && 'message' in value;
 }
 
 export function isStatusConfig(

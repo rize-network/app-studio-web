@@ -51,7 +51,11 @@ export function computeJustifiedMediaRows(
     lastRowBehavior = 'left',
   } = options;
 
-  if (!items.length || !Number.isFinite(containerWidth) || containerWidth <= 0) {
+  if (
+    !items.length ||
+    !Number.isFinite(containerWidth) ||
+    containerWidth <= 0
+  ) {
     return [];
   }
 
@@ -76,7 +80,10 @@ export function computeJustifiedMediaRows(
 
     let rowHeight: number;
     if (isLastRow && lastRowBehavior !== 'justify') {
-      rowHeight = Math.min(safeMax, Math.max(safeMin, Math.min(safeTarget, rawJustifiedHeight)));
+      rowHeight = Math.min(
+        safeMax,
+        Math.max(safeMin, Math.min(safeTarget, rawJustifiedHeight))
+      );
     } else {
       rowHeight = Math.min(safeMax, Math.max(safeMin, rawJustifiedHeight));
     }

@@ -87,12 +87,7 @@ export function MarkdownContent({
         document.blocks
           .filter((block) => block.raw)
           .map((block) => (
-            <View
-              key={block.id}
-              minWidth={0}
-              maxWidth="100%"
-              {...views.block}
-            >
+            <View key={block.id} minWidth={0} maxWidth="100%" {...views.block}>
               <BlockContent
                 block={block}
                 native={native}

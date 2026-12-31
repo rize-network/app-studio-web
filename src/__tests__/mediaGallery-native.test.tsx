@@ -7,7 +7,8 @@ import { MediaLightboxView } from '../components/MediaLightbox/MediaLightbox/Med
 vi.mock('react-native', () => ({
   Platform: { OS: 'ios' },
   Image: ({ accessibilityLabel }: any) => <img alt={accessibilityLabel} />,
-  Modal: ({ visible, children }: any) => (visible ? <div>{children}</div> : null),
+  Modal: ({ visible, children }: any) =>
+    visible ? <div>{children}</div> : null,
   Pressable: ({
     children,
     onPress,
@@ -28,7 +29,11 @@ vi.mock('react-native', () => ({
 }));
 
 vi.mock('app-studio', () => {
-  const Box = ({ children, accessibilityLabel, accessibilityLiveRegion }: any) => (
+  const Box = ({
+    children,
+    accessibilityLabel,
+    accessibilityLiveRegion,
+  }: any) => (
     <div aria-label={accessibilityLabel} aria-live={accessibilityLiveRegion}>
       {children}
     </div>
@@ -52,8 +57,20 @@ afterEach(cleanup);
 test('native JustifiedMediaGridView renders items and fires onItemPress', () => {
   const onItemPress = vi.fn();
   const items = [
-    { id: '1', src: 'https://example.com/1.jpg', alt: 'Photo one', width: 1200, height: 800 },
-    { id: '2', src: 'https://example.com/2.jpg', alt: 'Photo two', width: 800, height: 1200 },
+    {
+      id: '1',
+      src: 'https://example.com/1.jpg',
+      alt: 'Photo one',
+      width: 1200,
+      height: 800,
+    },
+    {
+      id: '2',
+      src: 'https://example.com/2.jpg',
+      alt: 'Photo two',
+      width: 800,
+      height: 1200,
+    },
   ];
   render(
     <JustifiedMediaGridView

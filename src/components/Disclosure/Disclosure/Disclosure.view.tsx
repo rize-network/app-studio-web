@@ -80,9 +80,7 @@ export const DisclosureView: React.FC<DisclosureProps> = ({
         ease: 'out',
         properties: ['rotate', 'transform'],
       })}
-      rotate={
-        chevronPosition === 'left' ? (open ? 90 : 0) : open ? 180 : 0
-      }
+      rotate={chevronPosition === 'left' ? (open ? 90 : 0) : open ? 180 : 0}
       {...views?.chevron}
     >
       <ChevronIcon
@@ -143,12 +141,7 @@ export const DisclosureView: React.FC<DisclosureProps> = ({
         style={{ fontFamily: 'inherit', textAlign: 'left' }}
         {...views?.trigger}
       >
-        <Horizontal
-          alignItems="center"
-          gap={8}
-          flex={1}
-          minWidth={0}
-        >
+        <Horizontal alignItems="center" gap={8} flex={1} minWidth={0}>
           {chevronPosition === 'left' && chevron}
           <View flex={1} minWidth={0}>
             {trigger}

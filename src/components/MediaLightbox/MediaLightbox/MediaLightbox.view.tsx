@@ -1,11 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Element, Horizontal, Presence, Text, Vertical, View } from 'app-studio';
+import {
+  Element,
+  Horizontal,
+  Presence,
+  Text,
+  Vertical,
+  View,
+} from 'app-studio';
 import { Portal } from '../../Portal/Portal';
 import { ChevronIcon, CloseIcon } from '../../Icon/FixedIcons';
-import {
-  DialogFocus,
-  keepTabInside,
-} from '../../../design-system/dialogFocus';
+import { DialogFocus, keepTabInside } from '../../../design-system/dialogFocus';
 import {
   MotionScope,
   OVERLAY_MOTION,
@@ -305,7 +309,11 @@ export const MediaLightboxView: React.FC<MediaLightboxProps> = ({
                   _hover={{ backgroundColor: 'rgba(255, 255, 255, 0.22)' }}
                   _focusVisible={LIGHTBOX_FOCUS_RING}
                 >
-                  <CloseIcon widthHeight={20} color="#ffffff" aria-hidden="true" />
+                  <CloseIcon
+                    widthHeight={20}
+                    color="#ffffff"
+                    aria-hidden="true"
+                  />
                 </Element>
               </Horizontal>
             </Horizontal>
@@ -320,7 +328,10 @@ export const MediaLightboxView: React.FC<MediaLightboxProps> = ({
               paddingHorizontal={16}
               paddingVertical={8}
               onClick={(event: React.MouseEvent<HTMLDivElement>) => {
-                if (closeOnBackdropClick && event.target === event.currentTarget) {
+                if (
+                  closeOnBackdropClick &&
+                  event.target === event.currentTarget
+                ) {
                   onClose();
                 }
               }}
@@ -459,7 +470,8 @@ export const MediaLightboxView: React.FC<MediaLightboxProps> = ({
                   >
                     {items.map((item, idx) => {
                       const isActive = idx === safeIndex;
-                      const thumbSrc = item.thumbnail ?? item.poster ?? item.src;
+                      const thumbSrc =
+                        item.thumbnail ?? item.poster ?? item.src;
                       return (
                         <Element
                           key={item.id}

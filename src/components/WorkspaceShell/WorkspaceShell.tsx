@@ -6,13 +6,7 @@ import { WorkspaceShellView } from './WorkspaceShell/WorkspaceShell.view';
 import type { WorkspaceShellProps } from './WorkspaceShell/WorkspaceShell.props';
 
 const WorkspaceShellTopbar: React.FC<ViewProps> = ({ children, ...props }) => (
-  <Horizontal
-    alignItems="center"
-    gap={8}
-    width="100%"
-    minWidth={0}
-    {...props}
-  >
+  <Horizontal alignItems="center" gap={8} width="100%" minWidth={0} {...props}>
     {children}
   </Horizontal>
 );

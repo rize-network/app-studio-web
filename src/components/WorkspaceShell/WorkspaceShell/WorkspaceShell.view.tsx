@@ -640,9 +640,7 @@ export const WorkspaceShellView: React.FC<WorkspaceShellProps> = ({
               borderWidth={1}
               borderStyle="solid"
               borderColor={isDockOpen ? 'theme-primary' : 'theme-border'}
-              backgroundColor={
-                isDockOpen ? 'theme-primary-100' : 'transparent'
-              }
+              backgroundColor={isDockOpen ? 'theme-primary-100' : 'transparent'}
               color={isDockOpen ? 'theme-primary' : 'theme-text'}
               cursor="pointer"
               _hover={{ backgroundColor: 'theme-canvas' }}

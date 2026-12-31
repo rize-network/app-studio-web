@@ -107,7 +107,12 @@ export const MediaLightboxView: React.FC<MediaLightboxProps> = ({
                 {counterText}
               </Text>
               {current.title && (
-                <Text color="#f8fafc" fontSize={14} fontWeight="500" numberOfLines={1}>
+                <Text
+                  color="#f8fafc"
+                  fontSize={14}
+                  fontWeight="500"
+                  numberOfLines={1}
+                >
                   {current.title}
                 </Text>
               )}
